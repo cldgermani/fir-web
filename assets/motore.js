@@ -20,12 +20,9 @@
 
   // ── tema chiaro / scuro ──
   const TEMA_KEY = 'fir:tema';
-  function temaAttivo() {
-    const t = document.documentElement.getAttribute('data-tema');
-    if (t === 'chiaro' || t === 'scuro') return t;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'scuro' : 'chiaro';
-  }
-  try { const t = localStorage.getItem(TEMA_KEY); if (t) document.documentElement.setAttribute('data-tema', t); } catch (e) { /* niente */ }
+  // sempre chiaro (scelta dell'utente, 19/12): niente tema scuro, neanche col telefono in modalità scura
+  function temaAttivo() { return 'chiaro'; }
+  try { localStorage.removeItem(TEMA_KEY); } catch (e) { /* niente */ }
   const COLORI = {
     chiaro: ['#2f6db5', '#d9822b', '#3a9a6b', '#b8476d', '#7a5cc4', '#a9862f', '#3b9bb0', '#c4563c'],
     scuro: ['#6ea5ea', '#f0a35c', '#62c296', '#e27c9e', '#a68ff0', '#d4b25a', '#6cc4d6', '#ec8466'],
@@ -259,16 +256,7 @@
   };
 
   // ── avvio ──
-  window.FIR_TEMA = {
-    attivo: temaAttivo,
-    cambia() {
-      const nuovo = temaAttivo() === 'scuro' ? 'chiaro' : 'scuro';
-      document.documentElement.setAttribute('data-tema', nuovo);
-      try { localStorage.setItem(TEMA_KEY, nuovo); } catch (e) { /* niente */ }
-      ridisegna();
-    },
-  };
-  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ridisegna);
+  window.FIR_TEMA = { attivo: temaAttivo, cambia() {} };
 
   new MutationObserver((ms) => {
     if (ms.some((m) => m.attributeName === 'hidden' && !m.target.hidden)) ridisegna();

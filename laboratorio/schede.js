@@ -196,3 +196,84 @@
     window.addEventListener('beforeprint', () => document.querySelectorAll('section[data-scheda]').forEach((s) => { s.hidden = false; }));
     window.addEventListener('afterprint', () => F.scheda(F.schedaAperta, false));
   }
+
+  // ── sito, 19/12/2026 (richiesta dell'utente, proposta 1): il tabellone dei conti con tutte le giornate, senza menu ──
+  // Una casella per giornata col netto colorato, il totale, la linea dell'andamento e il posto. Oltre 10 giornate,
+  // le prime finiscono in una colonna sola («MDa–b») e le ultime 10 restano una per una.
+  dash.draw('tc-tabella', (el) => {
+    const F = window.FIR, pg = dash.data('per_giornata');
+    if (pg.status === 'loading' || (pg.status === 'ok' && !pg.data)) return;
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    if (pg.status !== 'ok' || !pg.data.length) { el.textContent = pg.status === 'error' ? 'Conti non caricati.' : '—'; return; }
+    const START = 10000, MAXCOL = 10;
+    const cls = (v) => (Math.round(v * 100) > 0 ? 'ok' : Math.round(v * 100) < 0 ? 'bad' : 'muted');
+    const mds = [...new Set(pg.data.map((r) => r.giornata))].sort((a, b) => a - b), ora = mds[mds.length - 1];
+    const vecchie = mds.length > MAXCOL ? mds.slice(0, mds.length - MAXCOL) : [], recenti = mds.slice(vecchie.length);
+    const colonne = (vecchie.length ? [{ k: 'v', et: `MD${vecchie[0]}–${vecchie[vecchie.length - 1]}`, mds: vecchie }] : []).concat(recenti.map((m) => ({ k: m, et: 'MD' + m, mds: [m] })));
+    const strat = [...new Set(pg.data.map((r) => r.strategia))];
+    const riga = (rr) => {
+      const per = colonne.map((c) => { const x = rr.filter((r) => c.mds.includes(r.giornata)); return x.length ? { netto: d3.sum(x, (r) => r.netto), aperti: d3.sum(x.filter((r) => r.giornata === ora), (r) => r.aperti) } : null; });
+      return per;
+    };
+    const rows = strat.map((s) => {
+      const rr = pg.data.filter((r) => r.strategia === s).sort((a, b) => a.giornata - b.giornata), last = rr[rr.length - 1];
+      return { s, per: riga(rr), tot: last.netto_cum, pos: last.pos, v: last.var, nuovo: last.nuovo, serie: [{ md: 0, v: 0 }].concat(rr.map((r) => ({ md: r.giornata, v: r.netto_cum }))), last };
+    }).sort((a, b) => b.tot - a.tot || a.s.localeCompare(b.s));
+    const tutti = { s: 'Tutti i conti', per: riga(pg.data), tot: d3.sum(rows, (r) => r.tot) };
+    tutti.serie = [{ md: 0, v: 0 }].concat(mds.map((m) => ({ md: m, v: d3.sum(rows, (r) => { const p = r.serie.filter((x) => x.md <= m).pop(); return p ? p.v : 0; }) })));
+    const mx = d3.max(rows.flatMap((r) => r.per.filter(Boolean).map((p) => Math.abs(p.netto)))) || 1;
+    const mxT = d3.max(tutti.per.filter(Boolean), (p) => Math.abs(p.netto)) || 1;
+    const fondo = (v, m) => (Math.round(v) ? `color-mix(in srgb, var(${v > 0 ? '--color-ok' : '--color-bad'}) ${Math.min(48, Math.round(8 + 40 * Math.abs(v) / m))}%, var(--color-panel))` : 'var(--color-panel)');
+    const wrap = F.el(el, 'div', 'fir-wrap');
+    const tb = F.el(wrap, 'table', 'fir-tcx');
+    const h = tb.createTHead().insertRow();
+    F.el(h, 'th', '', 'Conto');
+    colonne.forEach((c) => { const th = F.el(h, 'th', 'num', c.et); if (c.k === ora) F.el(th, 'span', 'fir-md-tag', 'in corso'); });
+    F.el(h, 'th', 'num', 'Totale');
+    F.el(h, 'th', '', 'Andamento');
+    F.el(h, 'th', '', 'Posto');
+    const body = tb.createTBody();
+    const tip = F.tip(el);
+    rows.concat([tutti]).forEach((r) => {
+      const tutto = r === tutti, tr = body.insertRow();
+      if (tutto) tr.className = 'fir-tcx-tot';
+      const c0 = F.el(tr, 'td', 'fir-tcx-n'); F.el(c0, 'b', '', tutto ? r.s : F.short(r.s));
+      r.per.forEach((p, i) => {
+        const td = F.el(tr, 'td', 'num fir-tcx-c');
+        if (!p) { F.el(td, 'span', 'muted', '—'); return; }
+        td.style.background = fondo(p.netto, tutto ? mxT : mx);
+        F.el(td, 'b', cls(p.netto), Math.round(p.netto) ? F.eurS0(p.netto) : '0 €');
+        if (colonne[i].k === ora) F.el(td, 'span', 'fir-tcx-sub', `${p.aperti} aperti`);
+        td.addEventListener('pointermove', (ev) => tip.show(ev, [[`${tutto ? r.s : F.short(r.s)} · ${colonne[i].et}`], [`Netto ${F.eurS(p.netto)}`, cls(p.netto)], colonne[i].k === ora ? [`${p.aperti} ticket ancora aperti`, 'muted'] : ['incassato meno le poste dei ticket decisi', 'muted']]));
+        td.addEventListener('pointerleave', () => tip.hide());
+      });
+      const ct = F.el(tr, 'td', 'num fir-tcx-t');
+      F.el(ct, 'b', cls(r.tot), F.eurS0(r.tot));
+      F.el(ct, 'span', 'fir-tcx-sub', `(${F.eur0(tutto ? START * rows.length + r.tot : START + r.tot)})`);
+      const cs = F.el(tr, 'td', 'fir-tcx-sp');
+      const w = 130, hh = 32, x = d3.scalePoint().domain(r.serie.map((p) => p.md)).range([3, w - 3]);
+      const y = d3.scaleLinear().domain(d3.extent(r.serie.map((p) => p.v).concat(0))).range([hh - 3, 3]);
+      const s = d3.select(cs).append('svg').attr('width', w).attr('height', hh).attr('role', 'img').attr('aria-label', 'Andamento: ' + r.serie.slice(1).map((p) => `MD${p.md} ${F.eurS0(p.v)}`).join(', '));
+      s.append('line').attr('x1', 0).attr('x2', w).attr('y1', y(0)).attr('y2', y(0)).attr('class', 'fir-tcx-zero');
+      s.append('path').datum(r.serie).attr('d', d3.line().x((p) => x(p.md)).y((p) => y(p.v))).attr('class', 'fir-tcx-linea ' + cls(r.tot));
+      const lp = r.serie[r.serie.length - 1];
+      s.append('circle').attr('cx', x(lp.md)).attr('cy', y(lp.v)).attr('r', 3).attr('class', 'fir-tcx-pt ' + cls(r.tot));
+      const cp = F.el(tr, 'td', 'fir-tcx-pos');
+      if (!tutto) { F.el(cp, 'span', '', r.pos + '° '); cp.append(F.freccia(r.last)); }
+    });
+    if (vecchie.length) F.el(el, 'p', 'fir-hint', `Le giornate ${colonne[0].et} sono insieme nella prima colonna; le ultime ${MAXCOL} una per una.`);
+  });
+  // sul sito i risultati inseriti sono presi per buoni: si contano, senza «da verificare»
+  dash.draw('tc-stato', (el) => {
+    const F = window.FIR, p = dash.data('partite'), md = F.tcSel();
+    if (p.status !== 'ok' || !p.data || md == null) { el.textContent = '—'; return; }
+    const ps = p.data.filter((r) => r.giornata === md), man = F.manual();
+    if (!ps.length) { el.textContent = 'giornata regolata'; return; }
+    let senza = 0, tuoi = 0;
+    for (const r of ps) { if (r.stato === 'FINITA') continue; if (man.get(r.partita)) tuoi++; else senza++; }
+    const parti = [];
+    if (senza) parti.push(`${senza} ${senza === 1 ? 'partita' : 'partite'} ancora senza risultato`);
+    if (tuoi) parti.push(`${tuoi} ${tuoi === 1 ? 'risultato inserito' : 'risultati inseriti'} da te`);
+    el.textContent = parti.length ? parti.join(', ') : 'tutti i risultati sono ufficiali';
+  });

@@ -1,4 +1,4 @@
-/* FIR — stile di base del sito statico: colori, misure, tabelle e controlli, in chiaro e in scuro. */
+/* FIR — stile di base del sito statico: colori, misure, tabelle e controlli, sempre in chiaro (scelta dell'utente, 19/12: mai lo sfondo scuro, neanche col telefono in modalità scura). */
 :root {
   color-scheme: light;
   --t-bg: #fbfaf7; --t-panel: #ffffff; --t-fg: #1f1e1b; --t-fg-muted: #6b675f; --t-border: #e3dfd6;
@@ -6,24 +6,6 @@
   --t-chart-muted: #c9c4b8; --t-chart-ref: #8f8a7f; --t-chart-grid: rgba(0,0,0,.07); --t-chart-axis: #cfcabd;
   --t-popover: #ffffff; --t-shadow: 0 8px 24px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.08);
   --t-skeleton: rgba(0,0,0,.06);
-}
-:root[data-tema="scuro"] {
-  color-scheme: dark;
-  --t-bg: #1b1a18; --t-panel: #252421; --t-fg: #ecebe6; --t-fg-muted: #a8a49a; --t-border: #3a3834;
-  --t-ok: #5cc28a; --t-bad: #ee7a66; --t-warn: #e0b04a;
-  --t-chart-muted: #55524b; --t-chart-ref: #8f8a7f; --t-chart-grid: rgba(255,255,255,.08); --t-chart-axis: #4a4843;
-  --t-popover: #2e2d29; --t-shadow: 0 8px 24px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.3);
-  --t-skeleton: rgba(255,255,255,.08);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="chiaro"]) {
-    color-scheme: dark;
-    --t-bg: #1b1a18; --t-panel: #252421; --t-fg: #ecebe6; --t-fg-muted: #a8a49a; --t-border: #3a3834;
-    --t-ok: #5cc28a; --t-bad: #ee7a66; --t-warn: #e0b04a;
-    --t-chart-muted: #55524b; --t-chart-ref: #8f8a7f; --t-chart-grid: rgba(255,255,255,.08); --t-chart-axis: #4a4843;
-    --t-popover: #2e2d29; --t-shadow: 0 8px 24px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.3);
-    --t-skeleton: rgba(255,255,255,.08);
-  }
 }
 :root {
   --color-bg: var(--t-bg); --color-panel: var(--t-panel); --color-fg: var(--t-fg); --color-fg-muted: var(--t-fg-muted);

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FIR — Laboratorio giocate</title>
 <meta name="claude:search" content="Pagina del laboratorio FIR: otto strategie di giocate simulate sulla Serie A con conti virtuali, ticket, giornate e un gioco di pronostici. Tabelle e grafici a barre, schede in alto.">
-<meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem('fir:tema');if(t)document.documentElement.setAttribute('data-tema',t);}catch(e){}</script>
+<meta name="color-scheme" content="light">
+
 <link rel="stylesheet" href="../assets/base.css">
 <script>window.FIR_SITO = {"pagina": "laboratorio", "sorgenti": {"avversari": {"file": "data/avversari.json"}, "calendario": {"file": "data/calendario.json"}, "conti": {"file": "data/conti.json"}, "gambe": {"file": "data/gambe.json"}, "intuizioni": {"file": "data/intuizioni.json"}, "partite": {"file": "data/partite.json"}, "piste": {"file": "data/piste.json"}, "pronostici": {"store": "data/shared/pronostici"}, "risultati": {"store": "data/shared/risultati"}, "sovra": {"file": "data/sovra.json"}, "sovra_partite": {"file": "data/sovra_partite.json"}, "ticket": {"file": "data/ticket.json"}}, "params": {}};</script>
 <script src="../assets/d3.min.js"></script>
@@ -15,9 +15,6 @@
 <body>
 <header class="sito-barra">
   <nav aria-label="Pagine di FIR"><a class="sito-marchio" href="../index.html">FIR</a><a href="../laboratorio/index.html" aria-current="page">Laboratorio giocate</a><a href="../modelli/index.html">Modelli, dati e benchmark</a></nav>
-  <div class="sito-azioni">
-    <button type="button" id="sito-tema" aria-label="Cambia tema chiaro o scuro">Tema scuro</button>
-  </div>
 </header>
 <div id="dash-root">
 <meta name="dash-one-writer">
@@ -334,13 +331,38 @@
     .fir .fir-sc th { padding: 2px; }
     .fir .fir-sc th.fir-sc-corner { white-space: normal; font-size: 10px; max-width: 48px; }
   }
+  /* sito, 19/12: il report di tutte le giornate */
+  .fir-md-tab td { vertical-align: top; }
+  .fir-md-tab .fir-sub { font-size: var(--cds-font-size-caption); }
+  .fir-md-tab tr.fir-md-corso td { background: color-mix(in srgb, var(--color-fg) 4%, transparent); }
+  .fir-md-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; border: 1px dashed var(--color-fg-muted); font-size: 11px; color: var(--color-fg-muted); }
+  /* sito, 19/12: il tabellone dei conti a colori */
+  .fir-tc > * { min-width: 0; }
+  .fir-tc-tab { min-height: 120px; overflow-x: auto; }
+  table.fir-tcx { width: auto; border-collapse: separate; border-spacing: 3px; font-variant-numeric: tabular-nums; }
+  .fir table.fir-tcx th, .fir table.fir-tcx td { border-bottom: 0; padding: 6px 10px; vertical-align: middle; }
+  .fir table.fir-tcx th { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+  .fir-tcx-c { min-width: 76px; border-radius: var(--cds-radius); }
+  .fir-tcx-c b, .fir-tcx-t b { display: block; font-weight: 700; }
+  .fir-tcx-sub { display: block; font-size: 11px; color: var(--color-fg-muted); }
+  .fir-tcx-t { background: color-mix(in srgb, var(--color-fg) 5%, transparent); border-radius: var(--cds-radius); min-width: 84px; }
+  .fir-tcx-n b { font-weight: var(--cds-font-weight-medium); }
+  tr.fir-tcx-tot td { border-top: 2px solid var(--color-border-line) !important; }
+  .fir-tcx-sp svg { display: block; }
+  .fir-tcx .fir-tcx-zero { stroke: var(--color-border-line); stroke-dasharray: 2 3; }
+  .fir-tcx .fir-tcx-linea { fill: none; stroke-width: 2; stroke: var(--color-fg-muted); }
+  .fir-tcx .fir-tcx-linea.ok { stroke: var(--color-ok); } .fir-tcx .fir-tcx-linea.bad { stroke: var(--color-bad); }
+  .fir-tcx .fir-tcx-pt.ok { fill: var(--color-ok); } .fir-tcx .fir-tcx-pt.bad { fill: var(--color-bad); } .fir-tcx .fir-tcx-pt.muted { fill: var(--color-fg-muted); }
+  .fir-tcx-pos { white-space: nowrap; }
+  @media (max-width: 599px) { .fir-tcx-sp { display: none; } .fir table.fir-tcx th, .fir table.fir-tcx td { padding: 5px 6px; } .fir-tcx-c { min-width: 60px; } }
+  .fir table.fir-tcx td.fir-tcx-n, .fir table.fir-tcx thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--color-bg); }
 
   /* sito, 19/12: dove può finire la giornata */
   #blocco-scenari { --fir-dv-ombra: var(--color-fg); }
   .fir-sw-ombra { background: linear-gradient(90deg, color-mix(in srgb, var(--color-fg) 12%, transparent), color-mix(in srgb, var(--color-fg) 45%, transparent), color-mix(in srgb, var(--color-fg) 6%, transparent)); }
   #grafico-scenari { min-height: 0; }
   .fir-dv { display: grid; font-variant-numeric: tabular-nums; }
-  .fir-dv-row { display: grid; grid-template-columns: 104px 200px minmax(0, 1fr) repeat(4, 92px); gap: 0 var(--cds-gap-md); align-items: center; padding: 6px 0; border-bottom: 1px solid var(--color-border-line); }
+  .fir-dv-row { display: grid; grid-template-columns: 104px 190px minmax(0, 1fr) repeat(5, 88px); gap: 0 var(--cds-gap-md); align-items: center; padding: 6px 0; border-bottom: 1px solid var(--color-border-line); }
   .fir-dv-row:not(.fir-dv-testa):not(.fir-dv-asse):hover { background: color-mix(in srgb, var(--color-fg) 4%, transparent); }
   .fir-dv-testa { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding-top: 0; }
   .fir-dv-asse { border-bottom: 0; padding: 0; }
@@ -349,10 +371,16 @@
   .fir-dv-c0 .muted { font-size: var(--cds-font-size-caption); }
   .fir-dv-c1, .fir-dv-c2 { min-width: 0; }
   .fir-dv-c1 svg, .fir-dv-c2 svg { display: block; overflow: visible; }
-  .fir-dv-n, .fir-dv-testa .fir-dv-c3, .fir-dv-testa .fir-dv-c4, .fir-dv-testa .fir-dv-c5, .fir-dv-testa .fir-dv-c6 { text-align: right; }
+  .fir-dv-n, .fir-dv-testa .fir-dv-c3, .fir-dv-testa .fir-dv-c4, .fir-dv-testa .fir-dv-c5, .fir-dv-testa .fir-dv-c6, .fir-dv-testa .fir-dv-c7 { text-align: right; }
   .fir-dv-n { display: grid; line-height: 1.25; }
   .fir-dv-n b { font-weight: var(--cds-font-weight-medium); }
-  .fir-dv-c3 b { font-size: 1.1em; font-weight: 700; }
+  .fir-dv-c4 b { font-size: 1.1em; font-weight: 700; }
+  .fir-dv-c3 b { font-weight: var(--cds-font-weight-regular, 400); }
+  .fir-dv-oggi { font-size: 11px; white-space: nowrap; }
+  .fir-dv .fir-dv-inizio { fill: var(--color-panel); stroke: var(--color-fg); stroke-width: 1.5; }
+  .fir-dv .fir-dv-freccia { stroke: var(--color-fg); stroke-width: 1.5; }
+  .fir-dv .fir-dv-punta { fill: var(--color-fg); }
+  .fir-sw.rombo { width: 8px; height: 8px; border-radius: 0; transform: rotate(45deg); background: transparent; border: 1.5px solid var(--color-fg); }
   .fir-dv-n .muted { font-size: var(--cds-font-size-caption); }
   .fir-dv-lab { display: none; font-size: 11px; color: var(--color-fg-muted); }
   .fir-dv .fir-dv-zero { stroke: var(--cds-chart-reference, var(--color-fg-muted)); stroke-dasharray: 3 3; }
@@ -365,18 +393,20 @@
   .fir-dv .fir-dv-proj { stroke: var(--color-fg-muted); stroke-dasharray: 2 3; }
   @media (max-width: 899px) {
     .fir-dv-testa { display: none; }
-    .fir-dv-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px var(--cds-gap-sm); padding: 10px 0; }
+    .fir-dv-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px 6px; padding: 10px 0; }
     .fir-dv-c0 { grid-column: 1 / -1; display: flex; gap: var(--cds-gap-sm); align-items: baseline; }
     .fir-dv-c1 { grid-column: 1 / span 2; }
-    .fir-dv-c2 { grid-column: 3 / span 2; }
+    .fir-dv-c2 { grid-column: 3 / span 3; }
     .fir-dv-asse .fir-dv-c0, .fir-dv-asse .fir-dv-c1 { display: none; }
     .fir-dv-lab { display: block; }
   }
   @media (max-width: 599px) {
     .fir-dv-c1, .fir-dv-c2 { grid-column: 1 / -1; }
     .fir-dv-asse { display: none; }
-    .fir-dv-n b { font-size: 0.95em; }
-    .fir-dv-c3 b { font-size: 1em; }
+    .fir-dv-n b { font-size: 0.85em; }
+    .fir-dv-c4 b { font-size: 0.9em; }
+    .fir-dv-n .muted, .fir-dv-oggi { font-size: 10px; }
+    .fir-dv-oggi { white-space: normal; }
   }
 </style>
 
@@ -390,15 +420,10 @@
   <section id="tabellone-conti" class="fir-tc" aria-label="Il tabellone dei conti">
     <div class="fir-tc-testa">
       <h2>Il tabellone dei conti</h2>
-      <select class="dash-select" data-draw="tc-giornata" aria-label="Giornata del tabellone" data-source="per_giornata"></select>
     </div>
-    <p class="fir-hint"><b data-draw="tc-md">—</b>: <span data-draw="tc-stato" data-source="partite risultati">—</span>. Per ogni conto, sopra il netto della giornata scelta (incassato meno le poste dei ticket decisi), sotto il totale da inizio laboratorio fino a quella giornata compresa.</p>
-    <div class="fir-legend">
-      <span><i class="fir-sw g"></i>la giornata</span>
-      <span><i class="fir-sw t"></i>il totale</span>
-    </div>
-    <div class="fir-tc-righe dash-skeleton" id="tabellone-righe" data-draw="tc-righe" data-source="per_giornata"></div>
-    <p class="fir-tc-conf">Quanto vale scegliere il modello (LEADER − SINGLE, G17): <b data-draw="tc-g17-md">—</b> nella giornata, <b data-draw="tc-g17-tot">—</b> in totale dalla MD15. Quanto vale scegliere il bookmaker (BEST − SINGLE, G11): <b data-draw="tc-g11-md">—</b> nella giornata, <b data-draw="tc-g11-tot">—</b> in totale dalla MD15.</p>
+    <p class="fir-hint">Ogni casella è il netto della giornata, cioè incassato meno le poste dei ticket decisi: verde guadagno, rosso perdita, più intenso se è più grande. Poi il totale dalla partenza (fra parentesi il patrimonio), la sua linea e il posto in classifica. <b data-draw="tc-md">—</b>, in corso: <span data-draw="tc-stato" data-source="partite risultati">—</span>; si aggiorna con i risultati che inserisci.</p>
+    <div class="fir-tc-tab dash-skeleton" id="tabellone-righe" data-draw="tc-tabella" data-source="per_giornata"></div>
+    <p class="fir-tc-conf">Quanto vale scegliere il modello (LEADER − SINGLE, G17): <b data-draw="tc-g17-md">—</b> nella giornata in corso, <b data-draw="tc-g17-tot">—</b> in totale dalla MD15. Quanto vale scegliere il bookmaker (BEST − SINGLE, G11): <b data-draw="tc-g11-md">—</b> nella giornata in corso, <b data-draw="tc-g11-tot">—</b> in totale dalla MD15.</p>
     <p class="fir-tc-conf fir-tc-clv" data-draw="tc-chiusura"></p>
   </section>
 
@@ -467,10 +492,11 @@
   <section id="fine-giornata" data-scheda="giornata" role="tabpanel">
       <div id="blocco-scenari">
         <h2>Dove può finire la giornata</h2>
-        <p class="fir-lede">Ogni conto rispetto ai 10.000 € di partenza: quanto è su o giù adesso, come ci è arrivato giornata per giornata e dove può finire la giornata in corso. L'ombra va da «peggio» (tutti i ticket ancora aperti persi) a «meglio» (tutti vinti), più scura vicino a quello che si aspetta FIR (il cerchio). Fra parentesi il patrimonio del conto. Si aggiorna con i risultati che inserisci.</p>
+        <p class="fir-lede">Ogni conto rispetto ai 10.000 € di partenza: «pre» è dove partiva prima della giornata, «durante» è dov'è adesso con i risultati già arrivati e quelli che inserisci; poi come ci è arrivato giornata per giornata e dove può finire la giornata in corso. L'ombra va da «peggio» (tutti i ticket ancora aperti persi) a «meglio» (tutti vinti), più scura vicino a quello che si aspetta FIR (il cerchio). Fra parentesi il patrimonio del conto.</p>
         <div class="fir-legend">
-          <span><i class="fir-sw ok"></i>adesso, su o giù dalla partenza</span>
+          <span><i class="fir-sw ok"></i>durante, su o giù dalla partenza</span>
           <span><i class="fir-sw track fir-sw-ombra"></i>da tutto perso a tutto vinto</span>
+          <span><i class="fir-sw rombo"></i>pre, dove partiva la giornata</span>
           <span><i class="fir-sw ring"></i>atteso secondo FIR</span>
           <span><i class="fir-sw ref"></i>partenza, 10.000 €</span>
         </div>
@@ -598,13 +624,13 @@
 
   <section id="nel-tempo" data-scheda="conti" role="tabpanel" hidden>
     <h2>Giornata per giornata</h2>
-    <p class="fir-lede">Il report di un turno e come si muovono i conti nel tempo. Con poche giornate il guadagno è quasi tutto caso: il metro registrato per decidere (criterio H) è il CLV contro la chiusura, che si aggiungerà qui appena calcolato.</p>
-    <div class="fir-filters">
-      <select class="dash-select" data-draw="md-scelta" aria-label="Giornata" data-source="turni"></select>
+    <p class="fir-lede">Il report di tutte le giornate, la più recente in alto, e come si muovono i conti nel tempo. La giornata in corso si aggiorna con i risultati che inserisci. Con poche giornate il guadagno è quasi tutto caso: il metro registrato per decidere (criterio H) è il CLV contro la chiusura, che si aggiungerà qui appena calcolato.</p>
+    <div class="fir-wrap">
+      <table class="fir-gt fir-md-tab" id="report-turni">
+        <thead><tr><th>Giornata</th><th class="num">Partite con un risultato</th><th class="num">Netto, tutti i conti</th><th class="num">Ticket vinti · persi · aperti</th><th class="num">Gambe sbagliate / attese FIR</th><th>Meglio e peggio della giornata</th><th>La partita che è costata di più</th></tr></thead>
+        <tbody data-draw="md-tutte" data-source="turni"></tbody>
+      </table>
     </div>
-    <div class="fir-tiles dash-skeleton" id="report-turno" data-draw="md-report" data-source="turni"></div>
-    <h3 class="fir-h3gap">Netto della giornata per conto</h3>
-    <div class="fir-bars" id="netto-turno" data-draw="md-barre" data-source="per_giornata"></div>
     <div class="fir-grid2 fir-gapt">
       <div id="blocco-andamento">
         <h3>Patrimonio a fine giornata</h3>
@@ -722,12 +748,6 @@
   <p>Dati: <span id="sito-dati">esportati il 2026-12-19 08:09:01 UTC</span>.</p>
 </footer>
 <script>
-(function () {
-  var b = document.getElementById('sito-tema');
-  var etichetta = function () { b.textContent = window.FIR_TEMA.attivo() === 'scuro' ? 'Tema chiaro' : 'Tema scuro'; };
-  etichetta();
-  b.addEventListener('click', function () { window.FIR_TEMA.cambia(); etichetta(); });
-})();
 if (document.documentElement.hasAttribute('data-ricominciato')) {
   var a = document.createElement('p'); a.className = 'sito-avviso'; a.setAttribute('role', 'status');
   a.textContent = 'Fatto: le scelte salvate in questo browser per FIR sono state cancellate.';

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FIR — Modelli, dati e benchmark</title>
 <meta name="claude:search" content="Pagina dei modelli FIR: quali modelli di previsione sulla Serie A ci sono, come vanno contro il mercato per superficie, benchmark e dati raccolti. Tabelle, grafici e schede.">
-<meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem('fir:tema');if(t)document.documentElement.setAttribute('data-tema',t);}catch(e){}</script>
+<meta name="color-scheme" content="light">
+
 <link rel="stylesheet" href="../assets/base.css">
 <script>window.FIR_SITO = {"pagina": "modelli", "sorgenti": {"analisi_classifica": {"file": "data/analisi_classifica.json"}, "analisi_comuni": {"file": "data/analisi_comuni.json"}, "analisi_modelli": {"file": "data/analisi_modelli.json"}, "benchmark": {"file": "data/benchmark.json"}, "benchmark_confronti": {"file": "data/benchmark_confronti.json"}, "catture": {"file": "data/catture.json"}, "classifica_dal_vivo": {"file": "data/classifica_dal_vivo.json"}, "classifica_media": {"file": "data/classifica_media.json"}, "crescita": {"file": "data/crescita.json"}, "dal_vivo": {"file": "data/dal_vivo.json"}, "fc_mercato": {"file": "data/confronto_mercato.json"}, "fc_ordine": {"file": "data/confronto_ordine.json"}, "fc_previsioni": {"file": "data/confronto_previsioni.json"}, "fc_professore": {"file": "data/professore.json"}, "fc_speciali": {"file": "data/confronto_speciali.json"}, "fonti_dati": {"file": "data/fonti_dati.json"}, "forecast_run": {"file": "data/forecast_run.json"}, "giornate": {"file": "data/giornate.json"}, "modelli": {"file": "data/modelli.json"}, "prossimi_passi": {"file": "data/prossimi_passi.json"}, "quote_movimento": {"file": "data/quote_movimento.json"}, "raccolta": {"file": "data/raccolta.json"}, "superfici": {"file": "data/superfici.json"}, "superfici_dal_vivo": {"file": "data/superfici_dal_vivo.json"}}, "params": {}};</script>
 <script src="../assets/d3.min.js"></script>
@@ -15,9 +15,6 @@
 <body>
 <header class="sito-barra">
   <nav aria-label="Pagine di FIR"><a class="sito-marchio" href="../index.html">FIR</a><a href="../laboratorio/index.html">Laboratorio giocate</a><a href="../modelli/index.html" aria-current="page">Modelli, dati e benchmark</a></nav>
-  <div class="sito-azioni">
-    <button type="button" id="sito-tema" aria-label="Cambia tema chiaro o scuro">Tema scuro</button>
-  </div>
 </header>
 <div id="dash-root">
 <meta name="dash-one-writer">
@@ -566,12 +563,6 @@
   <p>Dati: <span id="sito-dati">esportati il 2026-12-19 08:14:59 UTC</span>.</p>
 </footer>
 <script>
-(function () {
-  var b = document.getElementById('sito-tema');
-  var etichetta = function () { b.textContent = window.FIR_TEMA.attivo() === 'scuro' ? 'Tema chiaro' : 'Tema scuro'; };
-  etichetta();
-  b.addEventListener('click', function () { window.FIR_TEMA.cambia(); etichetta(); });
-})();
 if (document.documentElement.hasAttribute('data-ricominciato')) {
   var a = document.createElement('p'); a.className = 'sito-avviso'; a.setAttribute('role', 'status');
   a.textContent = 'Fatto: le scelte salvate in questo browser per FIR sono state cancellate.';

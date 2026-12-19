@@ -4,15 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FIR</title>
-<meta name="claude:search" content="Pagina iniziale del sito FIR, previsioni sulla Serie A: porta al laboratorio delle giocate simulate e alla pagina dei modelli e dei benchmark. Due schede su fondo chiaro o scuro.">
-<meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem('fir:tema');if(t)document.documentElement.setAttribute('data-tema',t);}catch(e){}</script>
+<meta name="claude:search" content="Pagina iniziale del sito FIR, previsioni sulla Serie A: porta al laboratorio delle giocate simulate e alla pagina dei modelli e dei benchmark. Due schede su fondo chiaro.">
+<meta name="color-scheme" content="light">
 <link rel="stylesheet" href="assets/base.css">
 </head>
 <body>
 <header class="sito-barra">
   <nav aria-label="Pagine di FIR"><a class="sito-marchio" href="index.html" aria-current="page">FIR</a><a href="laboratorio/index.html">Laboratorio giocate</a><a href="modelli/index.html">Modelli, dati e benchmark</a></nav>
-  <div class="sito-azioni"><button type="button" id="sito-tema" aria-label="Cambia tema chiaro o scuro">Tema scuro</button></div>
 </header>
 <main class="home">
   <h1>FIR</h1>
@@ -23,17 +21,5 @@
   </div>
 </main>
 <footer class="sito-piede"><p>Le tue scelte restano solo in questo browser e nel link. Per cancellarle tutte apri <a href="laboratorio/index.html#ricomincia">#ricomincia</a>.</p></footer>
-<script>
-(function () {
-  var b = document.getElementById('sito-tema'), r = document.documentElement;
-  var scuro = function () { var a = r.getAttribute('data-tema'); return a ? a === 'scuro' : window.matchMedia('(prefers-color-scheme: dark)').matches; };
-  var etichetta = function () { b.textContent = scuro() ? 'Tema chiaro' : 'Tema scuro'; };
-  etichetta();
-  b.addEventListener('click', function () {
-    var n = scuro() ? 'chiaro' : 'scuro'; r.setAttribute('data-tema', n); try { localStorage.setItem('fir:tema', n); } catch (e) {}
-    etichetta();
-  });
-})();
-</script>
 </body>
 </html>
