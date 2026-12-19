@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FIR — Laboratorio giocate</title>
+<meta name="claude:search" content="Pagina del laboratorio FIR: otto strategie di giocate simulate sulla Serie A con conti virtuali, ticket, giornate e un gioco di pronostici. Tabelle e grafici a barre, schede in alto.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('fir:tema');if(t)document.documentElement.setAttribute('data-tema',t);}catch(e){}</script>
+<link rel="stylesheet" href="../assets/base.css">
+<script>window.FIR_SITO = {"pagina": "laboratorio", "sorgenti": {"avversari": {"file": "data/avversari.json"}, "calendario": {"file": "data/calendario.json"}, "conti": {"file": "data/conti.json"}, "gambe": {"file": "data/gambe.json"}, "intuizioni": {"file": "data/intuizioni.json"}, "partite": {"file": "data/partite.json"}, "piste": {"file": "data/piste.json"}, "pronostici": {"store": "data/shared/pronostici"}, "risultati": {"store": "data/shared/risultati"}, "sovra": {"file": "data/sovra.json"}, "sovra_partite": {"file": "data/sovra_partite.json"}, "ticket": {"file": "data/ticket.json"}}, "params": {}};</script>
+<script src="../assets/d3.min.js"></script>
+<script src="../assets/motore.js"></script>
+</head>
+<body>
+<header class="sito-barra">
+  <nav aria-label="Pagine di FIR"><a class="sito-marchio" href="../index.html">FIR</a><a href="../laboratorio/index.html" aria-current="page">Laboratorio giocate</a><a href="../modelli/index.html">Modelli, dati e benchmark</a></nav>
+  <div class="sito-azioni">
+    <button type="button" id="sito-tema" aria-label="Cambia tema chiaro o scuro">Tema scuro</button>
+  </div>
+</header>
+<div id="dash-root">
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .fir { display: grid; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .fir h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .fir h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .fir h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .fir-lede { color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 var(--cds-gap-sm); max-width: 72ch; }
+  .fir-lede b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .fir-lede-top { color: var(--color-fg); font-size: var(--cds-font-size-body); max-width: 72ch; margin: var(--cds-gap-xs) 0 0; }
+  .ok { color: var(--color-ok); } .bad { color: var(--color-bad); } .warn { color: var(--color-warn); } .muted { color: var(--color-fg-muted); }
+  .fir-wrap { overflow-x: auto; }
+  .fir-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-xl); }
+  .fir-chart { position: relative; min-height: 230px; }
+  .fir-chart svg { display: block; overflow: visible; }
+  .fir-chart text { font-size: var(--cds-font-size-caption); fill: var(--color-fg); font-variant-numeric: tabular-nums; }
+  .fir-chart text.ok { fill: var(--color-ok); } .fir-chart text.bad { fill: var(--color-bad); } .fir-chart text.muted { fill: var(--color-fg-muted); }
+  .fir-axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .fir-axis line, .fir-axis path { stroke: var(--cds-chart-axis); }
+  .fir-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); align-items: center; }
+  .fir-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .fir-sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; background: var(--cds-chart-muted); }
+  .fir-sw.ok { background: var(--color-ok); } .fir-sw.bad { background: var(--color-bad); }
+  .fir-sw.ring { background: transparent; border: 2px solid var(--color-fg-muted); width: 8px; height: 8px; }
+  .fir-sw.track { width: 22px; height: 6px; border-radius: 3px; }
+  .fir-sw.ref { width: 0; height: 12px; border-radius: 0; border-left: 2px dashed var(--cds-chart-reference); background: transparent; }
+  .fir-sw.c0 { background: var(--fir-c0, var(--color-fg)); }
+  .fir-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); max-width: 260px; display: grid; gap: 2px; font-variant-numeric: tabular-nums; }
+  .fir-tip div:first-child { font-weight: var(--cds-font-weight-medium); }
+  .fir-tip .muted { color: var(--cds-text-secondary); }
+
+  /* scheda di confronto */
+  .fir-score { min-width: 680px; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .fir-srow { display: grid; grid-template-columns: minmax(120px, 1.3fr) minmax(110px, 1fr) minmax(150px, 1.4fr) minmax(150px, 1.4fr) minmax(80px, .7fr) minmax(70px, .6fr); gap: var(--cds-gap-md); align-items: center; padding: var(--cds-pad-sm) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
+  .fir-shead { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .fir-sbody .fir-srow { cursor: pointer; border-radius: var(--cds-radius); }
+  .fir-sbody .fir-srow:hover { background: var(--color-panel); }
+  .fir-sbody .fir-srow.sel { background: var(--color-panel); box-shadow: inset 3px 0 0 var(--color-fg); }
+  .fir-sname { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
+  .fir-sdesc { color: var(--color-fg-muted); }
+  .fir-mid { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-heading); }
+  .num { text-align: right; }
+  .fir-stack { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--cds-chart-grid); margin-bottom: 3px; }
+  .fir-stack i { display: block; height: 100%; }
+  .fir-stack i.ok { background: var(--color-ok); } .fir-stack i.bad { background: var(--color-bad); } .fir-stack i.pend { background: var(--cds-chart-muted); }
+  .fir-bullet { position: relative; height: 8px; border-radius: 4px; background: var(--cds-chart-grid); margin-bottom: 3px; }
+  .fir-bullet i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+  .fir-bullet i.ok { background: var(--color-ok); } .fir-bullet i.bad { background: var(--color-bad); }
+  .fir-bullet b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--color-fg); }
+  .fir-panel { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-md); margin-top: var(--cds-gap-md); }
+  .fir-panel:empty { display: none; }
+  .fir-pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--cds-gap-lg); }
+  .fir-kv { display: flex; justify-content: space-between; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; padding: 1px 0; }
+  .fir-kv span:first-child { color: var(--color-fg-muted); }
+  .fir-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: 2px; }
+  .fir-hint { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-sm) 0 0; }
+
+  /* matrice partite × strategie */
+  .fir table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .fir th { text-align: left; color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; vertical-align: bottom; }
+  .fir td { padding: var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: middle; }
+  .fir th.num, .fir td.num { text-align: right; white-space: nowrap; }
+  .fir-mx { min-width: 560px; }
+  .fir-mx-grid { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(40px, 1fr)); gap: 4px; }
+  .fir-mx-grid > span { text-align: center; }
+  .fir-mx-cell { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 3px; min-height: 30px; padding: 4px; border-radius: var(--cds-radius); border: 1px solid transparent; background: none; cursor: pointer; font: inherit; color: inherit; }
+  .fir-mx-cell:hover { border-color: var(--color-border-line); }
+  .fir-mx-cell.sel { border-color: var(--color-fg); }
+  .fir-mx-cell.empty { cursor: default; }
+  .fir-mx-cell.empty::after { content: '·'; color: var(--cds-chart-muted); }
+  .fir-mx-name { cursor: pointer; }
+  .fir-mx-name:hover strong, .fir-mx-name.sel strong { text-decoration: underline; }
+  .fir-mx-name strong { font-weight: var(--cds-font-weight-medium); display: block; font-size: var(--cds-font-size-body); }
+  .fir-mx-tag { display: inline-block; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--cds-chart-muted); font-size: 11px; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fir-mx-tag.ok { border-color: var(--color-ok); background: color-mix(in srgb, var(--color-ok) 16%, transparent); }
+  .fir-mx-tag.bad { border-color: var(--color-bad); background: color-mix(in srgb, var(--color-bad) 10%, transparent); text-decoration: line-through; }
+  .fir-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; background: var(--cds-chart-muted); }
+  .fir-dot.ok { background: var(--color-ok); } .fir-dot.bad { background: var(--color-bad); }
+  .fir-hbar { height: 6px; border-radius: 3px; background: var(--color-bad); margin-left: auto; margin-bottom: 3px; }
+  .fir-legs { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .fir-legs li { display: flex; gap: var(--cds-gap-xs); align-items: baseline; }
+  .fir-legs .fir-dot { transform: translateY(-1px); }
+  .fir-box { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); margin-top: var(--cds-gap-sm); display: grid; gap: var(--cds-gap-sm); }
+  .fir-box:empty { display: none; }
+
+  /* superfici */
+  .fir-sup td { white-space: nowrap; }
+  .fir-sup .fir-cellbar { display: flex; align-items: center; gap: var(--cds-gap-sm); min-width: 150px; }
+  .fir-sup .fir-cellbar > div { flex: 1; }
+  .fir-sup .fir-cellbar > span { min-width: 3.2em; text-align: right; }
+  .fir-div { position: relative; height: 10px; }
+  .fir-div::before { content: ''; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--cds-chart-reference); }
+  .fir-div i { position: absolute; top: 1px; bottom: 1px; border-radius: 3px; }
+  .fir-div i.ok { background: var(--color-ok); } .fir-div i.bad { background: var(--color-bad); }
+
+  /* matrice giocata × conto */
+  .fir-mxs { min-width: 720px; border-collapse: separate !important; border-spacing: 4px; }
+  .fir-mxs th, .fir-mxs td { border-bottom: none !important; padding: 0 !important; }
+  .fir-mxs-h { text-align: center !important; padding: 2px 4px !important; }
+  .fir-mxs-row { white-space: nowrap; padding-right: var(--cds-pad-sm) !important; color: var(--color-fg) !important; font-weight: var(--cds-font-weight-medium); vertical-align: middle !important; }
+  .fir-sticky { position: sticky; left: 0; background: var(--color-bg); z-index: 1; text-align: left; }
+  .fir-mxs-c { min-width: 92px; vertical-align: top !important; }
+  .fir-mxs-empty { display: block; text-align: center; color: var(--cds-chart-muted); padding-top: 30px; }
+  .fir-mxs-btn { width: 100%; display: grid; gap: 3px; padding: 6px; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background: var(--color-panel); cursor: pointer; font: inherit; color: inherit; text-align: center; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .fir-mxs-btn.pos { background: color-mix(in srgb, var(--color-ok) 12%, var(--color-panel)); }
+  .fir-mxs-btn.neg { background: color-mix(in srgb, var(--color-bad) 9%, var(--color-panel)); }
+  .fir-mxs-btn.sel { outline: 2px solid var(--color-fg); outline-offset: 1px; }
+  .fir-mxs-top b { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+  .fir-all .fir-mxs-btn { border-color: var(--color-fg-muted); }
+  .fir-hist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; height: 46px; align-items: end; }
+  .fir-hcol { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+  .fir-hcol i { display: block; width: 70%; max-width: 16px; border-radius: 2px 2px 0 0; }
+  .fir-hcol i.ok { background: var(--color-ok); } .fir-hcol i.bad { background: var(--color-bad); } .fir-hcol i.pend { background: var(--cds-chart-muted); }
+  .fir-hcol span { font-size: 10px; line-height: 1.2; }
+
+  /* muro dei ticket */
+  .fir-filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-sm); align-items: center; }
+  .fir-count { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .fir-wall { display: grid; gap: var(--cds-gap-sm); }
+  .fir-wrow { display: grid; grid-template-columns: 64px 1fr; gap: var(--cds-gap-sm); align-items: start; }
+  .fir-wrow > span { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); padding-top: 5px; }
+  .fir-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .fir-chip { display: inline-flex; gap: 3px; align-items: center; padding: 5px 6px; border-radius: 6px; border: 1.5px solid var(--cds-chart-muted); background: none; cursor: pointer; font: inherit; }
+  .fir-chip .fir-dot { width: 6px; height: 6px; }
+  .fir-chip.ok { border-color: var(--color-ok); background: color-mix(in srgb, var(--color-ok) 16%, transparent); }
+  .fir-chip.bad { border-color: var(--color-bad); background: color-mix(in srgb, var(--color-bad) 10%, transparent); opacity: .75; }
+  .fir-chip.sel { outline: 2px solid var(--color-fg); outline-offset: 1px; opacity: 1; }
+  .fir-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--color-border-line); white-space: nowrap; }
+  .fir-pill.ok { border-color: var(--color-ok); } .fir-pill.bad { border-color: var(--color-bad); }
+
+  /* giornata per giornata */
+  .fir-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); min-height: 90px; }
+  .fir-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; gap: 2px; align-content: start; }
+  .fir-tile-l { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .fir-tile-v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-heading); font-variant-numeric: tabular-nums; }
+  .fir-h3gap { margin-top: var(--cds-gap-lg) !important; }
+  .fir-gapt { margin-top: var(--cds-gap-lg); }
+  .fir-bars { display: grid; gap: 4px; max-width: 640px; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .fir-brow { display: grid; grid-template-columns: 64px 1fr 90px 70px; gap: var(--cds-gap-sm); align-items: center; }
+  .fir-brow > span:first-child { font-weight: var(--cds-font-weight-medium); }
+  .fir-cl td { vertical-align: top; }
+  .fir-pos { white-space: nowrap; }
+  .fir-new { color: var(--color-warn); font-size: var(--cds-font-size-caption); }
+
+  /* gioco: tu contro i modelli */
+  .fir-prs { display: grid; gap: 6px; max-width: 760px; margin-bottom: var(--cds-gap-md); }
+  .fir-pr { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); align-items: center; justify-content: space-between; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); }
+  .fir-pr-n { display: grid; min-width: 180px; } .fir-pr-n .muted { font-size: var(--cds-font-size-caption); }
+  .fir-pr-f { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); align-items: center; }
+  .fir-pr-f input[type=number] { width: 3.5em; padding: 4px 6px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); font: inherit; font-variant-numeric: tabular-nums; }
+  .fir-pr-f button { padding: 4px 12px; border: 1px solid var(--color-fg); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); font: inherit; cursor: pointer; }
+  .fir-pr-v { font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .fir-gt td, .fir-gt th { font-variant-numeric: tabular-nums; }
+  .fir-gt td.fir-gsep, .fir-gt th.fir-gsep { border-left: 2px solid var(--color-border-line); }
+  .fir-gt tr.fir-pt th, .fir-gt tr.fir-pt td { border-top: 2px solid var(--color-border-line); font-weight: var(--cds-font-weight-medium); }
+  .fir-mots { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; flex-basis: 100%; font-size: var(--cds-font-size-caption); }
+  .fir-mot { padding: 2px 8px !important; border: 1px solid var(--color-border-line) !important; border-radius: 999px !important; font-size: var(--cds-font-size-caption) !important; color: var(--color-fg-muted) !important; }
+  .fir-mot.on { border-color: var(--color-fg) !important; color: var(--color-fg) !important; background: var(--color-panel) !important; font-weight: var(--cds-font-weight-medium); }
+  .fir-sv { font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .fir-ints { display: grid; gap: var(--cds-gap-sm); max-width: 760px; }
+  .fir-int { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); }
+  .fir-int p { margin: var(--cds-gap-xs) 0 0; max-width: 72ch; }
+  .fir-int .muted { font-size: var(--cds-font-size-caption); }
+  .fir-int-h { display: flex; justify-content: space-between; gap: var(--cds-gap-md); flex-wrap: wrap; }
+  .fir-int-off { opacity: 0.7; }
+  .fir-gradini { max-width: 760px; padding-left: 1.4em; }
+  .fir-gradini li { margin: var(--cds-gap-xs) 0; max-width: 72ch; }
+  .fir-gradini li.on b { text-decoration: underline; text-underline-offset: 3px; }
+  .fir-best { font-weight: var(--cds-font-weight-medium); background: color-mix(in srgb, var(--color-ok) 14%, transparent); border-radius: 3px; padding: 1px 4px; }
+
+  /* inserimento risultati */
+  .fir-form { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); margin-bottom: var(--cds-gap-md); }
+  .fir-form input[type=number] { width: 4.5em; padding: 4px 6px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); font: inherit; font-variant-numeric: tabular-nums; }
+  .fir-form button { padding: 5px 12px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); font: inherit; cursor: pointer; }
+  .fir-form button[type=submit] { border-color: var(--color-fg); }
+  .fir-msg { font-size: var(--cds-font-size-caption); }
+  .fir details { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .fir details summary { cursor: pointer; color: var(--color-fg); }
+  .fir details#note { max-width: 75ch; }
+  .fir details li { margin-bottom: var(--cds-gap-xs); }
+  .fir details .fir-wrap { margin-top: var(--cds-gap-sm); color: var(--color-fg); }
+
+  /* la prossima partita e il simulatore (12/12) */
+  .fir-sim-head { color: var(--color-fg); margin: 0 0 var(--cds-gap-md); max-width: 80ch; }
+  .fir-sim-cosa { display: grid; gap: var(--cds-gap-sm); }
+  .fir-sim-g { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); display: grid; gap: 2px; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .fir-sim-g b { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+  .fir-sim-grid { position: relative; overflow-x: auto; min-height: 120px; }
+  .fir table.fir-sc { width: auto; border-collapse: separate; border-spacing: 3px; }
+  .fir .fir-sc th, .fir .fir-sc td { border-bottom: none; padding: 0; text-align: center; vertical-align: middle; }
+  .fir .fir-sc th { padding: 2px 4px; }
+  .fir .fir-sc th.fir-sc-corner { text-align: left; white-space: nowrap; }
+  .fir-sc-c { width: 100%; min-width: 56px; display: grid; gap: 1px; padding: 5px 4px; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); font: inherit; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; cursor: pointer; }
+  .fir-sc-c span { color: var(--color-fg-muted); font-size: 10px; }
+  .fir-sc-c b { font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+  .fir-sc-c.sel { outline: 2px solid var(--color-fg); outline-offset: 1px; }
+  .fir-sim-lista { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); align-items: center; margin-bottom: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); }
+  .fir-sim-chip { display: inline-flex; gap: 6px; align-items: center; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--color-fg-muted); background: var(--color-panel); font: inherit; color: var(--color-fg); cursor: pointer; }
+  .fir-sim-zero { border-style: dashed; color: var(--color-fg-muted); }
+  .fir tr.fir-sim-tot td { border-top: 2px solid var(--color-border-line); font-weight: var(--cds-font-weight-medium); }
+  .fir-sim-s { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); margin-top: var(--cds-gap-sm); }
+
+  /* il tabellone dei conti (15/12) */
+  .fir-tc { display: grid; gap: var(--cds-gap-xs); }
+  .fir-tc-testa { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-lg); align-items: center; justify-content: space-between; }
+  .fir-tc-testa h2 { margin: 0; }
+  .fir-tc .fir-legend { margin: 0; }
+  .fir-tc-righe { display: grid; gap: 2px; max-width: 760px; min-height: 120px; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .fir-tc-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--cds-gap-sm); align-items: center; padding: 4px 0; border-bottom: 1px solid var(--color-border-line); }
+  .fir-tc-row.fir-tc-tot { border-bottom: 0; border-top: 2px solid var(--color-border-line); }
+  .fir-tc-n { display: grid; }
+  .fir-tc-n b { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
+  .fir-tc-b { display: grid; gap: 3px; }
+  .fir-tc-l { display: grid; grid-template-columns: 52px minmax(0, 1fr) 96px; gap: var(--cds-gap-sm); align-items: center; }
+  .fir-tc-k { color: var(--color-fg-muted); }
+  .fir-tc-l.t .fir-div i { opacity: 0.5; }
+  .fir-tc-l.t .num { color: var(--color-fg-muted); }
+  .fir-tc-l.t .num.ok, .fir-tc-l.t .num.bad { opacity: 0.85; }
+  .fir-sw.g { border-radius: 2px; background: var(--color-ok); }
+  .fir-sw.t { border-radius: 2px; background: var(--color-ok); opacity: 0.5; }
+  .fir-tc-conf { margin: var(--cds-gap-xs) 0 0; max-width: 80ch; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .fir-tc-conf b { font-weight: var(--cds-font-weight-medium); }
+  .fir-tc-clv:empty { display: none; }
+
+  /* schede della pagina (15/12) */
+  .fir-tabs { display: flex; gap: var(--cds-gap-xs); overflow-x: auto; border-bottom: 1px solid var(--color-border-line); background: var(--color-bg); }
+  .fir-tabs button { flex: none; min-height: 44px; padding: 0 var(--cds-pad-md); border: 0; border-bottom: 2px solid transparent; background: none; color: var(--color-fg-muted); font: inherit; cursor: pointer; }
+  .fir-tabs button[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .fir-tabs button:hover { color: var(--color-fg); }
+  .fir-tabs button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
+  @media (min-width: 900px) { .fir-tabs { position: sticky; top: 0; z-index: 4; } }
+  @media print { .fir-tabs { display: none; } .fir-scheda-inizio { break-before: page; } }
+
+  /* la giornata: un solo elenco per i risultati veri e le prove (15/12) */
+  .fir-pg-msg { min-height: 1.4em; margin: 0; }
+  .fir-pg { display: grid; gap: 6px; max-width: 980px; margin-top: var(--cds-gap-sm); }
+  .fir-pg-row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); align-items: center; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); }
+  .fir-pg-row.sel { box-shadow: inset 3px 0 0 var(--color-fg); }
+  .fir-pg-tab { display: grid; flex: 1 1 220px; text-align: left; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+  .fir-pg-tab .muted { font-size: var(--cds-font-size-caption); }
+  .fir-pg-name { font-weight: var(--cds-font-weight-medium); }
+  .fir-pg-row.sel .fir-pg-name, .fir-pg-tab:hover .fir-pg-name { text-decoration: underline; text-underline-offset: 3px; }
+  .fir-pg-tab:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .fir-pg-st { display: grid; flex: 0 1 190px; font-size: var(--cds-font-size-caption); }
+  .fir-pg-prova-on { font-style: italic; }
+  .fir-pg-f { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); align-items: center; }
+  .fir-pg-f input { width: 3.6em; min-height: 40px; padding: 4px 6px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .fir-pg-f button { min-height: 40px; padding: 4px 14px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); font: inherit; cursor: pointer; }
+  .fir-pg-f button.fir-pg-salva { border-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .fir-pg-f button.fir-pg-prova { border-style: dashed; border-color: var(--color-fg-muted); }
+  .fir-pg-f button.fir-pg-piccolo { border-color: transparent; background: none; color: var(--color-fg-muted); text-decoration: underline; padding: 4px 6px; font-size: var(--cds-font-size-caption); }
+  .fir-pg-f button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .fir-sc-c.man { box-shadow: inset 0 0 0 2px var(--color-warn); }
+</style>
+
+<div class="fir">
+  <header id="intestazione">
+    <h1>FIR — Laboratorio giocate</h1>
+    <p class="fir-lede-top" data-draw="lede">—</p>
+    <p class="fir-lede">Otto strategie, ognuna su un conto virtuale da 10.000 €, sulle stesse partite e alle quote di 1xBet (BEST alla migliore fra quattro bookmaker). Sei dalla MD14, BEST e LEADER dalla MD15. Prova di 10 giornate, MD14–MD23. I valori segnati come provvisori usano i risultati inseriti a mano.</p>
+  </header>
+
+  <section id="tabellone-conti" class="fir-tc" aria-label="Il tabellone dei conti">
+    <div class="fir-tc-testa">
+      <h2>Il tabellone dei conti</h2>
+      <select class="dash-select" data-draw="tc-giornata" aria-label="Giornata del tabellone" data-source="per_giornata"></select>
+    </div>
+    <p class="fir-hint"><b data-draw="tc-md">—</b>: <span data-draw="tc-stato" data-source="partite risultati">—</span>. Per ogni conto, sopra il netto della giornata scelta (incassato meno le poste dei ticket decisi), sotto il totale da inizio laboratorio fino a quella giornata compresa.</p>
+    <div class="fir-legend">
+      <span><i class="fir-sw g"></i>la giornata</span>
+      <span><i class="fir-sw t"></i>il totale</span>
+    </div>
+    <div class="fir-tc-righe dash-skeleton" id="tabellone-righe" data-draw="tc-righe" data-source="per_giornata"></div>
+    <p class="fir-tc-conf">Quanto vale scegliere il modello (LEADER − SINGLE, G17): <b data-draw="tc-g17-md">—</b> nella giornata, <b data-draw="tc-g17-tot">—</b> in totale dalla MD15. Quanto vale scegliere il bookmaker (BEST − SINGLE, G11): <b data-draw="tc-g11-md">—</b> nella giornata, <b data-draw="tc-g11-tot">—</b> in totale dalla MD15.</p>
+    <p class="fir-tc-conf fir-tc-clv" data-draw="tc-chiusura"></p>
+  </section>
+
+  <nav class="fir-tabs" id="schede-pagina" role="tablist" aria-label="Parti della pagina">
+    <button type="button" role="tab" data-tab="giornata" aria-selected="true" aria-controls="prossima fine-giornata">Giornata</button>
+    <button type="button" role="tab" data-tab="conti" aria-selected="false" tabindex="-1" aria-controls="confronto andamento nel-tempo">Conti</button>
+    <button type="button" role="tab" data-tab="ticket" aria-selected="false" tabindex="-1" aria-controls="partite superfici giocate">Ticket</button>
+    <button type="button" role="tab" data-tab="gioco" aria-selected="false" tabindex="-1" aria-controls="tu-contro-i-modelli">Gioco</button>
+    <button type="button" role="tab" data-tab="strada" aria-selected="false" tabindex="-1" aria-controls="strada intuizioni-claude">Strada e piste</button>
+  </nav>
+
+  <section id="prossima" data-scheda="giornata" role="tabpanel">
+    <h2>I risultati della giornata</h2>
+    <p class="fir-lede">Un solo posto per i risultati. <b>Salva</b> scrive il risultato vero: conti, tabellone, gioco e ticket lo usano subito, come provvisorio, finché Claude non lo verifica con le fonti (se lo cambi, la verifica si rifà). <b>Prova</b> non salva niente: mostra cosa succederebbe con quel risultato, resta solo in questa pagina aperta e sparisce quando la chiudi. Tocca il nome di una partita per vedere sotto cosa ne dipende.</p>
+    <p class="fir-pg-msg fir-msg" aria-live="polite">
+      <span class="ok" id="msg-ok" hidden>Salvato: conti, tabellone, gioco e ticket usano già questo risultato.</span>
+      <span class="muted" id="msg-uguale" hidden>Era già salvato così: non ho riscritto niente.</span>
+      <span class="muted" id="msg-cancellato" hidden>Risultato salvato cancellato.</span>
+      <span class="bad" id="msg-numeri" hidden>Scrivi i gol delle due squadre, da 0 a 20.</span>
+      <span class="bad" id="msg-errore" hidden>Non salvato: serve essere editor della pagina.</span>
+    </p>
+    <div class="fir-pg" id="partite-giornata" data-draw="pg-elenco" data-source="partite risultati"></div>
+    <h3 class="fir-h3gap">La partita scelta</h3>
+    <p class="fir-sim-head" id="sim-intestazione" data-draw="sim-testa" data-source="esposizione_partita">—</p>
+    <div class="fir-grid2">
+      <div id="sim-cosa-blocco">
+        <h3>Cosa serve ai conti</h3>
+        <p class="fir-hint">Le giocate ancora aperte su questa partita, con la probabilità che dice la quota presa e quella di FIR.</p>
+        <div class="fir-sim-cosa" data-draw="sim-cosa" data-source="gambe esposizione_partita"></div>
+      </div>
+      <div id="sim-tabellone" data-embeddable>
+        <h3>Il tabellone dei risultati</h3>
+        <p class="fir-hint">In ogni casella, quanto guadagnano o perdono tutti i conti insieme se la partita finisce così: vincita meno posta dei ticket che vincono, meno la posta di quelli che perdono. Le multiple che restano vive valgono zero finché non si giocano le altre partite. Il confronto è con la partita non ancora giocata: se un risultato è già salvato, qui non conta, e la sua casella (col bordo colorato) è quello che ha fatto ai conti. Quella che stai provando ha il contorno. Passa sopra una casella per il dettaglio per conto; toccala per provarla, senza salvare.</p>
+        <div class="fir-sim-grid" data-draw="sim-griglia" data-source="ticket gambe"></div>
+      </div>
+    </div>
+    <h3 class="fir-h3gap">Conto per conto</h3>
+    <div class="fir-wrap">
+      <table class="fir-gt" id="sim-conti">
+        <thead><tr><th>Conto</th><th>Gioca</th><th class="num">Ticket</th><th class="num">Poste in gioco</th><th>Risultato migliore</th><th>Risultato peggiore</th></tr></thead>
+        <tbody data-draw="sim-conti" data-source="esposizione_partita"></tbody>
+      </table>
+    </div>
+    <h3 class="fir-h3gap">Con i risultati che stai provando</h3>
+    <p class="fir-hint">«Adesso» è il patrimonio provvisorio di ogni conto, con i risultati del feed e quelli salvati qui sopra. «Con i risultati provati» aggiunge le tue prove, su tutte le partite insieme; se provi una partita che ha già un risultato salvato, la prova lo sostituisce solo qui.</p>
+    <div class="fir-sim-lista" data-draw="sim-lista"></div>
+    <div class="fir-wrap">
+      <table class="fir-gt" id="sim-esito">
+        <thead><tr><th>Conto</th><th class="num">Adesso</th><th class="num">Con i risultati provati</th><th class="num">Differenza</th><th>Ticket che cambiano con la prova</th></tr></thead>
+        <tbody data-draw="sim-esito" data-source="conti_live"></tbody>
+      </table>
+    </div>
+    <div class="fir-box" id="sim-ticket" data-draw="sim-ticket" data-source="ticket gambe"></div>
+  </section>
+
+  <section id="fine-giornata" data-scheda="giornata" role="tabpanel">
+      <div id="blocco-scenari">
+        <h2>Dove può finire la giornata</h2>
+        <p class="fir-lede">Patrimonio di ogni conto, dai ticket aperti tutti persi a tutti vinti.</p>
+        <div class="fir-legend">
+          <span><i class="fir-sw track"></i>da tutto perso a tutto vinto</span>
+          <span><i class="fir-sw c0"></i>alle quote del bookmaker</span>
+          <span><i class="fir-sw ring"></i>secondo FIR</span>
+          <span><i class="fir-sw ref"></i>10.000 € iniziali</span>
+        </div>
+        <div class="fir-chart dash-skeleton" id="grafico-scenari" data-draw="grafico-scenari" data-source="dettaglio"></div>
+      </div>
+  </section>
+
+  <section id="tu-contro-i-modelli" class="fir-scheda-inizio" data-scheda="gioco" role="tabpanel" hidden>
+    <h2>Tu contro i modelli</h2>
+    <p class="fir-lede">Per ogni partita metti il tuo risultato esatto prima del calcio d'inizio: da quello la pagina ricava segno, Over/Under ed entrambe segnano, e ti confronta con FIR-BASE, con il primo per superficie e con il mercato (Pinnacle senza margine). A partita iniziata il pronostico si chiude. I tuoi pronostici restano qui: non entrano in nessun modello né strategia.</p>
+    <div class="fir-filters">
+      <select class="dash-select" data-draw="gioco-giornata" aria-label="Giornata del gioco" data-source="calendario"></select>
+    </div>
+    <div class="fir-prs" id="pronostici-form" data-draw="gioco-form" data-source="gioco_partite"></div>
+    <h3 class="fir-h3gap" data-draw="gioco-titolo">—</h3>
+    <div class="fir-wrap">
+      <table class="fir-gt" id="gioco-classifica" data-source="gioco_classifica">
+        <thead>
+          <tr><th></th><th colspan="6" class="fir-gsep">Questa giornata</th><th colspan="6" class="fir-gsep">Da inizio gioco</th></tr>
+          <tr><th>Giocata</th><th class="num fir-gsep">Tu</th><th class="num">Claude</th><th class="num">Claudeo</th><th class="num">FIR-BASE</th><th class="num">Primo</th><th class="num">Mercato</th><th class="num fir-gsep">Tu</th><th class="num">Claude</th><th class="num">Claudeo</th><th class="num">FIR-BASE</th><th class="num">Primo</th><th class="num">Mercato</th></tr>
+        </thead>
+        <tbody data-draw="gioco-tabella"></tbody>
+      </table>
+    </div>
+    <h3 class="fir-h3gap">Partita per partita</h3>
+    <div class="fir-wrap">
+      <table id="gioco-partite" data-source="gioco_partite" data-row-key="chiave">
+        <thead><tr><th>Partita</th><th>Tu</th><th>Claude</th><th>Claudeo</th><th>FIR-BASE (esatto)</th><th>Primo (segno)</th><th>Mercato (segno)</th><th>Risultato</th><th class="num">Tuoi punti</th></tr></thead>
+        <tbody data-draw="gioco-dettaglio"></tbody>
+      </table>
+    </div>
+    <h3 class="fir-h3gap">I tuoi motivi</h3>
+    <p class="fir-lede">Quando salvi un pronostico puoi dire su cosa ti basi. Qui, per ogni motivo, quanti pronostici hai già visto decidere, quanti segni hai preso e quanti risultati esatti.</p>
+    <div class="fir-wrap">
+      <table class="fir-gt" id="gioco-motivi" data-source="gioco_motivi">
+        <thead>
+          <tr><th></th><th colspan="3" class="fir-gsep">Questa giornata</th><th colspan="3" class="fir-gsep">Da inizio gioco</th></tr>
+          <tr><th>Motivo</th><th class="num fir-gsep">Pronostici</th><th class="num">Segni giusti</th><th class="num">Esatti</th><th class="num fir-gsep">Pronostici</th><th class="num">Segni giusti</th><th class="num">Esatti</th></tr>
+        </thead>
+        <tbody data-draw="gioco-motivi"></tbody>
+      </table>
+    </div>
+    <h3 class="fir-h3gap">Il radar del sovra-rendimento</h3>
+    <p class="fir-lede">Accanto a ogni squadra, nei pronostici, c'è il suo indice: gol fatti meno xG fatti, più xG subiti meno gol subiti, calcolato prima del via. <span class="bad">Rosso</span>: raccoglie più di quanto produce (sopra +0,4 gol a partita). <span class="ok">Verde</span>: raccoglie meno (sotto −0,4). Qui sotto, le partite giocate da ogni gruppo: se il tuo radar ha ragione, le squadre «sopra» fanno meno punti di quanti gliene dà FIR-BASE, che guarda solo i gol.</p>
+    <div class="fir-wrap">
+      <table class="fir-gt" id="sovra-verifica" data-source="sovra_verifica">
+        <thead>
+          <tr><th></th><th colspan="4" class="fir-gsep">Questa giornata</th><th colspan="4" class="fir-gsep">Da inizio gioco</th></tr>
+          <tr><th>Squadre</th><th class="num fir-gsep">Partite</th><th class="num">Punti fatti</th><th class="num">Attesi FIR-BASE</th><th class="num">Attesi mercato</th><th class="num fir-gsep">Partite</th><th class="num">Punti fatti</th><th class="num">Attesi FIR-BASE</th><th class="num">Attesi mercato</th></tr>
+        </thead>
+        <tbody data-draw="sovra-verifica"></tbody>
+      </table>
+    </div>
+    <details id="sovra-squadre">
+      <summary data-draw="sovra-titolo">—</summary>
+      <div class="fir-wrap">
+        <table class="fir-gt" data-source="sovra">
+          <thead><tr><th>Squadra</th><th class="num">Punti</th><th class="num">Gol fatti</th><th class="num">xG fatti</th><th class="num">Gol subiti</th><th class="num">xG subiti</th><th class="num">Tiri in porta in gol</th><th class="num">Subiti in gol</th><th class="num">Indice</th><th>Classe</th></tr></thead>
+          <tbody data-draw="sovra-tabella"></tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>Regole del gioco</summary>
+      <ul>
+        <li>Si gioca sulle stesse partite: contano solo quelle con un tuo pronostico valido e il risultato (del feed o inserito a mano).</li>
+        <li>Ogni casella è scelte giuste su scelte decise. I modelli scelgono l'esito più probabile; il risultato esatto di FIR-BASE è la cella più probabile della sua griglia.</li>
+        <li>Punti: 3 al risultato esatto, 1 al segno giusto. Il primo per superficie e il mercato non danno un risultato esatto, quindi prendono solo i punti del segno.</li>
+        <li>Il primo per superficie c'è dalla MD15; Pinnacle spesso non quota l'Over/Under 1,5.</li>
+        <li>Lazio–Atalanta (MD14) è stato dato 5 minuti dopo il via ed è ammesso con l'asterisco: unica eccezione.</li>
+        <li>Claude gioca come te, dal pomeriggio del 6/12: risultato esatto a cuore, senza guardare i modelli, registrato su GitHub prima del via (forecast/pronostici/claude). Prende i punti come te e conta solo sulle partite dove hai giocato anche tu.</li>
+        <li>Claudeo è la crasi di Claudio e Claude: non una sfida fra i due, una squadra. Gioca solo dove sono d'accordo, superficie per superficie (il risultato esatto solo se è identico), e altrove sta fermo. Dice se quando le due intuizioni coincidono ci si prende di più; regola fissata il 6/12 alle 16:12 UTC (17:12 in Svizzera), prima di Juventus–Udinese.</li>
+        <li>La sicurezza è facoltativa: servirà a vedere se quando dici «alta» ci prendi davvero di più.</li>
+        <li>Il «perché» è facoltativo e puoi sceglierne più d'uno. Spiega il tuo risultato, qualunque sia: «chi sta sopra il rendimento calerà» e «chi sta sotto si riprenderà» parlano della squadra segnata in rosso o in verde accanto alla partita; motivazioni, rosa e forma sono a favore della squadra che vedi fare meglio di quanto dicono i modelli (con un pareggio, di quella sfavorita). Non importa chi gioca in casa. L'indice di sovra-rendimento è solo da guardare: non entra in nessun modello né strategia. Ogni giornata se ne salva una fotografia presa prima del via, per poter chiedere, dopo la MD23, come sarebbe andato un modello che ne tenesse conto.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="strada" class="fir-scheda-inizio" data-scheda="strada" role="tabpanel" hidden>
+    <h2>La strada verso i 400 franchi</h2>
+    <p class="fir-lede">L'obiettivo di Claudio: togliere al mercato in media 400 CHF al mese, «nel piccolo». Con un vantaggio vero del 5% servono circa 9.000 CHF giocati al mese e una cassa di circa 14.000, e anche così 4 mesi su 10 finiscono in rosso. Per questo si sale a gradini: il primo dice se il vantaggio c'è, prima dei soldi veri.</p>
+    <ol class="fir-gradini">
+      <li class="on"><b>Laboratorio e CLV, fino alla MD23.</b> Soldi finti; il CLV dice se prendiamo quote migliori della chiusura molto prima dei risultati. <span class="ok">siamo qui</span></li>
+      <li><b>Soldi veri ma piccoli.</b> Solo se il criterio H è buono: cassa di 1.000–2.000 CHF, sulle quote Swisslos che Claudio prende davvero.</li>
+      <li><b>Si sale verso i 400 al mese</b>, se il vantaggio regge con le quote vere.</li>
+      <li><b>Se non regge</b>, si è perso poco e ci si è divertiti.</li>
+    </ol>
+    <h3 class="fir-h3gap">Le piste</h3>
+    <p class="muted">Le idee di Claudio, di Claude e dei dati, con a che punto sono e come si misurano. Restano anche quelle scartate, per non ricascarci.</p>
+    <div class="fir-ints" id="elenco-piste" data-draw="piste" data-source="piste"></div>
+  </section>
+
+  <section id="intuizioni-claude" data-scheda="strada" role="tabpanel" hidden>
+    <h2>Le intuizioni di Claude</h2>
+    <p class="fir-lede">Claudio fa i pronostici, Claude scrive le sue intuizioni: prima dei fatti, con l'ora su GitHub come prova e con il modo di verificarle. Non entrano in nessun modello né strategia; dopo si scrive com'è andata, senza cambiare il testo.</p>
+    <div class="fir-ints" id="elenco-intuizioni" data-draw="intuizioni" data-source="intuizioni"></div>
+  </section>
+
+  <section id="confronto" class="fir-scheda-inizio" data-scheda="conti" role="tabpanel" hidden>
+    <h2>Le strategie a confronto</h2>
+    <p class="fir-lede">Tocca una riga per aprire il dettaglio completo del conto: budget, scenari, precisione, struttura e registro ufficiale. Con una sola giornata scelta, ticket, gambe, in gioco e ROI sono di quella giornata e il patrimonio è quello a fine giornata; il dettaglio resta su tutte.</p>
+    <div class="fir-filters">
+      <select class="dash-select" data-draw="conf-giornata" aria-label="Giornata del confronto" data-source="ticket"></select>
+    </div>
+    <div class="fir-wrap">
+      <div class="fir-score">
+        <div class="fir-srow fir-shead">
+          <span>Strategia</span><span class="num">Patrimonio</span><span>Ticket: vinti · persi · aperti</span><span>Gambe sbagliate (│ = attese da FIR)</span><span class="num">In gioco</span><span class="num">ROI</span>
+        </div>
+        <div class="fir-sbody dash-skeleton" id="schede" data-draw="schede" data-source="conti_live dettaglio"></div>
+      </div>
+    </div>
+    <div class="fir-panel" id="pannello" data-draw="pannello" data-source="dettaglio conti"></div>
+  </section>
+
+  <section id="andamento" data-scheda="conti" role="tabpanel" hidden>
+    <div class="fir-grid2">
+      <div id="blocco-netto">
+        <h2>Chi sta guadagnando</h2>
+        <p class="fir-lede">Netto sui ticket già decisi: incassato meno tutte le poste giocate su quei ticket.</p>
+        <div class="fir-chart dash-skeleton" id="grafico-netto" data-draw="grafico-netto" data-source="dettaglio"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nel-tempo" data-scheda="conti" role="tabpanel" hidden>
+    <h2>Giornata per giornata</h2>
+    <p class="fir-lede">Il report di un turno e come si muovono i conti nel tempo. Con poche giornate il guadagno è quasi tutto caso: il metro registrato per decidere (criterio H) è il CLV contro la chiusura, che si aggiungerà qui appena calcolato.</p>
+    <div class="fir-filters">
+      <select class="dash-select" data-draw="md-scelta" aria-label="Giornata" data-source="turni"></select>
+    </div>
+    <div class="fir-tiles dash-skeleton" id="report-turno" data-draw="md-report" data-source="turni"></div>
+    <h3 class="fir-h3gap">Netto della giornata per conto</h3>
+    <div class="fir-bars" id="netto-turno" data-draw="md-barre" data-source="per_giornata"></div>
+    <div class="fir-grid2 fir-gapt">
+      <div id="blocco-andamento">
+        <h3>Patrimonio a fine giornata</h3>
+        <div class="fir-chart dash-skeleton" id="grafico-andamento" data-draw="andamento-grafico" data-source="per_giornata"></div>
+      </div>
+      <div id="blocco-classifica">
+        <h3>Classifica nel tempo</h3>
+        <p class="fir-hint">Posizione per patrimonio a fine giornata, ▲ ▼ posti guadagnati o persi, sotto il netto della giornata.</p>
+        <div class="fir-wrap">
+          <table class="fir-cl" id="classifica-strategie">
+            <thead><tr data-draw="classifica-testa" data-source="per_giornata"></tr></thead>
+            <tbody data-draw="classifica-tempo" data-source="per_giornata"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="partite" class="fir-scheda-inizio" data-scheda="ticket" role="tabpanel" hidden>
+    <h2>Partita per partita</h2>
+    <p class="fir-lede">Per ogni partita e ogni conto, le giocate fatte: 1, X2, O2,5… con il bordo verde se vinta, rosso e barrata se persa, grigio se in attesa; ×3 vuol dire la stessa giocata in 3 ticket. A destra le poste dei ticket bocciati da una gamba persa su quella partita. Tocca una cella, o il nome di una partita, per vedere le gambe. I risultati si salvano nella scheda <a href="#giornata">Giornata</a>.</p>
+    <div class="fir-filters">
+      <select class="dash-select" data-draw="mx-giornata" aria-label="Giornata della matrice" data-source="gambe"></select>
+    </div>
+    <div class="fir-legend">
+      <span><i class="fir-sw ok"></i>vinta</span>
+      <span><i class="fir-sw bad"></i>persa</span>
+      <span><i class="fir-sw"></i>in attesa</span>
+      <span>1 · X · 2 segno, 1X · X2 · 12 doppia chance, O/U Over/Under, GG/NG entrambe segnano; ×3 = in 3 ticket</span>
+    </div>
+    <div class="fir-wrap">
+      <table class="fir-mx" id="matrice" data-source="per_partita" data-row-key="partita">
+        <thead><tr><th data-field="partita">Partita</th><th data-draw="matrice-testa" data-source="gambe"></th><th data-field="poste_bocciate" class="num">Poste bocciate</th></tr></thead>
+        <tbody data-draw="matrice" data-source="partite gambe"></tbody>
+      </table>
+    </div>
+    <div class="fir-box" id="gambe-scelte" data-draw="matrice-dettaglio" data-source="gambe"></div>
+  </section>
+
+  <section id="superfici" data-scheda="ticket" role="tabpanel" hidden>
+    <h2>Per tipo di giocata</h2>
+    <p class="fir-lede">Ogni casella è una giocata giocata da un conto. In alto la precisione (gambe vinte / decise) accanto a quella che FIR si aspettava; al centro le gambe vinte, perse e in attesa; in basso il rendimento a 1 € per gamba e la quota media. Sfondo verde se il rendimento è positivo, rosso se negativo. Tocca una casella per vedere le gambe.</p>
+    <div class="fir-filters">
+      <select class="dash-select" data-draw="sup-giornata" aria-label="Giornata" data-source="per_superficie"></select>
+    </div>
+    <div class="fir-wrap">
+      <table class="fir-mxs" id="matrice-superfici" data-source="per_superficie">
+        <thead><tr data-draw="sup-testa" data-source="per_superficie"></tr></thead>
+        <tbody data-draw="sup-matrice" data-source="per_superficie"></tbody>
+      </table>
+    </div>
+    <div class="fir-box" id="giocate-scelte" data-draw="sup-dettaglio" data-source="gambe"></div>
+  </section>
+
+  <section id="giocate" data-scheda="ticket" role="tabpanel" hidden>
+    <h2>I ticket</h2>
+    <p class="fir-lede">Ogni riquadro è un ticket, con una pallina per gamba: bordo verde vinto, rosso perso, grigio aperto. Tocca un ticket per il dettaglio.</p>
+    <div class="fir-filters">
+      <select class="dash-select" data-draw="filtro-giornata" aria-label="Giornata dei ticket" data-source="ticket"></select>
+      <select class="dash-select" data-draw="filtro-strategia" aria-label="Strategia" data-source="conti"></select>
+      <select class="dash-select" id="filtro-stato" aria-label="Stato">
+        <option value="">Tutti gli stati</option>
+        <option value="APERTO">Aperti</option>
+        <option value="VINTO">Vinti</option>
+        <option value="PERSO">Persi</option>
+      </select>
+      <span class="fir-count" data-draw="conteggio">—</span>
+    </div>
+    <div class="fir-wall" id="muro" data-draw="muro" data-source="ticket gambe"></div>
+    <div class="fir-box" id="ticket-scelto" data-draw="muro-dettaglio" data-source="ticket gambe"></div>
+    <details id="elenco">
+      <summary>Elenco completo dei ticket</summary>
+      <div class="fir-wrap">
+        <table data-source="ticket" data-row-key="ticket">
+          <thead><tr><th data-field="strategia">Strategia</th><th data-field="giocate">Giocate</th><th data-field="posta" class="num">Posta</th><th data-field="quota" class="num">Quota</th><th data-field="vincita_potenziale" class="num">Vincita potenziale</th><th data-field="stato">Stato</th></tr></thead>
+          <tbody data-draw="ticket"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <details id="note">
+    <summary>Come leggere i numeri</summary>
+    <ul>
+      <li><b>Patrimonio</b>: saldo del conto più le poste ancora in gioco, contate al valore giocato finché la giornata non è regolata.</li>
+      <li><b>ROI</b>: (vinto − giocato) / giocato, sui ticket già decisi (provvisori compresi nella parte alta della pagina, solo regolati nel registro ufficiale).</li>
+      <li><b>Provvisorio</b>: calcolato nella pagina con i risultati inseriti a mano (o già nel feed ma non ancora regolati). Il conto ufficiale cambia solo con il settlement in FIR; se un risultato inserito è sbagliato, il settlement lo corregge.</li>
+      <li>Solo chi può modificare la pagina (tu) salva i risultati; chi la apre li vede.</li>
+      <li><b>Regole comuni</b>: posta 0,25% del saldo (25 € su 10.000), euro interi, minimo 2 €, al massimo il 5% del saldo per giornata, un solo bookmaker per ticket.</li>
+      <li><b>Strategie</b>: STRUCT sceglie per probabilità; EV per valore atteso stimato ≥ +2%; FK come EV ma con posta di Kelly (1/4, max 1%); SINGLE solo singole a valore; TRIPLE singole, doppie e triple a valore; SHRINK come TRIPLE ma con la probabilità a metà fra FIR e mercato (senza margine), per non inseguire le discrepanze più grandi, spesso errori del modello. Dalla MD15 BEST copia le singole di SINGLE con le stesse poste, ognuna alla quota più alta fra 1xBet, Codere, William Hill e Unibet: la differenza fra BEST e SINGLE è quanto vale scegliere il bookmaker. Dalla MD15 LEADER gioca le singole a valore con la previsione del primo della classifica per ogni superficie.</li>
+      <li><b>Budget</b>: il giocato si divide in poste dei ticket già decisi e poste ancora in gioco (ticket aperti). Per i vinti: <i>incassato lordo</i> = posta × quota, cioè la posta che torna indietro più la vincita; <i>guadagno</i> = incassato lordo − poste dei vinti. Per i persi: <i>poste perse</i>. <i>Netto sui ticket decisi</i> = guadagno dei vinti − poste perse = incassato lordo − tutte le poste dei ticket decisi. Esempio: 243,75 € incassati su 125 € di poste vinte e 75 € persi danno 243,75 − 125 − 75 = +43,75 €, non 243,75 − 75.</li>
+      <li><b>Dove può finire la giornata</b>: se vincono tutti gli aperti incassi la somma delle loro vincite potenziali; se perdono tutti perdi le poste in gioco. Il patrimonio a fine giornate sta fra il minimo e il massimo. I ticket si sovrappongono sulle stesse partite, quindi gli estremi sono improbabili.</li>
+      <li><b>Secondo FIR</b>: patrimonio minimo + vincita potenziale × probabilità FIR delle gambe ancora da giocare (prodotto, come se fossero indipendenti). È l'opinione del modello, non un dato: dove FIR è molto più ottimista del bookmaker di solito sbaglia FIR.</li>
+      <li><b>Alle quote del bookmaker</b>: patrimonio minimo + quanto valgono gli aperti se le gambe da giocare hanno la probabilità che dicono le quote (1/quota, margine compreso). Somiglia a un «cash out»: sale quando le prime gambe vincono.</li>
+      <li><b>Gambe sbagliate</b> = perse / decise. <b>Sbagliate attese da FIR</b> = media di (1 − probabilità FIR) sulle stesse gambe. Se le sbagliate superano le attese, FIR è stato troppo sicuro. <b>Vinti attesi da FIR</b> = somma delle probabilità FIR dei ticket decisi. Con pochi ticket la differenza è quasi tutta caso; e sono gambe scelte perché FIR le vedeva meglio del mercato, dove il modello tende a sopravvalutarsi.</li>
+      <li><b>Persi per una sola gamba</b>: ticket persi con tutte le altre gambe vinte. <b>Esposizione massima</b>: poste dei ticket aperti che dipendono dalla stessa partita ancora da giocare.</li>
+      <li><b>Per tipo di giocata</b>: precisione = gambe vinte / gambe decise; «attesa FIR» = media delle probabilità FIR delle stesse gambe; rendimento a 1 € per gamba = (somma di quota − 1 sulle vinte, −1 sulle perse) / gambe decise. Una giocata con precisione alta ma rendimento negativo indovina, ma a quote troppo basse.</li>
+      <li><b>Il tabellone dei conti</b>: netto della giornata = incassato meno le poste dei ticket decisi in quella giornata; totale = somma dei netti da inizio laboratorio fino a quella giornata compresa. È provvisorio finché qualche partita della giornata non ha il risultato del feed o uno salvato e verificato da Claude. LEADER − SINGLE e BEST − SINGLE contano solo le giornate in cui giocavano tutti e due.</li>
+      <li><b>Il tabellone dei risultati</b> (scheda Giornata): per ogni risultato della partita scelta somma, su tutti i conti, vincita meno posta dei ticket che quel risultato fa vincere e la posta di quelli che fa perdere, rispetto alla partita non ancora giocata; le multiple che restano vive valgono zero finché non si giocano le altre partite. Un risultato già salvato per quella partita lì non conta: la sua casella è quello che ha fatto. Esiti sui 90 minuti, con le stesse regole delle giocate. Le prove («Prova») non vengono salvate da nessuna parte e non cambiano né i conti né i risultati salvati.</li>
+      <li>Le giocate e il registro ufficiale sono quelli dell'ultimo aggiornamento da FIR, non in diretta.</li>
+    </ul>
+  </details>
+</div>
+
+<script src="base.js"></script>
+<script src="disegni.js"></script>
+<script src="gioco.js"></script>
+<script src="simula.js"></script>
+<script src="schede.js"></script>
+
+</div>
+<footer class="sito-piede">
+  <p>Le tue scelte (filtri, pronostici, risultati provati) restano solo in questo browser e nel link della pagina: nessun account.
+  Per cancellarle tutte apri <a href="#ricomincia">#ricomincia</a>.</p>
+  <p>Dati: <span id="sito-dati">esportati il 2026-12-19 08:09:01 UTC</span>.</p>
+</footer>
+<script>
+(function () {
+  var b = document.getElementById('sito-tema');
+  var etichetta = function () { b.textContent = window.FIR_TEMA.attivo() === 'scuro' ? 'Tema chiaro' : 'Tema scuro'; };
+  etichetta();
+  b.addEventListener('click', function () { window.FIR_TEMA.cambia(); etichetta(); });
+})();
+if (document.documentElement.hasAttribute('data-ricominciato')) {
+  var a = document.createElement('p'); a.className = 'sito-avviso'; a.setAttribute('role', 'status');
+  a.textContent = 'Fatto: le scelte salvate in questo browser per FIR sono state cancellate.';
+  document.querySelector('.sito-barra').after(a);
+}
+document.querySelectorAll('a[href="#ricomincia"]').forEach(function (l) {
+  l.addEventListener('click', function (ev) { ev.preventDefault(); location.hash = 'ricomincia'; location.reload(); });
+});
+</script>
+</body>
+</html>

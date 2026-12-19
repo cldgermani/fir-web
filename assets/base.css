@@ -1,0 +1,115 @@
+/* FIR — stile di base del sito statico: colori, misure, tabelle e controlli, in chiaro e in scuro. */
+:root {
+  color-scheme: light;
+  --t-bg: #fbfaf7; --t-panel: #ffffff; --t-fg: #1f1e1b; --t-fg-muted: #6b675f; --t-border: #e3dfd6;
+  --t-ok: #2e7d4f; --t-bad: #b3412f; --t-warn: #9a6a00;
+  --t-chart-muted: #c9c4b8; --t-chart-ref: #8f8a7f; --t-chart-grid: rgba(0,0,0,.07); --t-chart-axis: #cfcabd;
+  --t-popover: #ffffff; --t-shadow: 0 8px 24px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.08);
+  --t-skeleton: rgba(0,0,0,.06);
+}
+:root[data-tema="scuro"] {
+  color-scheme: dark;
+  --t-bg: #1b1a18; --t-panel: #252421; --t-fg: #ecebe6; --t-fg-muted: #a8a49a; --t-border: #3a3834;
+  --t-ok: #5cc28a; --t-bad: #ee7a66; --t-warn: #e0b04a;
+  --t-chart-muted: #55524b; --t-chart-ref: #8f8a7f; --t-chart-grid: rgba(255,255,255,.08); --t-chart-axis: #4a4843;
+  --t-popover: #2e2d29; --t-shadow: 0 8px 24px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.3);
+  --t-skeleton: rgba(255,255,255,.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="chiaro"]) {
+    color-scheme: dark;
+    --t-bg: #1b1a18; --t-panel: #252421; --t-fg: #ecebe6; --t-fg-muted: #a8a49a; --t-border: #3a3834;
+    --t-ok: #5cc28a; --t-bad: #ee7a66; --t-warn: #e0b04a;
+    --t-chart-muted: #55524b; --t-chart-ref: #8f8a7f; --t-chart-grid: rgba(255,255,255,.08); --t-chart-axis: #4a4843;
+    --t-popover: #2e2d29; --t-shadow: 0 8px 24px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.3);
+    --t-skeleton: rgba(255,255,255,.08);
+  }
+}
+:root {
+  --color-bg: var(--t-bg); --color-panel: var(--t-panel); --color-fg: var(--t-fg); --color-fg-muted: var(--t-fg-muted);
+  --color-border-line: var(--t-border); --color-ok: var(--t-ok); --color-bad: var(--t-bad); --color-warn: var(--t-warn);
+  --cds-chart-muted: var(--t-chart-muted); --cds-chart-reference: var(--t-chart-ref); --cds-chart-grid: var(--t-chart-grid);
+  --cds-chart-axis: var(--t-chart-axis); --cds-text-secondary: var(--t-fg-muted);
+  --cds-surface-popover: var(--t-popover); --cds-border: var(--t-border); --cds-shadow-popover: var(--t-shadow);
+  --cds-radius: .5rem;
+  --cds-gap-xs: .5rem; --cds-gap-sm: .75rem; --cds-gap-md: 1rem; --cds-gap-lg: 1.75rem; --cds-gap-xl: 2.5rem;
+  --cds-pad-xs: .25rem; --cds-pad-sm: .5rem; --cds-pad-md: .75rem; --cds-pad-lg: 1rem;
+  --cds-font-size-caption: .75rem; --cds-font-size-body: .875rem; --cds-font-size-heading: .9375rem; --cds-font-size-title: 1.375rem;
+  --cds-font-weight-medium: 500;
+  --font-anthropic-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-anthropic-serif: ui-serif, Georgia, "Times New Roman", serif;
+}
+
+html { background: var(--color-bg); color: var(--color-fg); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); line-height: 1.5; background: var(--color-bg); color: var(--color-fg); }
+a { color: inherit; text-underline-offset: .15em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+
+/* barra del sito */
+.sito-barra { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: space-between;
+  padding: 8px max(16px, env(safe-area-inset-left)); background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-bottom: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); }
+.sito-barra nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.sito-barra a, .sito-barra button { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid transparent; background: none; text-decoration: none; cursor: pointer; color: var(--color-fg-muted); }
+.sito-barra a[aria-current="page"] { color: var(--color-fg); border-color: var(--color-border-line); background: var(--color-panel); font-weight: var(--cds-font-weight-medium); }
+.sito-barra a:hover, .sito-barra button:hover { color: var(--color-fg); }
+.sito-marchio { font-family: var(--font-anthropic-serif); font-size: 1rem; color: var(--color-fg) !important; padding-left: 0 !important; }
+.sito-azioni { display: flex; gap: 4px; align-items: center; }
+.sito-avviso { margin: 12px 16px 0; padding: 8px 12px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); font-size: var(--cds-font-size-caption); }
+.sito-piede { padding: 24px 16px 40px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 1200px; margin: 0 auto; }
+.sito-piede p { margin: 4px 0; max-width: 80ch; }
+
+/* dove vive la pagina */
+#dash-root { max-width: 1200px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-left)) 8px; box-sizing: border-box; }
+#dash-root h1, #dash-root h2, #dash-root h3 { line-height: 1.25; }
+#dash-root [id] { scroll-margin-top: 64px; }
+
+/* tabelle */
+#dash-root table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+#dash-root th, #dash-root td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--color-border-line); text-align: left; vertical-align: top; }
+#dash-root thead th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); white-space: nowrap; vertical-align: bottom; }
+#dash-root .num, #dash-root th.num, #dash-root td.num { text-align: right; white-space: nowrap; }
+#dash-root caption { text-align: left; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding-bottom: 4px; }
+
+/* controlli */
+.dash-select { appearance: none; -webkit-appearance: none; min-height: 32px; padding: 4px 30px 4px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius);
+  background-color: var(--color-panel); color: var(--color-fg); font-size: var(--cds-font-size-body); cursor: pointer; max-width: 100%;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+#dash-root button { cursor: pointer; }
+#dash-root details summary { cursor: pointer; }
+
+/* segnaposto mentre i dati arrivano */
+.dash-skeleton { position: relative; color: transparent !important; }
+.dash-skeleton > * { visibility: hidden; }
+.dash-skeleton::after { content: ""; position: absolute; inset: 2px 0; border-radius: 4px; background: var(--t-skeleton); animation: sito-pulsa 1.4s ease-in-out infinite; }
+.dash-skeleton:empty { display: block; min-height: 1.2em; }
+@keyframes sito-pulsa { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .dash-skeleton::after { animation: none; } }
+
+/* pagina iniziale */
+.home { max-width: 860px; margin: 0 auto; padding: 32px 16px; }
+.home h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2rem; margin: 0 0 8px; }
+.home p { color: var(--color-fg-muted); max-width: 70ch; }
+.home-carte { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.home-carta { display: grid; gap: 6px; padding: 16px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); text-decoration: none; }
+.home-carta:hover { border-color: var(--color-fg-muted); }
+.home-carta b { font-size: 1.05rem; font-weight: var(--cds-font-weight-medium); }
+.home-carta span { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); }
+
+@media print {
+  .sito-barra, .sito-avviso { display: none !important; }
+  #dash-root { max-width: none; padding: 0; }
+}
+
+/* nelle griglie un figlio largo (una tabella che scorre) non deve allargare tutta la pagina */
+:where(#dash-root) .fir > *, :where(#dash-root) .fc > * { min-width: 0; }
+
+/* barra del sito sul telefono: una riga sola che scorre di lato */
+@media (max-width: 600px) {
+  .sito-barra { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; }
+  .sito-barra::-webkit-scrollbar { display: none; }
+  .sito-barra nav { flex-wrap: nowrap; }
+  .sito-barra a, .sito-barra button { white-space: nowrap; }
+}

@@ -1,0 +1,281 @@
+{
+ "rows": [
+  {
+   "giornata": 14,
+   "fid": "serie-a::Football_Match::7474b0d0fa77409f998158e1a269cc5b",
+   "partita": "Monza – Como",
+   "angoli": 8.64,
+   "angoli_base": 9.13,
+   "gialli": 3.2,
+   "gialli_base": 3.26
+  },
+  {
+   "giornata": 14,
+   "fid": "serie-a::Football_Match::abb8f480846447f4be6d6e6150186077",
+   "partita": "Frosinone – Inter",
+   "angoli": 10.41,
+   "angoli_base": 9.13,
+   "gialli": 3.36,
+   "gialli_base": 3.26
+  },
+  {
+   "giornata": 14,
+   "fid": "serie-a::Football_Match::9c2aee7c04c8453e8afb932052384e36",
+   "partita": "Napoli – Lecce",
+   "angoli": 9.44,
+   "angoli_base": 9.13,
+   "gialli": 3.09,
+   "gialli_base": 3.26
+  },
+  {
+   "giornata": 14,
+   "fid": "serie-a::Football_Match::42e3c0fd2ac34d48b115f9b59adfeb2c",
+   "partita": "Genoa – Torino",
+   "angoli": 8.45,
+   "angoli_base": 9.13,
+   "gialli": 3.19,
+   "gialli_base": 3.26
+  },
+  {
+   "giornata": 14,
+   "fid": "serie-a::Football_Match::8e16c76eb89e4f1a99345df4f3dcf075",
+   "partita": "Lazio – Atalanta",
+   "angoli": 9.18,
+   "angoli_base": 9.13,
+   "gialli": 3.25,
+   "gialli_base": 3.26
+  },
+  {
+   "giornata": 14,
+   "fid": "serie-a::Football_Match::1ac681b148d6444aaeb0d62affd952be",
+   "partita": "Juventus – Udinese",
+   "angoli": 9.98,
+   "angoli_base": 9.13,
+   "gialli": 3.01,
+   "gialli_base": 3.26
+  },
+  {
+   "giornata": 14,
+   "fid": "serie-a::Football_Match::e9198b54481f4bed9b9d4b3ddd6302ae",
+   "partita": "Milan – Parma",
+   "angoli": 8.31,
+   "angoli_base": 9.13,
+   "gialli": 3.13,
+   "gialli_base": 3.26
+  },
+  {
+   "giornata": 14,
+   "fid": "serie-a::Football_Match::0c75513867194bafb9df25beea0342aa",
+   "partita": "Venezia – Sassuolo",
+   "angoli": 8.92,
+   "angoli_base": 9.13,
+   "gialli": 3.27,
+   "gialli_base": 3.26
+  },
+  {
+   "giornata": 14,
+   "fid": "serie-a::Football_Match::02ab5aab91de48e7a248a1faecb44527",
+   "partita": "Fiorentina – Cagliari",
+   "angoli": 9.32,
+   "angoli_base": 9.13,
+   "gialli": 3.46,
+   "gialli_base": 3.26
+  },
+  {
+   "giornata": 15,
+   "fid": "serie-a::Football_Match::61cd4b4738294b18b749b602dd730730",
+   "partita": "Udinese – Frosinone",
+   "angoli": 10.58,
+   "angoli_base": 9.16,
+   "gialli": 3.27,
+   "gialli_base": 3.27
+  },
+  {
+   "giornata": 15,
+   "fid": "serie-a::Football_Match::895901f93a8746ecbd13b62b718e2974",
+   "partita": "Cagliari – Venezia",
+   "angoli": 8.86,
+   "angoli_base": 9.16,
+   "gialli": 3.06,
+   "gialli_base": 3.27
+  },
+  {
+   "giornata": 15,
+   "fid": "serie-a::Football_Match::9536a1e0c32f4c54918443ffe0ed8dba",
+   "partita": "Lecce – Sassuolo",
+   "angoli": 9.13,
+   "angoli_base": 9.16,
+   "gialli": 3.34,
+   "gialli_base": 3.27
+  },
+  {
+   "giornata": 15,
+   "fid": "serie-a::Football_Match::b163589825fa4344940bd2c74e7eee29",
+   "partita": "Como – Bologna",
+   "angoli": 8.97,
+   "angoli_base": 9.16,
+   "gialli": 3.51,
+   "gialli_base": 3.27
+  },
+  {
+   "giornata": 15,
+   "fid": "serie-a::Football_Match::b757c329a6bb47319de857d568dcc2d3",
+   "partita": "Lazio – Roma",
+   "angoli": 8.64,
+   "angoli_base": 9.16,
+   "gialli": 3.83,
+   "gialli_base": 3.27
+  },
+  {
+   "giornata": 15,
+   "fid": "serie-a::Football_Match::5cdf2d74e7d640b99663904bdbc6ade6",
+   "partita": "Inter – Torino",
+   "angoli": 9.47,
+   "angoli_base": 9.16,
+   "gialli": 2.89,
+   "gialli_base": 3.27
+  },
+  {
+   "giornata": 15,
+   "fid": "serie-a::Football_Match::71c7ba04910a4056ba7ac216d5721ef2",
+   "partita": "Parma – Fiorentina",
+   "angoli": 9.12,
+   "angoli_base": 9.16,
+   "gialli": 3.41,
+   "gialli_base": 3.27
+  },
+  {
+   "giornata": 15,
+   "fid": "serie-a::Football_Match::9243d27b80794f7f96363b0b4517547a",
+   "partita": "Napoli – Milan",
+   "angoli": 8.61,
+   "angoli_base": 9.16,
+   "gialli": 3.0,
+   "gialli_base": 3.27
+  },
+  {
+   "giornata": 15,
+   "fid": "serie-a::Football_Match::ab256e92f98544a79557875871a1fc16",
+   "partita": "Atalanta – Genoa",
+   "angoli": 9.2,
+   "angoli_base": 9.16,
+   "gialli": 3.13,
+   "gialli_base": 3.27
+  },
+  {
+   "giornata": 15,
+   "fid": "serie-a::Football_Match::78216e7c17494d14b75faf0819f11c0c",
+   "partita": "Juventus – Monza",
+   "angoli": 9.41,
+   "angoli_base": 9.16,
+   "gialli": 3.17,
+   "gialli_base": 3.27
+  },
+  {
+   "giornata": 16,
+   "fid": "serie-a::Football_Match::9e96f6cc22cb460287ceb9dff6065c30",
+   "partita": "Frosinone – Lazio",
+   "angoli": 10.28,
+   "angoli_base": 9.18,
+   "gialli": 4.18,
+   "gialli_base": 3.35
+  },
+  {
+   "giornata": 16,
+   "fid": "serie-a::Football_Match::37a074c64fb8471da8ddcf8c8dc93034",
+   "partita": "Lecce – Inter",
+   "angoli": 9.14,
+   "angoli_base": 9.18,
+   "gialli": 3.1,
+   "gialli_base": 3.35
+  },
+  {
+   "giornata": 16,
+   "fid": "serie-a::Football_Match::ebfbea49e15149c8898e4ee104b44df6",
+   "partita": "Sassuolo – Parma",
+   "angoli": 9.17,
+   "angoli_base": 9.18,
+   "gialli": 3.42,
+   "gialli_base": 3.35
+  },
+  {
+   "giornata": 16,
+   "fid": "serie-a::Football_Match::aa1fd5eb933a48bb8f5b0ac1f2f4ff0f",
+   "partita": "Milan – Como",
+   "angoli": 7.9,
+   "angoli_base": 9.18,
+   "gialli": 3.17,
+   "gialli_base": 3.35
+  },
+  {
+   "giornata": 16,
+   "fid": "serie-a::Football_Match::995288c4368848b4b65bbb863d313b79",
+   "partita": "Roma – Juventus",
+   "angoli": 9.26,
+   "angoli_base": 9.18,
+   "gialli": 3.38,
+   "gialli_base": 3.35
+  },
+  {
+   "giornata": 16,
+   "fid": "serie-a::Football_Match::6159cd08ca144f4eab5069f1be14bd37",
+   "partita": "Fiorentina – Bologna",
+   "angoli": 8.91,
+   "angoli_base": 9.18,
+   "gialli": 4.15,
+   "gialli_base": 3.35
+  },
+  {
+   "giornata": 16,
+   "fid": "serie-a::Football_Match::c8963e9031454a70b4eb8b5730a5d5c4",
+   "partita": "Torino – Cagliari",
+   "angoli": 8.81,
+   "angoli_base": 9.18,
+   "gialli": 2.91,
+   "gialli_base": 3.35
+  },
+  {
+   "giornata": 16,
+   "fid": "serie-a::Football_Match::af8d0a0d2da144468a96f8f3c246328a",
+   "partita": "Venezia – Monza",
+   "angoli": 8.43,
+   "angoli_base": 9.18,
+   "gialli": 3.22,
+   "gialli_base": 3.35
+  },
+  {
+   "giornata": 16,
+   "fid": "serie-a::Football_Match::1b1c139bac6540f785c73876a23d55b9",
+   "partita": "Genoa – Udinese",
+   "angoli": 8.85,
+   "angoli_base": 9.18,
+   "gialli": 3.33,
+   "gialli_base": 3.35
+  },
+  {
+   "giornata": 16,
+   "fid": "serie-a::Football_Match::950734cb885844afa1c130c993f8fcee",
+   "partita": "Atalanta – Napoli",
+   "angoli": 9.83,
+   "angoli_base": 9.18,
+   "gialli": 2.71,
+   "gialli_base": 3.35
+  }
+ ],
+ "meta": [
+  {
+   "label": "Esportato",
+   "value": "2026-12-19T08:09:02Z"
+  },
+  {
+   "label": "Fonti",
+   "value": "db/fir_shadow.db (run dal vivo, regole di G9), db/fir.db (partite), raw/odds*, anche dal ramo dati (Pinnacle)"
+  },
+  {
+   "label": "fir_confronto_export.py",
+   "value": "#!/usr/bin/env python3\n\"\"\"\nfir_confronto_export.py — i forecast della giornata, tutti i modelli a confronto col mercato, per la\nscheda «Forecast» della pagina «FIR — Modelli, dati e benchmark». Solo lettura, solo descrittivo:\nnon decide niente, non entra in nessuna prova.\n\n  python3 -I -B tools/fir_confronto_export.py --root . --out <cartella>\n\nSi lancia a ogni giornata dopo i modelli dal vivo (routine dell'handoff, §3), e di nuovo dopo i\nrisultati se si vuole il mercato più vicino alla chiusura. Scrive quattro JSON {rows, meta}:\n\n  confronto_previsioni.json  per giornata dal vivo (dalla MD14), partita, superficie, selezione e modello:\n                             la probabilità. Per ogni modello e partita il run che usa G9 (fir_g9.pick_runs,\n                             dal vivo: il più recente eseguito prima del via, cutoff prima del via, codice pulito)\n  confronto_mercato.json     Pinnacle senza margine (margine tolto in proporzione): per partita l'ultima\n                             cattura salvata prima del via che contiene quel mercato, fra quelle presenti\n                             all'esportazione (prima della giornata è l'apertura). 1X2, Over/Under sulle linee x,5, entrambe segnano; la\n                             doppia chance è ricavata dall'1X2 senza margine (campo derivato)\n  confronto_ordine.json      per giornata e superficie G9 la classifica cumulata prima della giornata, come\n                             FIR-LEADER (G17): differenza media di log-loss da FIR-BASE a coppie, backtest\n                             MD2–13 + dal vivo MD14..N−1, almeno 60 partite; chi ne ha meno è in fondo, escluso\n  confronto_speciali.json    angoli e gialli attesi (totale delle due squadre), FIR-CORNERS, FIR-CARDS e i\n                             riferimenti solo-lega\n\nIl mercato è Pinnacle e non una media di bookmaker: è il prezzo giusto della direzione del 6/12\n(handoff), il più affilato; una media mescolerebbe i margini e i ritardi dei bookmaker lenti.\n\"\"\"\n\nimport argparse, json, os, sqlite3, sys\nfrom datetime import datetime, timezone\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # -I esclude la cartella dello script\nimport fir_g9 as g9\nimport fir_odds as fo\nfrom fir_catalog_export import captures, cap_events, ts_from_dir\n\nMODELS = [g9.CHAMPION] + g9.GOAL_MODELS + g9.LIVE_ONLY\nMIN_N = 60          # come FIR-LEADER (G17)\nSPEC_MODELS = ['FIR-CORNERS-v0.1', 'FIR-CORNERS-BASE-v0.1', 'FIR-CARDS-v0.1', 'FIR-CARDS-BASE-v0.1']\n\n\ndef ro(path):\n    return sqlite3.connect(f'file:{path}?mode=ro', uri=True)\n\n\ndef ranking(sh, md, cache):\n    \"\"\"{codice G9: [righe]} con la classifica cumulata prima della giornata md (regole di FIR-LEADER,\n    su tutte le 18 superfici dei gol). Le perdite si calcolano una volta e si filtrano per giornata.\"\"\"\n    if 'losses' not in cache:\n        a, b = g9.BACKTEST\n        bt = g9.goal_losses(sh, g9.pick_runs(sh, [g9.CHAMPION] + g9.GOAL_MODELS, a, b, live=False),\n                            g9.outcomes_of(sh, a, b))\n        last = sh.execute(\"SELECT MAX(matchday) FROM v_fixture_current WHERE match_status='FINISHED'\").fetchone()[0] or 0\n        lv = {}\n        if last >= g9.LIVE_FROM:\n            lv = g9.goal_losses(sh, g9.pick_runs(sh, MODELS, g9.LIVE_FROM, last, live=True),\n                                g9.outcomes_of(sh, g9.LIVE_FROM, last))\n        cache['losses'] = (bt, lv)\n        cache['md_of'] = dict(sh.execute(\"SELECT fixture_id, matchday FROM fixture\"))\n    bt, lv = cache['losses']\n    md_of = cache['md_of']\n    losses = dict(bt)\n    losses.update({k: v for k, v in lv.items() if md_of[k[1]] <= md - 1})\n    out = {}\n    for code, *_ in g9.SURFACES:\n        nb = sum(1 for (m, f, c) in losses if m == g9.CHAMPION and c == code)\n        rows = [{'modello': g9.CHAMPION, 'n': nb, 'delta': 0.0, 'es': None, 'z': None}]\n        rows += [g9.paired(losses, m, g9.CHAMPION, code) for m in MODELS if m != g9.CHAMPION]\n        ok = sorted((r for r in rows if r['n'] >= MIN_N and r['delta'] is not None),\n                    key=lambda r: (r['delta'], r['modello']))\n        ko = sorted((r for r in rows if not (r['n'] >= MIN_N and r['delta'] is not None)),\n                    key=lambda r: (-r['n'], r['modello']))\n        out[code] = [dict(r, escluso=None) for r in ok] + \\\n                    [dict(r, escluso=f\"{r['n']} partite valutate, ne servono {MIN_N}\") for r in ko]\n    return out\n\n\ndef pinnacle(caps, resolve, pair):\n    \"\"\"{(fixture, (superficie, selezione)): {'ts', 'cartella', 'kickoff', 'v': (p, quota, derivato)}}: per ogni\n    mercato l'ultima cattura Pinnacle prima del via che lo contiene (le T−40′ fino al 6/12 08:51 avevano solo l'1X2).\"\"\"\n    best = {}\n    for (sub, name), c in caps.items():\n        if sub not in ('odds', 'odds-auto', 'odds-open') or name.endswith('-markets'):\n            continue\n        ts = ts_from_dir(name)\n        for e in cap_events(c):\n            fid = pair.get((resolve(e['home_team']), resolve(e['away_team'])))\n            if not fid or not ts or ts >= e['commence_time']:\n                continue\n            mk = {}\n            for b in e.get('bookmakers', []):\n                if b['key'] != 'pinnacle':\n                    continue\n                lines = {}\n                for m in b['markets']:\n                    if m['key'] == 'h2h':\n                        pr = {}\n                        for o in m['outcomes']:\n                            sel = ('1' if o['name'] == e['home_team'] else '2' if o['name'] == e['away_team']\n                                   else 'X' if o['name'] == 'Draw' else None)\n                            if sel:\n                                pr[sel] = o['price']\n                        if len(pr) == 3:\n                            tot = sum(1 / q for q in pr.values())\n                            p = {s: (1 / q) / tot for s, q in pr.items()}\n                            for s in pr:\n                                mk[('1X2', s)] = (p[s], pr[s], False)\n                            for s, (x, y) in {'1X': ('1', 'X'), '12': ('1', '2'), 'X2': ('X', '2')}.items():\n                                mk[('DC', s)] = (p[x] + p[y], None, True)\n                    elif m['key'] in ('totals', 'alternate_totals'):\n                        for o in m['outcomes']:\n                            pt = o.get('point')\n                            if pt is not None and abs(pt % 1 - 0.5) < 1e-9 and o['name'] in ('Over', 'Under'):\n                                lines.setdefault(pt, {})[o['name']] = o['price']\n                    elif m['key'] == 'btts':\n                        pr = {o['name']: o['price'] for o in m['outcomes'] if o['name'] in ('Yes', 'No')}\n                        if len(pr) == 2:\n                            tot = sum(1 / q for q in pr.values())\n                            mk[('BTTS', 'YES')] = ((1 / pr['Yes']) / tot, pr['Yes'], False)\n                            mk[('BTTS', 'NO')] = ((1 / pr['No']) / tot, pr['No'], False)\n                for pt, v in lines.items():\n                    if len(v) == 2:\n                        tot = 1 / v['Over'] + 1 / v['Under']\n                        mk[('OU', f'O{pt:g}')] = ((1 / v['Over']) / tot, v['Over'], False)\n                        mk[('OU', f'U{pt:g}')] = ((1 / v['Under']) / tot, v['Under'], False)\n            for k, v in mk.items():         # per mercato l'ultima cattura che lo contiene\n                if (fid, k) not in best or ts > best[(fid, k)]['ts']:\n                    best[(fid, k)] = {'ts': ts, 'cartella': c['cartella'], 'kickoff': e['commence_time'], 'v': v}\n    return best\n\n\ndef main():\n    ap = argparse.ArgumentParser()\n    ap.add_argument('--root', default='.')\n    ap.add_argument('--out', required=True)\n    a = ap.parse_args()\n    con = ro(os.path.join(a.root, 'db', 'fir.db'))\n    sh = ro(os.path.join(a.root, 'db', 'fir_shadow.db'))\n    os.makedirs(a.out, exist_ok=True)\n    now = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')\n    code = open(os.path.abspath(__file__), encoding='utf-8').read()\n    meta = [{'label': 'Esportato', 'value': now},\n            {'label': 'Fonti', 'value': 'db/fir_shadow.db (run dal vivo, regole di G9), db/fir.db (partite), '\n                                        'raw/odds*, anche dal ramo dati (Pinnacle)'},\n            {'label': 'fir_confronto_export.py', 'value': code, 'type': 'code', 'lang': 'python'}]\n\n    def dump(name, rows):\n        with open(os.path.join(a.out, name), 'w', encoding='utf-8') as fh:\n            json.dump({'rows': rows, 'meta': meta}, fh, ensure_ascii=False, indent=1)\n        print(f'  {name}: {len(rows)} righe')\n\n    names = {fid: f'{h} – {aw}' for fid, h, aw in con.execute(\n        \"\"\"SELECT f.fixture_id, th.short_name, ta.short_name FROM fixture f\n           JOIN team th ON th.team_id=f.home_team_id JOIN team ta ON ta.team_id=f.away_team_id\"\"\")}\n    fx = {r[0]: r for r in con.execute(\n        \"SELECT fixture_id, matchday, kickoff_utc, match_status, home_goals, away_goals FROM v_fixture_current\")}\n    mds = sorted({md for (md,) in sh.execute(\n        \"SELECT DISTINCT matchday FROM forecast_run WHERE matchday >= ? AND model_version_id IN (%s)\"\n        % ','.join('?' * len(MODELS)), (g9.LIVE_FROM, *MODELS))})\n    if not mds:\n        sys.exit('nessun forecast dal vivo nel DB di sviluppo')\n    first, last = mds[0], mds[-1]\n\n    # ── previsioni: il run di G9 per modello e partita ──\n    picks = g9.pick_runs(sh, MODELS, first, last, live=True)\n    prev = []\n    for (mid, fid), rid in sorted(picks.items(), key=lambda kv: (fx[kv[0][1]][2], kv[0][1], MODELS.index(kv[0][0]))):\n        f = fx[fid]\n        for sid, sel, p in sh.execute(\"SELECT surface_id, selection, probability FROM forecast_observation \"\n                                      \"WHERE run_id=? AND fixture_id=? ORDER BY surface_id, selection\", (rid, fid)):\n            prev.append({'giornata': f[1], 'fid': fid, 'partita': names[fid], 'calcio_inizio': f[2],\n                         'risultato': f'{f[4]}–{f[5]}' if f[3] == 'FINISHED' else '',\n                         'superficie': sid, 'selezione': sel, 'modello': mid, 'p': round(p, 6), 'run': rid})\n    dump('confronto_previsioni.json', prev)\n\n    # ── mercato: Pinnacle senza margine ──\n    caps, branch = captures(a.root)\n    resolve = fo.team_resolver(con)\n    pair = {(h, aw): fid for fid, h, aw in con.execute(\"SELECT fixture_id, home_team_id, away_team_id FROM fixture\")}\n    pin = pinnacle(caps, resolve, pair)\n    wanted = {r['fid'] for r in prev}\n    mkt = []\n    for (fid, (sid, sel)), b in sorted(pin.items(), key=lambda kv: (fx[kv[0][0]][2], kv[0][0], kv[0][1])):\n        if fid not in wanted:\n            continue\n        p, q, der = b['v']\n        mins = round((datetime.fromisoformat(b['kickoff'].replace('Z', '+00:00')) -\n                      datetime.fromisoformat(b['ts'].replace('Z', '+00:00'))).total_seconds() / 60)\n        mkt.append({'giornata': fx[fid][1], 'fid': fid, 'partita': names[fid], 'superficie': sid, 'selezione': sel,\n                    'p': round(p, 6), 'quota': q, 'derivato': der, 'cattura': b['ts'], 'minuti_prima': mins,\n                    'cartella': b['cartella']})\n    meta_m = meta + [{'label': 'Ramo dati', 'value': f\"{branch['ref']} {branch['sha'] or 'non scaricato'}\"}]\n    with open(os.path.join(a.out, 'confronto_mercato.json'), 'w', encoding='utf-8') as fh:\n        json.dump({'rows': mkt, 'meta': meta_m}, fh, ensure_ascii=False, indent=1)\n    print(f'  confronto_mercato.json: {len(mkt)} righe, {len({r[\"fid\"] for r in mkt})} partite su {len(wanted)}')\n\n    # ── ordine: classifica cumulata prima di ogni giornata ──\n    cache, order = {}, []\n    names_sup = {c: (n, grp) for c, n, grp, *_ in g9.SURFACES}\n    for md in mds:\n        for code, rows in ranking(sh, md, cache).items():\n            pos = 0\n            for r in rows:\n                pos += 1\n                order.append({'giornata': md, 'codice': code, 'superficie': names_sup[code][0],\n                              'gruppo': names_sup[code][1], 'pos': pos, 'modello': r['modello'], 'n': r['n'],\n                              'delta': r['delta'], 'es': r['es'], 'z': r['z'], 'escluso': r['escluso']})\n    dump('confronto_ordine.json', order)\n\n    # ── angoli e gialli attesi ──\n    ko = {fid: f[2] for fid, f in fx.items()}\n    spec = {}\n    for mid in SPEC_MODELS:\n        for rid, cutoff, at, dirty, fid, lh, la in sh.execute(\n                \"\"\"SELECT r.run_id, r.cutoff_ts, r.executed_at, r.code_dirty, v.fixture_id, v.lambda_home, v.lambda_away\n                   FROM spec_forecast_run r JOIN spec_forecast_value v USING(run_id)\n                   WHERE r.model_version_id=? AND r.matchday BETWEEN ? AND ? ORDER BY r.executed_at, r.run_id\"\"\",\n                (mid, first, last)):\n            if (dirty and rid not in g9.ADMITTED_DIRTY) or not (at < ko[fid] and cutoff < ko[fid]):\n                continue\n            spec.setdefault(fid, {})[mid] = round(lh + la, 2)\n    sp = [{'giornata': fx[fid][1], 'fid': fid, 'partita': names[fid],\n           'angoli': v.get('FIR-CORNERS-v0.1'), 'angoli_base': v.get('FIR-CORNERS-BASE-v0.1'),\n           'gialli': v.get('FIR-CARDS-v0.1'), 'gialli_base': v.get('FIR-CARDS-BASE-v0.1')}\n          for fid, v in sorted(spec.items(), key=lambda kv: fx[kv[0]][2])]\n    dump('confronto_speciali.json', sp)\n\n\nif __name__ == '__main__':\n    main()\n",
+   "type": "code",
+   "lang": "python"
+  }
+ ]
+}

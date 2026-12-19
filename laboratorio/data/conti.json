@@ -1,0 +1,142 @@
+{
+ "rows": [
+  {
+   "strategia": "PORT-BEST",
+   "conto": "LAB-PORT-BEST",
+   "saldo_iniziale": 10000.0,
+   "saldo": 9646.64,
+   "in_gioco": 500.0,
+   "patrimonio": 10146.64,
+   "ticket": 40,
+   "aperti": 20,
+   "vinti": 14,
+   "persi": 6,
+   "giocato_regolato": 480.0,
+   "vinto": 626.64,
+   "roi": 0.3055,
+   "vincita_potenziale_aperti": 964.75
+  },
+  {
+   "strategia": "PORT-EV",
+   "conto": "LAB-PORT-EV",
+   "saldo_iniziale": 10000.0,
+   "saldo": 9957.41,
+   "in_gioco": 520.0,
+   "patrimonio": 10477.41,
+   "ticket": 58,
+   "aperti": 20,
+   "vinti": 14,
+   "persi": 24,
+   "giocato_regolato": 930.0,
+   "vinto": 1407.41,
+   "roi": 0.5133,
+   "vincita_potenziale_aperti": 4532.01
+  },
+  {
+   "strategia": "PORT-FK",
+   "conto": "LAB-PORT-FK",
+   "saldo_iniziale": 10000.0,
+   "saldo": 9406.3,
+   "in_gioco": 441.0,
+   "patrimonio": 9847.3,
+   "ticket": 19,
+   "aperti": 6,
+   "vinti": 4,
+   "persi": 9,
+   "giocato_regolato": 858.0,
+   "vinto": 705.3,
+   "roi": -0.178,
+   "vincita_potenziale_aperti": 9265.59
+  },
+  {
+   "strategia": "PORT-LEADER",
+   "conto": "LAB-PORT-LEADER",
+   "saldo_iniziale": 10000.0,
+   "saldo": 9691.74,
+   "in_gioco": 500.0,
+   "patrimonio": 10191.74,
+   "ticket": 40,
+   "aperti": 20,
+   "vinti": 15,
+   "persi": 5,
+   "giocato_regolato": 500.0,
+   "vinto": 691.74,
+   "roi": 0.3835,
+   "vincita_potenziale_aperti": 959.48
+  },
+  {
+   "strategia": "PORT-SHRINK",
+   "conto": "LAB-PORT-SHRINK",
+   "saldo_iniziale": 10000.0,
+   "saldo": 9855.91,
+   "in_gioco": 450.0,
+   "patrimonio": 10305.91,
+   "ticket": 54,
+   "aperti": 18,
+   "vinti": 15,
+   "persi": 21,
+   "giocato_regolato": 881.0,
+   "vinto": 1186.91,
+   "roi": 0.3472,
+   "vincita_potenziale_aperti": 2033.18
+  },
+  {
+   "strategia": "PORT-SINGLE",
+   "conto": "LAB-PORT-SINGLE",
+   "saldo_iniziale": 10000.0,
+   "saldo": 9619.71,
+   "in_gioco": 500.0,
+   "patrimonio": 10119.71,
+   "ticket": 59,
+   "aperti": 20,
+   "vinti": 24,
+   "persi": 15,
+   "giocato_regolato": 955.0,
+   "vinto": 1074.71,
+   "roi": 0.1254,
+   "vincita_potenziale_aperti": 963.24
+  },
+  {
+   "strategia": "PORT-STRUCT",
+   "conto": "LAB-PORT-STRUCT",
+   "saldo_iniziale": 10000.0,
+   "saldo": 9290.43,
+   "in_gioco": 480.0,
+   "patrimonio": 9770.43,
+   "ticket": 60,
+   "aperti": 20,
+   "vinti": 12,
+   "persi": 28,
+   "giocato_regolato": 980.0,
+   "vinto": 750.43,
+   "roi": -0.2343,
+   "vincita_potenziale_aperti": 1420.42
+  },
+  {
+   "strategia": "PORT-TRIPLE",
+   "conto": "LAB-PORT-TRIPLE",
+   "saldo_iniziale": 10000.0,
+   "saldo": 9530.68,
+   "in_gioco": 500.0,
+   "patrimonio": 10030.68,
+   "ticket": 59,
+   "aperti": 20,
+   "vinti": 15,
+   "persi": 24,
+   "giocato_regolato": 955.0,
+   "vinto": 985.68,
+   "roi": 0.0321,
+   "vincita_potenziale_aperti": 2619.61
+  }
+ ],
+ "meta": [
+  {
+   "label": "Esportato",
+   "value": "2026-12-19T08:09:01Z"
+  },
+  {
+   "label": "Fonte",
+   "value": "FIR fir.db"
+  }
+ ]
+}

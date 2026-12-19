@@ -1,0 +1,254 @@
+{
+ "rows": [
+  {
+   "giornata": 14,
+   "partita": "Bologna – Roma",
+   "calcio_inizio": "2026-12-04T19:45:00Z",
+   "risultato": "1–0"
+  },
+  {
+   "giornata": 14,
+   "partita": "Monza – Como",
+   "calcio_inizio": "2026-12-05T14:00:00Z",
+   "risultato": "2–0"
+  },
+  {
+   "giornata": 14,
+   "partita": "Frosinone – Inter",
+   "calcio_inizio": "2026-12-05T17:00:00Z",
+   "risultato": "4–4"
+  },
+  {
+   "giornata": 14,
+   "partita": "Napoli – Lecce",
+   "calcio_inizio": "2026-12-05T19:45:00Z",
+   "risultato": "0–1"
+  },
+  {
+   "giornata": 14,
+   "partita": "Genoa – Torino",
+   "calcio_inizio": "2026-12-06T11:30:00Z",
+   "risultato": "2–2"
+  },
+  {
+   "giornata": 14,
+   "partita": "Lazio – Atalanta",
+   "calcio_inizio": "2026-12-06T14:00:00Z",
+   "risultato": "2–2"
+  },
+  {
+   "giornata": 14,
+   "partita": "Juventus – Udinese",
+   "calcio_inizio": "2026-12-06T17:00:00Z",
+   "risultato": "4–0"
+  },
+  {
+   "giornata": 14,
+   "partita": "Milan – Parma",
+   "calcio_inizio": "2026-12-06T19:45:00Z",
+   "risultato": "1–0"
+  },
+  {
+   "giornata": 14,
+   "partita": "Venezia – Sassuolo",
+   "calcio_inizio": "2026-12-07T17:30:00Z",
+   "risultato": "2–1"
+  },
+  {
+   "giornata": 14,
+   "partita": "Fiorentina – Cagliari",
+   "calcio_inizio": "2026-12-07T19:45:00Z",
+   "risultato": "3–1"
+  },
+  {
+   "giornata": 15,
+   "partita": "Udinese – Frosinone",
+   "calcio_inizio": "2026-12-11T19:45:00Z",
+   "risultato": "2–3"
+  },
+  {
+   "giornata": 15,
+   "partita": "Cagliari – Venezia",
+   "calcio_inizio": "2026-12-12T14:00:00Z",
+   "risultato": "0–0"
+  },
+  {
+   "giornata": 15,
+   "partita": "Lecce – Sassuolo",
+   "calcio_inizio": "2026-12-12T17:00:00Z",
+   "risultato": "0–1"
+  },
+  {
+   "giornata": 15,
+   "partita": "Como – Bologna",
+   "calcio_inizio": "2026-12-12T19:45:00Z",
+   "risultato": "2–1"
+  },
+  {
+   "giornata": 15,
+   "partita": "Lazio – Roma",
+   "calcio_inizio": "2026-12-13T11:30:00Z",
+   "risultato": "2–1"
+  },
+  {
+   "giornata": 15,
+   "partita": "Inter – Torino",
+   "calcio_inizio": "2026-12-13T14:00:00Z",
+   "risultato": "3–3"
+  },
+  {
+   "giornata": 15,
+   "partita": "Parma – Fiorentina",
+   "calcio_inizio": "2026-12-13T17:00:00Z",
+   "risultato": "1–0"
+  },
+  {
+   "giornata": 15,
+   "partita": "Napoli – Milan",
+   "calcio_inizio": "2026-12-13T19:45:00Z",
+   "risultato": "1–1"
+  },
+  {
+   "giornata": 15,
+   "partita": "Atalanta – Genoa",
+   "calcio_inizio": "2026-12-14T17:30:00Z",
+   "risultato": "3–0"
+  },
+  {
+   "giornata": 15,
+   "partita": "Juventus – Monza",
+   "calcio_inizio": "2026-12-14T19:45:00Z",
+   "risultato": "1–2"
+  },
+  {
+   "giornata": 16,
+   "partita": "Frosinone – Lazio",
+   "calcio_inizio": "2026-12-18T17:30:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 16,
+   "partita": "Lecce – Inter",
+   "calcio_inizio": "2026-12-18T19:45:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 16,
+   "partita": "Sassuolo – Parma",
+   "calcio_inizio": "2026-12-19T14:00:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 16,
+   "partita": "Milan – Como",
+   "calcio_inizio": "2026-12-19T17:00:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 16,
+   "partita": "Roma – Juventus",
+   "calcio_inizio": "2026-12-19T19:45:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 16,
+   "partita": "Fiorentina – Bologna",
+   "calcio_inizio": "2026-12-20T11:30:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 16,
+   "partita": "Torino – Cagliari",
+   "calcio_inizio": "2026-12-20T14:00:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 16,
+   "partita": "Venezia – Monza",
+   "calcio_inizio": "2026-12-20T14:00:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 16,
+   "partita": "Genoa – Udinese",
+   "calcio_inizio": "2026-12-20T17:00:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 16,
+   "partita": "Atalanta – Napoli",
+   "calcio_inizio": "2026-12-20T19:45:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "calcio_inizio": "2027-01-02T11:30:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "calcio_inizio": "2027-01-02T14:00:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "calcio_inizio": "2027-01-02T14:00:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "calcio_inizio": "2027-01-02T17:00:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "calcio_inizio": "2027-01-02T19:45:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "calcio_inizio": "2027-01-03T11:30:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "calcio_inizio": "2027-01-03T14:00:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "calcio_inizio": "2027-01-03T14:00:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "calcio_inizio": "2027-01-03T17:00:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "calcio_inizio": "2027-01-03T19:45:00Z",
+   "risultato": ""
+  }
+ ],
+ "meta": [
+  {
+   "label": "Esportato",
+   "value": "2026-12-19T08:09:01Z"
+  },
+  {
+   "label": "Fonte",
+   "value": "FIR fir.db"
+  }
+ ]
+}

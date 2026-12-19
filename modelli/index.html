@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FIR — Modelli, dati e benchmark</title>
+<meta name="claude:search" content="Pagina dei modelli FIR: quali modelli di previsione sulla Serie A ci sono, come vanno contro il mercato per superficie, benchmark e dati raccolti. Tabelle, grafici e schede.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('fir:tema');if(t)document.documentElement.setAttribute('data-tema',t);}catch(e){}</script>
+<link rel="stylesheet" href="../assets/base.css">
+<script>window.FIR_SITO = {"pagina": "modelli", "sorgenti": {"analisi_classifica": {"file": "data/analisi_classifica.json"}, "analisi_comuni": {"file": "data/analisi_comuni.json"}, "analisi_modelli": {"file": "data/analisi_modelli.json"}, "benchmark": {"file": "data/benchmark.json"}, "benchmark_confronti": {"file": "data/benchmark_confronti.json"}, "catture": {"file": "data/catture.json"}, "classifica_dal_vivo": {"file": "data/classifica_dal_vivo.json"}, "classifica_media": {"file": "data/classifica_media.json"}, "crescita": {"file": "data/crescita.json"}, "dal_vivo": {"file": "data/dal_vivo.json"}, "fc_mercato": {"file": "data/confronto_mercato.json"}, "fc_ordine": {"file": "data/confronto_ordine.json"}, "fc_previsioni": {"file": "data/confronto_previsioni.json"}, "fc_professore": {"file": "data/professore.json"}, "fc_speciali": {"file": "data/confronto_speciali.json"}, "fonti_dati": {"file": "data/fonti_dati.json"}, "forecast_run": {"file": "data/forecast_run.json"}, "giornate": {"file": "data/giornate.json"}, "modelli": {"file": "data/modelli.json"}, "prossimi_passi": {"file": "data/prossimi_passi.json"}, "quote_movimento": {"file": "data/quote_movimento.json"}, "raccolta": {"file": "data/raccolta.json"}, "superfici": {"file": "data/superfici.json"}, "superfici_dal_vivo": {"file": "data/superfici_dal_vivo.json"}}, "params": {}};</script>
+<script src="../assets/d3.min.js"></script>
+<script src="../assets/motore.js"></script>
+</head>
+<body>
+<header class="sito-barra">
+  <nav aria-label="Pagine di FIR"><a class="sito-marchio" href="../index.html">FIR</a><a href="../laboratorio/index.html">Laboratorio giocate</a><a href="../modelli/index.html" aria-current="page">Modelli, dati e benchmark</a></nav>
+  <div class="sito-azioni">
+    <button type="button" id="sito-tema" aria-label="Cambia tema chiaro o scuro">Tema scuro</button>
+  </div>
+</header>
+<div id="dash-root">
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<link rel="stylesheet" href="fc.css">
+
+<div class="fc" id="fir-catalogo">
+  <header class="fc-head" id="intestazione">
+    <h1 class="fc-title">FIR — Modelli, dati e benchmark</h1>
+    <p class="fc-lead" data-read lang="it">Lo scopo è trovare il modello migliore per ogni superficie, scelto con previsioni fatte prima delle partite. Le quote non entrano nei modelli: servono solo a misurare.</p>
+  </header>
+
+  <nav class="fc-tabs" role="tablist" aria-label="Sezioni">
+    <button class="fc-tab" role="tab" data-tab="sintesi" aria-selected="true">Dove siamo</button>
+    <button class="fc-tab" role="tab" data-tab="forecast" aria-selected="false">Forecast</button>
+    <button class="fc-tab" role="tab" data-tab="superfici" aria-selected="false">Superfici</button>
+    <button class="fc-tab" role="tab" data-tab="modelli" aria-selected="false">Modelli</button>
+    <button class="fc-tab" role="tab" data-tab="vivo" aria-selected="false">Angoli e gialli</button>
+    <button class="fc-tab" role="tab" data-tab="quote" aria-selected="false">Quote</button>
+    <button class="fc-tab" role="tab" data-tab="benchmark" aria-selected="false">Benchmark</button>
+    <button class="fc-tab" role="tab" data-tab="dati" aria-selected="false">Dati e raccolta</button>
+  </nav>
+
+  <!-- ── DOVE SIAMO ─────────────────────────────────────── -->
+  <section class="fc-section" id="sintesi" role="tabpanel">
+    <h2 class="fc-h2">Dove siamo</h2>
+    <div class="fc-figs" data-read lang="it">
+      <div class="fc-fig">
+        <div class="fc-fig-l">Prossima giornata</div>
+        <div class="fc-fig-v">MD<span data-draw="lead-md" data-source="riepilogo" data-field="giornata" data-row="0">—</span></div>
+        <div class="fc-fig-l"><span data-draw="lead-conc" data-source="riepilogo" data-field="concluse" data-row="0">—</span> partite concluse su <span data-draw="lead-tot" data-source="riepilogo" data-field="partite" data-row="0">—</span></div>
+      </div>
+      <div class="fc-fig">
+        <div class="fc-fig-l">Modelli con previsioni dal vivo</div>
+        <div class="fc-fig-v" data-draw="sx-vivo" data-source="modelli">—</div>
+        <div class="fc-fig-l"><span data-draw="lead-uff" data-source="riepilogo" data-field="ufficiali" data-row="0">—</span> ufficiale, <span data-draw="lead-prova" data-source="riepilogo" data-field="in_prova" data-row="0">—</span> in prova, <span data-draw="lead-vivo" data-source="riepilogo" data-field="prova_vivo" data-row="0">—</span> in prova dal vivo</div>
+      </div>
+      <div class="fc-fig">
+        <div class="fc-fig-l">Partite dal vivo valutate per superficie</div>
+        <div class="fc-fig-v" data-draw="g9-n" data-source="g9_sintesi" data-field="partite" data-row="0">—</div>
+        <div class="fc-fig-l">verdetto <span data-draw="lead-g9" data-source="superfici" data-field="decisione" data-row="0">—</span>, con circa 110 partite</div>
+      </div>
+      <div class="fc-fig">
+        <div class="fc-fig-l">Crediti The Odds API</div>
+        <div class="fc-fig-v"><span data-draw="rac-crediti" data-source="raccolta_sintesi" data-field="crediti_rimasti" data-row="0">—</span><span class="fc-fig-u"> / 500</span></div>
+        <div class="fc-fig-l">piano gratuito, si rinnova ogni mese</div>
+      </div>
+    </div>
+    <p class="fc-note" data-read lang="it">Al backtest MD2–13 batte FIR-BASE su chi vince: <b data-draw="lead-best" data-source="riepilogo" data-field="migliori" data-row="0">—</b>. Il backtest indica dove guardare; decidono solo le previsioni dal vivo.</p>
+
+    <h3 class="fc-h3" id="titolo-decisioni">Le decisioni in arrivo</h3>
+    <p class="fc-note">Ogni regola è scritta prima dei dati, nel registro delle prove (la sigla fra parentesi). Fino alla data indicata i numeri sono provvisori: non si cambia nulla guardando i risultati.</p>
+    <div class="fc-tablewrap">
+      <table class="fc-table fc-dec" id="tabella-decisioni">
+        <thead><tr><th>Che cosa si decide</th><th>Chi è in gara</th><th>Quando</th><th>Dove guardare</th></tr></thead>
+        <tbody>
+          <tr><td class="fc-wrap"><b>Il modello migliore per ogni superficie</b> (G9)</td><td class="fc-wrap">Su ognuna delle 20 superfici il campione (FIR-BASE, o la media di lega per angoli e gialli) contro i due sfidanti migliori del backtest</td><td class="fc-wrap">Dopo la MD25; poi una conferma con lo storico (G10) o con le MD26–37</td><td><a href="#superfici" data-go="superfici">Superfici</a></td></tr>
+          <tr><td class="fc-wrap"><b>Lo stile della stagione in corso</b> (G16)</td><td class="fc-wrap">FIR-STYLE-v0.2 contro FIR-PRIOR; contro FIR-STYLE-v0.1 solo descrittivo</td><td class="fc-wrap">Dalla MD15, decisione alla MD25</td><td><a href="#modelli" data-go="modelli">Modelli</a></td></tr>
+          <tr><td class="fc-wrap"><b>Lo stile del 25/26</b> (G2)</td><td class="fc-wrap">FIR-STYLE-v0.1 contro FIR-PRIOR</td><td class="fc-wrap">Decisione alla MD25</td><td><a href="#modelli" data-go="modelli">Modelli</a></td></tr>
+          <tr><td class="fc-wrap"><b>Angoli, gialli e chi vince dai dati per squadra</b> (G8)</td><td class="fc-wrap">FIR-CORNERS, FIR-CARDS e FIR-TEAM contro il loro riferimento e contro Pinnacle</td><td class="fc-wrap">Nessuna giocata finché il confronto con il mercato non regge per più giornate</td><td><a href="#vivo" data-go="vivo">Angoli e gialli</a></td></tr>
+          <tr><td class="fc-wrap"><b>Continuare a giocare?</b> Criterio di stop (H)</td><td class="fc-wrap">Il CLV delle giocate del laboratorio: quota presa contro quota di chiusura</td><td class="fc-wrap">Alla MD23</td><td>Pagina Laboratorio</td></tr>
+          <tr><td class="fc-wrap"><b>La quota migliore fra più bookmaker</b> (G11)</td><td class="fc-wrap">PORT-BEST, sulle superfici dove il modello è più forte</td><td class="fc-wrap">Dalla MD15</td><td>Pagina Laboratorio</td></tr>
+          <tr><td class="fc-wrap"><b>L'exchange come canale</b> (G15)</td><td class="fc-wrap">PORT-SINGLE al prezzo di Betfair Exchange, al netto della commissione</td><td class="fc-wrap">Descrittivo dalla MD15</td><td>Pagina Laboratorio</td></tr>
+          <tr><td class="fc-wrap"><b>Il canale per soldi veri</b></td><td class="fc-wrap">Il margine del canale legale dalla Svizzera (probabilmente Sporttip), da misurare</td><td class="fc-wrap">Prima di qualunque giocata reale</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-passi">Cosa succede adesso</h3>
+    <p class="fc-note">Lo stato di ogni passo è letto dal database all'ultima esportazione della pagina. Passando sopra un passo si vede il comando che lo esegue.</p>
+    <div class="fc-tablewrap">
+      <table class="fc-table" id="tabella-passi" data-source="prossimi_passi" data-row-key="passo">
+        <thead><tr>
+          <th data-field="passo">#</th><th data-field="cosa">Cosa</th><th data-field="quando">Quando</th><th data-field="stato">Stato</th><th data-field="situazione">Oggi</th>
+        </tr></thead>
+        <tbody data-draw="passi-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── FORECAST DELLA GIORNATA ── -->
+  <section class="fc-section" id="forecast" role="tabpanel" hidden>
+    <h2 class="fc-h2">I forecast della giornata, modello per modello</h2>
+    <p class="fc-lead" data-read lang="it">Tutti i modelli dal vivo, partita per partita, accanto al mercato. Solo da guardare: non decide niente e non entra in nessuna prova. Il mercato è Pinnacle senza margine: il prezzo più affilato, quello che usiamo come prezzo giusto.</p>
+    <p class="fc-note" data-read lang="it">Pinnacle quota questa giornata in <b class="fc-num" data-draw="fc-cat-n" data-source="fc_mercato">—</b> partite su <b class="fc-num" data-draw="fc-cat-tot" data-source="fc_matrice">—</b>: per ogni esito l'ultima quota salvata prima del via, da <b data-draw="fc-cat-da" data-source="fc_mercato">—</b> a <b data-draw="fc-cat-a" data-source="fc_mercato">—</b> il calcio d'inizio. Prima della giornata è la quota d'apertura; dopo i risultati la pagina si ripubblica con quella più vicina alla chiusura. Pinnacle non quota gol di squadra, porta inviolata e handicap: lì il colore è rispetto alla mediana dei modelli e la cella è in corsivo.</p>
+    <div class="fc-controls">
+      <label class="fc-label">Giornata
+        <select class="dash-select" id="fc-md" data-draw="fc-md" aria-label="Giornata" data-source="fc_previsioni"></select>
+      </label>
+      <label class="fc-label fc-wide">Cosa mostrano i numeri
+        <select class="dash-select" id="fc-vista" aria-label="Cosa mostrano i numeri">
+          <option value="p">Probabilità (%)</option>
+          <option value="d_mkt">Scarto dal mercato (punti)</option>
+          <option value="d_altri">Scarto dalla media degli altri modelli (punti)</option>
+        </select>
+      </label>
+    </div>
+    <div class="fc-legend" id="fc-legenda">
+      <span class="fc-key"><i class="fc-cf-sw fc-cf-sw-su"></i> sopra il mercato</span>
+      <span class="fc-key"><i class="fc-cf-sw fc-cf-sw-giu"></i> sotto il mercato</span>
+      <span class="fc-key">bianco: in linea, entro 2 punti; colore pieno da 12 punti. Il colore dice sempre la distanza dal mercato, qualunque numero si guardi.</span>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-fc-panoramica">Panoramica: un esito, tutte le partite</h3>
+    <p class="fc-note" data-read lang="it">Le colonne sono i primi 7 modelli su questa superficie nella classifica cumulata prima della giornata (<span data-draw="fc-classifica-md" data-source="fc_ordine">—</span>; log-loss contro FIR-BASE a coppie, come FIR-LEADER), poi la media di tutti i modelli e il mercato. Passando sopra un'intestazione si legge la posizione; sopra una cella tutti gli scarti.</p>
+    <div class="fc-controls">
+      <label class="fc-label">Esito
+        <select class="dash-select" id="fc-esito" aria-label="Esito">
+          <optgroup label="1X2"><option value="1X2|1">1X2 · 1</option><option value="1X2|X">1X2 · X</option><option value="1X2|2">1X2 · 2</option></optgroup>
+          <optgroup label="Doppia chance"><option value="DC|1X">DC · 1X</option><option value="DC|12">DC · 12</option><option value="DC|X2">DC · X2</option></optgroup>
+          <optgroup label="Over/Under"><option value="OU|O0.5">Over 0,5</option><option value="OU|O1.5">Over 1,5</option><option value="OU|O2.5">Over 2,5</option><option value="OU|O3.5">Over 3,5</option><option value="OU|O4.5">Over 4,5</option></optgroup>
+          <optgroup label="Entrambe segnano"><option value="BTTS|YES">Sì</option><option value="BTTS|NO">No</option></optgroup>
+          <optgroup label="Gol di squadra"><option value="TEAM_GOALS|HOME_O0.5">Casa segna</option><option value="TEAM_GOALS|HOME_O1.5">Casa 2+</option><option value="TEAM_GOALS|HOME_O2.5">Casa 3+</option><option value="TEAM_GOALS|AWAY_O0.5">Ospite segna</option><option value="TEAM_GOALS|AWAY_O1.5">Ospite 2+</option><option value="TEAM_GOALS|AWAY_O2.5">Ospite 3+</option></optgroup>
+          <optgroup label="Porta inviolata"><option value="CS|HOME">Casa non subisce</option><option value="CS|AWAY">Ospite non subisce</option></optgroup>
+          <optgroup label="Handicap"><option value="AH|H-1.5">Casa −1,5</option><option value="AH|H+1.5">Casa +1,5</option><option value="AH|A-1.5">Ospite −1,5</option><option value="AH|A+1.5">Ospite +1,5</option></optgroup>
+        </select>
+      </label>
+    </div>
+    <div class="fc-tablewrap">
+      <table class="fc-table fc-cf dash-skeleton" id="tabella-fc-panoramica" data-draw="fc-heat" data-source="fc_matrice fc_ordine" data-row-key="fid"></table>
+    </div>
+    <p class="fc-note" style="margin-top:var(--cds-gap-sm)">Fuori dai primi 7: <span data-draw="fc-esclusi" data-source="fc_ordine">—</span>.</p>
+
+    <h3 class="fc-h3" id="titolo-fc-partita">Una partita, tutte le superfici</h3>
+    <p class="fc-note" data-read lang="it">Tutti i modelli, in probabilità: Under e «No» sono 100 meno la colonna. Ogni colonna ha il suo colore rispetto al mercato di quell'esito, così si vede chi la pensa come Pinnacle e chi se ne stacca, e da che parte. Il bordo segna i primi 7 di quella superficie; righe in ordine di classifica sull'1X2.</p>
+    <div class="fc-controls">
+      <label class="fc-label fc-wide">Partita
+        <select class="dash-select" id="fc-partita" data-draw="fc-partita" aria-label="Partita" data-source="fc_matrice"></select>
+      </label>
+    </div>
+    <div class="fc-tablewrap">
+      <table class="fc-table fc-cf dash-skeleton" id="tabella-fc-partita" data-draw="fc-matrice" data-source="fc_matrice fc_ordine" data-row-key="modello"></table>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-fc-professore">L'angolo del Professore</h3>
+    <p class="fc-note" data-read lang="it">Dopo ogni forecast e prima del via, Claude giudica il forecast di ogni modello: da che parte pende rispetto al mercato, quanto va per conto suo, dove si stacca di più. Ogni giudizio ha una frase «da verificare», controllata dopo la giornata; l'esito si aggiunge senza toccare il testo. Solo da leggere: nessun modello, prova o strategia cambia per questo.</p>
+    <p class="fc-note" data-draw="fc-prof-nota" data-source="fc_professore">—</p>
+    <p class="fc-lead" data-draw="fc-prof-sintesi" data-source="fc_professore">—</p>
+    <div class="fc-cards dash-skeleton" id="schede-professore" data-draw="fc-prof-cards" data-source="fc_professore"></div>
+
+    <h3 class="fc-h3" id="titolo-fc-distanza">Quanto ogni modello la pensa come il mercato</h3>
+    <p class="fc-note" data-read lang="it">Scarto medio assoluto da Pinnacle senza margine, in punti, sulle partite della giornata: 1X2 (tre esiti), Over 1,5, 2,5 e 3,5, entrambe segnano Sì. Vicino al mercato non vuol dire migliore: dice solo quanto il modello la pensa come lui.</p>
+    <div class="fc-tablewrap">
+      <table class="fc-table" id="tabella-fc-distanza" data-source="fc_distanza" data-row-key="k">
+        <thead><tr><th data-field="modello">Modello</th><th class="fc-r" data-field="d_1x2">1X2</th><th class="fc-r" data-field="d_ou">Over/Under</th><th class="fc-r" data-field="d_btts">Entrambe segnano</th></tr></thead>
+        <tbody data-draw="fc-dist"></tbody>
+      </table>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-fc-speciali">Angoli e gialli attesi</h3>
+    <p class="fc-note">Totale atteso delle due squadre. FIR-CORNERS usa angoli e tiri per squadra, FIR-CARDS gialli e falli; le versioni BASE solo la media di lega. Il confronto con Pinnacle è nella scheda «Angoli e gialli».</p>
+    <div class="fc-tablewrap">
+      <table class="fc-table" id="tabella-fc-speciali" data-source="fc_speciali" data-row-key="fid">
+        <thead><tr><th data-field="partita">Partita</th><th class="fc-r" data-field="angoli">Angoli</th><th class="fc-r" data-field="angoli_base">Angoli, solo lega</th><th class="fc-r" data-field="gialli">Gialli</th><th class="fc-r" data-field="gialli_base">Gialli, solo lega</th></tr></thead>
+        <tbody data-draw="fc-spec"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── SUPERFICI (G9) ── -->
+  <section class="fc-section" id="superfici" role="tabpanel" hidden>
+    <h2 class="fc-h2">Il modello migliore per ogni superficie</h2>
+    <p class="fc-lead" data-read lang="it">Su ogni superficie il campione è FIR-BASE (su angoli e gialli la sola media di lega). Lo sfidano i due modelli migliori del backtest su quella superficie, dichiarati il 5/12 prima di ogni risultato dal vivo. Partite dal vivo valutate: <b class="fc-num" data-draw="g9-n2" data-source="g9_sintesi" data-field="partite" data-row="0">—</b>; verdetto <span data-draw="g9-dec" data-source="superfici" data-field="decisione" data-row="0">—</span>.</p>
+    <p class="fc-note">Come si legge: in ogni cella la differenza di log-loss sfidante − campione (sotto zero = meglio) e quanti errori standard. Uno sfidante prende la superficie solo se, al verdetto, fa meglio oltre 2 errori standard; dal vivo il verde e il rosso compaiono solo oltre quella soglia. La colonna «Backtest» è il confronto da cui sono usciti gli sfidanti: non conta per il verdetto. Un clic su una riga mostra la sua serie qui sotto.</p>
+    <div class="fc-tablewrap fc-scroll">
+      <table class="fc-table" id="tabella-g9" data-source="superfici" data-row-key="codice">
+        <thead><tr>
+          <th data-field="superficie">Superficie</th><th data-field="campione">Campione</th>
+          <th data-field="s1">Sfidante 1</th><th class="fc-r" data-field="s1_bt_delta">Backtest</th><th class="fc-r" data-field="s1_delta">Dal vivo</th>
+          <th data-field="s2">Sfidante 2</th><th class="fc-r" data-field="s2_bt_delta">Backtest</th><th class="fc-r" data-field="s2_delta">Dal vivo</th>
+          <th data-field="esito">Stato</th>
+        </tr></thead>
+        <tbody data-draw="g9-table"></tbody>
+      </table>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-g9-serie">Giornata per giornata</h3>
+    <p class="fc-note">La differenza dal campione cumulata dalla MD14, con ±2 errori standard. Lo sfidante passa se al verdetto tutta la barra sta sotto lo zero. Ogni giornata aggiunge un punto e nessun punto si riscrive.</p>
+    <div class="fc-controls">
+      <label class="fc-label">Superficie
+        <select class="dash-select" id="g9-sup" data-draw="g9-pick" aria-label="Superficie della prova dal vivo" data-source="superfici"></select>
+      </label>
+    </div>
+    <div class="fc-card fc-chart" id="grafico-g9">
+      <div class="fc-chartbox fc-trend dash-skeleton" data-draw="g9-chart" data-source="superfici_dal_vivo"></div>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-cl-media">Come si muovono i modelli: la classifica dal vivo</h3>
+    <p class="fc-note" data-read lang="it" data-draw="cl-stato" data-source="classifica_media">—</p>
+    <p class="fc-note">Tutti i modelli, non solo gli sfidanti, ordinati per quanto sbagliano meno di FIR-BASE sulle partite dal vivo dalla MD14 in poi (log-loss cumulata). <span class="fc-cl-up">▲</span> guadagna posizioni, <span class="fc-cl-down">▼</span> ne perde, <span class="fc-cl-eq">=</span> resta dov'era; le posizioni si contano fra i modelli presenti in entrambe le colonne, così chi entra (FIR-STYLE-v0.2 dalla MD15) non sposta gli altri. È solo da guardare: gli sfidanti e il verdetto alla MD25 restano quelli registrati. Nelle prime giornate le frecce sono soprattutto rumore: conta chi resta in alto per molte giornate.</p>
+    <p class="fc-note"><b>La matrice.</b> Come quella del backtest più sotto, ma aggiornata all'ultima giornata: i modelli dal primo all'ultimo per log-loss media (più bassa = meglio). Sotto il primo la sua log-loss, sotto gli altri lo scarto dal primo; in grigio chi è peggio del primo oltre 2 errori standard. Accanto al nome la freccia: posizioni guadagnate o perse rispetto alla colonna prima (alla MD14, rispetto al backtest). L'ultima colonna dice quanto il primo fa meglio di FIR-BASE. Con il menu si torna a qualunque giornata; passando sopra una cella si leggono tutti i numeri.</p>
+    <div class="fc-controls">
+      <label class="fc-label fc-wide">Stato
+        <select class="dash-select" id="cl-colonna" data-draw="cl-col" aria-label="Giornata della matrice" data-source="classifica_dal_vivo"></select>
+      </label>
+    </div>
+    <div class="fc-tablewrap">
+      <table class="fc-table fc-rank dash-skeleton" id="tabella-cl-matrice" data-draw="cl-matrice" data-source="classifica_dal_vivo" data-row-key="codice"></table>
+    </div>
+
+    <p class="fc-note" style="margin-top:var(--cds-gap-lg)"><b>Su tutte le superfici dei gol.</b> La posizione media sulle 18 superfici dei gol (angoli e gialli hanno solo due modelli e restano fuori), su quante superfici il modello sbaglia meno di FIR-BASE e di quanto in media.</p>
+    <div class="fc-tablewrap">
+      <table class="fc-table" id="tabella-cl-media" data-source="classifica_media" data-row-key="modello">
+        <thead><tr>
+          <th class="fc-r" data-field="pos">Pos.</th><th data-field="var">Variazione</th><th data-field="modello">Modello</th>
+          <th class="fc-r" data-field="pos_media">Posizione media</th><th class="fc-r" data-field="meglio_di_base">Meglio di FIR-BASE</th>
+          <th class="fc-r" data-field="pct_media">Rispetto a FIR-BASE</th><th class="fc-r">Nel backtest</th>
+        </tr></thead>
+        <tbody data-draw="cl-media"></tbody>
+      </table>
+    </div>
+
+    <p class="fc-note" style="margin-top:var(--cds-gap-lg)"><b>Superficie per superficie.</b> «Rispetto a FIR-BASE»: di quanto il modello sbaglia meno (meglio) o più (peggio) del metro, in % della sua log-loss. «Dall'ultima giornata»: di quanti punti è cambiata quella percentuale. «Distanza dal primo»: la differenza a coppie con il primo; in grigio chi è peggio del primo oltre 2 errori standard. La superficie è la stessa scelta nella tabella in alto.</p>
+    <div class="fc-controls">
+      <label class="fc-label">Superficie
+        <select class="dash-select" id="cl-sup" data-draw="cl-pick" aria-label="Superficie della classifica dal vivo" data-source="superfici"></select>
+      </label>
+    </div>
+    <div class="fc-tablewrap">
+      <table class="fc-table" id="tabella-cl" data-source="classifica_dal_vivo" data-row-key="modello">
+        <thead><tr>
+          <th class="fc-r" data-field="pos">Pos.</th><th data-field="var">Variazione</th><th data-field="modello">Modello</th>
+          <th class="fc-r" data-field="pct">Rispetto a FIR-BASE</th><th class="fc-r" data-field="var_pct">Dall'ultima giornata</th>
+          <th class="fc-r" data-field="gap_primo">Distanza dal primo</th><th class="fc-r" data-field="pos_backtest">Nel backtest</th><th class="fc-r" data-field="n">Partite</th>
+        </tr></thead>
+        <tbody data-draw="cl-table"></tbody>
+      </table>
+    </div>
+    <p class="fc-note" style="margin-top:var(--cds-gap-md)">Le posizioni colonna per colonna: in verde dove il modello sale rispetto alla colonna prima, in rosso dove scende. In grassetto il campione e gli sfidanti.</p>
+    <div class="fc-tablewrap">
+      <table class="fc-table dash-skeleton" id="tabella-cl-grid" data-draw="cl-grid" data-source="classifica_dal_vivo" data-row-key="modello"></table>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-classifica">Il backtest, superficie per superficie</h3>
+    <p class="fc-note" data-draw="an-lead" data-source="analisi_classifica">—</p>
+    <p class="fc-note">I modelli dal primo all'ultimo per log-loss media (più bassa = meglio): sotto il primo la sua log-loss, sotto gli altri lo scarto dal primo. In grigio chi è peggio del primo oltre 2 errori standard; gli altri non si distinguono dal primo con 120 partite. L'ultima colonna è il mercato (quote di chiusura) e quanto il primo fa meglio (−) o peggio (+).</p>
+    <div class="fc-tablewrap">
+      <table class="fc-table fc-rank dash-skeleton" id="tabella-classifica" data-draw="an-classifica" data-source="analisi_classifica" data-row-key="mercato"></table>
+    </div>
+  </section>
+
+  <!-- ── MODELLI ── -->
+  <section class="fc-section" id="modelli" role="tabpanel" hidden>
+    <h2 class="fc-h2">I modelli</h2>
+    <p class="fc-note">I modelli dei gol stimano la forza di attacco e difesa di ogni squadra e ricavano tutti i mercati dalla stessa griglia dei risultati esatti; cambia da quali dati viene la forza. FIR-CORNERS e FIR-CARDS prevedono il totale di angoli e di gialli.</p>
+    <dl class="fc-roles" data-read lang="it">
+      <dt><span class="fc-badge fc-r-UFFICIALE">UFFICIALE</span></dt><dd>Il metro, congelato in fir.db.</dd>
+      <dt><span class="fc-badge fc-r-IN_PROVA">IN PROVA</span></dt><dd>Previsioni dal vivo accanto al metro, giudicate dal benchmark.</dd>
+      <dt><span class="fc-badge fc-r-PROVA_DAL_VIVO">PROVA DAL VIVO</span></dt><dd>Una prova dal vivo con un criterio registrato (G8; FIR-STYLE-v0.2 con G16), nel DB di sviluppo.</dd>
+      <dt><span class="fc-badge fc-r-RIFERIMENTO">RIFERIMENTO</span></dt><dd>Il metro di angoli e gialli: solo la media di lega.</dd>
+      <dt><span class="fc-badge fc-r-RESPINTO">RESPINTO</span></dt><dd>Non migliore del suo riferimento al backtest sull'1X2. Resta in gara per superficie.</dd>
+      <dt><span class="fc-badge fc-r-DEPRECATO">DEPRECATO</span></dt><dd>Ritirato per un difetto di metodo.</dd>
+    </dl>
+
+    <h3 class="fc-h3" id="titolo-crescita">Cosa usa ogni modello e quanto può crescere</h3>
+    <p class="fc-note" data-read lang="it">Tutti i modelli si aggiornano a ogni giornata. «Forza misurata» dice quanta della differenza vera fra squadre la stagione in corso riesce già a vedere: oggi e a fine stagione, attacco e (sotto) difesa. Non è la precisione delle previsioni: dice chi ha più da guadagnare dalle giornate che arrivano.</p>
+    <div class="fc-tablewrap fc-scroll">
+      <table class="fc-table" id="tabella-crescita" data-source="crescita" data-row-key="modello">
+        <thead><tr>
+          <th data-field="modello">Modello</th><th data-field="usa_ora">Cosa usa ora</th>
+          <th data-field="entra_ogni_giornata">Cosa entra a ogni giornata</th><th data-field="parti_ferme">Parti ferme</th>
+          <th class="fc-r" data-field="affid_att_MD15">Forza misurata oggi</th><th class="fc-r" data-field="affid_att_MD38">A fine stagione</th>
+          <th class="fc-r" data-field="crescita_att_punti">Margine</th><th data-field="margine_crescita">Quanto può crescere</th>
+        </tr></thead>
+        <tbody data-draw="crescita-table"></tbody>
+      </table>
+    </div>
+    <p class="fc-note" data-read lang="it"><b>FIR-STYLE-v0.2</b> (G16, dalla MD15) è la v0.1 con il tipo di gioco di ogni squadra ricalcolato a ogni giornata: oggi il 72% dello stile viene dal 26/27. Con lo snapshot del 3/12 cambiano tipo 9 squadre su 17, Roma compresa. Il backtest con i tipi di dicembre è solo descrittivo, perché usa informazione futura: su Over/Under 2,5 è il primo di 13 modelli (z −2,7 contro PRIOR), su chi vince è quarto, peggio della v0.1. Conta la prova dal vivo.</p>
+    <details class="fc-more">
+      <summary>Come si calcola la forza misurata</summary>
+      <p class="fc-note">Forza misurata = n / (n + K*): n sono le partite giocate da ogni squadra (14 alla MD15, 37 alla MD38), K* misura quanto è rumorosa la statistica ed è stimato sul 2025/26. I gol sono rumorosi, soprattutto in difesa; tiri e tiri in porta convergono prima. Per chi mescola più statistiche il valore è un limite: quello dei gol (limite inferiore) per GXG, ENS e XGATT, quello dei tiri (limite superiore) per FIR-TEAM. Per gli xG di football-data e per i gialli K* non c'è: «n.d.».</p>
+      <p class="fc-note">Le quote non entrano in nessun modello: il forecast resta indipendente dal mercato, così il confronto con la chiusura misura un vantaggio vero. Le quote di apertura e a T−40′ servono al prezzo del laboratorio, al movimento fra apertura e chiusura, al CLV (criterio di stop), a PORT-BEST e all'exchange.</p>
+    </details>
+
+    <h3 class="fc-h3" id="titolo-respinti">Respinto non vuol dire fuori</h3>
+    <p class="fc-note">«Respinto» viene da un solo test: l'1X2 del backtest contro il riferimento del modello. Chi è sfidante su una superficie se la gioca dal vivo nella scheda «Superfici». La terza colonna è lo stesso backtest contro FIR-BASE.</p>
+    <div class="fc-tablewrap">
+      <table class="fc-table" id="tabella-respinti" data-source="modelli" data-row-key="modello">
+        <thead><tr>
+          <th data-field="modello">Modello</th><th data-field="respinto_perche">Respinto: contro chi e su cosa</th>
+          <th class="fc-r" data-field="contro_base_1x2_delta">1X2 contro FIR-BASE</th><th data-field="sfidante_g9">Sfidante su (G9)</th>
+        </tr></thead>
+        <tbody data-draw="respinti-table"></tbody>
+      </table>
+    </div>
+
+    <details class="fc-more" id="dettaglio-schede">
+      <summary>Le schede tecniche dei modelli</summary>
+      <div class="fc-cards dash-skeleton" id="schede-modelli" data-draw="model-cards" data-source="modelli"></div>
+    </details>
+
+    <details class="fc-more" id="dettaglio-diagnosi">
+      <summary>Diagnosi del backtest e come migliorare i modelli</summary>
+      <h3 class="fc-h3" id="titolo-comuni">Cosa vale per tutti i modelli</h3>
+      <div class="fc-cards dash-skeleton" id="schede-comuni" data-draw="an-comuni" data-source="analisi_comuni"></div>
+      <h3 class="fc-h3" id="titolo-operativita">Ogni modello lavora al 100%?</h3>
+      <p class="fc-note">Operatività = quota degli ingressi che il modello dichiara e che erano davvero disponibili ai cutoff del backtest (per esempio il riferimento 25/26 esiste per 98 posti-squadra su 240). FIR-BASE è al 100% perché dichiara solo i gol.</p>
+      <div class="fc-tablewrap">
+        <table class="fc-table dash-skeleton" id="tabella-operativita" data-draw="an-operativita" data-source="analisi_modelli" data-row-key="modello"></table>
+      </div>
+      <h3 class="fc-h3" id="titolo-diagnosi">Ogni modello: diagnosi e correzioni possibili</h3>
+      <p class="fc-note">Sulle stesse 120 partite. «Troppo prudente» vuol dire che, rendendo le probabilità più decise, la log-loss sarebbe scesa. Ogni correzione si registra prima e si tara su un'altra stagione.</p>
+      <div class="fc-cards dash-skeleton" id="schede-diagnosi" data-draw="an-modelli" data-source="analisi_modelli"></div>
+    </details>
+  </section>
+
+  <!-- ── ANGOLI E GIALLI (G8) ── -->
+  <section class="fc-section" id="vivo" role="tabpanel" hidden>
+    <h2 class="fc-h2">Angoli, gialli e chi vince contro il mercato</h2>
+    <p class="fc-lead" data-read lang="it">MD<b data-draw="vv-md" data-source="vivo_sintesi" data-field="giornata" data-row="0">—</b>, sulla linea principale di ogni partita: FIR-CORNERS dà all'Over in media <b class="fc-num" data-draw="vv-0-diff" data-source="vivo_sintesi" data-field="diff_media_pp" data-row="0">—</b> punti rispetto a Pinnacle, sotto il mercato in <b class="fc-num" data-draw="vv-0-sotto" data-source="vivo_sintesi" data-field="sotto" data-row="0">—</b> partite su <b class="fc-num" data-draw="vv-0-n" data-source="vivo_sintesi" data-field="partite" data-row="0">—</b>; FIR-CARDS <b class="fc-num" data-draw="vv-1-diff" data-source="vivo_sintesi" data-field="diff_media_pp" data-row="1">—</b> punti (sotto in <b class="fc-num" data-draw="vv-1-sotto" data-source="vivo_sintesi" data-field="sotto" data-row="1">—</b> su <b class="fc-num" data-draw="vv-1-n" data-source="vivo_sintesi" data-field="partite" data-row="1">—</b>); su chi vince FIR-TEAM dà alla favorita di Pinnacle <b class="fc-num" data-draw="vv-2-diff" data-source="vivo_sintesi" data-field="diff_media_pp" data-row="2">—</b> punti (sotto in <b class="fc-num" data-draw="vv-2-sotto" data-source="vivo_sintesi" data-field="sotto" data-row="2">—</b> su <b class="fc-num" data-draw="vv-2-n" data-source="vivo_sintesi" data-field="partite" data-row="2">—</b>).</p>
+    <p class="fc-note">Solo descrittivo: con poche partite nessuna differenza si distingue dal rumore, e nessuna è un valore da giocare. FIR-CORNERS sta sotto il mercato perché il suo livello insegue la stagione (angoli +12% nel 26/27). FIR-CARDS prevede i gialli, mentre il mercato «cartellini» di Pinnacle probabilmente conta anche i rossi. Pinnacle è l'ultima quota salvata prima del via, senza margine.</p>
+    <div class="fc-controls">
+      <label class="fc-label">Giornata
+        <select class="dash-select" id="vivo-md" data-draw="vivo-md" aria-label="Giornata della prova dal vivo" data-source="dal_vivo"></select>
+      </label>
+      <label class="fc-label">Superficie
+        <select class="dash-select" id="vivo-sup" aria-label="Superficie">
+          <option value="Angoli totali">Angoli totali</option><option value="Gialli totali">Gialli totali (cartellini per Pinnacle)</option><option value="Chi vince">Chi vince</option>
+        </select>
+      </label>
+      <label class="fc-label">Linee
+        <select class="dash-select" id="vivo-linee" aria-label="Linee mostrate">
+          <option value="principale">Solo la principale</option><option value="tutte">Tutte quelle quotate</option>
+        </select>
+      </label>
+    </div>
+    <div class="fc-legend fc-vlegend">
+      <span class="fc-key"><span class="fc-mk fc-mk-m" data-mk="m"></span> modello: FIR-CORNERS, FIR-CARDS, FIR-TEAM</span>
+      <span class="fc-key"><span class="fc-mk fc-mk-r" data-mk="r"></span> riferimento: solo lega; per chi vince FIR-BASE</span>
+      <span class="fc-key"><span class="fc-mk fc-mk-p" data-mk="p"></span> Pinnacle</span>
+      <span class="fc-key">scala da 0 a 100%, tratteggio al 50%</span>
+    </div>
+    <div class="fc-tablewrap fc-scroll">
+      <table class="fc-table" id="tabella-vivo" data-source="dal_vivo" data-row-key="chiave">
+        <thead><tr>
+          <th data-field="partita">Partita</th><th data-field="selezione">Selezione</th><th class="fc-r" data-field="p_modello">Modello</th>
+          <th class="fc-r" data-field="p_riferimento">Riferimento</th><th class="fc-r" data-field="p_pinnacle">Pinnacle</th>
+          <th class="fc-r">Modello − Pinnacle (punti)</th><th>Confronto</th><th data-field="esito">Esito</th>
+        </tr></thead>
+        <tbody data-draw="vivo-table"></tbody>
+      </table>
+    </div>
+    <p class="fc-note">Gli esiti arrivano con i risultati e le statistiche di partita (football-data). Poi la valutazione: log score del totale contro il riferimento per angoli e gialli, benchmark per FIR-TEAM su chi vince.</p>
+  </section>
+
+  <!-- ── QUOTE: COME SI MUOVONO ── -->
+  <section class="fc-section" id="quote" role="tabpanel" hidden>
+    <h2 class="fc-h2">Come si muovono le quote</h2>
+    <p class="fc-lead" data-read lang="it">MD<b data-draw="mov-md-n" data-source="mov_sintesi" data-field="giornata" data-row="0">—</b>: <b class="fc-num" data-draw="mov-n" data-source="mov_sintesi" data-field="partite" data-row="0">—</b> partite, <b class="fc-num" data-draw="mov-c" data-source="mov_sintesi" data-field="catture" data-row="0">—</b> catture dal <span data-draw="mov-da" data-source="mov_sintesi" data-field="prima" data-row="0">—</span> al <span data-draw="mov-a" data-source="mov_sintesi" data-field="ultima" data-row="0">—</span> (ora italiana). Sull'1X2 di Pinnacle ogni partita si è mossa al massimo di <b class="fc-num" data-draw="mov-med" data-source="mov_sintesi" data-field="mediana_punti" data-row="0">—</b> punti in mediana, <b class="fc-num" data-draw="mov-max" data-source="mov_sintesi" data-field="massimo_punti" data-row="0">—</b> il più grande; <b class="fc-num" data-draw="mov-oltre" data-source="mov_sintesi" data-field="oltre_2" data-row="0">—</b> partite oltre 2 punti. All'ultima cattura <b class="fc-num" data-draw="mov-sopra" data-source="mov_sintesi" data-field="sopra_giusto" data-row="0">—</b> esiti su <b class="fc-num" data-draw="mov-esiti" data-source="mov_sintesi" data-field="esiti" data-row="0">—</b> sono pagati da qualcuno sopra il prezzo giusto di Pinnacle.</p>
+    <p class="fc-note">Solo da guardare: nessun modello, nessuna giocata. La probabilità è quella di Pinnacle con il margine tolto col metodo della potenza, che mette più margine sulle quote alte (le sorprese), dove i bookmaker lo mettono davvero: col metodo proporzionale Inter–Torino 2 a 12,2 sembrava il 10,8% sopra il giusto, invece è +0,3%. «Contro il giusto» = quota × probabilità giusta − 1: sopra zero il bookmaker paga più del prezzo giusto. L'exchange è escluso perché ha la commissione. Le aperture del 7–8/12 avevano 5 bookmaker, le catture dal 10/12 ne hanno 10: più bookmaker, più occasioni.</p>
+    <div class="fc-controls">
+      <label class="fc-label">Giornata
+        <select class="dash-select" id="mov-md" data-draw="mov-md" aria-label="Giornata" data-source="quote_movimento"></select>
+      </label>
+      <label class="fc-label">Mercato
+        <select class="dash-select" id="mov-mk" aria-label="Mercato">
+          <option value="1X2">1X2</option><option value="OU">Over/Under 2,5</option>
+        </select>
+      </label>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-mov-grafico">Una partita nel tempo</h3>
+    <p class="fc-note">La probabilità giusta di Pinnacle a ogni cattura, fino al calcio d'inizio (la linea tratteggiata). Passando sopra un punto si leggono le quote.</p>
+    <div class="fc-controls">
+      <label class="fc-label fc-wide">Partita
+        <select class="dash-select" id="mov-partita" data-draw="mov-partita" aria-label="Partita" data-source="quote_movimento"></select>
+      </label>
+    </div>
+    <div class="fc-card fc-chart" id="grafico-mov">
+      <div class="fc-chartbox fc-trend dash-skeleton" data-draw="mov-chart" data-source="quote_movimento"></div>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-mov-tabella">Partita per partita</h3>
+    <p class="fc-note">Una colonna per tipo di cattura: apertura (una fotografia fra 48 ore e 7 giorni prima), metà settimana, laboratorio, prima del via. «Movimento» è la differenza fra la prima e l'ultima cattura, in punti: in colore oltre 2 punti. «1xBet» è il bookmaker del laboratorio: «ferma» se la sua quota non si è mossa in tutta la settimana.</p>
+    <div class="fc-tablewrap fc-scroll">
+      <table class="fc-table dash-skeleton" id="tabella-mov" data-draw="mov-table" data-source="quote_movimento" data-row-key="partita"></table>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-mov-sopra">Chi paga sopra il giusto, oggi</h3>
+    <p class="fc-note">All'ultima cattura di ogni partita, gli esiti dove almeno un bookmaker paga sopra il prezzo giusto di Pinnacle. È solo una fotografia: per sapere se vale davvero conta la chiusura (CLV).</p>
+    <div class="fc-tablewrap">
+      <table class="fc-table" id="tabella-mov-sopra" data-source="quote_movimento" data-row-key="partita">
+        <thead><tr><th>Partita</th><th>Esito</th><th class="fc-r">Pinnacle · giusto</th><th class="fc-r">Quota migliore</th><th class="fc-r">Contro il giusto</th><th>Cattura</th></tr></thead>
+        <tbody data-draw="mov-sopra"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── BENCHMARK ── -->
+  <section class="fc-section" id="benchmark" role="tabpanel" hidden>
+    <h2 class="fc-h2">Benchmark in dettaglio</h2>
+    <p class="fc-note">Tutti i confronti a coppie, per chi vuole scendere nei numeri. Punteggi più bassi = meglio; Δ = candidato − riferimento, quindi Δ &lt; 0 vuol dire che il candidato fa meglio. Conta quando l'intervallo di ±2 errori standard non tocca lo zero.</p>
+    <div class="fc-controls">
+      <label class="fc-label fc-wide">Benchmark
+        <select class="dash-select" id="bm-pick" data-draw="bm-pick" aria-label="Benchmark" data-source="benchmark"></select>
+      </label>
+      <label class="fc-label">Mercato
+        <select class="dash-select" id="bm-mk" aria-label="Mercato del benchmark">
+          <option value="1X2">1X2</option><option value="DC1X">Doppia chance 1X</option><option value="DCX2">Doppia chance X2</option><option value="DC12">Doppia chance 12</option><option value="AH-H1.5">Casa vince di 2+</option><option value="AH-A1.5">Ospite vince di 2+</option><option value="OU0.5">Over/Under 0,5</option><option value="OU1.5">Over/Under 1,5</option><option value="OU2.5">Over/Under 2,5</option><option value="OU3.5">Over/Under 3,5</option><option value="OU4.5">Over/Under 4,5</option><option value="BTTS">Entrambe segnano</option><option value="CS-H">Porta inviolata casa</option><option value="CS-A">Porta inviolata ospite</option><option value="TG-H1.5">Casa segna 2+</option><option value="TG-H2.5">Casa segna 3+</option><option value="TG-A1.5">Ospite segna 2+</option><option value="TG-A2.5">Ospite segna 3+</option>
+        </select>
+      </label>
+      <label class="fc-label">Metrica
+        <select class="dash-select" id="bm-met" aria-label="Metrica">
+          <option value="log_loss">Log-loss</option><option value="brier">Brier</option><option value="rps">RPS (solo 1X2)</option>
+        </select>
+      </label>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-superfici">Tutti i modelli contro un riferimento, per superficie</h3>
+    <p class="fc-note">In ogni cella Δ log-loss contro il riferimento scelto e, fra parentesi, quanti errori standard; verde o rosso solo oltre 2, il bordo marca la media più bassa. Un «sì» è un'indicazione, non una promozione: con molti modelli e 18 mercati qualcuno esce per caso. «≈ uguale» = stesse probabilità per costruzione.</p>
+    <div class="fc-controls">
+      <label class="fc-label">Riferimento
+        <select class="dash-select" id="bm-ref" data-draw="bm-ref" aria-label="Riferimento del confronto" data-source="bm_superfici"></select>
+      </label>
+    </div>
+    <div class="fc-tablewrap">
+      <table class="fc-table" id="tabella-superfici" data-draw="bm-superfici" data-source="bm_superfici" data-row-key="mercato"></table>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-confronti">Confronti a coppie</h3>
+    <div class="fc-card fc-chart" id="grafico-confronti">
+      <div class="fc-chartbox fc-forest dash-skeleton" data-draw="bm-forest" data-source="benchmark_confronti benchmark"></div>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-andamento">Punteggio medio per giornata</h3>
+    <div class="fc-legend" data-draw="bm-legend" data-source="bm_giornate"></div>
+    <div class="fc-card fc-chart" id="grafico-andamento">
+      <div class="fc-chartbox fc-trend dash-skeleton" data-draw="bm-trend" data-source="bm_giornate"></div>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-medie">Medie sull'intero benchmark</h3>
+    <div class="fc-tablewrap">
+      <table class="fc-table" id="tabella-medie" data-source="bm_medie" data-row-key="fonte">
+        <thead><tr><th data-field="fonte">Fonte</th><th data-field="tipo">Tipo</th><th class="fc-r" data-field="n">Partite</th><th class="fc-r" data-field="media">Media</th></tr></thead>
+        <tbody data-draw="bm-medie"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── DATI E RACCOLTA ── -->
+  <section class="fc-section" id="dati" role="tabpanel" hidden>
+    <h2 class="fc-h2">Dati e raccolta</h2>
+    <p class="fc-lead" data-read lang="it">La raccolta va da sola, anche a PC spento: cron-job.org avvia i lavori su GitHub, che salvano i grezzi sul ramo dati <code>fir/raccolta-auto</code>. Catture automatiche finora: <b class="fc-num" data-draw="rac-n" data-source="raccolta_sintesi" data-field="automatiche" data-row="0">—</b>; l'ultima: <b data-draw="rac-ultima" data-source="raccolta_sintesi" data-field="ultima_automatica" data-row="0">—</b>. Crediti di The Odds API: <b class="fc-num" data-draw="rac-crediti2" data-source="raccolta_sintesi" data-field="crediti_rimasti" data-row="0">—</b> su 500, dopo la cattura del <span data-draw="rac-crediti-al" data-source="raccolta_sintesi" data-field="crediti_al" data-row="0">—</span>.</p>
+    <p class="fc-note">I lavori su cron-job.org restano attivi per 90 giorni, fino a circa il 6/3/2027: da rinnovare a febbraio se servono ancora. Il piano gratuito di The Odds API si valuta dopo la MD15–16.</p>
+    <div class="fc-actions">
+      <a class="fc-btn" href="https://github.com/cldgermani/wia-poc/actions/workflows/fir-raccolta.yml" target="_blank" rel="noopener noreferrer">Esecuzioni su GitHub ↗</a>
+      <a class="fc-btn" href="https://github.com/cldgermani/wia-poc/tree/fir/raccolta-auto/FIR/raw" target="_blank" rel="noopener noreferrer">Dati raccolti ↗</a>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-lavori">I lavori</h3>
+    <div class="fc-tablewrap">
+      <table class="fc-table" id="tabella-lavori" data-source="raccolta" data-row-key="lavoro">
+        <thead><tr>
+          <th data-field="codice">Codice</th><th data-field="lavoro">Lavoro</th><th data-field="cosa">Cosa salva</th><th data-field="quando">Quando</th>
+          <th data-field="costo">Costo</th><th data-field="dove">Dove finisce</th><th class="fc-r" data-field="catture">Catture</th><th data-field="ultima_cattura">Ultima (UTC)</th>
+        </tr></thead>
+        <tbody data-draw="rac-lavori"></tbody>
+      </table>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-catture">Le catture</h3>
+    <p class="fc-note">Ogni cartella di grezzi, nel ramo di lavoro e nel ramo dati. Ramo dati all'ultima esportazione: <span data-draw="rac-ramo" data-source="raccolta">—</span>.</p>
+    <div class="fc-tablewrap fc-scroll fc-short">
+      <table class="fc-table" id="tabella-catture" data-source="catture" data-row-key="cartella">
+        <thead><tr>
+          <th data-field="cattura">Quando (UTC)</th><th data-field="raccolta">Raccolta</th><th data-field="tipo">Tipo</th><th class="fc-r" data-field="partite">Righe</th>
+          <th class="fc-r" data-field="minuti_prima">Minuti prima</th><th class="fc-r" data-field="crediti_spesi">Crediti spesi</th><th class="fc-r" data-field="crediti_rimasti">Rimasti</th>
+          <th data-field="bookmaker">Fonte e mercati</th><th data-field="cartella">Cartella</th>
+        </tr></thead>
+        <tbody data-draw="rac-catture"></tbody>
+      </table>
+    </div>
+
+    <h3 class="fc-h3" id="titolo-cutoff">Che cosa sapeva ogni previsione</h3>
+    <p class="fc-note">Una previsione può usare solo ciò che era noto al suo cutoff, prima del primo calcio d'inizio della giornata. La linea verticale è adesso; orari in ora italiana.</p>
+    <div class="fc-controls">
+      <label class="fc-label">Periodo
+        <select class="dash-select" id="tl-range" aria-label="Periodo della linea del tempo">
+          <option value="recente">Ultime settimane</option>
+          <option value="stagione">Tutta la stagione</option>
+        </select>
+      </label>
+    </div>
+    <div class="fc-card fc-chart" id="linea-tempo">
+      <div class="fc-chartbox fc-tl dash-skeleton" data-draw="timeline" data-source="giornate fonti_dati forecast_run"></div>
+    </div>
+
+    <details class="fc-more" id="dettaglio-fonti">
+      <summary>Le fonti e le giornate, riga per riga</summary>
+      <h3 class="fc-h3" id="titolo-fonti">Le fonti</h3>
+      <div class="fc-tablewrap fc-scroll">
+        <table class="fc-table" id="tabella-fonti" data-source="fonti_dati" data-row-key="id">
+          <thead><tr>
+            <th data-field="fonte">Fonte</th><th data-field="id">Identificativo</th><th data-field="conosciuto_al">Noto al (UTC)</th>
+            <th data-field="stato">Stato</th><th data-field="dove">Dove</th><th data-field="usato_da">Usato da</th><th data-field="note">Note</th>
+          </tr></thead>
+          <tbody data-draw="fonti-table"></tbody>
+        </table>
+      </div>
+      <h3 class="fc-h3" id="titolo-giornate">Le giornate</h3>
+      <div class="fc-tablewrap fc-scroll fc-short">
+        <table class="fc-table" id="tabella-giornate" data-source="giornate" data-row-key="giornata">
+          <thead><tr>
+            <th data-field="giornata">MD</th><th data-field="primo_calcio">Primo calcio (UTC)</th><th data-field="ultimo_calcio">Ultimo calcio (UTC)</th>
+            <th data-field="stato">Stato</th><th class="fc-r" data-field="partite_concluse">Concluse</th><th data-field="forecast">Forecast</th><th class="fc-r" data-field="benchmark">Benchmark</th>
+          </tr></thead>
+          <tbody data-draw="giornate-table"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <details class="fc-gloss" id="glossario">
+    <summary>Glossario: superficie, cutoff, errore standard, ruoli, metriche</summary>
+    <dl data-read lang="it">
+      <dt>Superficie</dt><dd>Un mercato su cui si può giocare: 1X2, doppia chance, Over/Under, entrambe segnano, gol di una squadra, angoli, gialli. Lo scopo di FIR è il modello migliore per ognuna.</dd>
+      <dt>Cutoff</dt><dd>L'ultimo istante di informazione che una previsione può usare. Deve precedere il calcio d'inizio: altrimenti la previsione «sa» il risultato.</dd>
+      <dt>Backtest · dal vivo</dt><dd>Il backtest rifà a posteriori le previsioni delle giornate passate, con il cutoff di allora: serve a scegliere chi provare. Dal vivo vuol dire previsione salvata prima della partita: è l'unica che decide.</dd>
+      <dt>Errore standard · z</dt><dd>Quanto può oscillare per caso una differenza. z = differenza / errore standard; una differenza conta quando supera 2 errori standard (|z| ≥ 2).</dd>
+      <dt>Log-loss</dt><dd>−ln della probabilità data all'esito avvenuto. Più bassa = meglio; punisce molto le sicurezze sbagliate.</dd>
+      <dt>Brier · RPS</dt><dd>Brier: somma dei quadrati degli scarti fra probabilità ed esito. RPS: come Brier, ma sulle probabilità cumulate 1 → X → 2, così sbagliare di poco costa meno.</dd>
+      <dt>CLV</dt><dd>Quota presa contro quota di chiusura: chi prende di solito quote migliori della chiusura ha un vantaggio vero sul mercato.</dd>
+      <dt>OFFICIAL · SHADOW · RESEARCH</dt><dd>OFFICIAL è il forecast del modello ufficiale. SHADOW è un modello in prova con forecast dal vivo accanto all'ufficiale. RESEARCH è un run del DB di sviluppo: backtest, o prove dal vivo fuori da fir.db.</dd>
+      <dt>fir.db · fir_shadow.db</dt><dd>fir.db è il registro ufficiale, immutabile. fir_shadow.db è la copia di sviluppo dove girano backtest e modelli non ancora promossi.</dd>
+      <dt>Codice non committato</dt><dd>Il run è stato eseguito con modifiche non salvate in git: non è replicabile, e il benchmark ufficiale lo esclude.</dd>
+      <dt>Snapshot Opta</dt><dd>La fotografia delle statistiche cumulate di ogni giocatore (Lega Serie A), salvata ogni mattina se è cambiata. La usano XGATT e FIR-STYLE-v0.2.</dd>
+      <dt>Linea principale</dt><dd>Per angoli e gialli, la linea con il mezzo punto che Pinnacle prezza più vicina al 50%; per chi vince, la favorita di Pinnacle.</dd>
+      <dt>Crediti</dt><dd>The Odds API conta un credito per mercato e per regione; fino a 10 bookmaker valgono una regione. Il piano in uso ne dà 500 al mese.</dd>
+      <dt>Mercato</dt><dd>Probabilità implicite delle quote di un bookmaker, con il margine tolto in proporzione. È il metro, non un input dei modelli.</dd>
+    </dl>
+  </details>
+</div>
+
+<script src="app.js"></script>
+<script src="g8.js"></script>
+<script src="g9.js"></script>
+<script src="crescita.js"></script>
+<script src="classifica.js"></script>
+<script src="confronto.js"></script>
+<script src="mov.js"></script>
+
+</div>
+<footer class="sito-piede">
+  <p>Le tue scelte (filtri, pronostici, risultati provati) restano solo in questo browser e nel link della pagina: nessun account.
+  Per cancellarle tutte apri <a href="#ricomincia">#ricomincia</a>.</p>
+  <p>Dati: <span id="sito-dati">esportati il 2026-12-19 08:14:59 UTC</span>.</p>
+</footer>
+<script>
+(function () {
+  var b = document.getElementById('sito-tema');
+  var etichetta = function () { b.textContent = window.FIR_TEMA.attivo() === 'scuro' ? 'Tema chiaro' : 'Tema scuro'; };
+  etichetta();
+  b.addEventListener('click', function () { window.FIR_TEMA.cambia(); etichetta(); });
+})();
+if (document.documentElement.hasAttribute('data-ricominciato')) {
+  var a = document.createElement('p'); a.className = 'sito-avviso'; a.setAttribute('role', 'status');
+  a.textContent = 'Fatto: le scelte salvate in questo browser per FIR sono state cancellate.';
+  document.querySelector('.sito-barra').after(a);
+}
+document.querySelectorAll('a[href="#ricomincia"]').forEach(function (l) {
+  l.addEventListener('click', function (ev) { ev.preventDefault(); location.hash = 'ricomincia'; location.reload(); });
+});
+</script>
+</body>
+</html>

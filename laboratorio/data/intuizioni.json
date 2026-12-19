@@ -1,0 +1,44 @@
+{
+ "rows": [
+  {
+   "id": "C1",
+   "registrata": "2026-12-06T15:21:58Z",
+   "giornata": 15,
+   "ambito": "Lazio – Roma (13/12, 12:30)",
+   "intuizione": "Il mercato punirà la Roma più del giusto per l'1-0 di Bologna, dove ha giocato meglio (2,65 xG contro 0,91). Derby fra le due squadre più sopra il rendimento (+14,7 Lazio, +13,2 Roma); la Roma senza Wesley.",
+   "verifica": "1) Quota della Roma dall'apertura (raw/odds-open) alla chiusura T−40′: se si alza più del normale, il mercato la sta punendo. 2) Risultato: la Roma fa almeno quanto le dà il mercato in chiusura (punti fatti ≥ punti attesi).",
+   "esito": "no",
+   "nota": "Esito (2026-12-17T14:36:28Z): 1) sì, la Roma si è alzata da 2,12 (Pinnacle, apertura del 7/12 08:07) a 2,24 alla T−40′ del 13/12 10:52: probabilità senza margine da 45,5% a 43,5%, più della mediana dei movimenti (0,6 punti). 2) no, Lazio – Roma 2–1: 0 punti contro 1,58 attesi dal mercato in chiusura. La punizione del mercato c'è stata, ma la Roma non l'ha smentita."
+  },
+  {
+   "id": "C2",
+   "registrata": "2026-12-12T13:29:08Z",
+   "giornata": 15,
+   "ambito": "Parma – Fiorentina (MD15)",
+   "intuizione": "Il mercato ha esagerato con le squalifiche del Parma: Pinnacle ha portato la Fiorentina da 1,71 a 1,60 dopo il Giudice Sportivo, tutta la mossa in un giorno e poi ferma. Secondo me è una reazione alla notizia più che al peso vero degli assenti: per me la Fiorentina in chiusura non scende sotto 1,60 e il Parma fa almeno quanto gli dà il mercato in chiusura.",
+   "verifica": "1) Quota Pinnacle della Fiorentina (vittoria) alla cattura T−40′ (raw/odds-auto) contro 1,60 della lettura dell'11/12: intuizione giusta se ≥ 1,60. 2) Risultato: punti del Parma ≥ punti attesi dal mercato in chiusura senza margine (metodo della potenza). Una partita sola: è un aneddoto, non una prova; si legge insieme a R-ROSSO-1 dalla MD16.",
+   "esito": "sì",
+   "nota": "Scritta il 12/12 prima di tutte le partite di sabato; i numeri 1,71→1,60 sono quelli della scheda «Quote» dell'11/12. Nessuna giocata. Esito (2026-12-17T14:36:28Z): 1) sì, Fiorentina 1,76 alla T−40′ del 13/12 16:22 (sopra 1,60; apertura 1,71). 2) sì, Parma – Fiorentina 1–0: 3 punti contro 0,83 attesi in chiusura (18,8% / 26,1%). Una partita: aneddoto."
+  },
+  {
+   "id": "C3",
+   "registrata": "2026-12-17T14:38:37Z",
+   "giornata": 16,
+   "ambito": "Roma – Juventus (19/12, 19:45 UTC)",
+   "intuizione": "La Roma senza Gasperini in panchina (squalificato due turni) e con la fascia destra a pezzi (Wesley, Molina fuori, Rensch in forte dubbio) vale meno di quanto dicono i modelli dei gol (59–65%) e anche meno del mercato d'apertura (48%). Secondo me il mercato in settimana scende sulla Roma e la Roma non vince.",
+   "verifica": "1) Probabilità senza margine della Roma (Pinnacle) dall'apertura del 13/12 (48%) alla T−40′ del 19/12: intuizione giusta se scende. 2) Risultato: la Roma non vince (X o 2). Una partita: aneddoto.",
+   "esito": "aperta",
+   "nota": "Scritta il 17/12 dopo aver letto le assenze di Sky; nessuna giocata."
+  }
+ ],
+ "meta": [
+  {
+   "label": "Esportato",
+   "value": "2026-12-19T08:09:01Z"
+  },
+  {
+   "label": "Fonte",
+   "value": "FIR fir.db"
+  }
+ ]
+}
