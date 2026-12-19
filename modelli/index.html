@@ -8,6 +8,7 @@
 <meta name="color-scheme" content="light">
 
 <link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/scheda.css">
 <script>window.FIR_SITO = {"pagina": "modelli", "sorgenti": {"analisi_classifica": {"file": "data/analisi_classifica.json"}, "analisi_comuni": {"file": "data/analisi_comuni.json"}, "analisi_modelli": {"file": "data/analisi_modelli.json"}, "benchmark": {"file": "data/benchmark.json"}, "benchmark_confronti": {"file": "data/benchmark_confronti.json"}, "catture": {"file": "data/catture.json"}, "classifica_dal_vivo": {"file": "data/classifica_dal_vivo.json"}, "classifica_media": {"file": "data/classifica_media.json"}, "crescita": {"file": "data/crescita.json"}, "dal_vivo": {"file": "data/dal_vivo.json"}, "fc_mercato": {"file": "data/confronto_mercato.json"}, "fc_ordine": {"file": "data/confronto_ordine.json"}, "fc_previsioni": {"file": "data/confronto_previsioni.json"}, "fc_professore": {"file": "data/professore.json"}, "fc_speciali": {"file": "data/confronto_speciali.json"}, "fonti_dati": {"file": "data/fonti_dati.json"}, "forecast_run": {"file": "data/forecast_run.json"}, "giornate": {"file": "data/giornate.json"}, "modelli": {"file": "data/modelli.json"}, "prossimi_passi": {"file": "data/prossimi_passi.json"}, "quote_movimento": {"file": "data/quote_movimento.json"}, "raccolta": {"file": "data/raccolta.json"}, "superfici": {"file": "data/superfici.json"}, "superfici_dal_vivo": {"file": "data/superfici_dal_vivo.json"}, "andamento": {"file": "data/andamento.json"}}, "params": {}};</script>
 <script src="../assets/d3.min.js"></script>
 <script src="../assets/motore.js"></script>
@@ -72,6 +73,13 @@
 .fir-mx-scheda svg{width:100%;height:auto;display:block}.fir-mx-scheda p{margin:4px 0 0;font-size:12.5px}
 .fir-mx-k{margin-right:10px;white-space:nowrap}.fir-mx-k i{display:inline-block;width:10px;height:3px;margin-right:4px;vertical-align:3px}
 @media (max-width:640px){.fir-mx-andsvg{overflow-x:auto}.fir-mx-andsvg svg{min-width:640px}}
+.fir-mx-bm td.v{text-align:center;min-width:84px;padding:5px 4px;border-radius:5px;font-size:13px}.fir-mx-bm td.v .sub{display:block;font-size:10.5px;color:#6b675f}
+.fir-mx-bm td.n{text-align:right;padding:0 8px}
+.fir-bmx-b{margin:4px 0;font-size:13px}.fir-bmx-b>.mu:first-child{display:inline-block;width:70px;font-size:12px}
+.fir-bmx-t{display:inline-block;width:46%;height:9px;background:#eee;border-radius:5px;overflow:hidden;vertical-align:middle}.fir-bmx-t i{display:block;height:100%;background:var(--fir-mx-ok)}
+.fir-mx-tecnico{margin:18px 0 0;border-top:1px solid var(--fir-mx-line);padding-top:10px}
+.fir-mx-tecnico>summary{cursor:pointer;font-size:14px;color:var(--fir-mx-fg);padding:6px 0}
+.fir-mx table.fir-mx-bm td.v{text-align:center}
 </style>
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
@@ -434,7 +442,26 @@
 
   <!-- ── BENCHMARK ── -->
   <section class="fc-section" id="benchmark" role="tabpanel" hidden>
-    <h2 class="fc-h2">Benchmark in dettaglio</h2>
+    <h2 class="fc-h2">Benchmark: i modelli contro il mercato e misura per misura</h2>
+    <div class="fir-mx" id="benchmark-chiaro">
+    <p class="fc-note">Niente da scegliere: per ogni partita uso il conteggio ufficiale se c'è, altrimenti quello di ricerca, e metto insieme tutte le giornate valutate (<span data-draw="bmx-giornate" data-source="benchmark">—</span>). «Caso»: se i due fossero uguali, quante volte su 100 uscirebbe per pura fortuna un vantaggio così (sotto 5 è netto, sopra 20 è quasi testa o croce).</p>
+
+    <h3 class="fc-h3" id="titolo-bmx-mercato">1. I modelli contro il mercato</h3>
+    <p class="fc-note">Pinnacle è il bookmaker più affilato: il prezzo giusto. Ogni casella dice quanto il modello (o un altro bookmaker) sbaglia meno (verde) o più (rosso) di Pinnacle, in millesimi di log-loss, sulle partite in cui le quote di Pinnacle sono salvate; sotto, quante partite e il «caso». Ordinati dalla media migliore.</p>
+    <p class="fir-mx-sintesi" data-draw="bmx-mercato-frase" data-source="benchmark">—</p>
+    <div class="fir-mx-scroll"><table class="fir-mx-bm" data-draw="bmx-mercato" data-source="benchmark"></table></div>
+
+    <h3 class="fc-h3" id="titolo-bmx-misure">2. Il migliore per ogni tipo di scommessa, con tutte le misure</h3>
+    <p class="fc-note">La classifica si fa sulle stesse partite per tutti (i modelli nati dopo restano fuori, altrimenti il confronto è falsato). Il primo secondo la log-loss, la misura ufficiale; di quanto fa meglio di BASE (su tutte le sue partite) e con quanto «caso»; poi se le altre misure (Brier e, per l'1X2, RPS) danno lo stesso primo, e come sta contro Pinnacle dove le quote ci sono.</p>
+    <p class="fir-mx-sintesi" data-draw="bmx-misure-frase" data-source="benchmark">—</p>
+    <div class="fir-mx-scroll"><table class="fir-mx-best" data-draw="bmx-misure" data-source="benchmark"></table></div>
+
+    <h3 class="fc-h3" id="titolo-bmx-schede">3. Ogni modello, misura per misura</h3>
+    <p class="fc-note">Su quanti tipi di scommessa ogni modello fa meglio di BASE con la log-loss e con il Brier, e il suo errore medio rispetto a BASE. Se le misure dicono la stessa cosa, il risultato è solido.</p>
+    <div class="fir-mx-schede" data-draw="bmx-schede" data-source="benchmark"></div>
+
+    <details class="fir-mx-tecnico">
+      <summary>Dettagli tecnici: i conteggi uno per uno (per chi lavora sui dati)</summary>
     <p class="fc-note">Tutti i confronti a coppie, per chi vuole scendere nei numeri. Punteggi più bassi = meglio; Δ = candidato − riferimento, quindi Δ &lt; 0 vuol dire che il candidato fa meglio. Conta quando l'intervallo di ±2 errori standard non tocca lo zero.</p>
     <div class="fc-controls">
       <label class="fc-label fc-wide">Benchmark
@@ -480,6 +507,8 @@
         <thead><tr><th data-field="fonte">Fonte</th><th data-field="tipo">Tipo</th><th class="fc-r" data-field="n">Partite</th><th class="fc-r" data-field="media">Media</th></tr></thead>
         <tbody data-draw="bm-medie"></tbody>
       </table>
+    </div>
+    </details>
     </div>
   </section>
 
@@ -601,5 +630,6 @@ document.querySelectorAll('a[href="#ricomincia"]').forEach(function (l) {
   l.addEventListener('click', function (ev) { ev.preventDefault(); location.hash = 'ricomincia'; location.reload(); });
 });
 </script>
+<script src="../assets/scheda.js"></script>
 </body>
 </html>

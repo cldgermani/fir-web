@@ -8,6 +8,7 @@
 <meta name="color-scheme" content="light">
 
 <link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/scheda.css">
 <script>window.FIR_SITO = {"pagina": "laboratorio", "sorgenti": {"avversari": {"file": "data/avversari.json"}, "calendario": {"file": "data/calendario.json"}, "conti": {"file": "data/conti.json"}, "gambe": {"file": "data/gambe.json"}, "intuizioni": {"file": "data/intuizioni.json"}, "partite": {"file": "data/partite.json"}, "piste": {"file": "data/piste.json"}, "pronostici": {"store": "data/shared/pronostici"}, "risultati": {"store": "data/shared/risultati"}, "sovra": {"file": "data/sovra.json"}, "sovra_partite": {"file": "data/sovra_partite.json"}, "ticket": {"file": "data/ticket.json"}}, "params": {}};</script>
 <script src="../assets/d3.min.js"></script>
 <script src="../assets/motore.js"></script>
@@ -757,5 +758,6 @@ document.querySelectorAll('a[href="#ricomincia"]').forEach(function (l) {
   l.addEventListener('click', function (ev) { ev.preventDefault(); location.hash = 'ricomincia'; location.reload(); });
 });
 </script>
+<script src="../assets/scheda.js"></script>
 </body>
 </html>

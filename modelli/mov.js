@@ -616,3 +616,142 @@ dash.draw('mov-sopra-n', (el) => {
   // se i risultati cambiano nel Laboratorio (un'altra scheda), si ridisegna
   window.addEventListener('storage', (e) => { if (e.key === 'fir:laboratorio:store') ['mx-oggi', 'mx-andamento', 'mx-schede'].forEach((n) => dash.draw(n)); });
 })();
+
+/* ── FIR sito: Benchmark senza menu (contro il mercato, misura per misura, schede) ── */
+(() => {
+  const BASE = 'FIR-BASE-v1.0', PIN = 'MKT-pinnacle';
+  const NOMI = { '1X2': '1X2', DC1X: 'Doppia chance 1X', DCX2: 'Doppia chance X2', DC12: 'Doppia chance 12', 'AH-H1.5': 'Casa vince di 2+', 'AH-A1.5': 'Ospite vince di 2+', 'OU0.5': 'Over/Under 0,5', 'OU1.5': 'Over/Under 1,5', 'OU2.5': 'Over/Under 2,5', 'OU3.5': 'Over/Under 3,5', 'OU4.5': 'Over/Under 4,5', BTTS: 'Entrambe segnano', 'CS-H': 'Porta inviolata casa', 'CS-A': 'Porta inviolata ospite', 'TG-H1.5': 'Casa segna 2+', 'TG-H2.5': 'Casa segna 3+', 'TG-A1.5': 'Ospite segna 2+', 'TG-A2.5': 'Ospite segna 3+' };
+  const GR = [['chi vince', ['1X2', 'DC1X', 'DCX2', 'DC12', 'AH-H1.5', 'AH-A1.5']], ['quanti gol', ['OU0.5', 'OU1.5', 'OU2.5', 'OU3.5', 'OU4.5']], ['per squadra', ['BTTS', 'CS-H', 'CS-A', 'TG-H1.5', 'TG-H2.5', 'TG-A1.5', 'TG-A2.5']]];
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const sh = (m) => String(m || '').replace('FIR-', '').replace('MKT-', '').replace(/-v0\.1$|-v1\.0$/, '').replace(/-v(\d)\.(\d)$/, ' v$1.$2').replace('_ex_eu', ' exchange').replace(/_(it|nl|eu)$/, '');
+  const Phi = (z) => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+  const caso = (x) => (x && x.es ? Math.round(100 * (1 - Phi(Math.abs(x.d / x.es)))) : null);
+  const ct = (c) => (c == null ? '—' : c < 1 ? 'meno di 1 su 100' : c + ' su 100');
+  const cc = (c) => (c == null ? 'mu' : c < 5 ? 'ok' : c <= 20 ? 'warn' : 'mu');
+  const mill = (v) => Math.round(v * 1000);
+  let cache = null, chiave = null;
+  const dati = () => {
+    const d = dash.data('benchmark');
+    if (!d || d.status !== 'ok' || !Array.isArray(d.data)) return null;
+    if (chiave === d.data && cache) return cache;
+    // una riga per (giornata, partita, fonte, mercato): ufficiale prima, poi fir.db, poi il più recente
+    const pr = (r) => [r.scopo === 'OFFICIAL' ? 1 : 0, r.db === 'fir.db' ? 1 : 0, r.eseguito || ''];
+    const meglio = (a, b) => { const x = pr(a), y = pr(b); return x[0] !== y[0] ? x[0] > y[0] : x[1] !== y[1] ? x[1] > y[1] : x[2] > y[2]; };
+    const idx = new Map();
+    d.data.forEach((r) => { const k = r.giornata + '|' + r.partita + '|' + r.fonte + '|' + r.mercato; const o = idx.get(k); if (!o || meglio(r, o)) idx.set(k, r); });
+    const per = new Map(); // fonte|mercato → Map(giornata|partita → riga)
+    idx.forEach((r) => { const k = r.fonte + '|' + r.mercato; if (!per.has(k)) per.set(k, new Map()); per.get(k).set(r.giornata + '|' + r.partita, r); });
+    const coppia = (f, ref, m, met) => {
+      const a = per.get(f + '|' + m), b = per.get(ref + '|' + m); if (!a || !b) return null;
+      const v = []; a.forEach((r, k) => { const q = b.get(k); if (q && r[met] != null && q[met] != null) v.push(r[met] - q[met]); });
+      const n = v.length; if (n < 2) return null;
+      const mu = v.reduce((s, x) => s + x, 0) / n, sd = Math.sqrt(v.reduce((s, x) => s + (x - mu) * (x - mu), 0) / (n - 1));
+      return { n, d: mu, es: sd > 0 ? sd / Math.sqrt(n) : null };
+    };
+    const fonti = [...new Set([...per.keys()].map((k) => k.split('|')[0]))];
+    const mds = [...new Set(d.data.map((r) => r.giornata))].sort((a, b) => a - b);
+    cache = { per, coppia, fonti, mds }; chiave = d.data;
+    return cache;
+  };
+  const intervallo = (mds) => { if (!mds.length) return '—'; const out = []; let a = mds[0], b = mds[0]; for (let i = 1; i <= mds.length; i++) { if (mds[i] === b + 1) { b = mds[i]; continue; } out.push(a === b ? 'MD' + a : `MD${a}–${b}`); a = b = mds[i]; } return out.join(', '); };
+
+  dash.draw('bmx-giornate', (el) => { const D = dati(); el.textContent = D ? intervallo(D.mds) : '—'; });
+
+  /* 1 · contro il mercato */
+  const mercato = () => {
+    const D = dati(); if (!D) return null;
+    const MK = Object.keys(NOMI).filter((m) => D.per.has(PIN + '|' + m));
+    const fs = D.fonti.filter((f) => f !== PIN && MK.some((m) => D.coppia(f, PIN, m, 'log_loss')));
+    const tab = {}; fs.forEach((f) => { tab[f] = {}; MK.forEach((m) => { tab[f][m] = D.coppia(f, PIN, m, 'log_loss'); }); });
+    const media = (f) => { const v = MK.map((m) => tab[f][m]).filter(Boolean); return v.reduce((s, x) => s + x.d, 0) / (v.length || 1); };
+    fs.sort((a, b) => media(a) - media(b));
+    return { MK, fs, tab, media };
+  };
+  dash.draw('bmx-mercato-frase', (el) => {
+    const M = mercato(); if (!M || !M.MK.length) { el.textContent = 'Le quote di Pinnacle non sono ancora salvate per nessuna partita valutata.'; return; }
+    const netti = []; M.fs.filter((f) => f.startsWith('FIR')).forEach((f) => M.MK.forEach((m) => { const x = M.tab[f][m]; if (x && x.es && x.d + 2 * x.es < 0) netti.push(sh(f) + ' su ' + NOMI[m]); }));
+    const best = M.MK.map((m) => { const f = M.fs.filter((g) => g.startsWith('FIR') && M.tab[g][m]).sort((a, b) => M.tab[a][m].d - M.tab[b][m].d)[0]; return f ? `${NOMI[m]} <b>${esc(sh(f))}</b>` : null; }).filter(Boolean);
+    const nMax = Math.max(...M.fs.flatMap((f) => M.MK.map((m) => (M.tab[f][m] ? M.tab[f][m].n : 0))));
+    el.innerHTML = (netti.length ? `<b>Fanno già nettamente meglio di Pinnacle: ${esc(netti.join(', '))}.</b> ` : `<b>Su ${M.MK.length} tipi di scommessa nessun modello fa ancora nettamente meglio di Pinnacle.</b> `)
+      + `Le partite con le quote salvate sono ancora poche (al massimo ${nMax}). I modelli migliori per ora: ${best.join(', ')}.`;
+  });
+  dash.draw('bmx-mercato', (el) => {
+    const M = mercato(); if (!M || !M.MK.length) { el.innerHTML = ''; return; }
+    let h = '<thead><tr><th class="fir-mx-sticky">Chi</th>' + M.MK.map((m) => `<th class="c">${esc(NOMI[m])}</th>`).join('') + '<th>Media</th></tr></thead><tbody>';
+    M.fs.forEach((f) => {
+      const bk = !f.startsWith('FIR');
+      h += `<tr${f === BASE ? ' class="base"' : ''}><td class="fir-mx-sticky nome"><b>${esc(sh(f))}</b>${bk ? ' <span class="mu" style="font-size:11px">bookmaker</span>' : ''}</td>`;
+      M.MK.forEach((m) => {
+        const x = M.tab[f][m]; if (!x) { h += '<td class="v mu">·</td>'; return; }
+        const z = x.es ? Math.abs(x.d / x.es) : 0, a = Math.min(55, Math.round(8 + z * 16));
+        h += `<td class="v" style="background:color-mix(in srgb, ${x.d < 0 ? 'var(--fir-mx-ok)' : 'var(--fir-mx-ko)'} ${a}%, #fff)" title="${esc(sh(f))} contro Pinnacle su ${esc(NOMI[m])}: ${mill(x.d)} millesimi, ${x.n} partite, caso ${ct(caso(x))}">${mill(x.d)}<span class="sub">${x.n} p · caso ${ct(caso(x))}</span></td>`;
+      });
+      h += `<td class="n"><b>${mill(M.media(f))}</b></td></tr>`;
+    });
+    el.innerHTML = h + '</tbody>';
+  });
+
+  /* 2 · il migliore, misura per misura, sulle stesse partite */
+  const misure = () => {
+    const D = dati(); if (!D) return null;
+    const out = [];
+    Object.keys(NOMI).forEach((m) => {
+      const mods = D.fonti.filter((f) => f.startsWith('FIR') && D.per.has(f + '|' + m));
+      if (!mods.length) return;
+      const max = Math.max(...mods.map((f) => D.per.get(f + '|' + m).size));
+      const qui = mods.filter((f) => D.per.get(f + '|' + m).size >= max * 0.8);
+      let com = null; qui.forEach((f) => { const ks = new Set(D.per.get(f + '|' + m).keys()); com = com ? new Set([...com].filter((k) => ks.has(k))) : ks; });
+      const primo = (met) => {
+        let best = null, bv = Infinity;
+        qui.forEach((f) => { const a = D.per.get(f + '|' + m); let s = 0, n = 0, ok = true; com.forEach((k) => { const r = a.get(k); if (!r || r[met] == null) { ok = false; return; } s += r[met]; n++; }); if (ok && n && s / n < bv) { bv = s / n; best = f; } });
+        return best;
+      };
+      const l = primo('log_loss'), br = primo('brier'), rp = m === '1X2' ? primo('rps') : null;
+      out.push({ m, n: com ? com.size : 0, l, br, rp, dB: l === BASE ? null : D.coppia(l, BASE, m, 'log_loss'), dP: D.coppia(l, PIN, m, 'log_loss'), same: br === l && (!rp || rp === l) });
+    });
+    return out;
+  };
+  dash.draw('bmx-misure-frase', (el) => {
+    const X = misure(); if (!X) { el.textContent = '—'; return; }
+    const acc = X.filter((x) => x.same).length;
+    el.innerHTML = `<b>Su ${acc} tipi di scommessa su ${X.length} le misure sono d'accordo sul primo.</b> Dove non lo sono il primo è fragile: basta cambiare il modo di contare l'errore perché cambi.`;
+  });
+  dash.draw('bmx-misure', (el) => {
+    const X = misure(); if (!X) { el.innerHTML = ''; return; }
+    const by = new Map(X.map((x) => [x.m, x]));
+    let h = '<thead><tr><th class="fir-mx-sticky">Tipo di scommessa</th><th>1° (log-loss)</th><th>Rispetto a BASE</th><th>Caso</th><th>1° con Brier</th><th>1° con RPS</th><th>Misure d\'accordo?</th><th>Contro Pinnacle</th></tr></thead><tbody>';
+    GR.forEach(([g, ms]) => {
+      h += `<tr class="grp"><td class="fir-mx-sticky" colspan="8">${esc(g)}</td></tr>`;
+      ms.forEach((m) => {
+        const x = by.get(m); if (!x) return;
+        h += `<tr><td class="fir-mx-sticky nome"><b>${esc(NOMI[m])}</b></td><td><b>${esc(sh(x.l))}</b><span class="sub">sulle stesse ${x.n} partite</span></td>`
+          + `<td class="${x.dB && x.dB.d < 0 ? 'ok' : 'mu'}">${x.dB ? (x.dB.d < 0 ? 'meglio' : 'peggio') + ' di ' + Math.abs(mill(x.dB.d)) + ' millesimi' : 'è BASE'}<span class="sub">${x.dB ? x.dB.n + ' partite' : ''}</span></td>`
+          + `<td class="${cc(caso(x.dB))}">${x.dB ? ct(caso(x.dB)) : '—'}</td><td>${esc(sh(x.br) || '—')}</td><td>${x.rp ? esc(sh(x.rp)) : '<span class="mu">solo 1X2</span>'}</td>`
+          + `<td>${x.same ? '<b class="ok">sì</b>' : '<span class="mu">no</span>'}</td>`
+          + `<td>${x.dP ? `<span class="${x.dP.d < 0 ? 'ok' : 'ko'}">${x.dP.d < 0 ? 'meglio' : 'peggio'}</span> di ${Math.abs(mill(x.dP.d))}<span class="sub">${x.dP.n} partite · caso ${ct(caso(x.dP))}</span>` : '<span class="mu">quote non salvate</span>'}</td></tr>`;
+      });
+    });
+    el.innerHTML = h + '</tbody>';
+  });
+
+  /* 3 · una scheda per modello */
+  dash.draw('bmx-schede', (el) => {
+    const D = dati(); if (!D) { el.textContent = 'Questi dati non si sono caricati.'; return; }
+    const MK = Object.keys(NOMI);
+    const fs = D.fonti.filter((f) => f.startsWith('FIR') && f !== BASE);
+    const sc = (f) => {
+      const ll = MK.map((m) => D.coppia(f, BASE, m, 'log_loss')).filter(Boolean), bb = MK.map((m) => D.coppia(f, BASE, m, 'brier')).filter(Boolean);
+      return { n: ll.length, ll: ll.filter((x) => x.d < 0).length, nb: bb.length, br: bb.filter((x) => x.d < 0).length, net: ll.filter((x) => x.es && x.d + 2 * x.es < 0).length,
+        med: ll.reduce((s, x) => s + x.d, 0) / (ll.length || 1), rps: D.coppia(f, BASE, '1X2', 'rps') };
+    };
+    const S = new Map(fs.map((f) => [f, sc(f)]));
+    const ord = fs.filter((f) => S.get(f).n).sort((a, b) => S.get(a).med - S.get(b).med);
+    const barra = (k, n, t) => `<div class="fir-bmx-b"><span class="mu">${t}</span><span class="fir-bmx-t"><i style="width:${n ? (100 * k) / n : 0}%"></i></span> <b>${k}</b><span class="mu"> su ${n}</span></div>`;
+    el.innerHTML = ord.map((f, i) => {
+      const s = S.get(f), r = s.rps;
+      return `<article class="fir-mx-scheda"><header><b>${i + 1}. ${esc(sh(f))}</b> <span class="mu">errore medio <span class="${s.med < 0 ? 'ok' : 'ko'}">${s.med < 0 ? '−' : '+'}${Math.abs(mill(s.med))}</span> millesimi rispetto a BASE</span></header>`
+        + barra(s.ll, s.n, 'log-loss') + barra(s.br, s.nb, 'Brier')
+        + `<p class="mu">RPS sull'1X2: ${r ? `<span class="${r.d < 0 ? 'ok' : 'ko'}">${r.d < 0 ? 'meglio' : 'peggio'}</span> di BASE, caso ${ct(caso(r))}` : '—'} · netto su ${s.net} ${s.net === 1 ? 'tipo' : 'tipi'}</p></article>`;
+    }).join('');
+  });
+})();
