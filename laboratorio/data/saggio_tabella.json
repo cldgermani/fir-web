@@ -5,106 +5,106 @@
    "tipo": "saggio/stolto",
    "totale": {
     "giocate": 45,
-    "poste": 1495.0,
-    "netto": 125.45,
-    "netto_su_100": 8.4,
-    "clv_medio": -0.0405
+    "poste": 2775.0,
+    "netto": 165.2,
+    "netto_su_100": 6.0,
+    "clv_medio": -0.0374
    },
    "superfici": {
     "1X2": {
-     "giocate": 3,
-     "poste": 90.0,
-     "netto": -43.25,
-     "netto_su_100": -48.1,
-     "clv_medio": 0.0457
+     "giocate": 5,
+     "poste": 280.0,
+     "netto": 157.0,
+     "netto_su_100": 56.1,
+     "clv_medio": 0.0341
     },
     "OU1.5": {
-     "giocate": 4,
-     "poste": 145.0,
-     "netto": 176.4,
-     "netto_su_100": 121.7,
-     "clv_medio": -0.0575
+     "giocate": 3,
+     "poste": 210.0,
+     "netto": 3.2,
+     "netto_su_100": 1.5,
+     "clv_medio": -0.1005
     },
     "OU2.5": {
      "giocate": 14,
-     "poste": 455.0,
-     "netto": 73.8,
-     "netto_su_100": 16.2,
-     "clv_medio": -0.0521
+     "poste": 910.0,
+     "netto": 166.55,
+     "netto_su_100": 18.3,
+     "clv_medio": -0.0552
     },
     "OU3.5": {
-     "giocate": 13,
-     "poste": 430.0,
-     "netto": -23.2,
-     "netto_su_100": -5.4,
-     "clv_medio": -0.0043
+     "giocate": 15,
+     "poste": 885.0,
+     "netto": -132.0,
+     "netto_su_100": -14.9,
+     "clv_medio": -0.0235
     },
     "BTTS": {
-     "giocate": 11,
-     "poste": 375.0,
-     "netto": -58.3,
-     "netto_su_100": -15.5,
-     "clv_medio": -0.0808
+     "giocate": 8,
+     "poste": 490.0,
+     "netto": -29.55,
+     "netto_su_100": -6.0,
+     "clv_medio": -0.0788
     }
    },
    "per_giornata": {
     "14": {
      "giocate": 20,
-     "poste": 660.0,
-     "netto": -19.85,
-     "netto_su_100": -3.0,
-     "clv_medio": -0.035
+     "poste": 1210.0,
+     "netto": 69.95,
+     "netto_su_100": 5.8,
+     "clv_medio": -0.0232
     },
     "15": {
      "giocate": 19,
-     "poste": 625.0,
-     "netto": 222.9,
-     "netto_su_100": 35.7,
-     "clv_medio": -0.0537
+     "poste": 1190.0,
+     "netto": 255.1,
+     "netto_su_100": 21.4,
+     "clv_medio": -0.0555
     },
     "16": {
      "giocate": 6,
-     "poste": 210.0,
-     "netto": -77.6,
-     "netto_su_100": -37.0,
+     "poste": 375.0,
+     "netto": -159.85,
+     "netto_su_100": -42.6,
      "clv_medio": -0.0134
     }
    },
    "contro_il_migliore": {
     "1X2": {
      "migliore": "PORT-BEST",
-     "scarto_netto_su_100": -81.4,
-     "posto": 10,
+     "scarto_netto_su_100": 22.8,
+     "posto": 1,
      "su": 11
     },
     "OU1.5": {
      "migliore": "PORT-STRUCT",
-     "scarto_netto_su_100": 142.8,
-     "posto": 1,
+     "scarto_netto_su_100": 22.6,
+     "posto": 2,
      "su": 7
     },
     "OU2.5": {
      "migliore": "PORT-FK",
-     "scarto_netto_su_100": -38.1,
+     "scarto_netto_su_100": -36.0,
      "posto": 4,
      "su": 11
     },
     "OU3.5": {
      "migliore": "PORT-SHRINK",
-     "scarto_netto_su_100": -83.9,
+     "scarto_netto_su_100": -93.4,
      "posto": 10,
      "su": 10
     },
     "BTTS": {
      "migliore": "PORT-SHRINK",
-     "scarto_netto_su_100": -77.1,
+     "scarto_netto_su_100": -67.6,
      "posto": 8,
      "su": 10
     },
     "totale": {
      "migliore": "PORT-BEST",
-     "scarto_netto_su_100": -31.7,
-     "posto": 7,
+     "scarto_netto_su_100": -34.1,
+     "posto": 9,
      "su": 11
     }
    }
@@ -183,7 +183,7 @@
     "1X2": {
      "migliore": "PORT-BEST",
      "scarto_netto_su_100": 0.0,
-     "posto": 1,
+     "posto": 2,
      "su": 11
     },
     "OU2.5": {
@@ -286,7 +286,7 @@
     "1X2": {
      "migliore": "PORT-BEST",
      "scarto_netto_su_100": -32.2,
-     "posto": 6,
+     "posto": 7,
      "su": 11
     },
     "OU1.5": {
@@ -395,13 +395,13 @@
     "1X2": {
      "migliore": "PORT-BEST",
      "scarto_netto_su_100": -61.9,
-     "posto": 8,
+     "posto": 9,
      "su": 11
     },
     "OU1.5": {
      "migliore": "PORT-STRUCT",
      "scarto_netto_su_100": 42.6,
-     "posto": 2,
+     "posto": 1,
      "su": 7
     },
     "OU2.5": {
@@ -419,13 +419,13 @@
     "BTTS": {
      "migliore": "PORT-SHRINK",
      "scarto_netto_su_100": -47.2,
-     "posto": 6,
+     "posto": 5,
      "su": 10
     },
     "totale": {
      "migliore": "PORT-BEST",
      "scarto_netto_su_100": -33.6,
-     "posto": 8,
+     "posto": 7,
      "su": 11
     }
    }
@@ -504,7 +504,7 @@
     "1X2": {
      "migliore": "PORT-BEST",
      "scarto_netto_su_100": -18.4,
-     "posto": 2,
+     "posto": 3,
      "su": 11
     },
     "OU2.5": {
@@ -607,7 +607,7 @@
     "1X2": {
      "migliore": "PORT-BEST",
      "scarto_netto_su_100": -18.8,
-     "posto": 3,
+     "posto": 4,
      "su": 11
     },
     "OU2.5": {
@@ -710,7 +710,7 @@
     "1X2": {
      "migliore": "PORT-BEST",
      "scarto_netto_su_100": -20.9,
-     "posto": 5,
+     "posto": 6,
      "su": 11
     },
     "OU1.5": {
@@ -722,7 +722,7 @@
     "OU2.5": {
      "migliore": "PORT-FK",
      "scarto_netto_su_100": -58.0,
-     "posto": 7,
+     "posto": 8,
      "su": 11
     },
     "OU3.5": {
@@ -819,7 +819,7 @@
     "1X2": {
      "migliore": "PORT-BEST",
      "scarto_netto_su_100": -54.7,
-     "posto": 7,
+     "posto": 8,
      "su": 11
     },
     "OU1.5": {
@@ -928,7 +928,7 @@
     "1X2": {
      "migliore": "PORT-BEST",
      "scarto_netto_su_100": -19.4,
-     "posto": 4,
+     "posto": 5,
      "su": 11
     },
     "OU1.5": {
@@ -958,7 +958,7 @@
     "totale": {
      "migliore": "PORT-BEST",
      "scarto_netto_su_100": -33.8,
-     "posto": 9,
+     "posto": 8,
      "su": 11
     }
    }
@@ -967,77 +967,77 @@
    "conto": "SAGGIO (in ombra)",
    "tipo": "saggio/stolto",
    "totale": {
-    "giocate": 39,
-    "poste": 1120.0,
-    "netto": -184.65,
-    "netto_su_100": -16.5,
-    "clv_medio": -0.0136
+    "giocate": 44,
+    "poste": 6275.0,
+    "netto": -676.88,
+    "netto_su_100": -10.8,
+    "clv_medio": -0.0113
    },
    "superfici": {
     "1X2": {
      "giocate": 21,
-     "poste": 570.0,
-     "netto": -252.4,
-     "netto_su_100": -44.3,
-     "clv_medio": -0.013
+     "poste": 2862.5,
+     "netto": -1207.38,
+     "netto_su_100": -42.2,
+     "clv_medio": -0.0118
     },
     "OU1.5": {
      "giocate": 1,
-     "poste": 50.0,
-     "netto": -50.0,
+     "poste": 225.0,
+     "netto": -225.0,
      "netto_su_100": -100.0,
      "clv_medio": null
     },
     "OU2.5": {
-     "giocate": 7,
-     "poste": 185.0,
-     "netto": -16.9,
-     "netto_su_100": -9.1,
-     "clv_medio": 0.035
+     "giocate": 11,
+     "poste": 1412.5,
+     "netto": 6.12,
+     "netto_su_100": 0.4,
+     "clv_medio": 0.0301
     },
     "OU3.5": {
-     "giocate": 8,
-     "poste": 270.0,
-     "netto": 126.85,
-     "netto_su_100": 47.0,
+     "giocate": 9,
+     "poste": 1525.0,
+     "netto": 713.38,
+     "netto_su_100": 46.8,
      "clv_medio": -0.0345
     },
     "BTTS": {
      "giocate": 2,
-     "poste": 45.0,
-     "netto": 7.8,
-     "netto_su_100": 17.3,
+     "poste": 250.0,
+     "netto": 36.0,
+     "netto_su_100": 14.4,
      "clv_medio": -0.091
     }
    },
    "per_giornata": {
     "14": {
-     "giocate": 18,
-     "poste": 500.0,
-     "netto": -308.75,
-     "netto_su_100": -61.8,
+     "giocate": 20,
+     "poste": 2800.0,
+     "netto": -1361.12,
+     "netto_su_100": -48.6,
      "clv_medio": 0.0218
     },
     "15": {
-     "giocate": 15,
-     "poste": 470.0,
-     "netto": 144.8,
-     "netto_su_100": 30.8,
-     "clv_medio": -0.0383
+     "giocate": 18,
+     "poste": 2650.0,
+     "netto": 808.88,
+     "netto_su_100": 30.5,
+     "clv_medio": -0.0282
     },
     "16": {
      "giocate": 6,
-     "poste": 150.0,
-     "netto": -20.7,
-     "netto_su_100": -13.8,
+     "poste": 825.0,
+     "netto": -124.62,
+     "netto_su_100": -15.1,
      "clv_medio": -0.035
     }
    },
    "contro_il_migliore": {
     "1X2": {
      "migliore": "PORT-BEST",
-     "scarto_netto_su_100": -77.6,
-     "posto": 9,
+     "scarto_netto_su_100": -75.5,
+     "posto": 10,
      "su": 11
     },
     "OU1.5": {
@@ -1048,25 +1048,25 @@
     },
     "OU2.5": {
      "migliore": "PORT-FK",
-     "scarto_netto_su_100": -63.4,
-     "posto": 8,
+     "scarto_netto_su_100": -53.9,
+     "posto": 7,
      "su": 11
     },
     "OU3.5": {
      "migliore": "PORT-SHRINK",
-     "scarto_netto_su_100": -31.5,
+     "scarto_netto_su_100": -31.7,
      "posto": 8,
      "su": 10
     },
     "BTTS": {
      "migliore": "PORT-SHRINK",
-     "scarto_netto_su_100": -44.3,
+     "scarto_netto_su_100": -47.2,
      "posto": 5,
      "su": 10
     },
     "totale": {
      "migliore": "PORT-BEST",
-     "scarto_netto_su_100": -56.6,
+     "scarto_netto_su_100": -50.9,
      "posto": 11,
      "su": 11
     }
@@ -1077,16 +1077,16 @@
    "tipo": "saggio/stolto",
    "totale": {
     "giocate": 2,
-    "poste": 125.0,
-    "netto": 46.0,
-    "netto_su_100": 36.8,
+    "poste": 200.0,
+    "netto": 56.5,
+    "netto_su_100": 28.2,
     "clv_medio": 0.0319
    },
    "superfici": {
     "1X2": {
      "giocate": 1,
-     "poste": 25.0,
-     "netto": -25.0,
+     "poste": 50.0,
+     "netto": -50.0,
      "netto_su_100": -100.0,
      "clv_medio": null
     },
@@ -1099,8 +1099,8 @@
     },
     "OU2.5": {
      "giocate": 1,
-     "poste": 100.0,
-     "netto": 71.0,
+     "poste": 150.0,
+     "netto": 106.5,
      "netto_su_100": 71.0,
      "clv_medio": 0.0319
     },
@@ -1129,9 +1129,9 @@
     },
     "15": {
      "giocate": 2,
-     "poste": 125.0,
-     "netto": 46.0,
-     "netto_su_100": 36.8,
+     "poste": 200.0,
+     "netto": 56.5,
+     "netto_su_100": 28.2,
      "clv_medio": 0.0319
     },
     "16": {
@@ -1157,7 +1157,7 @@
     },
     "totale": {
      "migliore": "PORT-BEST",
-     "scarto_netto_su_100": -3.3,
+     "scarto_netto_su_100": -11.9,
      "posto": 3,
      "su": 11
     }

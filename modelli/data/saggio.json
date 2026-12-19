@@ -10,7 +10,7 @@
    "book": "onexbet",
    "p": 0.5561,
    "ev": -0.0101,
-   "posta": 30.0,
+   "posta": 90.0,
    "esito": null,
    "netto": null,
    "perche": "Il Saggio la vede al 56%, il mercato senza margine al 56%; alla quota 1.78 vale -1.0%. Posta scelta guardando tutti i risultati insieme."
@@ -25,7 +25,7 @@
    "book": "onexbet",
    "p": 0.2698,
    "ev": -0.0153,
-   "posta": 15.0,
+   "posta": 40.0,
    "esito": null,
    "netto": null,
    "perche": "Il Saggio la vede al 27%, il mercato senza margine al 27%; alla quota 3.65 vale -1.5%. Posta scelta guardando tutti i risultati insieme."
@@ -40,10 +40,25 @@
    "book": "onexbet",
    "p": 0.7539,
    "ev": -0.0199,
-   "posta": 30.0,
+   "posta": 90.0,
    "esito": null,
    "netto": null,
    "perche": "Il Saggio la vede al 75%, il mercato senza margine al 73%; alla quota 1.3 vale -2.0%. Posta scelta guardando tutti i risultati insieme."
+  },
+  {
+   "giornata": 16,
+   "partita": "Fiorentina – Bologna",
+   "calcio_inizio": "2026-12-20T11:30:00Z",
+   "sup": "1X2",
+   "sel": "2",
+   "quota": 3.42,
+   "book": "onexbet",
+   "p": 0.2912,
+   "ev": -0.0039,
+   "posta": 25.0,
+   "esito": null,
+   "netto": null,
+   "perche": "Il Saggio la vede al 29%, il mercato senza margine al 29%; alla quota 3.42 vale -0.4%. Posta scelta guardando tutti i risultati insieme."
   },
   {
    "giornata": 16,
@@ -55,7 +70,7 @@
    "book": "onexbet",
    "p": 0.4796,
    "ev": 0.012,
-   "posta": 50.0,
+   "posta": 105.0,
    "esito": null,
    "netto": null,
    "perche": "Il Saggio la vede al 48%, il mercato senza margine al 48%; alla quota 2.11 vale +1.2%. Posta scelta guardando tutti i risultati insieme."
@@ -70,7 +85,7 @@
    "book": "onexbet",
    "p": 0.2972,
    "ev": -0.0045,
-   "posta": 20.0,
+   "posta": 45.0,
    "esito": null,
    "netto": null,
    "perche": "Il Saggio la vede al 30%, il mercato senza margine al 30%; alla quota 3.35 vale -0.4%. Posta scelta guardando tutti i risultati insieme."
@@ -85,7 +100,7 @@
    "book": "onexbet",
    "p": 0.4832,
    "ev": 0.0002,
-   "posta": 35.0,
+   "posta": 90.0,
    "esito": null,
    "netto": null,
    "perche": "Il Saggio la vede al 48%, il mercato senza margine al 48%; alla quota 2.07 vale +0.0%. Posta scelta guardando tutti i risultati insieme."
@@ -100,7 +115,7 @@
    "book": "onexbet",
    "p": 0.3005,
    "ev": -0.0053,
-   "posta": 25.0,
+   "posta": 60.0,
    "esito": null,
    "netto": null,
    "perche": "Il Saggio la vede al 30%, il mercato senza margine al 30%; alla quota 3.31 vale -0.5%. Posta scelta guardando tutti i risultati insieme."
@@ -110,30 +125,30 @@
    "partita": "Genoa – Udinese",
    "calcio_inizio": "2026-12-20T17:00:00Z",
    "sup": "OU",
-   "sel": "O3.5",
-   "quota": 4.39,
+   "sel": "O1.5",
+   "quota": 1.42,
    "book": "onexbet",
-   "p": 0.2313,
-   "ev": 0.0152,
-   "posta": 25.0,
+   "p": 0.7047,
+   "ev": 0.0006,
+   "posta": 120.0,
    "esito": null,
    "netto": null,
-   "perche": "Il Saggio la vede al 23%; alla quota 4.39 vale +1.5%. Posta scelta guardando tutti i risultati insieme."
+   "perche": "Il Saggio la vede al 70%, il mercato senza margine al 66%; alla quota 1.42 vale +0.1%. Posta scelta guardando tutti i risultati insieme."
   },
   {
    "giornata": 16,
    "partita": "Genoa – Udinese",
    "calcio_inizio": "2026-12-20T17:00:00Z",
-   "sup": "OU",
-   "sel": "U2.5",
-   "quota": 1.67,
+   "sup": "1X2",
+   "sel": "X",
+   "quota": 3.31,
    "book": "onexbet",
-   "p": 0.6025,
-   "ev": 0.0061,
-   "posta": 35.0,
+   "p": 0.3168,
+   "ev": 0.0485,
+   "posta": 30.0,
    "esito": null,
    "netto": null,
-   "perche": "Il Saggio la vede al 60%, il mercato senza margine al 60%; alla quota 1.67 vale +0.6%. Posta scelta guardando tutti i risultati insieme."
+   "perche": "Il Saggio la vede al 32%, il mercato senza margine al 32%; alla quota 3.31 vale +4.9%. Posta scelta guardando tutti i risultati insieme."
   },
   {
    "giornata": 16,
@@ -145,7 +160,7 @@
    "book": "onexbet",
    "p": 0.3759,
    "ev": -0.0075,
-   "posta": 25.0,
+   "posta": 75.0,
    "esito": null,
    "netto": null,
    "perche": "Il Saggio la vede al 38%, il mercato senza margine al 38%; alla quota 2.64 vale -0.8%. Posta scelta guardando tutti i risultati insieme."
@@ -160,7 +175,7 @@
    "book": "onexbet",
    "p": 0.3804,
    "ev": -0.0187,
-   "posta": 20.0,
+   "posta": 50.0,
    "esito": null,
    "netto": null,
    "perche": "Il Saggio la vede al 38%, il mercato senza margine al 38%; alla quota 2.58 vale -1.9%. Posta scelta guardando tutti i risultati insieme."
@@ -173,7 +188,7 @@
   },
   {
    "label": "come_ragiona",
-   "value": "Dà i voti a ogni modello e al mercato, superficie per superficie, e crede ai modelli solo dove hanno battuto il prezzo di Pinnacle oltre il rumore (finora in nessuna superficie: crede al mercato). Con quelle probabilità costruisce la griglia dei risultati esatti. Ogni partita ha 50 € (lo 0,5% del conto, in linea col laboratorio): li mette sulla giocata o sulla coppia di giocate con la probabilità di finire in rosso più bassa, fra quelle pagate al massimo il 2% sotto il prezzo giusto. Niente multiple."
+   "value": "Dà i voti a ogni modello e al mercato, superficie per superficie, e crede ai modelli solo dove hanno battuto il prezzo di Pinnacle oltre il rumore (finora in nessuna superficie: crede al mercato). Con quelle probabilità costruisce la griglia dei risultati esatti. Ogni partita ha circa 125 € (l'1,25% del conto, quanto rischia in media un conto del laboratorio su una partita): li mette sulla giocata o sulla coppia di giocate con la probabilità di finire in rosso più bassa, fra quelle pagate al massimo il 2% sotto il prezzo giusto. Niente multiple."
   },
   {
    "label": "dal",
@@ -189,7 +204,7 @@
   },
   {
    "label": "verdetto",
-   "value": "MD16: il Saggio ha migliorato la matrice di 6 conti su 10. Probabilità di rosso media 37% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: -3.0 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
+   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: -2.1 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
   }
  ]
 }

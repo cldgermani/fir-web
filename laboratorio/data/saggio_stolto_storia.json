@@ -45,15 +45,37 @@
    "giornate": 11
   },
   {
-   "regola": "LO STOLTO",
-   "giocate": 203,
-   "poste": 7050.0,
-   "netto": -11.94,
-   "roi": -0.0017,
-   "clv_medio": -0.0274,
-   "clv_n": 189,
-   "giornate_in_verde": 5,
+   "regola": "STOLTO-SORPRESE",
+   "giocate": 45,
+   "poste": 1125.0,
+   "netto": 46.97,
+   "roi": 0.0418,
+   "clv_medio": 0.0266,
+   "clv_n": 44,
+   "giornate_in_verde": 6,
    "giornate": 11
+  },
+  {
+   "regola": "LO STOLTO",
+   "giocate": 204,
+   "poste": 12645.0,
+   "netto": -158.95,
+   "roi": -0.0126,
+   "clv_medio": -0.0261,
+   "clv_n": 189,
+   "giornate_in_verde": 6,
+   "giornate": 11
+  },
+  {
+   "regola": "STOLTO-NOSTRE",
+   "giocate": 42,
+   "poste": 1050.0,
+   "netto": -232.2,
+   "roi": -0.2211,
+   "clv_medio": -0.0371,
+   "clv_n": 34,
+   "giornate_in_verde": 1,
+   "giornate": 7
   }
  ],
  "meta": []

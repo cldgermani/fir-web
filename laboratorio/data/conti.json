@@ -132,24 +132,24 @@
    "strategia": "SAGGIO",
    "conto": "SAGGIO",
    "saldo_iniziale": 10000.0,
-   "saldo": 9690.0,
-   "in_gioco": 310.0,
+   "saldo": 9180.0,
+   "in_gioco": 820.0,
    "patrimonio": 10000.0,
-   "ticket": 11,
-   "aperti": 11,
+   "ticket": 12,
+   "aperti": 12,
    "vinti": 0,
    "persi": 0,
    "giocato_regolato": 0,
    "vinto": 0,
    "roi": null,
-   "vincita_potenziale_aperti": 760.65
+   "vincita_potenziale_aperti": 1862.6
   },
   {
    "strategia": "SAGGIO-PREZZO",
    "conto": "SAGGIO-PREZZO",
    "saldo_iniziale": 10000.0,
-   "saldo": 9895.0,
-   "in_gioco": 105.0,
+   "saldo": 9785.0,
+   "in_gioco": 215.0,
    "patrimonio": 10000.0,
    "ticket": 3,
    "aperti": 3,
@@ -158,23 +158,23 @@
    "giocato_regolato": 0,
    "vinto": 0,
    "roi": null,
-   "vincita_potenziale_aperti": 326.85
+   "vincita_potenziale_aperti": 670.25
   },
   {
    "strategia": "LO STOLTO",
    "conto": "LO STOLTO",
    "saldo_iniziale": 10000.0,
-   "saldo": 9560.0,
-   "in_gioco": 440.0,
+   "saldo": 9190.0,
+   "in_gioco": 810.0,
    "patrimonio": 10000.0,
-   "ticket": 11,
-   "aperti": 11,
+   "ticket": 12,
+   "aperti": 12,
    "vinti": 0,
    "persi": 0,
    "giocato_regolato": 0,
    "vinto": 0,
    "roi": null,
-   "vincita_potenziale_aperti": 928.4
+   "vincita_potenziale_aperti": 1748.6
   }
  ],
  "meta": [

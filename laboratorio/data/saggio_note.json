@@ -1,0 +1,15 @@
+{
+ "rows": [
+  {
+   "conto": "SAGGIO",
+   "partita": "Roma – Juventus",
+   "nota": "rigenerata il 19/12 alle 20:10 UTC a partita iniziata, su richiesta di Claudio, con la logica nuova e solo dati di prima del via (come se fossero le 19:44 UTC)"
+  },
+  {
+   "conto": "LO STOLTO",
+   "partita": "Roma – Juventus",
+   "nota": "rigenerata il 19/12 alle 20:10 UTC a partita iniziata, su richiesta di Claudio, con la logica nuova e solo dati di prima del via (come se fossero le 19:44 UTC)"
+  }
+ ],
+ "meta": []
+}

@@ -8471,6 +8471,17 @@
    "stato": "IN ATTESA"
   },
   {
+   "ticket": "TK-MD16-SAGGIO-fiorentina-bologna-2",
+   "strategia": "SAGGIO",
+   "giornata": 16,
+   "gamba": 1,
+   "partita": "Fiorentina – Bologna",
+   "giocata": "1X2 2",
+   "quota": 3.42,
+   "prob_fir": 0.2912,
+   "stato": "IN ATTESA"
+  },
+  {
    "ticket": "TK-MD16-SAGGIO-torino-cagliari-1",
    "strategia": "SAGGIO",
    "giornata": 16,
@@ -8520,9 +8531,9 @@
    "giornata": 16,
    "gamba": 1,
    "partita": "Genoa – Udinese",
-   "giocata": "OU O3.5",
-   "quota": 4.39,
-   "prob_fir": 0.2313,
+   "giocata": "OU O1.5",
+   "quota": 1.42,
+   "prob_fir": 0.7047,
    "stato": "IN ATTESA"
   },
   {
@@ -8531,9 +8542,9 @@
    "giornata": 16,
    "gamba": 1,
    "partita": "Genoa – Udinese",
-   "giocata": "OU U2.5",
-   "quota": 1.67,
-   "prob_fir": 0.6025,
+   "giocata": "1X2 X",
+   "quota": 3.31,
+   "prob_fir": 0.3168,
    "stato": "IN ATTESA"
   },
   {
@@ -8625,6 +8636,17 @@
    "stato": "IN ATTESA"
   },
   {
+   "ticket": "TK-MD16-LO STOLTO-fiorentina---bologna-2",
+   "strategia": "LO STOLTO",
+   "giornata": 16,
+   "gamba": 1,
+   "partita": "Fiorentina – Bologna",
+   "giocata": "1X2 X",
+   "quota": 3.44,
+   "prob_fir": null,
+   "stato": "IN ATTESA"
+  },
+  {
    "ticket": "TK-MD16-LO STOLTO-torino---cagliari-1",
    "strategia": "LO STOLTO",
    "giornata": 16,
@@ -8674,8 +8696,8 @@
    "giornata": 16,
    "gamba": 1,
    "partita": "Genoa – Udinese",
-   "giocata": "OU O2.5",
-   "quota": 2.4,
+   "giocata": "BTTS YES",
+   "quota": 1.95,
    "prob_fir": null,
    "stato": "IN ATTESA"
   },
@@ -8685,8 +8707,8 @@
    "giornata": 16,
    "gamba": 1,
    "partita": "Genoa – Udinese",
-   "giocata": "1X2 1",
-   "quota": 2.32,
+   "giocata": "OU O2.5",
+   "quota": 2.4,
    "prob_fir": null,
    "stato": "IN ATTESA"
   },
@@ -8707,8 +8729,8 @@
    "giornata": 16,
    "gamba": 1,
    "partita": "Atalanta – Napoli",
-   "giocata": "1X2 1",
-   "quota": 2.64,
+   "giocata": "OU U2.5",
+   "quota": 2.68,
    "prob_fir": null,
    "stato": "IN ATTESA"
   }

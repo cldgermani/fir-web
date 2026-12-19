@@ -8,9 +8,9 @@
    "sel": "O2.5",
    "quota": 1.78,
    "book": "1xbet",
-   "posta": 40.0,
-   "voti": 2.5,
-   "perche": "serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate; squadra: Over 2,5 in 3/4 e 4/4 delle ultime partite"
+   "posta": 80.0,
+   "voti": 4.0,
+   "perche": "serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate; squadra: Over 2,5 in 3/4 e 4/4 delle ultime partite; nostre: TRIO su O2.5 con quote 1,60-2,20: 38 giocate, resa +16%"
   },
   {
    "partita": "Roma – Juventus",
@@ -20,7 +20,7 @@
    "sel": "1",
    "quota": 1.98,
    "book": "1xbet",
-   "posta": 40.0,
+   "posta": 65.0,
    "voti": 2.0,
    "perche": "modello: PK ha vinto +170 € su 1X2 e doppia chance nelle ultime 3 giornate (12 su 26); soldi: «1 su tutte» ha reso +269 € nelle ultime 3 giornate"
   },
@@ -32,9 +32,21 @@
    "sel": "O2.5",
    "quota": 2.01,
    "book": "1xbet",
-   "posta": 40.0,
-   "voti": 2.5,
-   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate"
+   "posta": 80.0,
+   "voti": 4.0,
+   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate; nostre: TRIO su O2.5 con quote 1,60-2,20: 38 giocate, resa +16%"
+  },
+  {
+   "partita": "Fiorentina – Bologna",
+   "calcio_inizio": "2026-12-20T11:30:00Z",
+   "giornata": 16,
+   "sup": "1X2",
+   "sel": "X",
+   "quota": 3.44,
+   "book": "1xbet",
+   "posta": 50.0,
+   "voti": 1.5,
+   "perche": "sorprese: i pareggi che il mercato dà fra il 25% e il 35% escono più spesso del prezzo: +2,1 punti su 8.170 partite (14 stagioni), +3,9 nelle ultime 4, ROI +6% in questa stagione con 1xBet"
   },
   {
    "partita": "Torino – Cagliari",
@@ -44,9 +56,9 @@
    "sel": "O2.5",
    "quota": 2.17,
    "book": "1xbet",
-   "posta": 40.0,
-   "voti": 2.5,
-   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate"
+   "posta": 80.0,
+   "voti": 4.0,
+   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate; nostre: TRIO su O2.5 con quote 1,60-2,20: 38 giocate, resa +16%"
   },
   {
    "partita": "Torino – Cagliari",
@@ -56,7 +68,7 @@
    "sel": "1",
    "quota": 2.11,
    "book": "1xbet",
-   "posta": 40.0,
+   "posta": 65.0,
    "voti": 2.0,
    "perche": "modello: PK ha vinto +170 € su 1X2 e doppia chance nelle ultime 3 giornate (12 su 26); soldi: «1 su tutte» ha reso +269 € nelle ultime 3 giornate"
   },
@@ -68,7 +80,7 @@
    "sel": "O2.5",
    "quota": 1.88,
    "book": "1xbet",
-   "posta": 40.0,
+   "posta": 65.0,
    "voti": 2.5,
    "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate"
   },
@@ -80,9 +92,21 @@
    "sel": "NO",
    "quota": 2.15,
    "book": "1xbet",
-   "posta": 40.0,
+   "posta": 65.0,
    "voti": 2.0,
    "perche": "soldi: «NG su tutte» ha reso +114 € nelle ultime 3 giornate; squadra: No gol in 3/4 e 3/4"
+  },
+  {
+   "partita": "Genoa – Udinese",
+   "calcio_inizio": "2026-12-20T17:00:00Z",
+   "giornata": 16,
+   "sup": "BTTS",
+   "sel": "YES",
+   "quota": 1.95,
+   "book": "1xbet",
+   "posta": 65.0,
+   "voti": 2.5,
+   "perche": "modello: PKS ha vinto +108 € su Gol / No gol nelle ultime 3 giornate (11 su 17); nostre: TRIO su GG con quote 1,60-2,20: 26 giocate, resa +10%"
   },
   {
    "partita": "Genoa – Udinese",
@@ -92,21 +116,9 @@
    "sel": "O2.5",
    "quota": 2.4,
    "book": "1xbet",
-   "posta": 40.0,
+   "posta": 65.0,
    "voti": 2.5,
    "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate"
-  },
-  {
-   "partita": "Genoa – Udinese",
-   "calcio_inizio": "2026-12-20T17:00:00Z",
-   "giornata": 16,
-   "sup": "1X2",
-   "sel": "1",
-   "quota": 2.32,
-   "book": "1xbet",
-   "posta": 40.0,
-   "voti": 2.0,
-   "perche": "modello: PK ha vinto +170 € su 1X2 e doppia chance nelle ultime 3 giornate (12 su 26); soldi: «1 su tutte» ha reso +269 € nelle ultime 3 giornate"
   },
   {
    "partita": "Atalanta – Napoli",
@@ -116,7 +128,7 @@
    "sel": "U3.5",
    "quota": 1.77,
    "book": "1xbet",
-   "posta": 40.0,
+   "posta": 65.0,
    "voti": 2.5,
    "perche": "modello: PKS ha vinto +235 € su Over/Under 3,5 nelle ultime 3 giornate (18 su 26); serie: U3.5 è uscito 68% delle volte nelle ultime 4 giornate; soldi: «U3.5 su tutte» ha reso +29 € nelle ultime 3 giornate"
   },
@@ -124,13 +136,13 @@
    "partita": "Atalanta – Napoli",
    "calcio_inizio": "2026-12-20T19:45:00Z",
    "giornata": 16,
-   "sup": "1X2",
-   "sel": "1",
-   "quota": 2.64,
+   "sup": "OU",
+   "sel": "U2.5",
+   "quota": 2.68,
    "book": "1xbet",
-   "posta": 40.0,
-   "voti": 2.0,
-   "perche": "modello: PK ha vinto +170 € su 1X2 e doppia chance nelle ultime 3 giornate (12 su 26); soldi: «1 su tutte» ha reso +269 € nelle ultime 3 giornate"
+   "posta": 65.0,
+   "voti": 2.5,
+   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); nostre: TRIO su U2.5 con quote 2,20-3,20: 14 giocate, resa +11%"
   }
  ],
  "meta": [
@@ -152,7 +164,7 @@
   },
   {
    "label": "come_ragiona",
-   "value": "Imprudente ma non scemo. Non guarda mai il mercato: segue l'andamento. Quattro segnali votano: il modello che ha vinto più soldi nelle ultime 3 giornate, la forma delle due squadre nelle ultime 4, la giocata che ha reso di più nelle ultime 3 giornate, la giocata uscita più spesso (mezzo voto). Gioca le selezioni più votate, con quote fra 1,40 e 4,00, al massimo 2 a partita e mai in contraddizione. 25 € con un voto, 40 con due, 50 con tre o più."
+   "value": "Imprudente ma non scemo. Non si fida del mercato: segue l'andamento e le sorprese. Quattro segnali votano: il modello che ha vinto più soldi nelle ultime 3 giornate, la forma delle due squadre nelle ultime 4, la giocata che ha reso di più nelle ultime 3 giornate, la giocata uscita più spesso (mezzo voto), le tasche di sorprese trovate su 14 stagioni (un voto e mezzo) e, prima di tutto, le tasche dove i nostri conti e modelli stanno vincendo (un voto e mezzo, anche se il mercato dice di no). Gioca le selezioni più votate, con quote fra 1,40 e 4,00, al massimo 2 a partita e mai in contraddizione. 50 € con un voto, 65 con due, 80 con tre o più."
   }
  ],
  "prima": {
@@ -196,15 +208,35 @@
    "giornate_in_verde": 5,
    "giornate": 11
   },
-  "LO STOLTO": {
-   "giocate": 203,
-   "poste": 7050.0,
-   "netto": -11.94,
-   "roi": -0.0017,
-   "clv_medio": -0.0274,
-   "clv_n": 189,
-   "giornate_in_verde": 5,
+  "STOLTO-SORPRESE": {
+   "giocate": 45,
+   "poste": 1125.0,
+   "netto": 46.97,
+   "roi": 0.0418,
+   "clv_medio": 0.0266,
+   "clv_n": 44,
+   "giornate_in_verde": 6,
    "giornate": 11
+  },
+  "LO STOLTO": {
+   "giocate": 204,
+   "poste": 12645.0,
+   "netto": -158.95,
+   "roi": -0.0126,
+   "clv_medio": -0.0261,
+   "clv_n": 189,
+   "giornate_in_verde": 6,
+   "giornate": 11
+  },
+  "STOLTO-NOSTRE": {
+   "giocate": 42,
+   "poste": 1050.0,
+   "netto": -232.2,
+   "roi": -0.2211,
+   "clv_medio": -0.0371,
+   "clv_n": 34,
+   "giornate_in_verde": 1,
+   "giornate": 7
   }
  }
 }

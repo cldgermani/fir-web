@@ -458,7 +458,7 @@
    "decise": 5,
    "vinte": 3,
    "poste": 1559.0,
-   "clv_medio": -0.0912
+   "clv_medio": -0.0894
   },
   {
    "variante": "PREZZO",
@@ -553,122 +553,122 @@
   {
    "variante": "SAGGIO",
    "giornata": 5,
-   "netto": -99.59,
-   "giocate": 19,
-   "decise": 19,
+   "netto": -255.52,
+   "giocate": 20,
+   "decise": 20,
    "vinte": 7,
-   "poste": 500.0,
-   "clv_medio": -0.0203
+   "poste": 1265.0,
+   "clv_medio": -0.0232
   },
   {
    "variante": "SAGGIO",
    "giornata": 6,
-   "netto": 134.42,
-   "giocate": 15,
-   "decise": 15,
+   "netto": 244.63,
+   "giocate": 18,
+   "decise": 18,
    "vinte": 10,
-   "poste": 500.0,
-   "clv_medio": -0.0156
+   "poste": 1215.0,
+   "clv_medio": 0.0037
   },
   {
    "variante": "SAGGIO",
    "giornata": 7,
-   "netto": -79.92,
-   "giocate": 19,
-   "decise": 19,
-   "vinte": 7,
-   "poste": 500.0,
-   "clv_medio": 0.009
+   "netto": -196.58,
+   "giocate": 20,
+   "decise": 20,
+   "vinte": 8,
+   "poste": 1215.0,
+   "clv_medio": 0.0066
   },
   {
    "variante": "SAGGIO",
    "giornata": 8,
-   "netto": -163.0,
-   "giocate": 14,
-   "decise": 14,
-   "vinte": 5,
-   "poste": 500.0,
-   "clv_medio": -0.0123
+   "netto": -403.32,
+   "giocate": 19,
+   "decise": 19,
+   "vinte": 6,
+   "poste": 1220.0,
+   "clv_medio": -0.0066
   },
   {
    "variante": "SAGGIO",
    "giornata": 9,
-   "netto": -210.32,
-   "giocate": 16,
-   "decise": 16,
-   "vinte": 5,
-   "poste": 500.0,
-   "clv_medio": -0.0034
+   "netto": -445.57,
+   "giocate": 19,
+   "decise": 19,
+   "vinte": 8,
+   "poste": 1150.0,
+   "clv_medio": 0.0106
   },
   {
    "variante": "SAGGIO",
    "giornata": 10,
-   "netto": 150.11,
-   "giocate": 18,
-   "decise": 18,
-   "vinte": 12,
-   "poste": 490.0,
-   "clv_medio": -0.0139
+   "netto": 355.23,
+   "giocate": 20,
+   "decise": 20,
+   "vinte": 14,
+   "poste": 1115.0,
+   "clv_medio": -0.0177
   },
   {
    "variante": "SAGGIO",
    "giornata": 11,
-   "netto": -116.14,
-   "giocate": 17,
-   "decise": 17,
+   "netto": -336.61,
+   "giocate": 20,
+   "decise": 20,
    "vinte": 6,
-   "poste": 500.0,
-   "clv_medio": 0.0231
+   "poste": 1165.0,
+   "clv_medio": 0.0201
   },
   {
    "variante": "SAGGIO",
    "giornata": 12,
-   "netto": 70.48,
-   "giocate": 14,
-   "decise": 14,
-   "vinte": 9,
-   "poste": 500.0,
-   "clv_medio": -0.0212
+   "netto": 93.78,
+   "giocate": 18,
+   "decise": 18,
+   "vinte": 10,
+   "poste": 1110.0,
+   "clv_medio": -0.0215
   },
   {
    "variante": "SAGGIO",
    "giornata": 13,
-   "netto": 1.62,
-   "giocate": 16,
-   "decise": 16,
-   "vinte": 8,
-   "poste": 500.0,
-   "clv_medio": -0.0064
+   "netto": -20.72,
+   "giocate": 20,
+   "decise": 20,
+   "vinte": 10,
+   "poste": 1145.0,
+   "clv_medio": 0.011
   },
   {
    "variante": "SAGGIO",
    "giornata": 14,
-   "netto": -308.75,
-   "giocate": 18,
-   "decise": 18,
-   "vinte": 3,
-   "poste": 500.0,
+   "netto": -544.45,
+   "giocate": 20,
+   "decise": 20,
+   "vinte": 5,
+   "poste": 1120.0,
    "clv_medio": 0.0218
   },
   {
    "variante": "SAGGIO",
    "giornata": 15,
-   "netto": 144.8,
-   "giocate": 15,
-   "decise": 15,
-   "vinte": 11,
-   "poste": 470.0,
-   "clv_medio": -0.0383
+   "netto": 323.55,
+   "giocate": 18,
+   "decise": 18,
+   "vinte": 13,
+   "poste": 1060.0,
+   "clv_medio": -0.0282
   },
   {
    "variante": "SAGGIO",
    "giornata": 16,
-   "netto": -20.7,
-   "giocate": 18,
+   "netto": -49.85,
+   "giocate": 19,
    "decise": 6,
    "vinte": 2,
-   "poste": 490.0,
-   "clv_medio": -0.0404
+   "poste": 1100.0,
+   "clv_medio": -0.0285
   },
   {
    "variante": "TRIO",
@@ -788,7 +788,7 @@
    "decise": 4,
    "vinte": 2,
    "poste": 1761.0,
-   "clv_medio": -0.0789
+   "clv_medio": -0.0691
   }
  ],
  "meta": [
@@ -798,7 +798,7 @@
   },
   {
    "label": "come_ragiona",
-   "value": "Dà i voti a ogni modello e al mercato, superficie per superficie, e crede ai modelli solo dove hanno battuto il prezzo di Pinnacle oltre il rumore (finora in nessuna superficie: crede al mercato). Con quelle probabilità costruisce la griglia dei risultati esatti. Ogni partita ha 50 € (lo 0,5% del conto, in linea col laboratorio): li mette sulla giocata o sulla coppia di giocate con la probabilità di finire in rosso più bassa, fra quelle pagate al massimo il 2% sotto il prezzo giusto. Niente multiple."
+   "value": "Dà i voti a ogni modello e al mercato, superficie per superficie, e crede ai modelli solo dove hanno battuto il prezzo di Pinnacle oltre il rumore (finora in nessuna superficie: crede al mercato). Con quelle probabilità costruisce la griglia dei risultati esatti. Ogni partita ha circa 125 € (l'1,25% del conto, quanto rischia in media un conto del laboratorio su una partita): li mette sulla giocata o sulla coppia di giocate con la probabilità di finire in rosso più bassa, fra quelle pagate al massimo il 2% sotto il prezzo giusto. Niente multiple."
   },
   {
    "label": "dal",
@@ -814,7 +814,7 @@
   },
   {
    "label": "verdetto",
-   "value": "MD16: il Saggio ha migliorato la matrice di 6 conti su 10. Probabilità di rosso media 37% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: -3.0 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
+   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: -2.1 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
   },
   {
    "label": "dalla_giornata",

@@ -409,6 +409,8 @@
     const gs = k.G.filter((g) => g.partita === x.partita).sort((a, b) => b.posta - a.posta);
     const net = gs.reduce((s, g) => s + k.stato(g).netto, 0);
     let h = `<div class="fir-sg-col"><h4>${esc(k.nome)}${r && gs.length ? ` <b class="${net > 0 ? 'ok' : net < 0 ? 'bad' : ''}">${eurS(net)}</b>` : ''}</h4>`;
+    const nt = (rows('saggio_note') || []).find((z) => z.conto === k.io && z.partita === x.partita);
+    if (nt) h += `<p class="fir-sg-nota"><b>Nota:</b> ${esc(String(nt.nota).replace(/alle (\d{1,2}):(\d{2}) UTC/, (m, hh, mm) => `alle ${(Number(hh) + 1) % 24}:${mm} (ora italiana)`))}</p>`;
     if (gs.length) {
       h += '<ul class="fir-sg-gioc">' + gs.map((g) => {
         const st = k.stato(g), n = giocata(g, x.partita);
@@ -458,7 +460,7 @@
   dash.draw('st-storia', (el) => {
     const R = rows('saggio_stolto_storia');
     if (!R) { el.textContent = '—'; return; }
-    el.innerHTML = `<p class="fir-sg-frase">Come sarebbe andato lo Stolto, e ognuno dei suoi quattro segnali da solo, se avesse giocato dalla MD5 con le quote di allora (in ombra, non è denaro giocato).</p><div class="fir-sg-scroll"><table class="fir-sg-cf"><thead><tr><th>Regola</th><th>Giocate</th><th>Poste</th><th>Netto</th><th>Resa</th><th>CLV medio</th><th>Giornate in verde</th></tr></thead><tbody>`
+    el.innerHTML = `<p class="fir-sg-frase">Come sarebbe andato lo Stolto, e ognuno dei suoi segnali da solo, se avesse giocato dalla MD5 con le quote di allora (in ombra, non è denaro giocato).</p><div class="fir-sg-scroll"><table class="fir-sg-cf"><thead><tr><th>Regola</th><th>Giocate</th><th>Poste</th><th>Netto</th><th>Resa</th><th>CLV medio</th><th>Giornate in verde</th></tr></thead><tbody>`
       + R.slice().sort((a, b) => b.netto - a.netto).map((v) => `<tr class="${v.regola === 'LO STOLTO' ? 'fir-sg-io' : ''}"><td><span>${esc(v.regola)}</span></td><td class="n">${v.giocate}</td><td class="n">${eur(v.poste)}</td><td class="n ${v.netto > 0 ? 'ok' : v.netto < 0 ? 'bad' : ''}">${eurS(v.netto)}</td><td class="n">${(v.roi * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 })}%</td><td class="n">${v.clv_medio == null ? '—' : (v.clv_medio * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%'}</td><td class="n">${v.giornate_in_verde} su ${v.giornate}</td></tr>`).join('')
       + '</tbody></table></div><p class="fir-sg-nota">CLV negativo: ha preso quote peggiori della chiusura di Pinnacle.</p>';
   });

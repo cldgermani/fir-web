@@ -10,7 +10,7 @@
    "book": "onexbet",
    "p": 0.4796,
    "ev": 0.012,
-   "posta": 25.0,
+   "posta": 50.0,
    "stretta": false
   },
   {
@@ -23,7 +23,7 @@
    "book": "onexbet",
    "p": 0.2847,
    "ev": 0.0305,
-   "posta": 30.0,
+   "posta": 60.0,
    "stretta": true
   },
   {
@@ -36,7 +36,7 @@
    "book": "onexbet",
    "p": 0.3168,
    "ev": 0.0485,
-   "posta": 50.0,
+   "posta": 105.0,
    "stretta": true
   }
  ],
