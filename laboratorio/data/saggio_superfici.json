@@ -1,0 +1,90 @@
+{
+ "rows": [
+  {
+   "superficie": "1X2 e doppia chance",
+   "codice": "1X2",
+   "chi_vince": "PRIOR",
+   "peso_ai_modelli": 0.0,
+   "primi_3": [
+    "PRIOR",
+    "STYLE",
+    "HYB"
+   ],
+   "frase": "Sulle stesse 139 partite l'errore del mercato è 0.929, quello di PRIOR 0.927: vince PRIOR, ma dentro il rumore. Il Saggio dà ai modelli il 0%."
+  },
+  {
+   "superficie": "Over/Under 1,5",
+   "codice": "OU1.5",
+   "chi_vince": "PKS",
+   "peso_ai_modelli": 0.0,
+   "primi_3": [
+    "PKS",
+    "PK",
+    "STYLE"
+   ],
+   "frase": "Sulle stesse 82 partite l'errore del mercato è 0.493, quello di PKS 0.490: vince PKS, ma dentro il rumore. Il Saggio dà ai modelli il 0%."
+  },
+  {
+   "superficie": "Over/Under 2,5",
+   "codice": "OU2.5",
+   "chi_vince": "PKS",
+   "peso_ai_modelli": 0.0,
+   "primi_3": [
+    "PKS",
+    "PK",
+    "STYLE"
+   ],
+   "frase": "Sulle stesse 138 partite l'errore del mercato è 0.680, quello di PKS 0.667: vince PKS, ma dentro il rumore. Il Saggio dà ai modelli il 0%."
+  },
+  {
+   "superficie": "Over/Under 3,5",
+   "codice": "OU3.5",
+   "chi_vince": "PK",
+   "peso_ai_modelli": 0.0,
+   "primi_3": [
+    "PK",
+    "GXG",
+    "ENS"
+   ],
+   "frase": "Sulle stesse 120 partite l'errore del mercato è 0.628, quello di PK 0.626: vince PK, ma dentro il rumore. Il Saggio dà ai modelli il 0%."
+  },
+  {
+   "superficie": "Gol / No gol",
+   "codice": "BTTS",
+   "chi_vince": "mercato",
+   "peso_ai_modelli": 0.0,
+   "primi_3": [
+    "PK",
+    "PKS",
+    "OPP"
+   ],
+   "frase": "Sulle stesse 139 partite l'errore del mercato è 0.681, quello di PK 0.683: vince il mercato, ma dentro il rumore. Il Saggio dà ai modelli il 0%."
+  }
+ ],
+ "meta": [
+  {
+   "label": "Fonte",
+   "value": "FIR/saggio/portafoglio.json"
+  },
+  {
+   "label": "come_ragiona",
+   "value": "Dà i voti a ogni modello e al mercato, superficie per superficie, e crede ai modelli solo dove hanno battuto il prezzo di Pinnacle oltre il rumore (finora in nessuna superficie: crede al mercato). Con quelle probabilità costruisce la griglia dei risultati esatti. Ogni partita ha 50 € (lo 0,5% del conto, in linea col laboratorio): li mette sulla giocata o sulla coppia di giocate con la probabilità di finire in rosso più bassa, fra quelle pagate al massimo il 2% sotto il prezzo giusto. Niente multiple."
+  },
+  {
+   "label": "dal",
+   "value": "2026-12-19"
+  },
+  {
+   "label": "logica",
+   "value": "posta fissa, meno rosso"
+  },
+  {
+   "label": "partenza",
+   "value": 10000.0
+  },
+  {
+   "label": "verdetto",
+   "value": "MD16: il Saggio ha migliorato la matrice di 6 conti su 10. Probabilità di rosso media 37% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.0 €. A risultati noti: -3.0 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
+  }
+ ]
+}

@@ -661,6 +661,7 @@
           try { const d = await F.doc(p); await d.delete(); F.pgBozza.delete(p); F.pgAvviso('msg-cancellato'); F.simRidisegna(); }
           catch { F.pgAvviso('msg-errore'); }
         });
+        if (F.sgRiga) F.sgRiga(card, p);
         if (aperta && pan) {
           // 19/12: la scheda si chiude anche da un tasto che resta in vista mentre scorri, e da uno in fondo
           const chiudi = () => {

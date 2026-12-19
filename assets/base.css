@@ -98,3 +98,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* un elemento nascosto resta nascosto anche se la pagina gli dà display:grid o flex (es. il fumetto dei grafici) */
 #dash-root [hidden] { display: none !important; }
+
+/* 19/12: con la quarta voce (Il Saggio) la barra resta su una riga anche sul telefono */
+@media (max-width: 480px) { .sito-lungo { display: none; } }

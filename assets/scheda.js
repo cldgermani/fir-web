@@ -31,6 +31,9 @@ window.FIR_SCHEDE_TESTI = {
     'PORT-TRIPLE': 'Giocate a valore in singole, doppie e triple. Sta a metà fra SINGLE ed EV: un po\' più di rischio per vincite più alte. Posta fissa, circa 25 € a ticket.',
     'PORT-SHRINK': 'Come TRIPLE, ma più prudente: invece di fidarsi solo di FIR usa una probabilità a metà fra FIR e il mercato. Quando FIR e il bookmaker sono molto lontani spesso è FIR a sbagliare, e così quelle giocate le evita.',
     'PORT-BEST': 'Gioca le stesse singole di SINGLE, con le stesse poste, ma ognuna alla quota più alta fra 1xBet, Codere, William Hill e Unibet. La differenza fra BEST e SINGLE dice quanto vale scegliere il bookmaker. Gioca dalla MD15.',
+    'SAGGIO-PREZZO': 'Il secondo conto del Saggio, dal 19/12 sera. Non crede a nessun modello: gioca solo quando 1xBet paga almeno il 3% sopra il prezzo giusto di Pinnacle, senza margine. È l\'unica regola che ha retto su 14 stagioni provate fuori campione. Posta a un quarto di Kelly, al massimo l\'1% del conto. Si giudica sul CLV dopo 50 giocate.',
+    'LO STOLTO': 'Il contrario del Saggio, dal 19/12 sera. Non guarda mai il mercato e segue l\'andamento. Quattro segnali votano: il modello che ha vinto più soldi nelle ultime 3 giornate, la forma delle squadre, la giocata che ha reso di più e quella uscita più spesso. Gioca le più votate, con quote fra 1,40 e 4,00, al massimo 2 a partita: 25 € con un voto, 40 con due, 50 con tre o più.',
+    'SAGGIO': 'Il conto del Saggio, il controllore che sta sopra tutto FIR. Parte da 10.000 € il 19/12, con le partite ancora da giocare. Sull\'1X2 e la doppia chance crede al mercato, che lì sbaglia meno dei modelli. Sui gol si fida dei modelli che hanno indovinato di più. Poi decide le poste guardando tutti i risultati possibili della partita insieme, per perdere il meno possibile qualunque cosa succeda. Solo singole.',
     'PORT-LEADER': 'Singole a valore come SINGLE, ma la probabilità non viene da BASE: per ogni tipo di scommessa usa il modello primo in classifica su quella scommessa. La differenza con SINGLE dice quanto vale scegliere il modello. Gioca dalla MD15.'
   }
 };
@@ -272,7 +275,7 @@ window.FIR_SCHEDE_TESTI = {
     if (mie.some((x) => x.giornata === mdOra)) serie.push({ x: 'MD' + mdOra + ' ora', v: ora });
     const ap = tk.filter((t) => { const l = tl.get(t.ticket); return (l ? l.stato_live : t.stato) === 'APERTO'; });
     const nome = id.replace('PORT-', '');
-    let h = `<h2 id="fir-sk-titolo">${esc(nome)}<span class="fir-sk-chip">conto di prova</span></h2>`;
+    let h = `<h2 id="fir-sk-titolo">${esc(nome)}<span class="fir-sk-chip">${id === 'SAGGIO' || id === 'SAGGIO-PREZZO' ? 'conto del Saggio, dal 19/12' : id === 'LO STOLTO' ? 'il contrario del Saggio, dal 19/12' : 'conto di prova'}</span></h2>`;
     h += `<p class="fir-sk-come">${esc(T.conti[id] || '')}</p>`;
     h += `<div class="fir-sk-kpi"><div><b class="${cls(oggi)}">${eur(oggi)} oggi</b><span>durante la MD${mdOra}, coi risultati inseriti</span></div>`
       + `<div><b class="${cls(ora)}">${eur(ora)}</b><span>in totale dall'inizio (${Math.round(START + ora).toLocaleString('it-IT')} €)</span></div>`
@@ -291,7 +294,7 @@ window.FIR_SCHEDE_TESTI = {
     h += '<details class="fir-sk-tec"><summary>La parte tecnica</summary><table>'
       + [['Regola', (window.FIR && FIR.desc && FIR.desc[id]) || ''], ['Ticket giocati', String(k.ticket != null ? k.ticket : tk.length)], ['Giocato', Math.round(d.giocato).toLocaleString('it-IT') + ' €'], ['Resa sui ticket chiusi', cl.roi_live != null ? (cl.roi_live * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%' : '—'],
         ['Singole · doppie · multiple', `${d.singole} · ${d.doppie} · ${d.multiple}`], ['Quota media', String(d.quota_media).replace('.', ',')], ['Partite giuste e sbagliate', `${d.gambe_vinte} giuste, ${d.gambe_perse} sbagliate`], ['Partita più esposta', d.esp_partita ? `${d.esp_partita} (${d.esp_max} €)` : '—'],
-        ['Poste', id === 'PORT-FK' ? 'Un quarto della regola di Kelly, al massimo l\'1% del saldo per ticket e il 5% per giornata, un solo bookmaker per ticket.' : 'Lo 0,25% del saldo (25 € su 10.000), euro interi, minimo 2 €, al massimo il 5% del saldo per giornata, un solo bookmaker per ticket.']].map((r) => `<tr><td class="muted">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')
+        ['Poste', id === 'SAGGIO-PREZZO' ? 'Un quarto della regola di Kelly, al massimo l\'1% del conto per giocata.' : id === 'LO STOLTO' ? '25 € con un voto, 40 con due, 50 con tre o più; quote fra 1,40 e 4,00, al massimo 2 giocate a partita.' : id === 'SAGGIO' ? 'Un quarto della regola di Kelly su tutti i risultati della partita insieme, al massimo l\'1% del conto per giocata e il 3% per partita, minimo 2 €, quote fino a 6.' : id === 'PORT-FK' ? 'Un quarto della regola di Kelly, al massimo l\'1% del saldo per ticket e il 5% per giornata, un solo bookmaker per ticket.' : 'Lo 0,25% del saldo (25 € su 10.000), euro interi, minimo 2 €, al massimo il 5% del saldo per giornata, un solo bookmaker per ticket.']].map((r) => `<tr><td class="muted">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')
       + '</table></details>';
     return h;
   }

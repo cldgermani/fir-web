@@ -9,14 +9,15 @@
 
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="../assets/scheda.css">
-<script>window.FIR_SITO = {"pagina": "modelli", "sorgenti": {"analisi_classifica": {"file": "data/analisi_classifica.json"}, "analisi_comuni": {"file": "data/analisi_comuni.json"}, "analisi_modelli": {"file": "data/analisi_modelli.json"}, "benchmark": {"file": "data/benchmark.json"}, "benchmark_confronti": {"file": "data/benchmark_confronti.json"}, "catture": {"file": "data/catture.json"}, "classifica_dal_vivo": {"file": "data/classifica_dal_vivo.json"}, "classifica_media": {"file": "data/classifica_media.json"}, "crescita": {"file": "data/crescita.json"}, "dal_vivo": {"file": "data/dal_vivo.json"}, "fc_mercato": {"file": "data/confronto_mercato.json"}, "fc_ordine": {"file": "data/confronto_ordine.json"}, "fc_previsioni": {"file": "data/confronto_previsioni.json"}, "fc_professore": {"file": "data/professore.json"}, "fc_speciali": {"file": "data/confronto_speciali.json"}, "fonti_dati": {"file": "data/fonti_dati.json"}, "forecast_run": {"file": "data/forecast_run.json"}, "giornate": {"file": "data/giornate.json"}, "modelli": {"file": "data/modelli.json"}, "prossimi_passi": {"file": "data/prossimi_passi.json"}, "quote_movimento": {"file": "data/quote_movimento.json"}, "raccolta": {"file": "data/raccolta.json"}, "superfici": {"file": "data/superfici.json"}, "superfici_dal_vivo": {"file": "data/superfici_dal_vivo.json"}, "andamento": {"file": "data/andamento.json"}}, "params": {}};</script>
+<link rel="stylesheet" href="../assets/saggio.css">
+<script>window.FIR_SITO = {"pagina": "modelli", "sorgenti": {"analisi_classifica": {"file": "data/analisi_classifica.json"}, "analisi_comuni": {"file": "data/analisi_comuni.json"}, "analisi_modelli": {"file": "data/analisi_modelli.json"}, "benchmark": {"file": "data/benchmark.json"}, "benchmark_confronti": {"file": "data/benchmark_confronti.json"}, "catture": {"file": "data/catture.json"}, "classifica_dal_vivo": {"file": "data/classifica_dal_vivo.json"}, "classifica_media": {"file": "data/classifica_media.json"}, "crescita": {"file": "data/crescita.json"}, "dal_vivo": {"file": "data/dal_vivo.json"}, "fc_mercato": {"file": "data/confronto_mercato.json"}, "fc_ordine": {"file": "data/confronto_ordine.json"}, "fc_previsioni": {"file": "data/confronto_previsioni.json"}, "fc_professore": {"file": "data/professore.json"}, "fc_speciali": {"file": "data/confronto_speciali.json"}, "fonti_dati": {"file": "data/fonti_dati.json"}, "forecast_run": {"file": "data/forecast_run.json"}, "giornate": {"file": "data/giornate.json"}, "modelli": {"file": "data/modelli.json"}, "prossimi_passi": {"file": "data/prossimi_passi.json"}, "quote_movimento": {"file": "data/quote_movimento.json"}, "raccolta": {"file": "data/raccolta.json"}, "superfici": {"file": "data/superfici.json"}, "superfici_dal_vivo": {"file": "data/superfici_dal_vivo.json"}, "andamento": {"file": "data/andamento.json"}, "saggio": {"file": "data/saggio.json"}, "saggio_superfici": {"file": "data/saggio_superfici.json"}}, "params": {}};</script>
 <script src="../assets/d3.min.js"></script>
-<script>window.FIR_SALVATI = [{"partita": "Frosinone – Lazio", "casa": 2, "ospiti": 6, "inserito": "2026-12-19T13:00:00.000Z"}, {"partita": "Lecce – Inter", "casa": 1, "ospiti": 5, "inserito": "2026-12-19T13:00:00.000Z"}];</script><script src="../assets/salvati.js"></script>
+<script>window.FIR_SALVATI = [{"partita": "Frosinone – Lazio", "casa": 2, "ospiti": 6, "inserito": "2026-12-19T13:00:00.000Z"}, {"partita": "Lecce – Inter", "casa": 1, "ospiti": 5, "inserito": "2026-12-19T13:00:00.000Z"}, {"partita": "Sassuolo – Parma", "casa": 4, "ospiti": 1, "inserito": "2026-12-19T17:10:00.000Z"}];</script><script src="../assets/salvati.js"></script>
 <script src="../assets/motore.js"></script>
 </head>
 <body>
 <header class="sito-barra">
-  <nav aria-label="Pagine di FIR"><a class="sito-marchio" href="../index.html">FIR</a><a href="../laboratorio/index.html">Laboratorio giocate</a><a href="../modelli/index.html" aria-current="page">Modelli, dati e benchmark</a></nav>
+  <nav aria-label="Pagine di FIR"><a class="sito-marchio" href="../index.html">FIR</a><a href="../laboratorio/index.html">Laboratorio giocate</a><a href="../modelli/index.html" aria-current="page">Modelli<span class="sito-lungo">, dati e benchmark</span></a><a href="../saggio/index.html">Il Saggio</a></nav>
 </header>
 <div id="dash-root">
 <style>
@@ -87,6 +88,7 @@
 <link rel="stylesheet" href="fc.css">
 
 <div class="fc" id="fir-catalogo">
+  <div class="fir-sg-banda" data-draw="sg-banda" data-source="saggio saggio_superfici"></div>
   <header class="fc-head" id="intestazione">
     <h1 class="fc-title">FIR — Modelli, dati e benchmark</h1>
     <p class="fc-lead" data-read lang="it">Lo scopo è trovare il modello migliore per ogni superficie, scelto con previsioni fatte prima delle partite. Le quote non entrano nei modelli: servono solo a misurare.</p>
@@ -631,6 +633,7 @@ document.querySelectorAll('a[href="#ricomincia"]').forEach(function (l) {
   l.addEventListener('click', function (ev) { ev.preventDefault(); location.hash = 'ricomincia'; location.reload(); });
 });
 </script>
+<script src="../assets/saggio.js"></script>
 <script src="../assets/scheda.js"></script>
 </body>
 </html>

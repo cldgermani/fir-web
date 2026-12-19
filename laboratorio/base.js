@@ -13,7 +13,10 @@
     'PORT-TRIPLE': 'Singole, doppie e triple a valore',
     'PORT-SHRINK': 'Valore con probabilità a metà fra FIR e mercato',
     'PORT-BEST': 'Le singole di SINGLE alla quota migliore fra 4 bookmaker',
-    'PORT-LEADER': 'Singole a valore col primo della classifica per superficie'
+    'PORT-LEADER': 'Singole a valore col primo della classifica per superficie',
+    'SAGGIO-PREZZO': 'Secondo conto del Saggio: solo quote sopra il prezzo giusto di Pinnacle',
+    'LO STOLTO': 'Il contrario del Saggio: segue l\'andamento, non guarda il mercato',
+    'SAGGIO': 'Il Saggio: mercato su 1X2 e doppia chance, i modelli migliori sui gol, poste su tutti i risultati insieme'
   };
   window.FIR.book = { onexbet: '1xBet', codere_it: 'Codere', williamhill: 'William Hill', unibet_eu: 'Unibet', unibet_nl: 'Unibet', pinnacle: 'Pinnacle' };
   window.FIR.when = (iso) => new Date(iso).toLocaleString('it-IT', { timeZone: 'Europe/Rome', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });

@@ -1,0 +1,828 @@
+{
+ "rows": [
+  {
+   "variante": "CONSENSO",
+   "giornata": 5,
+   "netto": -100.0,
+   "giocate": 1,
+   "decise": 1,
+   "vinte": 0,
+   "poste": 100.0,
+   "clv_medio": -0.063
+  },
+  {
+   "variante": "CONSENSO",
+   "giornata": 6,
+   "netto": -235.0,
+   "giocate": 3,
+   "decise": 3,
+   "vinte": 0,
+   "poste": 235.0,
+   "clv_medio": 0.1169
+  },
+  {
+   "variante": "CONSENSO",
+   "giornata": 7,
+   "netto": 49.62,
+   "giocate": 2,
+   "decise": 2,
+   "vinte": 1,
+   "poste": 76.0,
+   "clv_medio": 0.04
+  },
+  {
+   "variante": "CONSENSO",
+   "giornata": 8,
+   "netto": -28.0,
+   "giocate": 1,
+   "decise": 1,
+   "vinte": 0,
+   "poste": 28.0,
+   "clv_medio": 0.1203
+  },
+  {
+   "variante": "CONSENSO",
+   "giornata": 9,
+   "netto": -135.0,
+   "giocate": 2,
+   "decise": 2,
+   "vinte": 0,
+   "poste": 135.0,
+   "clv_medio": 0.0587
+  },
+  {
+   "variante": "CONSENSO",
+   "giornata": 10,
+   "netto": -72.58,
+   "giocate": 2,
+   "decise": 2,
+   "vinte": 1,
+   "poste": 190.0,
+   "clv_medio": null
+  },
+  {
+   "variante": "CONSENSO",
+   "giornata": 11,
+   "netto": -94.0,
+   "giocate": 1,
+   "decise": 1,
+   "vinte": 0,
+   "poste": 94.0,
+   "clv_medio": null
+  },
+  {
+   "variante": "CONSENSO",
+   "giornata": 12,
+   "netto": -169.17,
+   "giocate": 3,
+   "decise": 3,
+   "vinte": 1,
+   "poste": 279.0,
+   "clv_medio": null
+  },
+  {
+   "variante": "CONSENSO",
+   "giornata": 13,
+   "netto": -107.0,
+   "giocate": 2,
+   "decise": 2,
+   "vinte": 0,
+   "poste": 107.0,
+   "clv_medio": 0.087
+  },
+  {
+   "variante": "CONSENSO",
+   "giornata": 15,
+   "netto": 40.61,
+   "giocate": 2,
+   "decise": 2,
+   "vinte": 1,
+   "poste": 115.0,
+   "clv_medio": 0.0319
+  },
+  {
+   "variante": "CONSENSO",
+   "giornata": 16,
+   "netto": 0.0,
+   "giocate": 1,
+   "decise": 0,
+   "vinte": 0,
+   "poste": 91.0,
+   "clv_medio": null
+  },
+  {
+   "variante": "MATRICE",
+   "giornata": 5,
+   "netto": -86.0,
+   "giocate": 3,
+   "decise": 3,
+   "vinte": 1,
+   "poste": 264.0,
+   "clv_medio": -0.0796
+  },
+  {
+   "variante": "MATRICE",
+   "giornata": 6,
+   "netto": -162.94,
+   "giocate": 9,
+   "decise": 9,
+   "vinte": 4,
+   "poste": 532.0,
+   "clv_medio": 0.0705
+  },
+  {
+   "variante": "MATRICE",
+   "giornata": 7,
+   "netto": 191.11,
+   "giocate": 2,
+   "decise": 2,
+   "vinte": 2,
+   "poste": 119.0,
+   "clv_medio": 0.0149
+  },
+  {
+   "variante": "MATRICE",
+   "giornata": 8,
+   "netto": -76.07,
+   "giocate": 5,
+   "decise": 5,
+   "vinte": 1,
+   "poste": 347.0,
+   "clv_medio": -0.0112
+  },
+  {
+   "variante": "MATRICE",
+   "giornata": 9,
+   "netto": 183.32,
+   "giocate": 2,
+   "decise": 2,
+   "vinte": 2,
+   "poste": 110.0,
+   "clv_medio": 0.1142
+  },
+  {
+   "variante": "MATRICE",
+   "giornata": 10,
+   "netto": 419.5,
+   "giocate": 3,
+   "decise": 3,
+   "vinte": 3,
+   "poste": 300.0,
+   "clv_medio": -0.0552
+  },
+  {
+   "variante": "MATRICE",
+   "giornata": 11,
+   "netto": -208.0,
+   "giocate": 2,
+   "decise": 2,
+   "vinte": 0,
+   "poste": 208.0,
+   "clv_medio": -0.0212
+  },
+  {
+   "variante": "MATRICE",
+   "giornata": 12,
+   "netto": -85.48,
+   "giocate": 5,
+   "decise": 5,
+   "vinte": 2,
+   "poste": 474.0,
+   "clv_medio": -0.0737
+  },
+  {
+   "variante": "MATRICE",
+   "giornata": 13,
+   "netto": -59.38,
+   "giocate": 8,
+   "decise": 8,
+   "vinte": 2,
+   "poste": 505.0,
+   "clv_medio": 0.0367
+  },
+  {
+   "variante": "MATRICE",
+   "giornata": 14,
+   "netto": 210.08,
+   "giocate": 3,
+   "decise": 3,
+   "vinte": 3,
+   "poste": 303.0,
+   "clv_medio": null
+  },
+  {
+   "variante": "MATRICE",
+   "giornata": 15,
+   "netto": 154.28,
+   "giocate": 3,
+   "decise": 3,
+   "vinte": 2,
+   "poste": 233.0,
+   "clv_medio": -0.0418
+  },
+  {
+   "variante": "MATRICE",
+   "giornata": 16,
+   "netto": 0.0,
+   "giocate": 3,
+   "decise": 0,
+   "vinte": 0,
+   "poste": 189.0,
+   "clv_medio": null
+  },
+  {
+   "variante": "MERCATO",
+   "giornata": 5,
+   "netto": -125.0,
+   "giocate": 2,
+   "decise": 2,
+   "vinte": 0,
+   "poste": 125.0,
+   "clv_medio": -0.0145
+  },
+  {
+   "variante": "MERCATO",
+   "giornata": 6,
+   "netto": -18.06,
+   "giocate": 9,
+   "decise": 9,
+   "vinte": 3,
+   "poste": 532.0,
+   "clv_medio": 0.1017
+  },
+  {
+   "variante": "MERCATO",
+   "giornata": 7,
+   "netto": 250.22,
+   "giocate": 3,
+   "decise": 3,
+   "vinte": 2,
+   "poste": 141.0,
+   "clv_medio": 0.0615
+  },
+  {
+   "variante": "MERCATO",
+   "giornata": 8,
+   "netto": 8.88,
+   "giocate": 3,
+   "decise": 3,
+   "vinte": 2,
+   "poste": 232.0,
+   "clv_medio": 0.1203
+  },
+  {
+   "variante": "MERCATO",
+   "giornata": 9,
+   "netto": -275.0,
+   "giocate": 4,
+   "decise": 4,
+   "vinte": 0,
+   "poste": 275.0,
+   "clv_medio": 0.1488
+  },
+  {
+   "variante": "MERCATO",
+   "giornata": 10,
+   "netto": -66.83,
+   "giocate": 4,
+   "decise": 4,
+   "vinte": 2,
+   "poste": 316.0,
+   "clv_medio": 0.1897
+  },
+  {
+   "variante": "MERCATO",
+   "giornata": 11,
+   "netto": -97.0,
+   "giocate": 1,
+   "decise": 1,
+   "vinte": 0,
+   "poste": 97.0,
+   "clv_medio": null
+  },
+  {
+   "variante": "MERCATO",
+   "giornata": 12,
+   "netto": -174.62,
+   "giocate": 3,
+   "decise": 3,
+   "vinte": 1,
+   "poste": 288.0,
+   "clv_medio": null
+  },
+  {
+   "variante": "MERCATO",
+   "giornata": 13,
+   "netto": -275.0,
+   "giocate": 6,
+   "decise": 6,
+   "vinte": 0,
+   "poste": 275.0,
+   "clv_medio": 0.0946
+  },
+  {
+   "variante": "MERCATO",
+   "giornata": 15,
+   "netto": -50.68,
+   "giocate": 3,
+   "decise": 3,
+   "vinte": 1,
+   "poste": 208.0,
+   "clv_medio": 0.0319
+  },
+  {
+   "variante": "MERCATO",
+   "giornata": 16,
+   "netto": 0.0,
+   "giocate": 4,
+   "decise": 0,
+   "vinte": 0,
+   "poste": 249.0,
+   "clv_medio": null
+  },
+  {
+   "variante": "PESI",
+   "giornata": 5,
+   "netto": -385.49,
+   "giocate": 28,
+   "decise": 28,
+   "vinte": 11,
+   "poste": 2226.0,
+   "clv_medio": -0.0745
+  },
+  {
+   "variante": "PESI",
+   "giornata": 6,
+   "netto": -380.72,
+   "giocate": 32,
+   "decise": 32,
+   "vinte": 14,
+   "poste": 2440.0,
+   "clv_medio": -0.0066
+  },
+  {
+   "variante": "PESI",
+   "giornata": 7,
+   "netto": 510.78,
+   "giocate": 25,
+   "decise": 25,
+   "vinte": 12,
+   "poste": 1931.0,
+   "clv_medio": -0.0458
+  },
+  {
+   "variante": "PESI",
+   "giornata": 8,
+   "netto": -989.65,
+   "giocate": 30,
+   "decise": 30,
+   "vinte": 11,
+   "poste": 2115.0,
+   "clv_medio": -0.0394
+  },
+  {
+   "variante": "PESI",
+   "giornata": 9,
+   "netto": -322.96,
+   "giocate": 26,
+   "decise": 26,
+   "vinte": 9,
+   "poste": 1763.0,
+   "clv_medio": 0.0096
+  },
+  {
+   "variante": "PESI",
+   "giornata": 10,
+   "netto": 932.49,
+   "giocate": 27,
+   "decise": 27,
+   "vinte": 19,
+   "poste": 1779.0,
+   "clv_medio": -0.057
+  },
+  {
+   "variante": "PESI",
+   "giornata": 11,
+   "netto": -1130.99,
+   "giocate": 25,
+   "decise": 25,
+   "vinte": 6,
+   "poste": 1883.0,
+   "clv_medio": -0.0301
+  },
+  {
+   "variante": "PESI",
+   "giornata": 12,
+   "netto": -617.05,
+   "giocate": 33,
+   "decise": 33,
+   "vinte": 12,
+   "poste": 1976.0,
+   "clv_medio": -0.0401
+  },
+  {
+   "variante": "PESI",
+   "giornata": 13,
+   "netto": -41.38,
+   "giocate": 28,
+   "decise": 28,
+   "vinte": 12,
+   "poste": 1606.0,
+   "clv_medio": -0.0535
+  },
+  {
+   "variante": "PESI",
+   "giornata": 14,
+   "netto": -258.5,
+   "giocate": 21,
+   "decise": 21,
+   "vinte": 9,
+   "poste": 1453.0,
+   "clv_medio": -0.0374
+  },
+  {
+   "variante": "PESI",
+   "giornata": 15,
+   "netto": 734.05,
+   "giocate": 26,
+   "decise": 26,
+   "vinte": 15,
+   "poste": 1577.0,
+   "clv_medio": -0.0497
+  },
+  {
+   "variante": "PESI",
+   "giornata": 16,
+   "netto": 21.6,
+   "giocate": 24,
+   "decise": 5,
+   "vinte": 3,
+   "poste": 1559.0,
+   "clv_medio": -0.0912
+  },
+  {
+   "variante": "PREZZO",
+   "giornata": 5,
+   "netto": -25.0,
+   "giocate": 1,
+   "decise": 1,
+   "vinte": 0,
+   "poste": 25.0,
+   "clv_medio": 0.0341
+  },
+  {
+   "variante": "PREZZO",
+   "giornata": 6,
+   "netto": 115.09,
+   "giocate": 7,
+   "decise": 7,
+   "vinte": 3,
+   "poste": 407.0,
+   "clv_medio": 0.1017
+  },
+  {
+   "variante": "PREZZO",
+   "giornata": 7,
+   "netto": 316.23,
+   "giocate": 2,
+   "decise": 2,
+   "vinte": 2,
+   "poste": 89.0,
+   "clv_medio": 0.0615
+  },
+  {
+   "variante": "PREZZO",
+   "giornata": 8,
+   "netto": -31.0,
+   "giocate": 1,
+   "decise": 1,
+   "vinte": 0,
+   "poste": 31.0,
+   "clv_medio": 0.1203
+  },
+  {
+   "variante": "PREZZO",
+   "giornata": 9,
+   "netto": -137.0,
+   "giocate": 2,
+   "decise": 2,
+   "vinte": 0,
+   "poste": 137.0,
+   "clv_medio": 0.1938
+  },
+  {
+   "variante": "PREZZO",
+   "giornata": 10,
+   "netto": -102.0,
+   "giocate": 1,
+   "decise": 1,
+   "vinte": 0,
+   "poste": 102.0,
+   "clv_medio": 0.1897
+  },
+  {
+   "variante": "PREZZO",
+   "giornata": 13,
+   "netto": -294.0,
+   "giocate": 6,
+   "decise": 6,
+   "vinte": 0,
+   "poste": 294.0,
+   "clv_medio": 0.0946
+  },
+  {
+   "variante": "PREZZO",
+   "giornata": 15,
+   "netto": 43.58,
+   "giocate": 2,
+   "decise": 2,
+   "vinte": 1,
+   "poste": 124.0,
+   "clv_medio": 0.0319
+  },
+  {
+   "variante": "PREZZO",
+   "giornata": 16,
+   "netto": 0.0,
+   "giocate": 2,
+   "decise": 0,
+   "vinte": 0,
+   "poste": 80.0,
+   "clv_medio": null
+  },
+  {
+   "variante": "SAGGIO",
+   "giornata": 5,
+   "netto": -99.59,
+   "giocate": 19,
+   "decise": 19,
+   "vinte": 7,
+   "poste": 500.0,
+   "clv_medio": -0.0203
+  },
+  {
+   "variante": "SAGGIO",
+   "giornata": 6,
+   "netto": 134.42,
+   "giocate": 15,
+   "decise": 15,
+   "vinte": 10,
+   "poste": 500.0,
+   "clv_medio": -0.0156
+  },
+  {
+   "variante": "SAGGIO",
+   "giornata": 7,
+   "netto": -79.92,
+   "giocate": 19,
+   "decise": 19,
+   "vinte": 7,
+   "poste": 500.0,
+   "clv_medio": 0.009
+  },
+  {
+   "variante": "SAGGIO",
+   "giornata": 8,
+   "netto": -163.0,
+   "giocate": 14,
+   "decise": 14,
+   "vinte": 5,
+   "poste": 500.0,
+   "clv_medio": -0.0123
+  },
+  {
+   "variante": "SAGGIO",
+   "giornata": 9,
+   "netto": -210.32,
+   "giocate": 16,
+   "decise": 16,
+   "vinte": 5,
+   "poste": 500.0,
+   "clv_medio": -0.0034
+  },
+  {
+   "variante": "SAGGIO",
+   "giornata": 10,
+   "netto": 150.11,
+   "giocate": 18,
+   "decise": 18,
+   "vinte": 12,
+   "poste": 490.0,
+   "clv_medio": -0.0139
+  },
+  {
+   "variante": "SAGGIO",
+   "giornata": 11,
+   "netto": -116.14,
+   "giocate": 17,
+   "decise": 17,
+   "vinte": 6,
+   "poste": 500.0,
+   "clv_medio": 0.0231
+  },
+  {
+   "variante": "SAGGIO",
+   "giornata": 12,
+   "netto": 70.48,
+   "giocate": 14,
+   "decise": 14,
+   "vinte": 9,
+   "poste": 500.0,
+   "clv_medio": -0.0212
+  },
+  {
+   "variante": "SAGGIO",
+   "giornata": 13,
+   "netto": 1.62,
+   "giocate": 16,
+   "decise": 16,
+   "vinte": 8,
+   "poste": 500.0,
+   "clv_medio": -0.0064
+  },
+  {
+   "variante": "SAGGIO",
+   "giornata": 14,
+   "netto": -308.75,
+   "giocate": 18,
+   "decise": 18,
+   "vinte": 3,
+   "poste": 500.0,
+   "clv_medio": 0.0218
+  },
+  {
+   "variante": "SAGGIO",
+   "giornata": 15,
+   "netto": 144.8,
+   "giocate": 15,
+   "decise": 15,
+   "vinte": 11,
+   "poste": 470.0,
+   "clv_medio": -0.0383
+  },
+  {
+   "variante": "SAGGIO",
+   "giornata": 16,
+   "netto": -20.7,
+   "giocate": 18,
+   "decise": 6,
+   "vinte": 2,
+   "poste": 490.0,
+   "clv_medio": -0.0404
+  },
+  {
+   "variante": "TRIO",
+   "giornata": 5,
+   "netto": -610.64,
+   "giocate": 31,
+   "decise": 31,
+   "vinte": 11,
+   "poste": 2361.0,
+   "clv_medio": -0.0732
+  },
+  {
+   "variante": "TRIO",
+   "giornata": 6,
+   "netto": -124.35,
+   "giocate": 34,
+   "decise": 34,
+   "vinte": 17,
+   "poste": 2507.0,
+   "clv_medio": -0.0113
+  },
+  {
+   "variante": "TRIO",
+   "giornata": 7,
+   "netto": 535.7,
+   "giocate": 23,
+   "decise": 23,
+   "vinte": 12,
+   "poste": 1665.0,
+   "clv_medio": -0.0477
+  },
+  {
+   "variante": "TRIO",
+   "giornata": 8,
+   "netto": -973.57,
+   "giocate": 29,
+   "decise": 29,
+   "vinte": 10,
+   "poste": 2046.0,
+   "clv_medio": -0.0482
+  },
+  {
+   "variante": "TRIO",
+   "giornata": 9,
+   "netto": -331.69,
+   "giocate": 26,
+   "decise": 26,
+   "vinte": 10,
+   "poste": 1779.0,
+   "clv_medio": 0.0125
+  },
+  {
+   "variante": "TRIO",
+   "giornata": 10,
+   "netto": 1285.45,
+   "giocate": 31,
+   "decise": 31,
+   "vinte": 24,
+   "poste": 1958.0,
+   "clv_medio": -0.0374
+  },
+  {
+   "variante": "TRIO",
+   "giornata": 11,
+   "netto": -1051.87,
+   "giocate": 28,
+   "decise": 28,
+   "vinte": 8,
+   "poste": 2133.0,
+   "clv_medio": -0.0344
+  },
+  {
+   "variante": "TRIO",
+   "giornata": 12,
+   "netto": -532.53,
+   "giocate": 32,
+   "decise": 32,
+   "vinte": 13,
+   "poste": 2066.0,
+   "clv_medio": -0.0492
+  },
+  {
+   "variante": "TRIO",
+   "giornata": 13,
+   "netto": 170.32,
+   "giocate": 22,
+   "decise": 22,
+   "vinte": 12,
+   "poste": 1621.0,
+   "clv_medio": -0.0489
+  },
+  {
+   "variante": "TRIO",
+   "giornata": 14,
+   "netto": -368.35,
+   "giocate": 21,
+   "decise": 21,
+   "vinte": 8,
+   "poste": 1611.0,
+   "clv_medio": -0.0234
+  },
+  {
+   "variante": "TRIO",
+   "giornata": 15,
+   "netto": 826.2,
+   "giocate": 26,
+   "decise": 26,
+   "vinte": 16,
+   "poste": 1709.0,
+   "clv_medio": -0.0447
+  },
+  {
+   "variante": "TRIO",
+   "giornata": 16,
+   "netto": -3.6,
+   "giocate": 25,
+   "decise": 4,
+   "vinte": 2,
+   "poste": 1761.0,
+   "clv_medio": -0.0789
+  }
+ ],
+ "meta": [
+  {
+   "label": "Fonte",
+   "value": "FIR/saggio/portafoglio.json"
+  },
+  {
+   "label": "come_ragiona",
+   "value": "Dà i voti a ogni modello e al mercato, superficie per superficie, e crede ai modelli solo dove hanno battuto il prezzo di Pinnacle oltre il rumore (finora in nessuna superficie: crede al mercato). Con quelle probabilità costruisce la griglia dei risultati esatti. Ogni partita ha 50 € (lo 0,5% del conto, in linea col laboratorio): li mette sulla giocata o sulla coppia di giocate con la probabilità di finire in rosso più bassa, fra quelle pagate al massimo il 2% sotto il prezzo giusto. Niente multiple."
+  },
+  {
+   "label": "dal",
+   "value": "2026-12-19"
+  },
+  {
+   "label": "logica",
+   "value": "posta fissa, meno rosso"
+  },
+  {
+   "label": "partenza",
+   "value": 10000.0
+  },
+  {
+   "label": "verdetto",
+   "value": "MD16: il Saggio ha migliorato la matrice di 6 conti su 10. Probabilità di rosso media 37% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.0 €. A risultati noti: -3.0 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
+  },
+  {
+   "label": "dalla_giornata",
+   "value": 5
+  },
+  {
+   "label": "alla_giornata",
+   "value": 16
+  }
+ ]
+}

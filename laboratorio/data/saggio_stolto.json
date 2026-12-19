@@ -1,0 +1,210 @@
+{
+ "rows": [
+  {
+   "partita": "Roma – Juventus",
+   "calcio_inizio": "2026-12-19T19:45:00Z",
+   "giornata": 16,
+   "sup": "OU",
+   "sel": "O2.5",
+   "quota": 1.78,
+   "book": "1xbet",
+   "posta": 40.0,
+   "voti": 2.5,
+   "perche": "serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate; squadra: Over 2,5 in 3/4 e 4/4 delle ultime partite"
+  },
+  {
+   "partita": "Roma – Juventus",
+   "calcio_inizio": "2026-12-19T19:45:00Z",
+   "giornata": 16,
+   "sup": "1X2",
+   "sel": "1",
+   "quota": 1.98,
+   "book": "1xbet",
+   "posta": 40.0,
+   "voti": 2.0,
+   "perche": "modello: PK ha vinto +170 € su 1X2 e doppia chance nelle ultime 3 giornate (12 su 26); soldi: «1 su tutte» ha reso +269 € nelle ultime 3 giornate"
+  },
+  {
+   "partita": "Fiorentina – Bologna",
+   "calcio_inizio": "2026-12-20T11:30:00Z",
+   "giornata": 16,
+   "sup": "OU",
+   "sel": "O2.5",
+   "quota": 2.01,
+   "book": "1xbet",
+   "posta": 40.0,
+   "voti": 2.5,
+   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate"
+  },
+  {
+   "partita": "Torino – Cagliari",
+   "calcio_inizio": "2026-12-20T14:00:00Z",
+   "giornata": 16,
+   "sup": "OU",
+   "sel": "O2.5",
+   "quota": 2.17,
+   "book": "1xbet",
+   "posta": 40.0,
+   "voti": 2.5,
+   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate"
+  },
+  {
+   "partita": "Torino – Cagliari",
+   "calcio_inizio": "2026-12-20T14:00:00Z",
+   "giornata": 16,
+   "sup": "1X2",
+   "sel": "1",
+   "quota": 2.11,
+   "book": "1xbet",
+   "posta": 40.0,
+   "voti": 2.0,
+   "perche": "modello: PK ha vinto +170 € su 1X2 e doppia chance nelle ultime 3 giornate (12 su 26); soldi: «1 su tutte» ha reso +269 € nelle ultime 3 giornate"
+  },
+  {
+   "partita": "Venezia – Monza",
+   "calcio_inizio": "2026-12-20T14:00:00Z",
+   "giornata": 16,
+   "sup": "OU",
+   "sel": "O2.5",
+   "quota": 1.88,
+   "book": "1xbet",
+   "posta": 40.0,
+   "voti": 2.5,
+   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate"
+  },
+  {
+   "partita": "Venezia – Monza",
+   "calcio_inizio": "2026-12-20T14:00:00Z",
+   "giornata": 16,
+   "sup": "BTTS",
+   "sel": "NO",
+   "quota": 2.15,
+   "book": "1xbet",
+   "posta": 40.0,
+   "voti": 2.0,
+   "perche": "soldi: «NG su tutte» ha reso +114 € nelle ultime 3 giornate; squadra: No gol in 3/4 e 3/4"
+  },
+  {
+   "partita": "Genoa – Udinese",
+   "calcio_inizio": "2026-12-20T17:00:00Z",
+   "giornata": 16,
+   "sup": "OU",
+   "sel": "O2.5",
+   "quota": 2.4,
+   "book": "1xbet",
+   "posta": 40.0,
+   "voti": 2.5,
+   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate"
+  },
+  {
+   "partita": "Genoa – Udinese",
+   "calcio_inizio": "2026-12-20T17:00:00Z",
+   "giornata": 16,
+   "sup": "1X2",
+   "sel": "1",
+   "quota": 2.32,
+   "book": "1xbet",
+   "posta": 40.0,
+   "voti": 2.0,
+   "perche": "modello: PK ha vinto +170 € su 1X2 e doppia chance nelle ultime 3 giornate (12 su 26); soldi: «1 su tutte» ha reso +269 € nelle ultime 3 giornate"
+  },
+  {
+   "partita": "Atalanta – Napoli",
+   "calcio_inizio": "2026-12-20T19:45:00Z",
+   "giornata": 16,
+   "sup": "OU",
+   "sel": "U3.5",
+   "quota": 1.77,
+   "book": "1xbet",
+   "posta": 40.0,
+   "voti": 2.5,
+   "perche": "modello: PKS ha vinto +235 € su Over/Under 3,5 nelle ultime 3 giornate (18 su 26); serie: U3.5 è uscito 68% delle volte nelle ultime 4 giornate; soldi: «U3.5 su tutte» ha reso +29 € nelle ultime 3 giornate"
+  },
+  {
+   "partita": "Atalanta – Napoli",
+   "calcio_inizio": "2026-12-20T19:45:00Z",
+   "giornata": 16,
+   "sup": "1X2",
+   "sel": "1",
+   "quota": 2.64,
+   "book": "1xbet",
+   "posta": 40.0,
+   "voti": 2.0,
+   "perche": "modello: PK ha vinto +170 € su 1X2 e doppia chance nelle ultime 3 giornate (12 su 26); soldi: «1 su tutte» ha reso +269 € nelle ultime 3 giornate"
+  }
+ ],
+ "meta": [
+  {
+   "label": "conto",
+   "value": "LO STOLTO"
+  },
+  {
+   "label": "apertura",
+   "value": 10000.0
+  },
+  {
+   "label": "dal",
+   "value": "2026-12-19T18:34:27Z"
+  },
+  {
+   "label": "logica",
+   "value": "segue l'andamento, con criterio"
+  },
+  {
+   "label": "come_ragiona",
+   "value": "Imprudente ma non scemo. Non guarda mai il mercato: segue l'andamento. Quattro segnali votano: il modello che ha vinto più soldi nelle ultime 3 giornate, la forma delle due squadre nelle ultime 4, la giocata che ha reso di più nelle ultime 3 giornate, la giocata uscita più spesso (mezzo voto). Gioca le selezioni più votate, con quote fra 1,40 e 4,00, al massimo 2 a partita e mai in contraddizione. 25 € con un voto, 40 con due, 50 con tre o più."
+  }
+ ],
+ "prima": {
+  "STOLTO-MODELLO": {
+   "giocate": 286,
+   "poste": 7150.0,
+   "netto": -147.63,
+   "roi": -0.0206,
+   "clv_medio": -0.0362,
+   "clv_n": 256,
+   "giornate_in_verde": 6,
+   "giornate": 11
+  },
+  "STOLTO-SERIE": {
+   "giocate": 309,
+   "poste": 7725.0,
+   "netto": -159.3,
+   "roi": -0.0206,
+   "clv_medio": -0.0424,
+   "clv_n": 242,
+   "giornate_in_verde": 2,
+   "giornate": 11
+  },
+  "STOLTO-SOLDI": {
+   "giocate": 401,
+   "poste": 10025.0,
+   "netto": -158.13,
+   "roi": -0.0158,
+   "clv_medio": -0.0397,
+   "clv_n": 343,
+   "giornate_in_verde": 6,
+   "giornate": 11
+  },
+  "STOLTO-SQUADRA": {
+   "giocate": 87,
+   "poste": 2175.0,
+   "netto": 94.22,
+   "roi": 0.0433,
+   "clv_medio": -0.0304,
+   "clv_n": 84,
+   "giornate_in_verde": 5,
+   "giornate": 11
+  },
+  "LO STOLTO": {
+   "giocate": 203,
+   "poste": 7050.0,
+   "netto": -11.94,
+   "roi": -0.0017,
+   "clv_medio": -0.0274,
+   "clv_n": 189,
+   "giornate_in_verde": 5,
+   "giornate": 11
+  }
+ }
+}
