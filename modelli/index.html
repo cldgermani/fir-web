@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light">
 
 <link rel="stylesheet" href="../assets/base.css">
-<script>window.FIR_SITO = {"pagina": "modelli", "sorgenti": {"analisi_classifica": {"file": "data/analisi_classifica.json"}, "analisi_comuni": {"file": "data/analisi_comuni.json"}, "analisi_modelli": {"file": "data/analisi_modelli.json"}, "benchmark": {"file": "data/benchmark.json"}, "benchmark_confronti": {"file": "data/benchmark_confronti.json"}, "catture": {"file": "data/catture.json"}, "classifica_dal_vivo": {"file": "data/classifica_dal_vivo.json"}, "classifica_media": {"file": "data/classifica_media.json"}, "crescita": {"file": "data/crescita.json"}, "dal_vivo": {"file": "data/dal_vivo.json"}, "fc_mercato": {"file": "data/confronto_mercato.json"}, "fc_ordine": {"file": "data/confronto_ordine.json"}, "fc_previsioni": {"file": "data/confronto_previsioni.json"}, "fc_professore": {"file": "data/professore.json"}, "fc_speciali": {"file": "data/confronto_speciali.json"}, "fonti_dati": {"file": "data/fonti_dati.json"}, "forecast_run": {"file": "data/forecast_run.json"}, "giornate": {"file": "data/giornate.json"}, "modelli": {"file": "data/modelli.json"}, "prossimi_passi": {"file": "data/prossimi_passi.json"}, "quote_movimento": {"file": "data/quote_movimento.json"}, "raccolta": {"file": "data/raccolta.json"}, "superfici": {"file": "data/superfici.json"}, "superfici_dal_vivo": {"file": "data/superfici_dal_vivo.json"}}, "params": {}};</script>
+<script>window.FIR_SITO = {"pagina": "modelli", "sorgenti": {"analisi_classifica": {"file": "data/analisi_classifica.json"}, "analisi_comuni": {"file": "data/analisi_comuni.json"}, "analisi_modelli": {"file": "data/analisi_modelli.json"}, "benchmark": {"file": "data/benchmark.json"}, "benchmark_confronti": {"file": "data/benchmark_confronti.json"}, "catture": {"file": "data/catture.json"}, "classifica_dal_vivo": {"file": "data/classifica_dal_vivo.json"}, "classifica_media": {"file": "data/classifica_media.json"}, "crescita": {"file": "data/crescita.json"}, "dal_vivo": {"file": "data/dal_vivo.json"}, "fc_mercato": {"file": "data/confronto_mercato.json"}, "fc_ordine": {"file": "data/confronto_ordine.json"}, "fc_previsioni": {"file": "data/confronto_previsioni.json"}, "fc_professore": {"file": "data/professore.json"}, "fc_speciali": {"file": "data/confronto_speciali.json"}, "fonti_dati": {"file": "data/fonti_dati.json"}, "forecast_run": {"file": "data/forecast_run.json"}, "giornate": {"file": "data/giornate.json"}, "modelli": {"file": "data/modelli.json"}, "prossimi_passi": {"file": "data/prossimi_passi.json"}, "quote_movimento": {"file": "data/quote_movimento.json"}, "raccolta": {"file": "data/raccolta.json"}, "superfici": {"file": "data/superfici.json"}, "superfici_dal_vivo": {"file": "data/superfici_dal_vivo.json"}, "andamento": {"file": "data/andamento.json"}}, "params": {}};</script>
 <script src="../assets/d3.min.js"></script>
 <script src="../assets/motore.js"></script>
 </head>
@@ -17,6 +17,62 @@
   <nav aria-label="Pagine di FIR"><a class="sito-marchio" href="../index.html">FIR</a><a href="../laboratorio/index.html">Laboratorio giocate</a><a href="../modelli/index.html" aria-current="page">Modelli, dati e benchmark</a></nav>
 </header>
 <div id="dash-root">
+<style>
+/* FIR sito: «chi prevede meglio» */
+.fir-mx{--fir-mx-ok:#2e7d4f;--fir-mx-ko:#b3412f;--fir-mx-warn:#9a6a00;--fir-mx-mu:#6b675f;--fir-mx-fg:#1f1e1b;--fir-mx-line:#e3dfd6}
+.fir-mx .mu{color:var(--fir-mx-mu)}.fir-mx .ok{color:var(--fir-mx-ok)}.fir-mx .ko{color:var(--fir-mx-ko)}.fir-mx .warn{color:var(--fir-mx-warn)}
+.fir-mx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 6px;max-width:100%}
+.fir-mx table{border-collapse:separate;border-spacing:2px;font-variant-numeric:tabular-nums;font-size:13px}
+.fir-mx th{font-size:11px;color:var(--fir-mx-mu);font-weight:500;vertical-align:bottom;text-align:left;padding:4px 6px}
+.fir-mx th.c{text-align:center}.fir-mx th.g{text-align:center;border-bottom:1px solid var(--fir-mx-line)}
+.fir-mx caption{caption-side:bottom;text-align:left;font-size:12px;color:var(--fir-mx-mu);padding-top:6px}
+.fir-mx-sticky{position:sticky;left:0;background:#fbfaf7;z-index:1}
+.fir-mx td.nome{white-space:nowrap;padding:4px 8px 4px 0}
+.fir-mx-chip{display:inline-block;font-size:10px;padding:0 6px;border-radius:999px;border:1px solid currentColor;color:var(--fir-mx-mu);margin-left:5px;vertical-align:1px;font-weight:500}
+.fir-mx-chip.r-UFFICIALE{background:var(--fir-mx-fg);color:#fff;border-color:var(--fir-mx-fg)}.fir-mx-chip.r-IN{color:var(--fir-mx-ok)}.fir-mx-chip.r-RESPINTO{color:var(--fir-mx-ko)}
+.fir-mx-heat td.v{text-align:center;min-width:34px;padding:6px 3px;border-radius:5px;font-size:12px}
+.fir-mx-heat td.forte{box-shadow:inset 0 0 0 2px currentColor}.fir-mx-heat td.forte.ok{color:#1d5c38}.fir-mx-heat td.forte.ko{color:#8c2e20}
+.fir-mx-heat td.n{text-align:right;white-space:nowrap;padding:0 8px}
+.fir-mx-heat td.sp svg text{font-size:11px;font-weight:700;fill:var(--fir-mx-fg)}
+.fir-mx-sintesi{font-size:15px;line-height:1.5;margin:6px 0 10px;max-width:95ch}
+.fir-mx-rank td.m{font-size:11px;text-align:center;padding:6px 2px;min-width:44px;border-radius:5px;background:#f1eee8;color:var(--fir-mx-fg);white-space:nowrap;cursor:default}
+.fir-mx-rank td.m.meglio{background:#e2eee6}.fir-mx-rank td.m.ok{background:var(--fir-mx-ok);color:#fff;font-weight:600}
+.fir-mx-rank td.m.ko{background:#cf7b6e;color:#fff}.fir-mx-rank td.m.b{background:var(--fir-mx-fg);color:#fff;font-weight:700}
+.fir-mx-rank td.m.sf{box-shadow:inset 0 0 0 2px var(--fir-mx-fg)}
+.fir-mx-rank td.gara{white-space:nowrap;font-size:12px;padding-left:8px}
+.fir-mx tr.grp td{font-size:12px;font-weight:600;color:var(--fir-mx-mu);text-transform:uppercase;letter-spacing:.04em;padding:12px 0 2px}
+.fir-mx-best td{padding:7px 10px;border-bottom:1px solid var(--fir-mx-line);vertical-align:top}
+.fir-mx-best .sub{display:block;font-size:12px;color:var(--fir-mx-mu);line-height:1.35;margin-top:2px}
+@media (max-width:640px){.fir-mx-sintesi{font-size:14px}.fir-mx-sticky .fir-mx-chip{display:none}.fir-mx td.nome{white-space:normal;max-width:112px;font-size:12px;line-height:1.25}.fir-mx-heat td.v{min-width:30px;font-size:11px}.fir-mx-rank td.m{min-width:46px}.fir-mx-best td{padding:6px}}
+.fir-mx-multi{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:4px 0 8px}
+.fir-mx-mini{margin:0;background:#fff;border:1px solid var(--fir-mx-line);border-radius:8px;padding:8px 8px 6px}
+.fir-mx-mini figcaption{font-size:13px;margin-bottom:2px}.fir-mx-mini svg{width:100%;height:auto;display:block}
+.fir-mx-mini svg text{font-size:9px;fill:var(--fir-mx-mu)}
+.fir-mx-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}.fir-mx-leg i{display:inline-block;width:10px;height:3px;margin-right:5px;vertical-align:3px}
+.fir-mx-via{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+.fir-mx-fisso{display:inline-block;font-size:13px;color:#6b675f;padding:4px 0}
+.fir-mx-pulsanti{display:flex;flex-direction:column;gap:4px;margin:2px 0 6px;min-width:0;max-width:100%}
+.fir-mx-ptit{font-size:12px;color:#6b675f}
+.fir-mx-prow{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.fir-mx-pg{font-size:11px;color:#6b675f;min-width:96px}
+.fir-mx-p{font:inherit;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid #d6d1c6;background:#fff;color:#1f1e1b;cursor:pointer;line-height:1.3}
+.fir-mx-p:hover{border-color:#8a8478}.fir-mx-p[aria-pressed="true"]{background:#1f1e1b;color:#fff;border-color:#1f1e1b}
+.fir-mx-p:focus-visible{outline:2px solid #2f5f9e;outline-offset:2px}
+@media (max-width:640px){.fir-mx-pg{min-width:100%}}
+.fir-mx table.fir-mx-heat td.v,.fir-mx table.fir-mx-rank td.m{text-align:center}
+.fir-mx-andc{margin:8px 0 12px;background:#fff;border:1px solid var(--fir-mx-line);border-radius:10px;padding:10px 12px}
+.fir-mx-andc figcaption{font-size:14px;margin-bottom:4px}
+.fir-mx-andsvg svg{width:100%;height:auto;display:block}
+.fir-mx-and svg text,.fir-mx-schede svg text{font-size:11px;fill:var(--fir-mx-fg)}.fir-mx-and svg text.mu,.fir-mx-schede svg text.mu{fill:var(--fir-mx-mu)}
+.fir-mx-schede svg text{font-size:9.5px}
+.fir-mx-andsum{font-size:13px;color:var(--fir-mx-mu);margin:4px 0 0}
+.fir-mx-schede{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin:6px 0 10px}
+.fir-mx-scheda{background:#fff;border:1px solid var(--fir-mx-line);border-radius:10px;padding:10px 12px}
+.fir-mx-scheda header{font-size:14px;margin-bottom:2px}.fir-mx-scheda header .mu{font-size:12px}
+.fir-mx-scheda svg{width:100%;height:auto;display:block}.fir-mx-scheda p{margin:4px 0 0;font-size:12.5px}
+.fir-mx-k{margin-right:10px;white-space:nowrap}.fir-mx-k i{display:inline-block;width:10px;height:3px;margin-right:4px;vertical-align:3px}
+@media (max-width:640px){.fir-mx-andsvg{overflow-x:auto}.fir-mx-andsvg svg{min-width:640px}}
+</style>
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <link rel="stylesheet" href="fc.css">
@@ -64,6 +120,29 @@
       </div>
     </div>
     <p class="fc-note" data-read lang="it">Al backtest MD2–13 batte FIR-BASE su chi vince: <b data-draw="lead-best" data-source="riepilogo" data-field="migliori" data-row="0">—</b>. Il backtest indica dove guardare; decidono solo le previsioni dal vivo.</p>
+
+        <div class="fir-mx" id="chi-prevede-meglio">
+    <h3 class="fc-h3" id="titolo-mx-tabella">1. Come va ogni modello, tipo di scommessa per tipo</h3>
+    <p class="fc-note">Una riga per modello, una colonna per tipo di scommessa, sulle partite dal vivo (<span data-draw="mx-finestra" data-source="classifica_dal_vivo">—</span>). Ogni casella dice quanto il modello sbaglia meno (verde) o più (rosso) di FIR-BASE, il modello ufficiale: differenza di log-loss in millesimi, sotto zero è meglio. Bordo pieno quando la differenza è netta (oltre 2 errori standard). A destra: su quante superfici fa meglio di BASE, il posto medio e come si è mosso, dal backtest a oggi.</p>
+    <div class="fir-mx-scroll"><table class="fir-mx-heat" data-draw="mx-heat" data-source="classifica_dal_vivo classifica_media modelli superfici"></table></div>
+
+    <h3 class="fc-h3" id="titolo-mx-classifica">2. Chi è meglio dove: la classifica per tipo di scommessa</h3>
+    <p class="fc-note">Per ogni tipo di scommessa la classifica di tutti i modelli sulle partite dal vivo, dal primo all'ultimo (primo è chi sbaglia meno). In nero FIR-BASE. Verde pieno: nettamente meglio di BASE; rosso pieno: nettamente peggio; colore chiaro: differenza ancora troppo piccola per dirlo. Con il bordo i due sfidanti scelti il 5/12, prima delle partite dal vivo: per regola solo loro, al verdetto della MD25, possono prendere il posto di BASE, così un modello fortunato su poche partite non vince per caso. Passando sopra (o toccando) un nome si leggono i numeri.</p>
+    <p class="fir-mx-sintesi" data-draw="mx-sintesi" data-source="classifica_dal_vivo classifica_media superfici">—</p>
+    <div class="fir-mx-scroll"><table class="fir-mx-rank" data-draw="mx-rank" data-source="classifica_dal_vivo superfici"></table></div>
+
+    <h3 class="fc-h3" id="titolo-mx-migliore">3. Il migliore per ogni tipo di scommessa, e quanto può essere caso</h3>
+    <p class="fc-note">Due prove a confronto: il backtest (<span data-draw="mx-bt-col" data-source="classifica_dal_vivo">—</span>, previsioni rifatte senza vedere i risultati) e le partite dal vivo (previsioni fatte prima). «Caso» risponde a: se i due modelli fossero uguali, quante volte su 100 uscirebbe per pura fortuna un vantaggio così? Sotto 5 su 100 è un vantaggio netto; sopra 20 è quasi un testa o croce. «Candidato» è il modello con il posto medio migliore fra le due prove.</p>
+    <div class="fir-mx-scroll"><table class="fir-mx-best" data-draw="mx-best" data-source="classifica_dal_vivo superfici"></table></div>
+    <p class="fc-note" data-draw="mx-best-nota" data-source="classifica_dal_vivo">—</p>
+    <h3 class="fc-h3" id="titolo-mx-andamento">4. Come va ogni modello, giornata per giornata</h3>
+    <p class="fc-note">Ogni linea è come un conto: parte da zero e sale quando il modello prevede meglio di FIR-BASE (la linea nera dello zero), scende quando prevede peggio. Ogni giornata aggiunge la differenza di log-loss partita per partita, in punti (1 punto = 0,01 di log-loss media su una giornata da 10 partite). La storia completa c'è per i tre tipi di scommessa con le previsioni salvate dalla MD2: chi vince, Over/Under 2,5 ed Entrambe segnano. <b>La giornata in corso</b> (tratteggio, fondo chiaro) usa i risultati che inserisci nella pagina Laboratorio, in questo browser: <span data-draw="mx-oggi" data-source="andamento">—</span></p>
+    <p class="fc-note">In verde i 3 modelli più avanti, in rosso i 3 più indietro; tutti gli altri nella fascia grigia (dal peggiore al migliore del gruppo; il tratteggio grigio è il loro valore di mezzo).</p>
+    <div class="fir-mx-and" data-draw="mx-andamento" data-source="andamento"></div>
+    <h3 class="fc-h3" id="titolo-mx-schede">Modello per modello</h3>
+    <p class="fc-note">Una scheda per modello, dal più avanti al più indietro sul totale dei tre tipi di scommessa: una linea per tipo, la stessa scala per tutte le schede, così si vede dove ogni modello è forte e dove è debole.</p>
+    <div class="fir-mx-schede" data-draw="mx-schede" data-source="andamento"></div>
+    </div>
 
     <h3 class="fc-h3" id="titolo-decisioni">Le decisioni in arrivo</h3>
     <p class="fc-note">Ogni regola è scritta prima dei dati, nel registro delle prove (la sigla fra parentesi). Fino alla data indicata i numeri sono provvisori: non si cambia nulla guardando i risultati.</p>
@@ -178,44 +257,15 @@
   <section class="fc-section" id="superfici" role="tabpanel" hidden>
     <h2 class="fc-h2">Il modello migliore per ogni superficie</h2>
     <p class="fc-lead" data-read lang="it">Su ogni superficie il campione è FIR-BASE (su angoli e gialli la sola media di lega). Lo sfidano i due modelli migliori del backtest su quella superficie, dichiarati il 5/12 prima di ogni risultato dal vivo. Partite dal vivo valutate: <b class="fc-num" data-draw="g9-n2" data-source="g9_sintesi" data-field="partite" data-row="0">—</b>; verdetto <span data-draw="g9-dec" data-source="superfici" data-field="decisione" data-row="0">—</span>.</p>
-    <p class="fc-note">Come si legge: in ogni cella la differenza di log-loss sfidante − campione (sotto zero = meglio) e quanti errori standard. Uno sfidante prende la superficie solo se, al verdetto, fa meglio oltre 2 errori standard; dal vivo il verde e il rosso compaiono solo oltre quella soglia. La colonna «Backtest» è il confronto da cui sono usciti gli sfidanti: non conta per il verdetto. Un clic su una riga mostra la sua serie qui sotto.</p>
-    <div class="fc-tablewrap fc-scroll">
-      <table class="fc-table" id="tabella-g9" data-source="superfici" data-row-key="codice">
-        <thead><tr>
-          <th data-field="superficie">Superficie</th><th data-field="campione">Campione</th>
-          <th data-field="s1">Sfidante 1</th><th class="fc-r" data-field="s1_bt_delta">Backtest</th><th class="fc-r" data-field="s1_delta">Dal vivo</th>
-          <th data-field="s2">Sfidante 2</th><th class="fc-r" data-field="s2_bt_delta">Backtest</th><th class="fc-r" data-field="s2_delta">Dal vivo</th>
-          <th data-field="esito">Stato</th>
-        </tr></thead>
-        <tbody data-draw="g9-table"></tbody>
-      </table>
-    </div>
+    <p class="fc-note">La classifica di tutti i modelli per ogni tipo di scommessa, e il migliore per ognuno, sono in <a href="#sintesi" data-go="sintesi">Dove siamo</a>. Qui sotto la gara ufficiale giornata per giornata e la classifica generale.</p>
 
-    <h3 class="fc-h3" id="titolo-g9-serie">Giornata per giornata</h3>
-    <p class="fc-note">La differenza dal campione cumulata dalla MD14, con ±2 errori standard. Lo sfidante passa se al verdetto tutta la barra sta sotto lo zero. Ogni giornata aggiunge un punto e nessun punto si riscrive.</p>
-    <div class="fc-controls">
-      <label class="fc-label">Superficie
-        <select class="dash-select" id="g9-sup" data-draw="g9-pick" aria-label="Superficie della prova dal vivo" data-source="superfici"></select>
-      </label>
-    </div>
-    <div class="fc-card fc-chart" id="grafico-g9">
-      <div class="fc-chartbox fc-trend dash-skeleton" data-draw="g9-chart" data-source="superfici_dal_vivo"></div>
-    </div>
+    <h3 class="fc-h3" id="titolo-g9-serie">Gli sfidanti contro BASE, giornata per giornata</h3>
+    <p class="fc-note">Un riquadro per tipo di scommessa, tutti insieme (ogni riquadro ha la sua scala). Ogni linea è uno sfidante: quanto sbaglia meno (sotto lo zero) o più (sopra) di BASE, cumulato dalla MD14, con la fascia di ±2 errori standard. Lo sfidante passa se al verdetto tutta la sua fascia sta sotto lo zero. Ogni giornata aggiunge un punto e nessun punto si riscrive.</p>
+    <div class="fir-mx"><div class="fir-mx-multi" data-draw="mx-g9" data-source="superfici_dal_vivo superfici"></div></div>
 
-    <h3 class="fc-h3" id="titolo-cl-media">Come si muovono i modelli: la classifica dal vivo</h3>
+    <h3 class="fc-h3" id="titolo-cl-media">La classifica generale dal vivo</h3>
     <p class="fc-note" data-read lang="it" data-draw="cl-stato" data-source="classifica_media">—</p>
-    <p class="fc-note">Tutti i modelli, non solo gli sfidanti, ordinati per quanto sbagliano meno di FIR-BASE sulle partite dal vivo dalla MD14 in poi (log-loss cumulata). <span class="fc-cl-up">▲</span> guadagna posizioni, <span class="fc-cl-down">▼</span> ne perde, <span class="fc-cl-eq">=</span> resta dov'era; le posizioni si contano fra i modelli presenti in entrambe le colonne, così chi entra (FIR-STYLE-v0.2 dalla MD15) non sposta gli altri. È solo da guardare: gli sfidanti e il verdetto alla MD25 restano quelli registrati. Nelle prime giornate le frecce sono soprattutto rumore: conta chi resta in alto per molte giornate.</p>
-    <p class="fc-note"><b>La matrice.</b> Come quella del backtest più sotto, ma aggiornata all'ultima giornata: i modelli dal primo all'ultimo per log-loss media (più bassa = meglio). Sotto il primo la sua log-loss, sotto gli altri lo scarto dal primo; in grigio chi è peggio del primo oltre 2 errori standard. Accanto al nome la freccia: posizioni guadagnate o perse rispetto alla colonna prima (alla MD14, rispetto al backtest). L'ultima colonna dice quanto il primo fa meglio di FIR-BASE. Con il menu si torna a qualunque giornata; passando sopra una cella si leggono tutti i numeri.</p>
-    <div class="fc-controls">
-      <label class="fc-label fc-wide">Stato
-        <select class="dash-select" id="cl-colonna" data-draw="cl-col" aria-label="Giornata della matrice" data-source="classifica_dal_vivo"></select>
-      </label>
-    </div>
-    <div class="fc-tablewrap">
-      <table class="fc-table fc-rank dash-skeleton" id="tabella-cl-matrice" data-draw="cl-matrice" data-source="classifica_dal_vivo" data-row-key="codice"></table>
-    </div>
-
-    <p class="fc-note" style="margin-top:var(--cds-gap-lg)"><b>Su tutte le superfici dei gol.</b> La posizione media sulle 18 superfici dei gol (angoli e gialli hanno solo due modelli e restano fuori), su quante superfici il modello sbaglia meno di FIR-BASE e di quanto in media.</p>
+    <p class="fc-note">La posizione media sulle 18 superfici dei gol (angoli e gialli hanno solo due modelli e restano fuori), su quante superfici il modello sbaglia meno di FIR-BASE e di quanto in media. <span class="fc-cl-up">▲</span> guadagna posizioni, <span class="fc-cl-down">▼</span> ne perde, <span class="fc-cl-eq">=</span> resta dov'era. Nelle prime giornate le frecce sono soprattutto rumore: conta chi resta in alto per molte giornate.</p>
     <div class="fc-tablewrap">
       <table class="fc-table" id="tabella-cl-media" data-source="classifica_media" data-row-key="modello">
         <thead><tr>
@@ -225,27 +275,6 @@
         </tr></thead>
         <tbody data-draw="cl-media"></tbody>
       </table>
-    </div>
-
-    <p class="fc-note" style="margin-top:var(--cds-gap-lg)"><b>Superficie per superficie.</b> «Rispetto a FIR-BASE»: di quanto il modello sbaglia meno (meglio) o più (peggio) del metro, in % della sua log-loss. «Dall'ultima giornata»: di quanti punti è cambiata quella percentuale. «Distanza dal primo»: la differenza a coppie con il primo; in grigio chi è peggio del primo oltre 2 errori standard. La superficie è la stessa scelta nella tabella in alto.</p>
-    <div class="fc-controls">
-      <label class="fc-label">Superficie
-        <select class="dash-select" id="cl-sup" data-draw="cl-pick" aria-label="Superficie della classifica dal vivo" data-source="superfici"></select>
-      </label>
-    </div>
-    <div class="fc-tablewrap">
-      <table class="fc-table" id="tabella-cl" data-source="classifica_dal_vivo" data-row-key="modello">
-        <thead><tr>
-          <th class="fc-r" data-field="pos">Pos.</th><th data-field="var">Variazione</th><th data-field="modello">Modello</th>
-          <th class="fc-r" data-field="pct">Rispetto a FIR-BASE</th><th class="fc-r" data-field="var_pct">Dall'ultima giornata</th>
-          <th class="fc-r" data-field="gap_primo">Distanza dal primo</th><th class="fc-r" data-field="pos_backtest">Nel backtest</th><th class="fc-r" data-field="n">Partite</th>
-        </tr></thead>
-        <tbody data-draw="cl-table"></tbody>
-      </table>
-    </div>
-    <p class="fc-note" style="margin-top:var(--cds-gap-md)">Le posizioni colonna per colonna: in verde dove il modello sale rispetto alla colonna prima, in rosso dove scende. In grassetto il campione e gli sfidanti.</p>
-    <div class="fc-tablewrap">
-      <table class="fc-table dash-skeleton" id="tabella-cl-grid" data-draw="cl-grid" data-source="classifica_dal_vivo" data-row-key="modello"></table>
     </div>
 
     <h3 class="fc-h3" id="titolo-classifica">Il backtest, superficie per superficie</h3>
@@ -363,7 +392,7 @@
   <!-- ── QUOTE: COME SI MUOVONO ── -->
   <section class="fc-section" id="quote" role="tabpanel" hidden>
     <h2 class="fc-h2">Come si muovono le quote</h2>
-    <p class="fc-lead" data-read lang="it">MD<b data-draw="mov-md-n" data-source="mov_sintesi" data-field="giornata" data-row="0">—</b>: <b class="fc-num" data-draw="mov-n" data-source="mov_sintesi" data-field="partite" data-row="0">—</b> partite, <b class="fc-num" data-draw="mov-c" data-source="mov_sintesi" data-field="catture" data-row="0">—</b> catture dal <span data-draw="mov-da" data-source="mov_sintesi" data-field="prima" data-row="0">—</span> al <span data-draw="mov-a" data-source="mov_sintesi" data-field="ultima" data-row="0">—</span> (ora italiana). Sull'1X2 di Pinnacle ogni partita si è mossa al massimo di <b class="fc-num" data-draw="mov-med" data-source="mov_sintesi" data-field="mediana_punti" data-row="0">—</b> punti in mediana, <b class="fc-num" data-draw="mov-max" data-source="mov_sintesi" data-field="massimo_punti" data-row="0">—</b> il più grande; <b class="fc-num" data-draw="mov-oltre" data-source="mov_sintesi" data-field="oltre_2" data-row="0">—</b> partite oltre 2 punti. All'ultima cattura <b class="fc-num" data-draw="mov-sopra" data-source="mov_sintesi" data-field="sopra_giusto" data-row="0">—</b> esiti su <b class="fc-num" data-draw="mov-esiti" data-source="mov_sintesi" data-field="esiti" data-row="0">—</b> sono pagati da qualcuno sopra il prezzo giusto di Pinnacle.</p>
+    <p class="fc-lead" data-read lang="it">MD<b data-draw="mov-md-n" data-source="mov_sintesi" data-field="giornata" data-row="0">—</b>: <b class="fc-num" data-draw="mov-n" data-source="mov_sintesi" data-field="partite" data-row="0">—</b> partite, <b class="fc-num" data-draw="mov-c" data-source="mov_sintesi" data-field="catture" data-row="0">—</b> catture dal <span data-draw="mov-da" data-source="mov_sintesi" data-field="prima" data-row="0">—</span> al <span data-draw="mov-a" data-source="mov_sintesi" data-field="ultima" data-row="0">—</span> (ora italiana). Sull'1X2 di Pinnacle ogni partita si è mossa al massimo di <b class="fc-num" data-draw="mov-med" data-source="mov_sintesi" data-field="mediana_punti" data-row="0">—</b> punti in mediana, <b class="fc-num" data-draw="mov-max" data-source="mov_sintesi" data-field="massimo_punti" data-row="0">—</b> il più grande; <b class="fc-num" data-draw="mov-oltre" data-source="mov_sintesi" data-field="oltre_2" data-row="0">—</b> partite oltre 2 punti. All'ultima cattura <b class="fc-num" data-draw="mov-sopra-n" data-source="mov_sintesi" data-field="sopra_giusto" data-row="0">—</b> esiti su <b class="fc-num" data-draw="mov-esiti" data-source="mov_sintesi" data-field="esiti" data-row="0">—</b> sono pagati da qualcuno sopra il prezzo giusto di Pinnacle.</p>
     <p class="fc-note">Solo da guardare: nessun modello, nessuna giocata. La probabilità è quella di Pinnacle con il margine tolto col metodo della potenza, che mette più margine sulle quote alte (le sorprese), dove i bookmaker lo mettono davvero: col metodo proporzionale Inter–Torino 2 a 12,2 sembrava il 10,8% sopra il giusto, invece è +0,3%. «Contro il giusto» = quota × probabilità giusta − 1: sopra zero il bookmaker paga più del prezzo giusto. L'exchange è escluso perché ha la commissione. Le aperture del 7–8/12 avevano 5 bookmaker, le catture dal 10/12 ne hanno 10: più bookmaker, più occasioni.</p>
     <div class="fc-controls">
       <label class="fc-label">Giornata

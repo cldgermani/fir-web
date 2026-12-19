@@ -775,9 +775,13 @@
         return c;
       };
       num(3, r.prima, 'pre');
-      const cOra = num(4, r.ora, 'durante');
+      // durante: in grande quanto sta facendo la giornata (dal pre), sotto il totale dalla partenza
       const og = Math.round(r.ora - r.prima);
-      F.el(cOra, 'span', 'fir-dv-oggi ' + cls(og), og ? `${F.eurS0(og)} dal pre` : 'come il pre');
+      const cOra = F.el(row, 'div', 'fir-dv-c4 fir-dv-n');
+      F.el(cOra, 'span', 'fir-dv-lab', 'durante');
+      F.el(cOra, 'b', cls(og), og ? `${F.eurS0(og)} oggi` : '0 oggi');
+      F.el(cOra, 'span', 'fir-dv-oggi ' + cls(r.ora), `${F.eurS0(r.ora)} in totale`);
+      F.el(cOra, 'span', 'muted', `(${F.eur0(START + r.ora)})`);
       num(5, r.lo, 'peggio'); num(6, r.fir, 'atteso FIR'); num(7, r.hi, 'meglio');
       const righeTip = [[F.short(r.s) + ' · dalla partenza'], [`${etInizio} ${F.eurS(r.prima)} (${F.eur(START + r.prima)})`, cls(r.prima)], [`Durante ${F.eurS(r.ora)} (${F.eur(START + r.ora)})`, cls(r.ora)],
         [`Se perdono tutti gli aperti ${F.eurS(r.lo)}`, cls(r.lo)], [`Atteso secondo FIR ${F.eurS(r.fir)}`, cls(r.fir)],
