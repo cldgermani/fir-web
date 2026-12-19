@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="../assets/scheda.css">
 <link rel="stylesheet" href="../assets/saggio.css">
-<script>window.FIR_SITO = {"pagina": "laboratorio", "sorgenti": {"avversari": {"file": "data/avversari.json"}, "calendario": {"file": "data/calendario.json"}, "conti": {"file": "data/conti.json"}, "gambe": {"file": "data/gambe.json"}, "intuizioni": {"file": "data/intuizioni.json"}, "partite": {"file": "data/partite.json"}, "piste": {"file": "data/piste.json"}, "pronostici": {"store": "data/shared/pronostici"}, "risultati": {"store": "data/shared/risultati"}, "sovra": {"file": "data/sovra.json"}, "sovra_partite": {"file": "data/sovra_partite.json"}, "saggio": {"file": "data/saggio.json"}, "saggio_superfici": {"file": "data/saggio_superfici.json"}, "saggio_partite": {"file": "data/saggio_partite.json"}, "saggio_prezzo": {"file": "data/saggio_prezzo.json"}, "saggio_stolto": {"file": "data/saggio_stolto.json"}, "ticket": {"file": "data/ticket.json"}}, "params": {}};</script>
+<script>window.FIR_SITO = {"pagina": "laboratorio", "sorgenti": {"avversari": {"file": "data/avversari.json"}, "calendario": {"file": "data/calendario.json"}, "conti": {"file": "data/conti.json"}, "gambe": {"file": "data/gambe.json"}, "intuizioni": {"file": "data/intuizioni.json"}, "partite": {"file": "data/partite.json"}, "piste": {"file": "data/piste.json"}, "pronostici": {"store": "data/shared/pronostici"}, "risultati": {"store": "data/shared/risultati"}, "sovra": {"file": "data/sovra.json"}, "sovra_partite": {"file": "data/sovra_partite.json"}, "saggio": {"file": "data/saggio.json"}, "saggio_superfici": {"file": "data/saggio_superfici.json"}, "saggio_partite": {"file": "data/saggio_partite.json"}, "saggio_prezzo": {"file": "data/saggio_prezzo.json"}, "saggio_stolto": {"file": "data/saggio_stolto.json"}, "saggio_prevede": {"file": "data/saggio_prevede.json"}, "saggio_matrici": {"file": "data/saggio_matrici.json"}, "ticket": {"file": "data/ticket.json"}}, "params": {}};</script>
 <script src="../assets/d3.min.js"></script>
 <script>window.FIR_SALVATI = [{"partita": "Frosinone – Lazio", "casa": 2, "ospiti": 6, "inserito": "2026-12-19T13:00:00.000Z"}, {"partita": "Lecce – Inter", "casa": 1, "ospiti": 5, "inserito": "2026-12-19T13:00:00.000Z"}, {"partita": "Sassuolo – Parma", "casa": 4, "ospiti": 1, "inserito": "2026-12-19T17:10:00.000Z"}];</script><script src="../assets/salvati.js"></script>
 <script src="../assets/motore.js"></script>
@@ -470,6 +470,7 @@
               <summary>Come si legge</summary>
               <p>Il conto è vincita meno posta per i ticket che vincono e meno la posta per quelli che perdono. Le multiple che restano aperte per le altre partite valgono zero finché non si giocano. Il confronto è sempre con la partita non ancora giocata: la casella del tuo risultato dice quello che ha fatto ai conti. Le altre prove in corso restano ferme. Passa sopra una casella per il dettaglio conto per conto.</p>
             </details>
+            <div class="fir-sg-pg" data-draw="sg-pg" data-source="ticket gambe saggio saggio_stolto saggio_partite saggio_prevede saggio_matrici risultati partite"></div>
           </div>
           <div id="sim-cosa-blocco">
             <h3>Cosa serve ai conti</h3>

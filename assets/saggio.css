@@ -106,3 +106,5 @@
   .fir-sg-due, .fir-sg-teste { grid-template-columns: 1fr; }
 }
 .fir-sg-teste .fir-sg-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fir-sg-due-stretta { grid-template-columns: 1fr; }
+#sim-tabellone .fir-sg-mx td { padding: 4px 2px; }

@@ -463,6 +463,28 @@
       + '</tbody></table></div><p class="fir-sg-nota">CLV negativo: ha preso quote peggiori della chiusura di Pinnacle.</p>';
   });
 
+  // ── Laboratorio, scheda della partita aperta: le tabelle del Saggio e dello Stolto ──
+  dash.draw('sg-pg', (el) => {
+    const B = F.simBase ? F.simBase() : null, P = B && F.simSel ? F.simSel(B) : null;
+    const K = conti3();
+    const x = (rows('saggio_partite') || []).find((z) => z.partita === P);
+    if (!P || !x || !K.saggio) { el.replaceChildren(); return; }
+    const due = [K.saggio, K.stolto].filter(Boolean);
+    if (!due.some((k) => k.G.some((g) => g.partita === P) || x.calcio_inizio >= k.dal)) { el.replaceChildren(); return; }
+    const [ca, os] = P.split('–').map((t) => t.trim());
+    const pr = F.sim && F.sim.get(P);
+    const r = K.ris(P) || (pr ? [pr[0], pr[1]] : null);
+    const pv = (rows('saggio_prevede') || []).find((z) => z.partita === P);
+    let h = `<h3>Il Saggio e lo Stolto su questa partita</h3>`;
+    const XM = (rows('saggio_matrici') || []).find((z) => z.partita === P);
+    if (XM && XM.SAGGIO && XM.conti && XM.conti['LO STOLTO']) {
+      const A = XM.SAGGIO, Bm = XM.conti['LO STOLTO'];
+      h += `<p class="fir-hint">Rischio di chiudere in rosso: Saggio <b>${pct(A.prob_rosso)}</b>, Stolto <b>${pct(Bm.prob_rosso)}</b>. Atteso ogni 100 € giocati: Saggio <b>${su100(A.atteso_su_100)}</b>, Stolto <b>${su100(Bm.atteso_su_100)}</b>. Il giudice è il prezzo di Pinnacle senza margine.</p>`;
+    }
+    h += `<div class="fir-sg-due fir-sg-due-stretta">${due.map((k) => colonna(k, x, r, pv, ca, os, true)).join('')}</div><p class="fir-hint"><a href="../saggio/index.html#sg-partite">Tutte le partite del Saggio e dello Stolto ›</a></p>`;
+    el.innerHTML = h;
+  });
+
   // ── Modelli: i giudizi per superficie e per partita ──
   dash.draw('sg-superfici', (el) => {
     const V = rows('saggio_superfici');
