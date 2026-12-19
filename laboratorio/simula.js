@@ -603,7 +603,7 @@
           F.simRidisegna();
           requestAnimationFrame(() => {
             const c = [...document.querySelectorAll('.fir-pg-card')].find((x) => x.dataset.partita === p);
-            if (c) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            if (c) c.scrollIntoView({ block: F.pgAperta ? 'start' : 'nearest', behavior: 'smooth' });
           });
         });
         const st = F.el(row, 'div', 'fir-pg-st');
@@ -662,6 +662,26 @@
           catch { F.pgAvviso('msg-errore'); }
         });
         if (aperta && pan) {
+          // 19/12: la scheda si chiude anche da un tasto che resta in vista mentre scorri, e da uno in fondo
+          const chiudi = () => {
+            F.pgAperta = false;
+            F.simRidisegna();
+            requestAnimationFrame(() => {
+              const c = [...document.querySelectorAll('.fir-pg-card')].find((x) => x.dataset.partita === p);
+              if (c && c.getBoundingClientRect().top < 0) c.scrollIntoView({ block: 'start' });
+            });
+          };
+          pan.querySelectorAll(':scope > .fir-pg-chiudi').forEach((x) => x.remove());
+          const cb = document.createElement('button');
+          cb.type = 'button'; cb.className = 'fir-pg-chiudi fir-pg-chiudi-su';
+          cb.textContent = '✕ Chiudi'; cb.setAttribute('aria-label', `Chiudi la scheda di ${p}`);
+          cb.addEventListener('click', chiudi);
+          pan.prepend(cb);
+          const cg = document.createElement('button');
+          cg.type = 'button'; cg.className = 'fir-pg-chiudi fir-pg-chiudi-giu';
+          cg.textContent = '✕ Chiudi la scheda di ' + p; cg.setAttribute('aria-label', `Chiudi la scheda di ${p}`);
+          cg.addEventListener('click', chiudi);
+          pan.append(cg);
           card.appendChild(pan);
           pan.classList.toggle('apre', F.pgApre);
           F.pgApre = false;
