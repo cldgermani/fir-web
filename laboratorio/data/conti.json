@@ -148,17 +148,17 @@
    "strategia": "SAGGIO-PREZZO",
    "conto": "SAGGIO-PREZZO",
    "saldo_iniziale": 10000.0,
-   "saldo": 9920.0,
-   "in_gioco": 80.0,
+   "saldo": 9895.0,
+   "in_gioco": 105.0,
    "patrimonio": 10000.0,
-   "ticket": 2,
-   "aperti": 2,
+   "ticket": 3,
+   "aperti": 3,
    "vinti": 0,
    "persi": 0,
    "giocato_regolato": 0,
    "vinto": 0,
    "roi": null,
-   "vincita_potenziale_aperti": 274.1
+   "vincita_potenziale_aperti": 326.85
   },
   {
    "strategia": "LO STOLTO",

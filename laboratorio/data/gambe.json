@@ -8559,6 +8559,17 @@
    "stato": "IN ATTESA"
   },
   {
+   "ticket": "TK-MD16-SAGGIO-PREZZO-torino---cagliari-1",
+   "strategia": "SAGGIO-PREZZO",
+   "giornata": 16,
+   "gamba": 1,
+   "partita": "Torino – Cagliari",
+   "giocata": "1X2 1",
+   "quota": 2.11,
+   "prob_fir": 0.4796,
+   "stato": "IN ATTESA"
+  },
+  {
    "ticket": "TK-MD16-SAGGIO-PREZZO-venezia---monza-1",
    "strategia": "SAGGIO-PREZZO",
    "giornata": 16,

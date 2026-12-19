@@ -6001,6 +6001,21 @@
    "bookmaker": "onexbet"
   },
   {
+   "ticket": "TK-MD16-SAGGIO-PREZZO-torino---cagliari-1",
+   "strategia": "SAGGIO-PREZZO",
+   "giornata": 16,
+   "gambe": 1,
+   "giocate": "Torino – Cagliari 1X2 1 @2.11",
+   "gambe_vinte": 0,
+   "posta": 25.0,
+   "quota": 2.11,
+   "vincita_potenziale": 52.75,
+   "ev_stimato": 0.012,
+   "stato": "APERTO",
+   "vincita": 0.0,
+   "bookmaker": "onexbet"
+  },
+  {
    "ticket": "TK-MD16-SAGGIO-PREZZO-venezia---monza-1",
    "strategia": "SAGGIO-PREZZO",
    "giornata": 16,

@@ -1,6 +1,19 @@
 {
  "rows": [
   {
+   "partita": "Torino – Cagliari",
+   "calcio_inizio": "2026-12-20T14:00:00Z",
+   "giornata": 16,
+   "sup": "1X2",
+   "sel": "1",
+   "quota": 2.11,
+   "book": "onexbet",
+   "p": 0.4796,
+   "ev": 0.012,
+   "posta": 25.0,
+   "stretta": false
+  },
+  {
    "partita": "Venezia – Monza",
    "calcio_inizio": "2026-12-20T14:00:00Z",
    "giornata": 16,
@@ -10,7 +23,8 @@
    "book": "onexbet",
    "p": 0.2847,
    "ev": 0.0305,
-   "posta": 30.0
+   "posta": 30.0,
+   "stretta": true
   },
   {
    "partita": "Genoa – Udinese",
@@ -22,7 +36,8 @@
    "book": "onexbet",
    "p": 0.3168,
    "ev": 0.0485,
-   "posta": 50.0
+   "posta": 50.0,
+   "stretta": true
   }
  ],
  "meta": [
@@ -44,7 +59,7 @@
   },
   {
    "label": "come_ragiona",
-   "value": "Non crede a nessun modello: gioca solo quando 1xBet paga almeno il 3% sopra il prezzo giusto di Pinnacle (senza margine). È l'unica regola che ha retto su 14 stagioni fuori campione. Posta a un quarto di Kelly, massimo l'1% del conto a giocata. Si giudica sul CLV dopo 50 giocate."
+   "value": "Non crede a nessun modello: gioca solo quando 1xBet paga almeno l’1% sopra il prezzo giusto di Pinnacle (senza margine). È l'unica regola che ha retto su 14 stagioni fuori campione. Posta a un quarto di Kelly, massimo l'1% del conto a giocata. Si giudica sul CLV dopo 50 giocate."
   },
   {
    "label": "clv_n",

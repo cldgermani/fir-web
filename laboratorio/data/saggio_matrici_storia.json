@@ -348,13 +348,13 @@
   {
    "giornata": 16,
    "conto": "SAGGIO-PREZZO",
-   "partite": 2,
+   "partite": 3,
    "saggio_meglio": 0,
-   "saggio_peggio": 2,
-   "rosso_medio_saggio": 0.55,
-   "rosso_medio_conto": 0.699,
-   "atteso_su_100_saggio": 0.4,
-   "atteso_su_100_conto": 3.95,
+   "saggio_peggio": 3,
+   "rosso_medio_saggio": 0.54,
+   "rosso_medio_conto": 0.639,
+   "atteso_su_100_saggio": 0.51,
+   "atteso_su_100_conto": 3.03,
    "partite_finite": 0,
    "netto_su_100_saggio": null,
    "netto_su_100_conto": null,
@@ -384,11 +384,11 @@
   },
   {
    "label": "verdetto",
-   "value": "MD16: il Saggio ha migliorato la matrice di 6 conti su 10. Probabilità di rosso media 37% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.0 €. A risultati noti: -3.0 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
+   "value": "MD16: il Saggio ha migliorato la matrice di 6 conti su 10. Probabilità di rosso media 37% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: -3.0 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
   },
   {
    "label": "verdetto_testo",
-   "value": "MD16: il Saggio ha migliorato la matrice di 6 conti su 10. Probabilità di rosso media 37% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.0 €. A risultati noti: -3.0 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
+   "value": "MD16: il Saggio ha migliorato la matrice di 6 conti su 10. Probabilità di rosso media 37% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: -3.0 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
   },
   {
    "label": "migliorata",

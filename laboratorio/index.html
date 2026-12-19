@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="../assets/scheda.css">
 <link rel="stylesheet" href="../assets/saggio.css">
-<script>window.FIR_SITO = {"pagina": "laboratorio", "sorgenti": {"avversari": {"file": "data/avversari.json"}, "calendario": {"file": "data/calendario.json"}, "conti": {"file": "data/conti.json"}, "gambe": {"file": "data/gambe.json"}, "intuizioni": {"file": "data/intuizioni.json"}, "partite": {"file": "data/partite.json"}, "piste": {"file": "data/piste.json"}, "pronostici": {"store": "data/shared/pronostici"}, "risultati": {"store": "data/shared/risultati"}, "sovra": {"file": "data/sovra.json"}, "sovra_partite": {"file": "data/sovra_partite.json"}, "saggio": {"file": "data/saggio.json"}, "saggio_superfici": {"file": "data/saggio_superfici.json"}, "saggio_partite": {"file": "data/saggio_partite.json"}, "ticket": {"file": "data/ticket.json"}}, "params": {}};</script>
+<script>window.FIR_SITO = {"pagina": "laboratorio", "sorgenti": {"avversari": {"file": "data/avversari.json"}, "calendario": {"file": "data/calendario.json"}, "conti": {"file": "data/conti.json"}, "gambe": {"file": "data/gambe.json"}, "intuizioni": {"file": "data/intuizioni.json"}, "partite": {"file": "data/partite.json"}, "piste": {"file": "data/piste.json"}, "pronostici": {"store": "data/shared/pronostici"}, "risultati": {"store": "data/shared/risultati"}, "sovra": {"file": "data/sovra.json"}, "sovra_partite": {"file": "data/sovra_partite.json"}, "saggio": {"file": "data/saggio.json"}, "saggio_superfici": {"file": "data/saggio_superfici.json"}, "saggio_partite": {"file": "data/saggio_partite.json"}, "saggio_prezzo": {"file": "data/saggio_prezzo.json"}, "saggio_stolto": {"file": "data/saggio_stolto.json"}, "ticket": {"file": "data/ticket.json"}}, "params": {}};</script>
 <script src="../assets/d3.min.js"></script>
 <script>window.FIR_SALVATI = [{"partita": "Frosinone – Lazio", "casa": 2, "ospiti": 6, "inserito": "2026-12-19T13:00:00.000Z"}, {"partita": "Lecce – Inter", "casa": 1, "ospiti": 5, "inserito": "2026-12-19T13:00:00.000Z"}, {"partita": "Sassuolo – Parma", "casa": 4, "ospiti": 1, "inserito": "2026-12-19T17:10:00.000Z"}];</script><script src="../assets/salvati.js"></script>
 <script src="../assets/motore.js"></script>
@@ -456,7 +456,7 @@
       <span class="bad" id="msg-numeri" hidden>Scrivi i gol delle due squadre, da 0 a 20.</span>
       <span class="bad" id="msg-errore" hidden>Non salvato: questo browser non permette di salvare.</span>
     </p>
-    <div class="fir-pg" id="partite-giornata" data-draw="pg-elenco" data-source="partite risultati"></div>
+    <div class="fir-pg" id="partite-giornata" data-draw="pg-elenco" data-source="partite risultati saggio saggio_prezzo saggio_stolto"></div>
 
     <div id="pg-riposo" hidden>
       <div class="fir-pg-pannello" id="pg-pannello" data-draw-libero>

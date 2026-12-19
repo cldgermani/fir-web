@@ -337,18 +337,35 @@
   });
 
   // ── Laboratorio, Giornata: la riga «Il Saggio gioca» in ogni partita (la chiama simula.js) ──
-  F.sgRiga = (card, p) => {
-    const c = conto();
-    if (!c) return;
-    const gs = c.S.filter((g) => g.partita === p);
-    const fr = (rows('saggio_partite') || []).find((x) => x.partita === p);
-    if (!gs.length && !(fr && fr.calcio_inizio >= inizio())) return;
+  // sotto ogni partita: una riga per conto del Saggio (gioca / non gioca, e perché)
+  const risultatoDi = () => {
+    const man = F.manual ? F.manual() : new Map();
+    const fin = new Map((rows('partite') || []).filter((x) => x.risultato).map((x) => [x.partita, x.risultato.split(/[–-]/).map(Number)]));
+    return (p) => { const m = man.get(p); return m ? [Number(m.casa), Number(m.ospiti)] : fin.get(p) || null; };
+  };
+  const rigaConto = (nome, gs, quando0, kick, motivo, ancora, stato) => {
+    if (!gs.length && !(kick && kick >= quando0)) return null;
     const d = document.createElement('div');
     d.className = 'fir-sg-riga';
+    const link = ` <a href="../saggio/index.html#${ancora}" class="fir-sg-link">perché ›</a>`;
     d.innerHTML = gs.length
-      ? `<b>Il Saggio gioca</b> ` + gs.sort((a, b) => b.posta - a.posta).map((g) => { const n = giocata(g, p), x = c.st(g); return `<span class="fir-sg-cod${x.s === 'VINTA' ? ' v' : x.s === 'PERSA' ? ' p' : ''}">${esc(n.cod)} · ${eur(g.posta)}</span>`; }).join(' ') + ` <a href="../saggio/index.html" class="fir-sg-link">perché ›</a>`
-      : `<b>Il Saggio passa</b> <span class="muted">nessun prezzo abbastanza buono</span> <a href="../saggio/index.html" class="fir-sg-link">perché ›</a>`;
-    card.appendChild(d);
+      ? `<b>${esc(nome)} gioca</b> ` + gs.slice().sort((x, y) => y.posta - x.posta).map((g) => { const s = stato(g); return `<span class="fir-sg-cod${s === 'VINTA' ? ' v' : s === 'PERSA' ? ' p' : ''}">${esc(giocata(g, g.partita).cod)} · ${eur(g.posta)}</span>`; }).join(' ') + link
+      : `<b>${esc(nome)} non gioca</b> <span class="muted">${esc(motivo)}</span>` + link;
+    return d;
+  };
+  F.sgRiga = (card, p) => {
+    const c = conto();
+    const fr = (rows('saggio_partite') || []).find((x) => x.partita === p);
+    const kick = (fr && fr.calcio_inizio) || ((rows('partite') || []).find((x) => x.partita === p) || {}).calcio_inizio || '';
+    const ris = risultatoDi();
+    const statoSemplice = (g) => { const r = ris(g.partita); return r ? (vince(g, r[0], r[1]) ? 'VINTA' : 'PERSA') : 'IN ATTESA'; };
+    const righe = [];
+    if (c) righe.push(rigaConto('Il Saggio', c.S.filter((g) => g.partita === p), inizio(), fr ? fr.calcio_inizio : '', 'nessun prezzo abbastanza buono', 'sg-va', (g) => c.st(g).s));
+    const PZ = rows('saggio_prezzo');
+    if (PZ) righe.push(rigaConto('Saggio-Prezzo', PZ.filter((g) => g.partita === p), String(meta('saggio_prezzo', 'dal') || '9999'), kick, `nessuna quota 1xBet almeno ${meta('saggio_prezzo', 'soglia') ? Math.round(Number(meta('saggio_prezzo', 'soglia')) * 100) : 1}% sopra il prezzo giusto di Pinnacle`, 'sg-prezzo', statoSemplice));
+    const ST = rows('saggio_stolto');
+    if (ST) righe.push(rigaConto('Lo Stolto', ST.filter((g) => g.partita === p), String(meta('saggio_stolto', 'dal') || '9999'), kick, 'nessuna selezione abbastanza votata con quota fra 1,40 e 4,00', 'sg-stolto', statoSemplice));
+    righe.filter(Boolean).forEach((d) => card.appendChild(d));
   };
 
   // ── Modelli: i giudizi per superficie e per partita ──
