@@ -271,7 +271,7 @@
   });
 
   // ── il secondo conto: SAGGIO-PREZZO (solo singole; esito con i risultati salvati o inseriti) ──
-  const contoSemplice = (el, fonte) => {
+  const contoSemplice = (el, fonte, soloTesta) => {
     const R = rows(fonte);
     if (!R) { el.textContent = '—'; return; }
     const man = F.manual ? F.manual() : new Map();
@@ -286,9 +286,9 @@
       return `<li><span class="fir-sg-cod">${esc(n.cod)}</span> <b>${esc(g.partita)}</b>: ${esc(n.txt)} <span class="muted">@${num(g.quota)} · ${esc(quando(g.calcio_inizio))}</span><span class="fir-sg-posta">${eur(g.posta)}${st}</span><br><span class="muted">${g.perche ? esc(g.perche) : `Il prezzo giusto di Pinnacle la dà al ${Math.round(g.p * 100)}%: alla quota ${num(g.quota)} vale ${g.ev > 0 ? '+' : ''}${(g.ev * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 })}%.`}</span></li>`;
     });
     const n = meta(fonte, 'clv_n') || 0, dopo = meta(fonte, 'giudizio_dopo') || 50;
-    el.innerHTML = `<p class="fir-sg-dice"><b>${esc(meta(fonte, 'conto') || 'SAGGIO-PREZZO')}.</b> ${esc(meta(fonte, 'come_ragiona') || '')}</p>`
+    el.innerHTML = (soloTesta ? '' : `<p class="fir-sg-dice"><b>${esc(meta(fonte, 'conto') || 'SAGGIO-PREZZO')}.</b> ${esc(meta(fonte, 'come_ragiona') || '')}</p>`)
       + `<div class="fir-sg-kpi"><div><span>Partenza (19/12)</span><b>${eur(ap)}</b></div><div><span>Patrimonio</span><b>${eur(ap + netto)}</b><i class="${netto > 0 ? 'ok' : netto < 0 ? 'bad' : 'muted'}">${v + pz ? eurS(netto) + ' coi risultati' : 'nessuna giocata decisa'}</i></div><div><span>In gioco</span><b>${eur(gioco)}</b><i class="muted">${R.length - v - pz} giocate aperte</i></div>${fonte === 'saggio_prezzo' ? `<div><span>Si giudica sul CLV</span><b>${n} su ${dopo}</b><i class="muted">giocate per il verdetto</i></div>` : `<div><span>Partite giocate</span><b>${new Set(R.map((g) => g.partita)).size}</b><i class="muted">al massimo 2 giocate a partita</i></div>`}</div>`
-      + (li.length ? `<ul class="fir-sg-gioc">${li.join('')}</ul>` : '<p class="muted">Ancora nessuna giocata.</p>');
+      + (soloTesta ? '' : li.length ? `<ul class="fir-sg-gioc">${li.join('')}</ul>` : '<p class="muted">Ancora nessuna giocata.</p>');
   };
   dash.draw('sg-prezzo', (el) => contoSemplice(el, 'saggio_prezzo'));
   dash.draw('sg-stolto', (el) => contoSemplice(el, 'saggio_stolto'));
@@ -360,13 +360,108 @@
     const ris = risultatoDi();
     const statoSemplice = (g) => { const r = ris(g.partita); return r ? (vince(g, r[0], r[1]) ? 'VINTA' : 'PERSA') : 'IN ATTESA'; };
     const righe = [];
-    if (c) righe.push(rigaConto('Il Saggio', c.S.filter((g) => g.partita === p), inizio(), fr ? fr.calcio_inizio : '', 'nessun prezzo abbastanza buono', 'sg-va', (g) => c.st(g).s));
+    if (c) righe.push(rigaConto('Il Saggio', c.S.filter((g) => g.partita === p), inizio(), fr ? fr.calcio_inizio : '', 'nessun prezzo abbastanza buono', 'sg-partite', (g) => c.st(g).s));
     const PZ = rows('saggio_prezzo');
-    if (PZ) righe.push(rigaConto('Saggio-Prezzo', PZ.filter((g) => g.partita === p), String(meta('saggio_prezzo', 'dal') || '9999'), kick, `nessuna quota 1xBet almeno ${meta('saggio_prezzo', 'soglia') ? Math.round(Number(meta('saggio_prezzo', 'soglia')) * 100) : 1}% sopra il prezzo giusto di Pinnacle`, 'sg-prezzo', statoSemplice));
+    if (PZ) righe.push(rigaConto('Saggio-Prezzo', PZ.filter((g) => g.partita === p), String(meta('saggio_prezzo', 'dal') || '9999'), kick, `nessuna quota 1xBet almeno ${meta('saggio_prezzo', 'soglia') ? Math.round(Number(meta('saggio_prezzo', 'soglia')) * 100) : 1}% sopra il prezzo giusto di Pinnacle`, 'sg-partite', statoSemplice));
     const ST = rows('saggio_stolto');
-    if (ST) righe.push(rigaConto('Lo Stolto', ST.filter((g) => g.partita === p), String(meta('saggio_stolto', 'dal') || '9999'), kick, 'nessuna selezione abbastanza votata con quota fra 1,40 e 4,00', 'sg-stolto', statoSemplice));
+    if (ST) righe.push(rigaConto('Lo Stolto', ST.filter((g) => g.partita === p), String(meta('saggio_stolto', 'dal') || '9999'), kick, 'nessuna selezione abbastanza votata con quota fra 1,40 e 4,00', 'sg-partite', statoSemplice));
     righe.filter(Boolean).forEach((d) => card.appendChild(d));
   };
+
+
+  // ── Partita per partita (Saggio e Stolto): una riga da aprire per ogni partita ──
+  const mxHtml = (gs, griglia, r, ca, os, chi) => {
+    let t = '<div class="fir-sg-scroll"><table class="fir-sg-mx" aria-label="Quanto vince o perde ' + esc(chi) + ' per ogni risultato"><thead><tr><th>' + esc(ca.slice(0, 3)) + ' \\ ' + esc(os.slice(0, 3)) + '</th>' + [0, 1, 2, 3, 4].map((a) => `<th>${a}</th>`).join('') + '</tr></thead><tbody>';
+    const tot = Math.max(1, gs.reduce((s, g) => s + g.posta, 0));
+    for (let hh = 0; hh <= 4; hh++) {
+      t += `<tr><th>${hh}</th>`;
+      for (let aa = 0; aa <= 4; aa++) {
+        const v = gs.reduce((s, g) => s + (vince(g, hh, aa) ? g.posta * (g.quota - 1) : -g.posta), 0);
+        const pr = griglia ? griglia[hh + '-' + aa] : null;
+        const k = v > 0.5 ? 'ok' : v < -0.5 ? 'bad' : 'zero';
+        t += `<td class="${k}${r && r[0] === hh && r[1] === aa ? ' fir-sg-uscito' : ''}" style="--f:${(0.12 + 0.5 * Math.min(1, Math.abs(v) / tot)).toFixed(2)}"><b>${eurS(v)}</b>${pr != null ? `<i>${pct(pr)}</i>` : ''}</td>`;
+      }
+      t += '</tr>';
+    }
+    return t + `</tbody></table></div><p class="fir-sg-nota">In ogni casella quanto vince o perde ${esc(chi)} su questa partita se finisce così${griglia ? ', e sotto la probabilità che le dà il Saggio' : ''}.${r ? ' Il bordo è il risultato uscito.' : ''}</p>`;
+  };
+  const confrontoHtml = (partita, io) => {
+    const XM = (rows('saggio_matrici') || []).find((z) => z.partita === partita);
+    if (!XM) return '';
+    const R = [['SAGGIO', XM.SAGGIO], ...Object.entries(XM.conti || {})].filter((x) => x[1]).sort((p, q) => (p[1].prob_rosso - q[1].prob_rosso) || (q[1].atteso_su_100 - p[1].atteso_su_100));
+    return `<details class="fir-sg-perche-fc"><summary>La sua matrice contro quella degli altri conti</summary><div class="fir-sg-scroll"><table class="fir-sg-cf"><thead><tr><th>Conto</th><th>In gioco</th><th>Rosso</th><th>Atteso su 100</th><th>Peggiore su 100</th>${XM.risultato ? '<th>Fatto</th>' : ''}</tr></thead><tbody>`
+      + R.map(([n, m]) => `<tr class="${n === io || n === 'LO STOLTO' || n === 'SAGGIO-PREZZO' ? 'fir-sg-io' : ''}"><td><span>${esc(corto(n))}</span></td><td class="n">${eur(m.posta)}</td><td class="n">${pct(m.prob_rosso)}</td><td class="n ${m.atteso_su_100 > 0 ? 'ok' : m.atteso_su_100 < 0 ? 'bad' : ''}">${su100(m.atteso_su_100)}</td><td class="n">${su100(m.peggiore_su_100)}</td>${XM.risultato ? `<td class="n ${m.netto > 0 ? 'ok' : m.netto < 0 ? 'bad' : ''}">${eurS(m.netto)}</td>` : ''}</tr>`).join('')
+      + '</tbody></table></div><p class="fir-sg-nota">Rosso: probabilità di chiudere la partita in perdita. Il giudice è il prezzo di Pinnacle senza margine.</p></details>';
+  };
+  // i tre conti del Saggio, con le stesse regole di stato
+  const conti3 = () => {
+    const c = conto(), ris = risultatoDi();
+    const semplice = (g) => { const r = ris(g.partita); if (!r) return { s: 'IN ATTESA', netto: 0 }; const ok = vince(g, r[0], r[1]); return { s: ok ? 'VINTA' : 'PERSA', netto: ok ? g.posta * (g.quota - 1) : -g.posta }; };
+    return {
+      ris,
+      saggio: c ? { nome: 'Il Saggio', G: c.S, stato: (g) => c.st(g), dal: inizio(), io: 'SAGGIO', non: 'nessun prezzo abbastanza buono su questa partita' } : null,
+      stolto: rows('saggio_stolto') ? { nome: 'Lo Stolto', G: rows('saggio_stolto'), stato: semplice, dal: String(meta('saggio_stolto', 'dal') || '9999'), io: 'LO STOLTO', non: 'nessuna selezione abbastanza votata con quota fra 1,40 e 4,00' } : null,
+      prezzo: rows('saggio_prezzo') ? { nome: 'Saggio-Prezzo', G: rows('saggio_prezzo'), stato: semplice, dal: String(meta('saggio_prezzo', 'dal') || '9999'), io: 'SAGGIO-PREZZO', non: "nessuna quota 1xBet almeno l'1% sopra il prezzo giusto di Pinnacle" } : null,
+    };
+  };
+  const chipsDi = (k, gs) => gs.length ? gs.map((g) => { const s = k.stato(g).s; return `<span class="fir-sg-cod${s === 'VINTA' ? ' v' : s === 'PERSA' ? ' p' : ''}">${esc(giocata(g, g.partita).cod)} · ${eur(g.posta)}</span>`; }).join(' ') : '<span class="muted">non gioca</span>';
+  const colonna = (k, x, r, pv, ca, os, conMx) => {
+    const gs = k.G.filter((g) => g.partita === x.partita).sort((a, b) => b.posta - a.posta);
+    const net = gs.reduce((s, g) => s + k.stato(g).netto, 0);
+    let h = `<div class="fir-sg-col"><h4>${esc(k.nome)}${r && gs.length ? ` <b class="${net > 0 ? 'ok' : net < 0 ? 'bad' : ''}">${eurS(net)}</b>` : ''}</h4>`;
+    if (gs.length) {
+      h += '<ul class="fir-sg-gioc">' + gs.map((g) => {
+        const st = k.stato(g), n = giocata(g, x.partita);
+        const why = g.perche || (g.p != null ? `Il prezzo giusto di Pinnacle la dà al ${Math.round(g.p * 100)}%: alla quota ${num(g.quota)} vale ${g.ev > 0 ? '+' : ''}${(g.ev * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 })}%.` : '');
+        return `<li class="${st.s === 'VINTA' ? 'v' : st.s === 'PERSA' ? 'p' : ''}"><span class="fir-sg-cod">${esc(n.cod)}</span> <b>${esc(n.txt)}</b> <span class="muted">@${num(g.quota)}${g.voti != null ? ` · ${String(g.voti).replace('.', ',')} voti` : ''}</span><span class="fir-sg-posta">${eur(g.posta)}${st.s !== 'IN ATTESA' ? ` <i class="${st.s === 'VINTA' ? 'ok' : 'bad'}">${st.s === 'VINTA' ? 'vinta ' : 'persa '}${eurS(st.netto)}</i>` : ''}</span><br><span class="muted">${esc(why)}</span></li>`;
+      }).join('') + '</ul>';
+      if (conMx) h += mxHtml(gs, pv ? pv.griglia : null, r, ca, os, k.nome.replace(/^Il /, 'il ').replace(/^Lo /, 'lo '));
+    } else h += `<p class="fir-sg-frase">Non gioca: ${esc(k.non)}.</p>`;
+    return h + '</div>';
+  };
+  dash.draw('sg-pp', (el) => {
+    const K = conti3(), P = rows('saggio_partite');
+    if (!K.saggio || !P) { el.textContent = '—'; return; }
+    const PV = new Map((rows('saggio_prevede') || []).map((x) => [x.partita, x]));
+    const due = [K.saggio, K.stolto].filter(Boolean);
+    const lista = P.filter((x) => due.some((k) => x.calcio_inizio >= k.dal || k.G.some((g) => g.partita === x.partita))).sort((a, b) => (a.calcio_inizio < b.calcio_inizio ? -1 : 1));
+    el.innerHTML = lista.map((x) => {
+      const [ca, os] = x.partita.split('–').map((t) => t.trim());
+      const r = K.ris(x.partita), pv = PV.get(x.partita);
+      const riga = (k) => `<span class="fir-sg-pp-r"><b>${k === K.saggio ? 'Saggio' : 'Stolto'}</b> ${chipsDi(k, k.G.filter((g) => g.partita === x.partita).sort((a, b) => b.posta - a.posta))}</span>`;
+      let h = `<details class="fir-sg-pp"><summary><span class="fir-sg-pp-t"><b>${esc(x.partita)}</b> <span class="muted">${esc(quando(x.calcio_inizio))}${r ? ` · finita <b>${r[0]}–${r[1]}</b>` : ''}</span></span>${due.map(riga).join('')}</summary><div class="fir-sg-pp-b">`;
+      if (x.frase) h += `<p class="fir-sg-frase"><b>Il Saggio:</b> ${esc(x.frase)}</p>`;
+      const XM = (rows('saggio_matrici') || []).find((z) => z.partita === x.partita);
+      if (XM && XM.SAGGIO && XM.conti && XM.conti['LO STOLTO']) {
+        const A = XM.SAGGIO, B = XM.conti['LO STOLTO'];
+        h += `<p class="fir-sg-dice"><b>La differenza in breve.</b> Rischio di chiudere in rosso: Saggio <b>${pct(A.prob_rosso)}</b>, Stolto <b>${pct(B.prob_rosso)}</b>. Atteso ogni 100 € giocati: Saggio <b>${su100(A.atteso_su_100)}</b>, Stolto <b>${su100(B.atteso_su_100)}</b>. Nel caso peggiore: Saggio ${su100(A.peggiore_su_100)}, Stolto ${su100(B.peggiore_su_100)}.${XM.risultato ? ` Com'è finita: Saggio <b>${eurS(A.netto)}</b>, Stolto <b>${eurS(B.netto)}</b>.` : ''} <span class="muted">Giudice: il prezzo di Pinnacle senza margine.</span></p>`;
+      }
+      h += `<div class="fir-sg-due">${due.map((k) => colonna(k, x, r, pv, ca, os, true)).join('')}</div>`;
+      if (K.prezzo) {
+        const gp = K.prezzo.G.filter((g) => g.partita === x.partita);
+        if (gp.length || x.calcio_inizio >= K.prezzo.dal) h += `<p class="fir-sg-frase"><b>Saggio-Prezzo:</b> ${gp.length ? chipsDi(K.prezzo, gp) + ' ' + esc(gp.map((g) => `${giocata(g, x.partita).txt} @${num(g.quota)}: Pinnacle la dà al ${Math.round(g.p * 100)}%, vale ${g.ev > 0 ? '+' : ''}${(g.ev * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 })}%`).join('; ')) : 'non gioca, ' + esc(K.prezzo.non)}.</p>`;
+      }
+      if (pv) {
+        const pr = pv.prob || {};
+        const top = Object.entries(pv.griglia || {}).sort((a, b) => b[1] - a[1]).slice(0, 3);
+        h += `<details class="fir-sg-perche-fc"><summary>Cosa prevede il Saggio e quale forecast usa</summary><div class="fir-sg-prob"><span>${esc(ca)} <b>${pct(pr['1X2 1'])}</b></span><span>pari <b>${pct(pr['1X2 X'])}</b></span><span>${esc(os)} <b>${pct(pr['1X2 2'])}</b></span><span>Over 2,5 <b>${pct(pr['OU O2.5'])}</b></span><span>GG <b>${pct(pr['BTTS YES'])}</b></span></div>`
+          + (top.length ? `<p class="fir-sg-frase">Risultati più probabili: ${top.map(([kk, v]) => `<b>${esc(kk.replace('-', '–'))}</b> ${pct(v)}`).join(', ')}.</p>` : '')
+          + forecastHtml(x) + '</details>';
+      }
+      if (x.scheda) h += `<details class="fir-sg-scheda"><summary>La scheda del Saggio</summary><div class="fir-sg-md">${md(x.scheda)}</div></details>`;
+      h += confrontoHtml(x.partita, 'SAGGIO');
+      return h + '</div></details>';
+    }).join('') || '<p class="muted">Nessuna partita.</p>';
+  });
+  dash.draw('st-testa', (el) => contoSemplice(el, 'saggio_stolto', true));
+  dash.draw('st-ragiona', (el) => { const t = meta('saggio_stolto', 'come_ragiona'); el.innerHTML = t ? `<p class="fir-sg-dice"><b>Come ragiona lo Stolto.</b> ${esc(t)}</p>` : ''; });
+  dash.draw('st-storia', (el) => {
+    const R = rows('saggio_stolto_storia');
+    if (!R) { el.textContent = '—'; return; }
+    el.innerHTML = `<p class="fir-sg-frase">Come sarebbe andato lo Stolto, e ognuno dei suoi quattro segnali da solo, se avesse giocato dalla MD5 con le quote di allora (in ombra, non è denaro giocato).</p><div class="fir-sg-scroll"><table class="fir-sg-cf"><thead><tr><th>Regola</th><th>Giocate</th><th>Poste</th><th>Netto</th><th>Resa</th><th>CLV medio</th><th>Giornate in verde</th></tr></thead><tbody>`
+      + R.slice().sort((a, b) => b.netto - a.netto).map((v) => `<tr class="${v.regola === 'LO STOLTO' ? 'fir-sg-io' : ''}"><td><span>${esc(v.regola)}</span></td><td class="n">${v.giocate}</td><td class="n">${eur(v.poste)}</td><td class="n ${v.netto > 0 ? 'ok' : v.netto < 0 ? 'bad' : ''}">${eurS(v.netto)}</td><td class="n">${(v.roi * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 })}%</td><td class="n">${v.clv_medio == null ? '—' : (v.clv_medio * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%'}</td><td class="n">${v.giornate_in_verde} su ${v.giornate}</td></tr>`).join('')
+      + '</tbody></table></div><p class="fir-sg-nota">CLV negativo: ha preso quote peggiori della chiusura di Pinnacle.</p>';
+  });
 
   // ── Modelli: i giudizi per superficie e per partita ──
   dash.draw('sg-superfici', (el) => {

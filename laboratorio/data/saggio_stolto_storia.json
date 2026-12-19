@@ -1,0 +1,60 @@
+{
+ "rows": [
+  {
+   "regola": "STOLTO-MODELLO",
+   "giocate": 286,
+   "poste": 7150.0,
+   "netto": -147.63,
+   "roi": -0.0206,
+   "clv_medio": -0.0362,
+   "clv_n": 256,
+   "giornate_in_verde": 6,
+   "giornate": 11
+  },
+  {
+   "regola": "STOLTO-SERIE",
+   "giocate": 309,
+   "poste": 7725.0,
+   "netto": -159.3,
+   "roi": -0.0206,
+   "clv_medio": -0.0424,
+   "clv_n": 242,
+   "giornate_in_verde": 2,
+   "giornate": 11
+  },
+  {
+   "regola": "STOLTO-SOLDI",
+   "giocate": 401,
+   "poste": 10025.0,
+   "netto": -158.13,
+   "roi": -0.0158,
+   "clv_medio": -0.0397,
+   "clv_n": 343,
+   "giornate_in_verde": 6,
+   "giornate": 11
+  },
+  {
+   "regola": "STOLTO-SQUADRA",
+   "giocate": 87,
+   "poste": 2175.0,
+   "netto": 94.22,
+   "roi": 0.0433,
+   "clv_medio": -0.0304,
+   "clv_n": 84,
+   "giornate_in_verde": 5,
+   "giornate": 11
+  },
+  {
+   "regola": "LO STOLTO",
+   "giocate": 203,
+   "poste": 7050.0,
+   "netto": -11.94,
+   "roi": -0.0017,
+   "clv_medio": -0.0274,
+   "clv_n": 189,
+   "giornate_in_verde": 5,
+   "giornate": 11
+  }
+ ],
+ "meta": []
+}

@@ -83,3 +83,26 @@
 #dash-root table.fir-sg-sxc td.fir-sg-top { outline: 2px solid var(--color-fg); outline-offset: -2px; border-radius: 4px; }
 #dash-root table.fir-sg-sxc td.fir-sg-noi { background: color-mix(in srgb, var(--color-fg) 6%, transparent); }
 #dash-root table.fir-sg-sxc th { white-space: nowrap; }
+/* partita per partita: una riga da aprire, Saggio e Stolto affiancati */
+.fir-sg-pp { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); margin: 8px 0; }
+.fir-sg-pp > summary { list-style: none; cursor: pointer; padding: 10px 14px 10px 34px; position: relative; display: grid; grid-template-columns: minmax(180px, 1.2fr) 1fr 1fr; gap: 4px 14px; align-items: center; }
+.fir-sg-pp > summary::-webkit-details-marker { display: none; }
+.fir-sg-pp > summary::before { content: '›'; position: absolute; left: 14px; top: 9px; font-size: 1.2rem; transition: transform .15s; }
+.fir-sg-pp[open] > summary::before { transform: rotate(90deg); }
+.fir-sg-pp > summary:hover { background: color-mix(in srgb, var(--color-fg) 4%, transparent); }
+.fir-sg-pp-t .muted { display: block; font-size: var(--cds-font-size-caption); }
+.fir-sg-pp-r { font-size: var(--cds-font-size-caption); display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.fir-sg-pp-r > b { min-width: 3.6em; }
+.fir-sg-pp-b { padding: 4px 14px 14px; border-top: 1px solid var(--color-border-line); }
+.fir-sg-due { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0; }
+.fir-sg-col { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 8px 12px; background: var(--color-bg); min-width: 0; }
+.fir-sg-col h4 { margin: 0 0 6px; }
+.fir-sg-sez { border-top: 1px solid var(--color-border-line); padding: 6px 0; }
+.fir-sg-sez > summary { cursor: pointer; font-size: 1.05rem; font-weight: 600; padding: 6px 0; }
+.fir-sg-teste { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fir-sg-teste h4 { margin: 0 0 4px; }
+@media (max-width: 760px) {
+  .fir-sg-pp > summary { grid-template-columns: 1fr; }
+  .fir-sg-due, .fir-sg-teste { grid-template-columns: 1fr; }
+}
+.fir-sg-teste .fir-sg-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }

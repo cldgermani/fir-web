@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FIR — Il Saggio</title>
+<title>FIR — Il Saggio e lo Stolto</title>
 <meta name="claude:search" content="Pagina del Saggio di FIR: il conto che sta sopra modelli e strategie. Come sta andando contro gli altri conti, cosa prevede partita per partita con la matrice dei risultati, come è andato nelle giornate passate.">
 <meta name="color-scheme" content="light">
 
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="../assets/scheda.css">
 <link rel="stylesheet" href="../assets/saggio.css">
-<script>window.FIR_SITO = {"pagina": "laboratorio", "sorgenti": {"avversari": {"file": "../laboratorio/data/avversari.json"}, "calendario": {"file": "../laboratorio/data/calendario.json"}, "conti": {"file": "../laboratorio/data/conti.json"}, "gambe": {"file": "../laboratorio/data/gambe.json"}, "intuizioni": {"file": "../laboratorio/data/intuizioni.json"}, "partite": {"file": "../laboratorio/data/partite.json"}, "piste": {"file": "../laboratorio/data/piste.json"}, "pronostici": {"store": "data/shared/pronostici"}, "risultati": {"store": "data/shared/risultati"}, "sovra": {"file": "../laboratorio/data/sovra.json"}, "sovra_partite": {"file": "../laboratorio/data/sovra_partite.json"}, "saggio": {"file": "../laboratorio/data/saggio.json"}, "saggio_superfici": {"file": "../laboratorio/data/saggio_superfici.json"}, "saggio_partite": {"file": "../laboratorio/data/saggio_partite.json"}, "saggio_prevede": {"file": "../laboratorio/data/saggio_prevede.json"}, "saggio_storia": {"file": "../laboratorio/data/saggio_storia.json"}, "saggio_varianti": {"file": "../laboratorio/data/saggio_varianti.json"}, "saggio_matrici": {"file": "../laboratorio/data/saggio_matrici.json"}, "saggio_matrici_conti": {"file": "../laboratorio/data/saggio_matrici_conti.json"}, "saggio_matrici_storia": {"file": "../laboratorio/data/saggio_matrici_storia.json"}, "saggio_prezzo": {"file": "../laboratorio/data/saggio_prezzo.json"}, "saggio_stolto": {"file": "../laboratorio/data/saggio_stolto.json"}, "saggio_tabella": {"file": "../laboratorio/data/saggio_tabella.json"}, "ticket": {"file": "../laboratorio/data/ticket.json"}}, "params": {}};</script>
+<script>window.FIR_SITO = {"pagina": "laboratorio", "sorgenti": {"avversari": {"file": "../laboratorio/data/avversari.json"}, "calendario": {"file": "../laboratorio/data/calendario.json"}, "conti": {"file": "../laboratorio/data/conti.json"}, "gambe": {"file": "../laboratorio/data/gambe.json"}, "intuizioni": {"file": "../laboratorio/data/intuizioni.json"}, "partite": {"file": "../laboratorio/data/partite.json"}, "piste": {"file": "../laboratorio/data/piste.json"}, "pronostici": {"store": "data/shared/pronostici"}, "risultati": {"store": "data/shared/risultati"}, "sovra": {"file": "../laboratorio/data/sovra.json"}, "sovra_partite": {"file": "../laboratorio/data/sovra_partite.json"}, "saggio": {"file": "../laboratorio/data/saggio.json"}, "saggio_superfici": {"file": "../laboratorio/data/saggio_superfici.json"}, "saggio_partite": {"file": "../laboratorio/data/saggio_partite.json"}, "saggio_prevede": {"file": "../laboratorio/data/saggio_prevede.json"}, "saggio_storia": {"file": "../laboratorio/data/saggio_storia.json"}, "saggio_varianti": {"file": "../laboratorio/data/saggio_varianti.json"}, "saggio_matrici": {"file": "../laboratorio/data/saggio_matrici.json"}, "saggio_matrici_conti": {"file": "../laboratorio/data/saggio_matrici_conti.json"}, "saggio_matrici_storia": {"file": "../laboratorio/data/saggio_matrici_storia.json"}, "saggio_prezzo": {"file": "../laboratorio/data/saggio_prezzo.json"}, "saggio_stolto": {"file": "../laboratorio/data/saggio_stolto.json"}, "saggio_stolto_storia": {"file": "../laboratorio/data/saggio_stolto_storia.json"}, "saggio_tabella": {"file": "../laboratorio/data/saggio_tabella.json"}, "ticket": {"file": "../laboratorio/data/ticket.json"}}, "params": {}};</script>
 <script src="../assets/d3.min.js"></script>
 <script>window.FIR_SALVATI = [{"partita": "Frosinone – Lazio", "casa": 2, "ospiti": 6, "inserito": "2026-12-19T13:00:00.000Z"}, {"partita": "Lecce – Inter", "casa": 1, "ospiti": 5, "inserito": "2026-12-19T13:00:00.000Z"}, {"partita": "Sassuolo – Parma", "casa": 4, "ospiti": 1, "inserito": "2026-12-19T17:10:00.000Z"}];</script><script src="../assets/salvati.js"></script>
 <script src="../assets/motore.js"></script>
@@ -422,31 +422,39 @@
 
 <div class="fir">
   <header id="intestazione">
-    <h1>FIR — Il Saggio</h1>
+    <h1>FIR — Il Saggio e lo Stolto</h1>
   </header>
   <section id="saggio">
-    
-    <p class="fir-lede">Il conto del Saggio, il controllore che sta sopra tutto FIR. Parte da 10.000 € con le partite ancora da giocare e sceglie da solo cosa giocare. Ogni giocata dice perché. I risultati che salvi nella Giornata del Laboratorio contano anche qui. Nel <a href="../laboratorio/index.html#conti">Laboratorio</a> è la riga SAGGIO dei Conti.</p>
-    <p class="fir-sg-nav"><a href="#sg-va">Come sta andando</a> · <a href="#sg-prezzo">Saggio-Prezzo</a> · <a href="#sg-stolto">Lo Stolto</a> · <a href="#sg-tab">Contro il migliore</a> · <a href="#sg-mx">Le matrici</a> · <a href="#sg-prev">Cosa prevede</a> · <a href="#sg-ieri">Come è andato</a></p>
-    <h3 id="sg-va">Come sta andando</h3>
-    <div data-draw="sg-testa" data-source="saggio gambe ticket risultati partite">—</div>
-    <div data-draw="sg-confronto" data-source="saggio gambe ticket ticket_live per_giornata partite risultati conti">—</div>
-    <h3 id="sg-prezzo">Il secondo conto: SAGGIO-PREZZO</h3>
-    <div data-draw="sg-prezzo" data-source="saggio_prezzo risultati partite">—</div>
-    <h3 id="sg-stolto">Lo Stolto</h3>
-    <p class="fir-lede">Il contrario del Saggio: non guarda mai il mercato e segue l'andamento. Serve a capire se seguire chi sta vincendo paga più che ragionare.</p>
-    <div data-draw="sg-stolto" data-source="saggio_stolto risultati partite">—</div>
-    <h3 id="sg-tab">Ogni conto contro gli altri e contro il migliore</h3>
-    <div data-draw="sg-tabella" data-source="saggio_tabella">—</div>
-    <h3 id="sg-mx">La sua matrice contro quella degli altri conti</h3>
-    <div data-draw="sg-matrici" data-source="saggio_matrici saggio_matrici_conti">—</div>
-    <h3 id="sg-prev">Cosa prevede</h3>
-    <div data-draw="sg-ragiona" data-source="saggio saggio_superfici">—</div>
-    <div data-draw="sg-prevede" data-source="saggio saggio_prevede saggio_partite saggio_matrici gambe ticket risultati partite">—</div>
-    <h3>Le giocate, una per una, con il perché</h3>
-    <div data-draw="sg-giocate" data-source="saggio saggio_partite gambe ticket risultati partite">—</div>
-    <h3 id="sg-ieri">Come è andato</h3>
-    <div data-draw="sg-storia" data-source="saggio_varianti saggio_storia saggio_matrici_storia">—</div>
+    <p class="fir-lede">Il Saggio e lo Stolto, uno a fianco all'altro. Partono tutti e due da 10.000 € e giocano le stesse partite: il Saggio ragiona sul prezzo e sui modelli, lo Stolto segue l'andamento e non guarda il mercato. Apri una partita per vedere cosa gioca ognuno e perché. Sotto ci sono le analisi, ognuna da aprire. I risultati che salvi nella Giornata del <a href="../laboratorio/index.html">Laboratorio</a> contano anche qui.</p>
+    <div class="fir-sg-teste">
+      <div><h4>Il Saggio</h4><div data-draw="sg-testa" data-source="saggio gambe ticket risultati partite">—</div></div>
+      <div><h4>Lo Stolto</h4><div data-draw="st-testa" data-source="saggio_stolto risultati partite">—</div></div>
+    </div>
+    <h3 id="sg-partite">Partita per partita</h3>
+    <div data-draw="sg-pp" data-source="saggio saggio_stolto saggio_prezzo saggio_partite saggio_prevede saggio_matrici gambe ticket risultati partite">—</div>
+    <h3 id="sg-analisi">Le analisi</h3>
+    <details class="fir-sg-sez" id="sg-ragionano"><summary>Come ragionano</summary>
+      <div data-draw="sg-ragiona" data-source="saggio saggio_superfici">—</div>
+      <div data-draw="st-ragiona" data-source="saggio_stolto">—</div>
+    </details>
+    <details class="fir-sg-sez" id="sg-va"><summary>Come sta andando il Saggio contro tutti i conti</summary>
+      <div data-draw="sg-confronto" data-source="saggio gambe ticket ticket_live per_giornata partite risultati conti">—</div>
+    </details>
+    <details class="fir-sg-sez" id="sg-tab"><summary>Ogni conto contro gli altri e contro il migliore</summary>
+      <div data-draw="sg-tabella" data-source="saggio_tabella">—</div>
+    </details>
+    <details class="fir-sg-sez" id="sg-mx"><summary>La matrice del Saggio contro quella degli altri conti</summary>
+      <div data-draw="sg-matrici" data-source="saggio_matrici saggio_matrici_conti">—</div>
+    </details>
+    <details class="fir-sg-sez" id="sg-prezzo"><summary>Il terzo conto: Saggio-Prezzo</summary>
+      <div data-draw="sg-prezzo" data-source="saggio_prezzo risultati partite">—</div>
+    </details>
+    <details class="fir-sg-sez" id="sg-ieri"><summary>Come è andato il Saggio</summary>
+      <div data-draw="sg-storia" data-source="saggio_varianti saggio_storia saggio_matrici_storia">—</div>
+    </details>
+    <details class="fir-sg-sez" id="sg-stolto"><summary>Come è andato lo Stolto</summary>
+      <div data-draw="st-storia" data-source="saggio_stolto_storia">—</div>
+    </details>
   </section>
 </div>
 <script src="../laboratorio/base.js"></script>
