@@ -296,7 +296,7 @@
       const h = F.el(box, 'div');
       F.el(h, 'b', '', F.nomeGiocata(g));
       F.el(h, 'span', 'muted', ' — ' + F.spiega(g, P));
-      if (m) { const ok = F.esitoGamba(g, Number(m.casa), Number(m.ospiti)); F.el(h, 'span', ok ? 'ok' : 'bad', ` · col ${m.casa}–${m.ospiti} salvato: ${ok ? 'vinta' : 'persa'}`); }
+      if (m) { const ok = F.esitoGamba(g, Number(m.casa), Number(m.ospiti)); F.el(h, 'span', ok ? 'ok' : 'bad', ` · col tuo ${m.casa}–${m.ospiti}: ${ok ? 'vinta' : 'persa'}`); }
       const q = d3.extent(arr, (l) => l.quota), p = d3.extent(arr, (l) => l.prob_fir);
       const fq = (v) => v.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const l2 = F.el(box, 'div');
@@ -482,3 +482,398 @@
       });
     }
   });
+
+  // ── sito GitHub Pages, 19/12/2026 (richiesta dell'utente) ──
+  // · la partita cliccata si apre sul posto: la sua riga diventa una scheda con il tabellone di fianco e il conto per conto;
+  // · il risultato inserito è preso per buono: la casella su cui cade si evidenzia, e il tabellone si allarga oltre il 4;
+  // · il conto per conto ha la colonna del tuo risultato; il riepilogo confronta i conti senza e con i tuoi risultati.
+  // La prova resta: non salva niente e si vede a parte.
+  (() => {
+    const F = window.FIR;
+    F.pgAperta = true;   // la scheda della partita scelta è aperta
+    F.pgApre = false;    // appena aperta: anima l'apertura una volta
+    F.evid = null;       // l'ultima casella messa con Salva, Prova o un tocco: {p, h, a, t}
+    F.esitoPrec = new Map();
+
+    const intero = (v) => (v == null || v === '' ? null : Number.isInteger(Number(v)) ? Number(v) : null);
+    // il tuo risultato per P: la prova se c'è, sennò quello salvato
+    F.tuo = (P) => {
+      const s = F.sim.get(P);
+      if (s) return { h: s[0], a: s[1], prova: true };
+      const m = F.manual().get(P);
+      if (m && intero(m.casa) != null && intero(m.ospiti) != null) return { h: Number(m.casa), a: Number(m.ospiti), prova: false };
+      return null;
+    };
+    // gol da mostrare nel tabellone: 0–4, di più se il risultato salvato o provato va oltre
+    F.golDi = (P) => {
+      let mx = 4;
+      const m = F.manual().get(P), s = F.sim.get(P);
+      [m && intero(m.casa), m && intero(m.ospiti), s && s[0], s && s[1]].forEach((v) => { if (Number.isInteger(v) && v > mx) mx = v; });
+      return d3.range(0, mx + 1);
+    };
+
+    // come prima, ma `senza` può essere una partita o un insieme di partite che tornano da giocare
+    F.simScenario = (B, sim, senza) => {
+      const via = new Set((senza instanceof Set ? [...senza] : senza ? [senza] : []).filter((p) => !B.finite.has(p)));
+      const stato = new Map(), patr = new Map(B.conti.map((c) => [c.strategia, c.saldo]));
+      for (const t of B.ticket) {
+        if (t.stato === 'VINTO' || t.stato === 'PERSO') { stato.set(t.ticket, t.stato); continue; }
+        const ls = B.legs.get(t.ticket) || [];
+        let lost = false, all = ls.length > 0;
+        for (const l of ls) {
+          const sc = sim.get(l.partita);
+          const st = sc ? (F.esitoGamba(l.giocata, sc[0], sc[1]) ? 'VINTA' : 'PERSA') : via.has(l.partita) ? 'IN ATTESA' : (B.legSt.get(l.ticket + '#' + l.gamba) || l.stato);
+          if (st === 'PERSA') lost = true;
+          if (st !== 'VINTA') all = false;
+        }
+        const s = lost ? 'PERSO' : all ? 'VINTO' : 'APERTO';
+        stato.set(t.ticket, s);
+        if (patr.has(t.strategia)) patr.set(t.strategia, patr.get(t.strategia) + (s === 'APERTO' ? t.posta : s === 'VINTO' ? Math.round(t.vincita_potenziale * 100) / 100 : 0));
+      }
+      return { stato, patr };
+    };
+
+    F.simGriglia = (B, P) => {
+      const others = new Map([...F.simAttivi(B)].filter(([k]) => k !== P));
+      const base = F.simScenario(B, others, P);
+      const dep = B.ticket.filter((t) => base.stato.get(t.ticket) === 'APERTO' && (B.legs.get(t.ticket) || []).some((l) => l.partita === P));
+      const cells = [], gol = F.golDi(P);
+      for (const h of gol) for (const a of gol) {
+        const sc = F.simScenario(B, new Map([...others, [P, [h, a]]]), P);
+        const per = new Map();
+        let tot = 0;
+        for (const [s, v] of sc.patr) { const d = Math.round((v - base.patr.get(s)) * 100) / 100; per.set(s, d); tot += d; }
+        let vinti = 0, persi = 0, vivi = 0, potVivi = 0;
+        for (const t of dep) { const s = sc.stato.get(t.ticket); if (s === 'VINTO') vinti++; else if (s === 'PERSO') persi++; else { vivi++; potVivi += t.vincita_potenziale; } }
+        cells.push({ h, a, tot: Math.round(tot * 100) / 100, per, vinti, persi, vivi, potVivi: Math.round(potVivi * 100) / 100 });
+      }
+      return { dep, cells, gol };
+    };
+
+    // quanto un risultato di P cambia tutti i conti insieme, rispetto a P non giocata
+    F.pgImpatto = (B, P, h, a) => {
+      const others = new Map([...F.simAttivi(B)].filter(([k]) => k !== P));
+      const base = F.simScenario(B, others, P), sc = F.simScenario(B, new Map([...others, [P, [h, a]]]), P);
+      let tot = 0;
+      for (const [s, v] of sc.patr) tot += v - base.patr.get(s);
+      return Math.round(tot * 100) / 100;
+    };
+
+    F.pgSegna = (p, h, a) => { F.evid = { p, h, a, t: Date.now() }; F.simP = p; F.pgAperta = true; };
+
+    // prima dei tuoi risultati (solo il feed), con i tuoi, e con anche le prove
+    F.simCambi = (B) => {
+      const att = F.simAttivi(B), tuoi = new Set([...F.manual().keys()].filter((p) => !B.finite.has(p)));
+      const prima = F.simScenario(B, new Map(), tuoi), ora = F.simScenario(B, new Map()), dopo = F.simScenario(B, att);
+      return { att, tuoi, prima, ora, dopo, cambi: B.ticket.filter((t) => prima.stato.get(t.ticket) !== dopo.stato.get(t.ticket)) };
+    };
+
+    const pannello = () => F.pgPannello || (F.pgPannello = document.getElementById('pg-pannello'));
+
+    dash.draw('pg-elenco', (el) => {
+      const B = F.simBase(), ep = dash.data('esposizione_partita'), pan = pannello();
+      el.replaceChildren();
+      const riposo = document.getElementById('pg-riposo');
+      if (pan && riposo) riposo.appendChild(pan);
+      if (!B) { el.textContent = '—'; return; }
+      const rows = F.simDaGiocare(B);
+      if (!rows.length) { F.el(el, 'p', 'muted', 'Tutte le partite delle giornate in gioco hanno già il risultato ufficiale: non c\'è niente da inserire.'); return; }
+      const P = F.simSel(B), man = F.manual(), att = F.simAttivi(B), now = Date.now();
+      const nt = new Map((ep.status === 'ok' && ep.data ? ep.data : []).filter((r) => r.strategia === 'Tutti i conti').map((r) => [r.partita, r.ticket]));
+      rows.forEach((r) => {
+        const p = r.partita, m = man.get(p), s = att.get(p), bz = F.pgBozza.get(p);
+        const aperta = p === P && F.pgAperta;
+        const [casa, osp] = F.squadre(p);
+        const card = F.el(el, 'div', 'fir-pg-card' + (aperta ? ' aperta' : '') + (p === P ? ' sel' : ''));
+        card.dataset.partita = p;
+        const row = F.el(card, 'div', 'fir-pg-row' + (p === P ? ' sel' : ''));
+        row.dataset.partita = p;
+        const nb = F.el(row, 'button', 'fir-pg-tab');
+        nb.type = 'button';
+        nb.setAttribute('aria-expanded', String(aperta));
+        nb.setAttribute('aria-label', `${p}: ${aperta ? 'chiudi la scheda' : 'apri la scheda con il tabellone'}`);
+        const nm = F.el(nb, 'span', 'fir-pg-name');
+        F.el(nm, 'i', 'fir-pg-chev', '›');
+        nm.append(p);
+        const n = nt.get(p) || 0;
+        F.el(nb, 'span', 'muted', `MD${r.giornata} · ${F.when(r.calcio_inizio)}` + (n ? ` · ${n} ticket in gioco` : ' · nessun ticket in gioco'));
+        nb.addEventListener('click', () => {
+          if (p === F.simP && F.pgAperta) F.pgAperta = false;
+          else { F.simP = p; F.pgAperta = true; F.pgApre = true; }
+          F.simRidisegna();
+          requestAnimationFrame(() => {
+            const c = [...document.querySelectorAll('.fir-pg-card')].find((x) => x.dataset.partita === p);
+            if (c) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          });
+        });
+        const st = F.el(row, 'div', 'fir-pg-st');
+        const mh = m ? intero(m.casa) : null, ma = m ? intero(m.ospiti) : null;
+        if (m && mh != null && ma != null) {
+          const ch = F.el(st, 'span', 'fir-pg-ris', `${mh}–${ma}`);
+          ch.title = 'Il risultato che hai inserito';
+          const d = n ? F.pgImpatto(B, p, mh, ma) : 0;
+          F.el(st, 'span', d > 0 ? 'ok' : d < 0 ? 'bad' : 'muted', n ? `ai conti ${F.eurS0(d)}` : 'nessun ticket in gioco');
+        } else F.el(st, 'span', 'muted', Date.parse(r.calcio_inizio) < now ? 'Manca il risultato' : 'Da giocare');
+        if (s) {
+          const d = n ? F.pgImpatto(B, p, s[0], s[1]) : 0;
+          F.el(st, 'span', 'fir-pg-prova-on', `in prova ${s[0]}–${s[1]}` + (n ? ` · ${F.eurS0(d)}` : ''));
+        }
+        const f = F.el(row, 'div', 'fir-pg-f');
+        const inp = (cls, v, lab) => {
+          const i = F.el(f, 'input', cls);
+          i.type = 'number'; i.min = '0'; i.max = '20'; i.step = '1'; i.inputMode = 'numeric';
+          i.setAttribute('aria-label', lab);
+          i.value = v;
+          return i;
+        };
+        const ih = inp('fir-pg-h', bz ? bz[0] : s ? String(s[0]) : m ? String(m.casa) : '', `Gol ${casa}`);
+        F.el(f, 'span', 'muted', '–');
+        const ia = inp('fir-pg-a', bz ? bz[1] : s ? String(s[1]) : m ? String(m.ospiti) : '', `Gol ${osp}`);
+        const keep = () => F.pgBozza.set(p, [ih.value, ia.value]);
+        ih.addEventListener('input', keep); ia.addEventListener('input', keep);
+        const val = () => {
+          const x = Number(ih.value), y = Number(ia.value);
+          if (ih.value.trim() === '' || ia.value.trim() === '') return null;
+          return Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x <= 20 && y <= 20 ? [x, y] : null;
+        };
+        const btn = (cls, txt, lab, fn) => { const b = F.el(f, 'button', cls, txt); b.type = 'button'; b.setAttribute('aria-label', lab); b.addEventListener('click', fn); return b; };
+        btn('fir-pg-salva', 'Salva', `Salva il risultato di ${p}`, async () => {
+          const v = val();
+          if (!v) { F.pgAvviso('msg-numeri'); return; }
+          if (m && Number(m.casa) === v[0] && Number(m.ospiti) === v[1]) { F.pgBozza.delete(p); F.sim.delete(p); F.pgSegna(p, v[0], v[1]); F.pgAvviso('msg-uguale'); F.simRidisegna(); return; }
+          try {
+            const d = await F.doc(p);
+            await d.set({ partita: p, casa: v[0], ospiti: v[1], inserito: new Date().toISOString() });
+            F.pgBozza.delete(p); F.sim.delete(p); F.pgSegna(p, v[0], v[1]);
+            F.pgAvviso('msg-ok');
+            F.simRidisegna();
+          } catch { F.pgAvviso('msg-errore'); }
+        });
+        btn('fir-pg-prova', 'Prova', `Prova ${p} senza salvare`, () => {
+          const v = val();
+          if (!v) { F.pgAvviso('msg-numeri'); return; }
+          F.pgBozza.delete(p);
+          F.pgSegna(p, v[0], v[1]);
+          F.simProva(p, v[0], v[1]);
+        });
+        if (s) btn('fir-pg-piccolo fir-pg-togli', 'Togli la prova', `Togli la prova di ${p}`, () => { F.sim.delete(p); F.pgBozza.delete(p); F.simRidisegna(); });
+        if (m) btn('fir-pg-piccolo fir-pg-cancella', 'Togli il risultato', `Togli il risultato inserito di ${p}`, async () => {
+          try { const d = await F.doc(p); await d.delete(); F.pgBozza.delete(p); F.pgAvviso('msg-cancellato'); F.simRidisegna(); }
+          catch { F.pgAvviso('msg-errore'); }
+        });
+        if (aperta && pan) {
+          card.appendChild(pan);
+          pan.classList.toggle('apre', F.pgApre);
+          F.pgApre = false;
+        }
+      });
+    });
+
+    dash.draw('sim-testa', (el) => {
+      const B = F.simBase(), ep = dash.data('esposizione_partita');
+      el.replaceChildren();
+      if (!B) { el.textContent = '—'; return; }
+      const P = F.simSel(B);
+      if (!P) { el.textContent = 'Nessuna partita da giocare nelle giornate del laboratorio.'; return; }
+      const all = ep.status === 'ok' && ep.data ? ep.data.find((x) => x.chiave === P + '|Tutti i conti') : null;
+      if (!all) { F.el(el, 'span', 'muted', 'Nessun ticket ancora in gioco dipende da questa partita: qualunque risultato non cambia i conti.'); return; }
+      const w = 'chiave=' + encodeURIComponent(all.chiave);
+      F.mark(F.el(el, 'b', '', String(all.ticket)), 'esposizione_partita', 'ticket', w);
+      F.el(el, 'span', '', ` ticket dipendono da questa partita (${all.singole} singole, ${all.multiple} multiple), con `);
+      F.mark(F.el(el, 'b', '', F.eur(all.posta)), 'esposizione_partita', 'posta', w);
+      F.el(el, 'span', '', ' di poste. ');
+      const T = F.tuo(P);
+      if (!T) { F.el(el, 'span', 'muted', 'Inserisci il risultato, o tocca una casella del tabellone per provarla.'); return; }
+      const G = F.simGriglia(B, P), c = G.cells.find((x) => x.h === T.h && x.a === T.a);
+      if (!c) return;
+      const box = F.el(el, 'span', 'fir-tuo-frase' + (T.prova ? ' prova' : ''));
+      F.el(box, 'b', '', `${T.prova ? 'In prova' : 'Col tuo risultato'} ${T.h}–${T.a}: `);
+      F.el(box, 'span', '', `${c.vinti} ${c.vinti === 1 ? 'ticket vinto' : 'ticket vinti'}, ${c.persi} ${c.persi === 1 ? 'perso' : 'persi'}` + (c.vivi ? `, ${c.vivi} ancora ${c.vivi === 1 ? 'aperto' : 'aperti'} per le altre partite` : '') + '; tutti i conti ');
+      F.el(box, 'b', c.tot > 0 ? 'ok' : c.tot < 0 ? 'bad' : 'muted', F.eurS(c.tot));
+      F.el(box, 'span', '', T.prova ? '. È solo una prova: non è salvata.' : '.');
+    });
+
+    dash.draw('sim-griglia', (el) => {
+      const B = F.simBase();
+      el.replaceChildren();
+      if (!B) { el.textContent = '—'; return; }
+      const P = F.simSel(B);
+      if (!P) return;
+      const G = F.simGriglia(B, P);
+      if (!G.dep.length) { F.el(el, 'p', 'muted', 'Nessun ticket ancora in gioco dipende da questa partita: qualunque risultato non cambia i conti.'); return; }
+      const man = F.manual().get(P), mh = man ? intero(man.casa) : null, ma = man ? intero(man.ospiti) : null;
+      const [casa, osp] = F.squadre(P);
+      const mx = d3.max(G.cells, (c) => Math.abs(c.tot)) || 1;
+      const cur = F.sim.get(P);
+      const ev = F.evid && F.evid.p === P && Date.now() - F.evid.t < 2500 ? F.evid : null;
+      const tip = F.tip(el);
+      const tb = F.el(el, 'table', 'fir-sc');
+      const hr = tb.createTHead().insertRow();
+      F.el(hr, 'th', 'fir-sc-corner', `${casa} ↓  ${osp} →`);
+      G.gol.forEach((a) => F.el(hr, 'th', (cur && cur[1] === a) || (!cur && ma === a) ? 'fir-sc-asse' : '', String(a)));
+      const body = tb.createTBody();
+      const strat = F.strategie();
+      let daMostrare = null;
+      G.gol.forEach((h) => {
+        const tr = body.insertRow();
+        F.el(tr, 'th', (cur && cur[0] === h) || (!cur && mh === h) ? 'fir-sc-asse' : '', String(h));
+        G.gol.forEach((a) => {
+          const c = G.cells.find((x) => x.h === h && x.a === a);
+          const td = tr.insertCell();
+          const salv = man && mh === h && ma === a, prova = cur && cur[0] === h && cur[1] === a;
+          const b = F.el(td, 'button', 'fir-sc-c' + (prova ? ' sel' : '') + (salv ? ' man' : '') + (ev && ev.h === h && ev.a === a ? ' appena' : ''));
+          b.type = 'button';
+          if (Math.round(c.tot)) b.style.background = `color-mix(in srgb, var(${c.tot > 0 ? '--color-ok' : '--color-bad'}) ${Math.round(10 + 45 * Math.abs(c.tot) / mx)}%, var(--color-panel))`;
+          F.el(b, 'span', '', `${h}–${a}`);
+          F.el(b, 'b', '', F.eurS0(c.tot));
+          if (salv || prova) F.el(b, 'em', 'fir-sc-etic', prova ? 'prova' : 'tuo');
+          b.setAttribute('aria-label', `${casa} ${h}, ${osp} ${a}: tutti i conti ${F.eurS(c.tot)}; ${c.vinti} ticket vinti, ${c.persi} persi, ${c.vivi} restano aperti.${salv ? ' È il tuo risultato.' : ''}${prova ? ' È la prova in corso.' : ''} Tocca per provarlo.`);
+          if (salv || prova) b.setAttribute('aria-current', 'true');
+          const lines = [[`${casa} ${h}–${a} ${osp}` + (salv ? ' · il tuo risultato' : prova ? ' · in prova' : '')], [`Tutti i conti ${F.eurS(c.tot)}`]];
+          strat.forEach((s) => { const d = c.per.get(s); if (d) lines.push([`${F.short(s)} ${F.eurS(d)}`, d > 0 ? 'ok' : 'bad']); });
+          lines.push([`${c.vinti} ticket vinti, ${c.persi} persi, ${c.vivi} restano aperti`, 'muted']);
+          if (c.vivi) lines.push([`gli aperti, se vincono anche le altre gambe, incassano ${F.eur(c.potVivi)}`, 'muted']);
+          b.addEventListener('pointermove', (e) => tip.show(e, lines));
+          b.addEventListener('pointerleave', () => tip.hide());
+          b.addEventListener('click', () => { F.pgBozza.delete(P); F.pgSegna(P, h, a); F.simProva(P, h, a); });
+          if (ev && ev.h === h && ev.a === a) daMostrare = b;
+        });
+      });
+      if (daMostrare) {
+        const b = daMostrare;
+        requestAnimationFrame(() => {
+          const r = b.getBoundingClientRect();
+          if (r.top < 70 || r.bottom > window.innerHeight) b.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
+          else { const g = el; const gr = g.getBoundingClientRect(); if (r.right > gr.right || r.left < gr.left) g.scrollLeft += r.left - gr.left - 40; }
+        });
+      }
+      const altri = F.simAttivi(B);
+      altri.delete(P);
+      if (altri.size) F.el(el, 'p', 'fir-hint', 'Il tabellone tiene ferme le altre prove in corso: ' + [...altri].map(([p, s]) => `${p} ${s[0]}–${s[1]}`).join(', ') + '.');
+    });
+
+    dash.draw('sim-conti', (tb) => {
+      const B = F.simBase(), ep = dash.data('esposizione_partita');
+      tb.replaceChildren();
+      const th = document.getElementById('sim-conti-tuo');
+      if (!B || ep.status !== 'ok' || !ep.data) {
+        if (ep.status === 'error') { const td = tb.insertRow().insertCell(); td.colSpan = 7; td.textContent = 'Giocate non caricate.'; }
+        return;
+      }
+      const P = F.simSel(B), T = F.tuo(P);
+      if (th) th.textContent = T ? `${T.prova ? 'Con la prova' : 'Col tuo'} ${T.h}–${T.a}` : 'Col tuo risultato';
+      const rows = new Map(ep.data.filter((r) => r.partita === P).map((r) => [r.strategia, r]));
+      if (!rows.size) { const td = tb.insertRow().insertCell(); td.colSpan = 7; td.className = 'muted'; td.textContent = 'Nessun conto ha ticket in gioco su questa partita.'; return; }
+      const G = F.simGriglia(B, P);
+      const ct = T ? G.cells.find((x) => x.h === T.h && x.a === T.a) : null;
+      for (const s of [...F.strategie(), 'Tutti i conti']) {
+        const r = rows.get(s);
+        if (!r) continue;
+        const w = 'chiave=' + encodeURIComponent(r.chiave);
+        const tr = tb.insertRow();
+        if (s === 'Tutti i conti') tr.className = 'fir-sim-tot';
+        F.el(tr, 'td', '', s === 'Tutti i conti' ? 'Tutti i conti' : F.short(s));
+        const gi = F.el(tr, 'td');
+        r.giocate.split(', ').forEach((g, i) => { if (i) gi.append(' '); F.el(gi, 'span', 'fir-mx-tag', F.simTag(g)).title = F.nomeGiocata(g); });
+        const tk = F.el(tr, 'td', 'num');
+        F.mark(F.el(tk, 'span', '', String(r.ticket)), 'esposizione_partita', 'ticket', w);
+        F.el(tk, 'span', 'muted', ` (${r.singole} sing.)`);
+        F.mark(F.el(F.el(tr, 'td', 'num'), 'span', '', F.eur(r.posta)), 'esposizione_partita', 'posta', w);
+        const val = (c) => (s === 'Tutti i conti' ? c.tot : c.per.get(s) || 0);
+        const tuo = F.el(tr, 'td', 'num fir-col-tuo');
+        if (!ct) F.el(tuo, 'span', 'muted', '—');
+        else { const v = val(ct); F.el(tuo, 'b', v > 0 ? 'ok' : v < 0 ? 'bad' : 'muted', Math.round(v * 100) ? F.eurS(v) : '0 €'); }
+        const sorted = G.cells.slice().sort((x, y) => val(y) - val(x) || x.h + x.a - (y.h + y.a));
+        const cell = (c) => {
+          const td = F.el(tr, 'td');
+          const v = val(c);
+          if (!Math.round(v * 100)) { F.el(td, 'span', 'muted', 'nessun risultato lo decide'); return; }
+          F.el(td, 'span', '', `${c.h}–${c.a} `);
+          F.el(td, 'span', v > 0 ? 'ok' : 'bad', F.eurS(v));
+        };
+        cell(sorted[0]); cell(sorted[sorted.length - 1]);
+      }
+    });
+
+    dash.draw('sim-lista', (el) => {
+      const B = F.simBase();
+      el.replaceChildren();
+      if (!B) { el.textContent = '—'; return; }
+      const X = F.simCambi(B), man = F.manual();
+      const apri = (p) => { F.simP = p; F.pgAperta = true; F.pgApre = true; F.simRidisegna(); requestAnimationFrame(() => { const c = [...document.querySelectorAll('.fir-pg-card')].find((x) => x.dataset.partita === p); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }); };
+      if (!X.tuoi.size && !X.att.size) { F.el(el, 'span', 'muted', 'Non hai ancora inserito risultati. Scrivili nelle partite qui sopra e premi «Salva».'); return; }
+      if (X.tuoi.size) {
+        F.el(el, 'span', 'muted', 'I tuoi risultati:');
+        for (const p of X.tuoi) {
+          const m = man.get(p);
+          const b = F.el(el, 'button', 'fir-sim-chip fir-sim-tuo', `${p} ${m.casa}–${m.ospiti}`);
+          b.type = 'button';
+          b.setAttribute('aria-label', `Apri la scheda di ${p}`);
+          b.addEventListener('click', () => apri(p));
+        }
+      }
+      if (X.att.size) {
+        F.el(el, 'span', 'muted fir-sim-sep', 'Prove, non salvate:');
+        for (const [p, s] of X.att) {
+          const b = F.el(el, 'button', 'fir-sim-chip', `${p} ${s[0]}–${s[1]} ✕`);
+          b.type = 'button';
+          b.setAttribute('aria-label', `Togli la prova ${p} ${s[0]}–${s[1]}`);
+          b.addEventListener('click', () => { F.sim.delete(p); F.simRidisegna(); });
+        }
+        const z = F.el(el, 'button', 'fir-sim-chip fir-sim-zero', 'Togli tutte le prove');
+        z.type = 'button';
+        z.addEventListener('click', () => { F.sim.clear(); F.simRidisegna(); });
+      }
+    });
+
+    dash.draw('sim-esito', (tb) => {
+      const B = F.simBase(), cl = dash.data('conti_live');
+      tb.replaceChildren();
+      const thead = document.getElementById('sim-esito-testa');
+      if (!B || cl.status !== 'ok' || !cl.data) {
+        if (cl.status === 'error') { const td = tb.insertRow().insertCell(); td.colSpan = 5; td.textContent = 'Conti non caricati.'; }
+        return;
+      }
+      const X = F.simCambi(B), pr = X.att.size > 0;
+      if (thead) {
+        thead.replaceChildren();
+        const h = thead.insertRow();
+        F.el(h, 'th', '', 'Conto');
+        F.el(h, 'th', 'num', 'Senza i tuoi risultati');
+        F.el(h, 'th', 'num fir-col-tuo', 'Con i tuoi risultati');
+        F.el(h, 'th', 'num', 'Differenza');
+        if (pr) { F.el(h, 'th', 'num fir-col-prova', 'Con anche le prove'); F.el(h, 'th', 'num', 'Differenza della prova'); }
+        F.el(h, 'th', '', 'Ticket decisi da te');
+      }
+      const tot = { a: 0, b: 0, c: 0, v: 0, p: 0, o: 0 };
+      const riga = (nome, a, b, c, v, p, o, totale) => {
+        const tr = tb.insertRow();
+        if (totale) tr.className = 'fir-sim-tot';
+        const chiave = nome + '|' + b + '|' + c;
+        if (F.esitoPrec.has(nome) && F.esitoPrec.get(nome) !== chiave) tr.classList.add('fir-cambiato');
+        F.esitoPrec.set(nome, chiave);
+        F.el(tr, 'td', '', nome);
+        F.el(tr, 'td', 'num muted', F.eur(a));
+        F.el(tr, 'td', 'num fir-col-tuo', F.eur(b));
+        const d = Math.round((b - a) * 100) / 100;
+        F.el(tr, 'td', 'num ' + (d > 0 ? 'ok' : d < 0 ? 'bad' : 'muted'), Math.round(d * 100) ? F.eurS(d) : '—');
+        if (pr) {
+          F.el(tr, 'td', 'num fir-col-prova', F.eur(c));
+          const dp = Math.round((c - b) * 100) / 100;
+          F.el(tr, 'td', 'num ' + (dp > 0 ? 'ok' : dp < 0 ? 'bad' : 'muted'), Math.round(dp * 100) ? F.eurS(dp) : '—');
+        }
+        F.el(tr, 'td', v + p + o ? '' : 'muted', v + p + o ? `${v} vinti · ${p} persi` + (o ? ` · ${o} riaperti` : '') : 'nessuno');
+      };
+      for (const s of F.strategie()) {
+        if (!X.prima.patr.has(s)) continue;
+        const a = Math.round(X.prima.patr.get(s) * 100) / 100, b = Math.round(X.ora.patr.get(s) * 100) / 100, c = Math.round(X.dopo.patr.get(s) * 100) / 100;
+        const mine = B.ticket.filter((t) => t.strategia === s && X.prima.stato.get(t.ticket) !== X.ora.stato.get(t.ticket));
+        const v = mine.filter((t) => X.ora.stato.get(t.ticket) === 'VINTO').length, p = mine.filter((t) => X.ora.stato.get(t.ticket) === 'PERSO').length, o = mine.length - v - p;
+        tot.a += a; tot.b += b; tot.c += c; tot.v += v; tot.p += p; tot.o += o;
+        riga(F.short(s), a, b, c, v, p, o, false);
+      }
+      const r2 = (x) => Math.round(x * 100) / 100;
+      riga('Tutti i conti', r2(tot.a), r2(tot.b), r2(tot.c), tot.v, tot.p, tot.o, true);
+    });
+
+  })();

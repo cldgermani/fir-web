@@ -186,7 +186,7 @@
     for (const fn of ascoltatori) { try { fn(); } catch (e) { console.error('onData', e); } }
     document.querySelectorAll('[data-draw]').forEach((el) => {
       if (nascosto(el)) return;
-      if (el.parentElement && el.parentElement.closest('[data-draw]')) return; // un disegno dentro un altro non si chiama
+      if (el.parentElement && el.parentElement.closest('[data-draw]') && !el.closest('[data-draw-libero]')) return; // un disegno dentro un altro non si chiama (salvo i pannelli spostati dentro, segnati data-draw-libero)
       eseguiDisegno(el.getAttribute('data-draw'), el);
     });
   }

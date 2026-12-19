@@ -113,3 +113,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .sito-barra nav { flex-wrap: nowrap; }
   .sito-barra a, .sito-barra button { white-space: nowrap; }
 }
+
+/* un elemento nascosto resta nascosto anche se la pagina gli dà display:grid o flex (es. il fumetto dei grafici) */
+#dash-root [hidden] { display: none !important; }

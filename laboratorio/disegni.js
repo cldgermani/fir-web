@@ -732,3 +732,97 @@
       stc.appendChild(pill);
     });
   });
+
+  // ── sito, 19/12/2026 (richiesta dell'utente): «Dove può finire la giornata» rifatto ──
+  // Base la proposta 1 (una riga per conto, barre di differenza dalla partenza), con l'andamento giornata per giornata
+  // e il ventaglio della giornata in corso (proposta 2) e i numeri scritti in chiaro, col patrimonio fra parentesi (proposta 3).
+  // Tutto in differenza dai 10.000 € di partenza; segue i risultati inseriti (dettaglio, conti_live e per_giornata li usano).
+  dash.draw('grafico-scenari', (el) => {
+    const F = window.FIR, d = dash.data('dettaglio'), cl = dash.data('conti_live'), pg = dash.data('per_giornata');
+    if ([d, cl, pg].some((x) => x.status === 'loading' || (x.status === 'ok' && !x.data))) return;
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = d.status === 'error' ? 'Conti non caricati.' : '—'; return; }
+    const START = 10000, live = new Map((cl.data || []).map((r) => [r.strategia, r.patrimonio_live]));
+    const cls = (v) => (Math.round(v) > 0 ? 'ok' : Math.round(v) < 0 ? 'bad' : 'muted');
+    const rows = d.data.map((r) => {
+      const ora = (live.has(r.strategia) ? live.get(r.strategia) : r.patr_quote) - START;
+      const serie = [{ md: 'inizio', v: 0 }].concat((pg.data || []).filter((x) => x.strategia === r.strategia).map((x) => ({ md: 'MD' + x.giornata, v: x.patrimonio - START })));
+      return { s: r.strategia, ora, lo: r.patr_min - START, hi: r.patr_max - START, fir: r.patr_fir - START, ing: r.in_gioco, serie };
+    }).sort((a, b) => b.ora - a.ora || a.s.localeCompare(b.s));
+    const lo = d3.min(rows, (r) => Math.min(r.lo, r.ora, 0)), hi = d3.max(rows, (r) => Math.max(r.hi, r.ora, 0));
+    const tip = F.tip(el);
+    const lista = F.el(el, 'div', 'fir-dv');
+    const testa = F.el(lista, 'div', 'fir-dv-row fir-dv-testa');
+    ['Conto', 'Andamento e giornata in corso', 'Da tutto perso a tutto vinto', 'Adesso', 'Peggio', 'Atteso FIR', 'Meglio'].forEach((t, i) => F.el(testa, 'div', 'fir-dv-c' + i, t));
+    const righe = rows.map((r) => {
+      const row = F.el(lista, 'div', 'fir-dv-row');
+      const n = F.el(row, 'div', 'fir-dv-c0');
+      F.el(n, 'b', '', F.short(r.s));
+      F.el(n, 'span', 'muted', r.ing ? `${F.eur0(r.ing)} in gioco` : 'niente in gioco');
+      const sp = F.el(row, 'div', 'fir-dv-c1');
+      const br = F.el(row, 'div', 'fir-dv-c2');
+      const num = (k, v, lab) => {
+        const c = F.el(row, 'div', 'fir-dv-c' + k + ' fir-dv-n');
+        F.el(c, 'span', 'fir-dv-lab', lab);
+        F.el(c, 'b', cls(v), F.eurS0(v));
+        F.el(c, 'span', 'muted', `(${F.eur0(START + v)})`);
+      };
+      num(3, r.ora, 'adesso'); num(4, r.lo, 'peggio'); num(5, r.fir, 'atteso FIR'); num(6, r.hi, 'meglio');
+      const righeTip = [[F.short(r.s) + ' · dalla partenza'], [`Adesso ${F.eurS(r.ora)} (${F.eur(START + r.ora)})`, cls(r.ora)],
+        [`Se perdono tutti gli aperti ${F.eurS(r.lo)}`, cls(r.lo)], [`Atteso secondo FIR ${F.eurS(r.fir)}`, cls(r.fir)],
+        [`Se vincono tutti ${F.eurS(r.hi)}`, cls(r.hi)], [r.ing ? `${F.eur(r.ing)} ancora in gioco` : 'Nessun ticket aperto', 'muted']];
+      row.addEventListener('pointermove', (ev) => tip.show(ev, righeTip));
+      row.addEventListener('pointerleave', () => tip.hide());
+      return { r, sp, br };
+    });
+    // i grafici si disegnano dopo, quando le colonne hanno la loro larghezza
+    const gid = 'fir-dv-' + Math.random().toString(36).slice(2, 8);
+    righe.forEach(({ r, sp, br }, i) => {
+      // andamento + ventaglio
+      {
+        const w = Math.max(120, sp.clientWidth), h = 46, m = { l: 3, r: 6, t: 4, b: 4 };
+        const pts = r.serie.concat([{ md: 'fine', v: r.fir }]);
+        const x = d3.scalePoint().domain(pts.map((p) => p.md)).range([m.l, w - m.r]);
+        const ys = r.serie.map((p) => p.v).concat([r.lo, r.hi, 0]);
+        const y = d3.scaleLinear().domain(d3.extent(ys)).nice().range([h - m.b, m.t]);
+        const s = d3.select(sp).append('svg').attr('width', w).attr('height', h).attr('role', 'img')
+          .attr('aria-label', `${F.short(r.s)}: andamento ` + r.serie.map((p) => `${p.md} ${F.eurS0(p.v)}`).join(', ') + `; a fine giornata fra ${F.eurS0(r.lo)} e ${F.eurS0(r.hi)}, atteso ${F.eurS0(r.fir)}`);
+        const gr = s.append('defs').append('linearGradient').attr('id', gid + 'v' + i).attr('x1', 0).attr('x2', 1);
+        gr.append('stop').attr('offset', 0).attr('stop-color', 'var(--fir-dv-ombra)').attr('stop-opacity', 0.45);
+        gr.append('stop').attr('offset', 1).attr('stop-color', 'var(--fir-dv-ombra)').attr('stop-opacity', 0.08);
+        s.append('line').attr('x1', 0).attr('x2', w).attr('y1', y(0)).attr('y2', y(0)).attr('class', 'fir-dv-zero');
+        const last = r.serie[r.serie.length - 1], xl = x(last.md), xf = x('fine');
+        s.append('path').attr('d', `M${xl},${y(last.v)}L${xf},${y(r.hi)}L${xf},${y(r.lo)}Z`).attr('fill', `url(#${gid}v${i})`);
+        s.append('line').attr('x1', xl).attr('x2', xf).attr('y1', y(last.v)).attr('y2', y(r.fir)).attr('class', 'fir-dv-proj');
+        s.append('path').datum(r.serie).attr('d', d3.line().x((p) => x(p.md)).y((p) => y(p.v))).attr('class', 'fir-dv-linea ' + cls(r.ora));
+        s.append('circle').attr('cx', xl).attr('cy', y(last.v)).attr('r', 3).attr('class', 'fir-dv-pt ' + cls(r.ora));
+        s.append('circle').attr('cx', xf).attr('cy', y(r.fir)).attr('r', 4).attr('class', 'fir-dv-fir');
+      }
+      // barra di adesso con l'ombra da tutto perso a tutto vinto
+      {
+        const w = Math.max(140, br.clientWidth), h = 46, cy = h / 2;
+        const x = d3.scaleLinear().domain([lo, hi]).nice().range([6, w - 8]);
+        const s = d3.select(br).append('svg').attr('width', w).attr('height', h).attr('role', 'img')
+          .attr('aria-label', `${F.short(r.s)}: adesso ${F.eurS0(r.ora)}, da ${F.eurS0(r.lo)} a ${F.eurS0(r.hi)}, atteso ${F.eurS0(r.fir)}`);
+        const gr = s.append('defs').append('linearGradient').attr('id', gid + 'b' + i).attr('gradientUnits', 'userSpaceOnUse').attr('x1', x(r.lo)).attr('x2', x(r.hi));
+        const f = r.hi === r.lo ? 0.5 : (r.fir - r.lo) / (r.hi - r.lo);
+        gr.append('stop').attr('offset', 0).attr('stop-color', 'var(--fir-dv-ombra)').attr('stop-opacity', 0.12);
+        gr.append('stop').attr('offset', Math.max(0, Math.min(1, f))).attr('stop-color', 'var(--fir-dv-ombra)').attr('stop-opacity', 0.45);
+        gr.append('stop').attr('offset', 1).attr('stop-color', 'var(--fir-dv-ombra)').attr('stop-opacity', 0.06);
+        s.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', h).attr('class', 'fir-dv-zero');
+        s.append('rect').attr('x', x(r.lo)).attr('width', Math.max(1, x(r.hi) - x(r.lo))).attr('y', cy - 9).attr('height', 18).attr('rx', 9).attr('fill', `url(#${gid}b${i})`);
+        [r.lo, r.hi].forEach((v) => s.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', cy - 9).attr('y2', cy + 9).attr('class', 'fir-dv-baffo'));
+        s.append('rect').attr('x', Math.min(x(0), x(r.ora))).attr('width', Math.max(2, Math.abs(x(r.ora) - x(0)))).attr('y', cy - 5).attr('height', 10).attr('rx', 2).attr('class', 'fir-dv-ora ' + cls(r.ora));
+        s.append('circle').attr('cx', x(r.fir)).attr('cy', cy).attr('r', 6).attr('class', 'fir-dv-fir');
+        if (i === righe.length - 1) {
+          const ax = F.el(br.parentElement.parentElement, 'div', 'fir-dv-row fir-dv-asse');
+          F.el(ax, 'div', 'fir-dv-c0'); F.el(ax, 'div', 'fir-dv-c1');
+          const c = F.el(ax, 'div', 'fir-dv-c2');
+          const a = d3.select(c).append('svg').attr('width', w).attr('height', 22);
+          const tk = Math.max(2, Math.floor(w / 90));
+          a.append('g').attr('class', 'fir-axis').call(d3.axisBottom(x).ticks(tk).tickSize(4).tickFormat((v) => (v > 0 ? '+' : v < 0 ? '−' : '') + F.n(Math.abs(v), 0, 0))).select('.domain').remove();
+        }
+      }
+    });
+  });

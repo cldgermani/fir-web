@@ -273,6 +273,111 @@
   .fir-pg-f button.fir-pg-piccolo { border-color: transparent; background: none; color: var(--color-fg-muted); text-decoration: underline; padding: 4px 6px; font-size: var(--cds-font-size-caption); }
   .fir-pg-f button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
   .fir-sc-c.man { box-shadow: inset 0 0 0 2px var(--color-warn); }
+
+  /* sito, 19/12: la scheda della partita si apre sul posto */
+  .fir-pg { max-width: 1240px; gap: 8px; }
+  .fir-pg-card { border-radius: var(--cds-radius); transition: box-shadow .2s; }
+  .fir-pg-card > .fir-pg-row { transition: border-color .2s; }
+  .fir-pg-row:hover { border-color: var(--color-fg-muted); }
+  .fir-pg-card.aperta { border: 1px solid var(--color-fg-muted); background: var(--color-panel); box-shadow: 0 8px 28px color-mix(in srgb, var(--color-fg) 10%, transparent); }
+  .fir-pg-card.aperta > .fir-pg-row { border: 0; border-bottom: 1px solid var(--color-border-line); border-radius: var(--cds-radius) var(--cds-radius) 0 0; box-shadow: inset 4px 0 0 var(--color-fg); }
+  .fir-pg-row.sel { box-shadow: inset 4px 0 0 var(--color-fg); }
+  .fir-pg-name { display: inline-flex; align-items: center; gap: 6px; }
+  .fir-pg-chev { font-style: normal; display: inline-block; width: 1em; text-align: center; color: var(--color-fg-muted); transition: transform .2s; font-size: 1.2em; line-height: 1; }
+  .fir-pg-card.aperta .fir-pg-chev { transform: rotate(90deg); color: var(--color-fg); }
+  .fir-pg-st { gap: 2px; }
+  .fir-pg-ris { display: inline-block; justify-self: start; padding: 1px 10px; border-radius: 999px; background: var(--color-fg); color: var(--color-bg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-body); }
+  .fir-pg-prova-on { font-style: normal; border: 1px dashed var(--color-fg-muted); border-radius: 999px; padding: 0 8px; justify-self: start; }
+  .fir-pg-pannello { padding: var(--cds-pad-md) var(--cds-pad-md) var(--cds-pad-lg, 20px); display: grid; gap: var(--cds-gap-sm); }
+  .fir-pg-pannello.apre { animation: firApri .28s ease-out; }
+  @keyframes firApri { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  .fir-pg-pannello h3 { margin: var(--cds-gap-sm) 0 2px; }
+  .fir-pg-pannello .fir-sim-head { margin: 0; max-width: none; }
+  .fir-tuo-frase { display: block; margin-top: 6px; padding: 8px 12px; border-left: 4px solid var(--color-fg); background: color-mix(in srgb, var(--color-fg) 5%, transparent); border-radius: 0 var(--cds-radius) var(--cds-radius) 0; }
+  .fir-tuo-frase.prova { border-left-style: dashed; }
+  .fir-pg-due { display: grid; gap: var(--cds-gap-lg); grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+  @media (max-width: 899px) { .fir-pg-due { grid-template-columns: minmax(0, 1fr); } }
+  .fir-come { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: 6px; }
+  .fir-come summary { cursor: pointer; }
+  .fir-come p { margin: 4px 0 0; max-width: 70ch; }
+
+  /* il tabellone: la casella del tuo risultato si vede subito */
+  .fir-sc-c { position: relative; transition: transform .15s; }
+  .fir-sc-c:hover { transform: translateY(-1px); border-color: var(--color-fg-muted); }
+  .fir-sc-c.man { outline: 3px solid var(--color-fg); outline-offset: 1px; box-shadow: 0 4px 14px color-mix(in srgb, var(--color-fg) 25%, transparent); z-index: 1; }
+  .fir-sc-c.sel { outline: 3px dashed var(--color-fg); outline-offset: 1px; z-index: 1; }
+  .fir-sc-c.man.sel { outline-style: double; }
+  .fir-sc-etic { position: absolute; top: -9px; right: -6px; font-style: normal; font-size: 9px; line-height: 1; letter-spacing: .04em; text-transform: uppercase; padding: 3px 5px; border-radius: 999px; background: var(--color-fg); color: var(--color-bg); }
+  .fir-sc-c.appena { animation: firCasella 0.7s ease-out 1; }
+  @keyframes firCasella { 0% { transform: scale(1); } 35% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  .fir .fir-sc th.fir-sc-asse { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); text-decoration: underline; text-underline-offset: 3px; }
+  .fir-sim-grid { padding: 10px 8px 4px 0; }
+
+  /* la colonna del tuo risultato */
+  .fir-gt .fir-col-tuo { background: color-mix(in srgb, var(--color-fg) 6%, transparent); }
+  .fir-gt th.fir-col-tuo { color: var(--color-fg); }
+  .fir-gt .fir-col-prova { background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--color-fg) 5%, transparent) 6px 12px); }
+  .fir-gt tr.fir-cambiato td { animation: firRiga 1.8s ease-out; }
+  @keyframes firRiga { from { background-color: color-mix(in srgb, var(--color-warn) 28%, transparent); } to { background-color: transparent; } }
+  .fir-sim-tuo { border-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .fir-sim-sep { margin-left: var(--cds-gap-sm); }
+  @media (prefers-reduced-motion: reduce) {
+    .fir-pg-pannello.apre, .fir-sc-c.appena, .fir-gt tr.fir-cambiato td { animation: none; }
+  }
+  @media (max-width: 599px) {
+    .fir-pg-pannello { padding: var(--cds-pad-sm); }
+    .fir-pg-card.aperta { margin: 0 -4px; }
+  }
+  @media (max-width: 599px) {
+    .fir-sc-c { min-width: 44px; padding: 4px 2px; }
+    .fir-sc-c b { font-size: 11px; }
+    .fir .fir-sc th { padding: 2px; }
+    .fir .fir-sc th.fir-sc-corner { white-space: normal; font-size: 10px; max-width: 48px; }
+  }
+
+  /* sito, 19/12: dove può finire la giornata */
+  #blocco-scenari { --fir-dv-ombra: var(--color-fg); }
+  .fir-sw-ombra { background: linear-gradient(90deg, color-mix(in srgb, var(--color-fg) 12%, transparent), color-mix(in srgb, var(--color-fg) 45%, transparent), color-mix(in srgb, var(--color-fg) 6%, transparent)); }
+  #grafico-scenari { min-height: 0; }
+  .fir-dv { display: grid; font-variant-numeric: tabular-nums; }
+  .fir-dv-row { display: grid; grid-template-columns: 104px 200px minmax(0, 1fr) repeat(4, 92px); gap: 0 var(--cds-gap-md); align-items: center; padding: 6px 0; border-bottom: 1px solid var(--color-border-line); }
+  .fir-dv-row:not(.fir-dv-testa):not(.fir-dv-asse):hover { background: color-mix(in srgb, var(--color-fg) 4%, transparent); }
+  .fir-dv-testa { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding-top: 0; }
+  .fir-dv-asse { border-bottom: 0; padding: 0; }
+  .fir-dv-c0 { display: grid; }
+  .fir-dv-c0 b { font-weight: var(--cds-font-weight-medium); }
+  .fir-dv-c0 .muted { font-size: var(--cds-font-size-caption); }
+  .fir-dv-c1, .fir-dv-c2 { min-width: 0; }
+  .fir-dv-c1 svg, .fir-dv-c2 svg { display: block; overflow: visible; }
+  .fir-dv-n, .fir-dv-testa .fir-dv-c3, .fir-dv-testa .fir-dv-c4, .fir-dv-testa .fir-dv-c5, .fir-dv-testa .fir-dv-c6 { text-align: right; }
+  .fir-dv-n { display: grid; line-height: 1.25; }
+  .fir-dv-n b { font-weight: var(--cds-font-weight-medium); }
+  .fir-dv-c3 b { font-size: 1.1em; font-weight: 700; }
+  .fir-dv-n .muted { font-size: var(--cds-font-size-caption); }
+  .fir-dv-lab { display: none; font-size: 11px; color: var(--color-fg-muted); }
+  .fir-dv .fir-dv-zero { stroke: var(--cds-chart-reference, var(--color-fg-muted)); stroke-dasharray: 3 3; }
+  .fir-dv .fir-dv-baffo { stroke: var(--color-fg-muted); stroke-width: 1.5; }
+  .fir-dv .fir-dv-ora.ok { fill: var(--color-ok); } .fir-dv .fir-dv-ora.bad { fill: var(--color-bad); } .fir-dv .fir-dv-ora.muted { fill: var(--color-fg-muted); }
+  .fir-dv .fir-dv-fir { fill: var(--color-panel); stroke: var(--color-fg); stroke-width: 2; }
+  .fir-dv .fir-dv-linea { fill: none; stroke-width: 2; stroke: var(--color-fg-muted); }
+  .fir-dv .fir-dv-linea.ok { stroke: var(--color-ok); } .fir-dv .fir-dv-linea.bad { stroke: var(--color-bad); }
+  .fir-dv .fir-dv-pt.ok { fill: var(--color-ok); } .fir-dv .fir-dv-pt.bad { fill: var(--color-bad); } .fir-dv .fir-dv-pt.muted { fill: var(--color-fg-muted); }
+  .fir-dv .fir-dv-proj { stroke: var(--color-fg-muted); stroke-dasharray: 2 3; }
+  @media (max-width: 899px) {
+    .fir-dv-testa { display: none; }
+    .fir-dv-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px var(--cds-gap-sm); padding: 10px 0; }
+    .fir-dv-c0 { grid-column: 1 / -1; display: flex; gap: var(--cds-gap-sm); align-items: baseline; }
+    .fir-dv-c1 { grid-column: 1 / span 2; }
+    .fir-dv-c2 { grid-column: 3 / span 2; }
+    .fir-dv-asse .fir-dv-c0, .fir-dv-asse .fir-dv-c1 { display: none; }
+    .fir-dv-lab { display: block; }
+  }
+  @media (max-width: 599px) {
+    .fir-dv-c1, .fir-dv-c2 { grid-column: 1 / -1; }
+    .fir-dv-asse { display: none; }
+    .fir-dv-n b { font-size: 0.95em; }
+    .fir-dv-c3 b { font-size: 1em; }
+  }
 </style>
 
 <div class="fir">
@@ -307,42 +412,52 @@
 
   <section id="prossima" data-scheda="giornata" role="tabpanel">
     <h2>I risultati della giornata</h2>
-    <p class="fir-lede">Un solo posto per i risultati. <b>Salva</b> scrive il risultato vero: conti, tabellone, gioco e ticket lo usano subito, come provvisorio, finché Claude non lo verifica con le fonti (se lo cambi, la verifica si rifà). <b>Prova</b> non salva niente: mostra cosa succederebbe con quel risultato, resta solo in questa pagina aperta e sparisce quando la chiudi. Tocca il nome di una partita per vedere sotto cosa ne dipende.</p>
+    <p class="fir-lede">Scrivi il risultato di una partita e premi <b>Salva</b>: è preso per buono e tutta la pagina si aggiorna subito (conti, tabellone, ticket, gioco). Resta in questo browser e nel link. <b>Prova</b> invece mostra cosa succederebbe con un risultato, senza salvarlo. Tocca una partita per aprire la sua scheda, con il tabellone dei risultati.</p>
     <p class="fir-pg-msg fir-msg" aria-live="polite">
-      <span class="ok" id="msg-ok" hidden>Salvato: conti, tabellone, gioco e ticket usano già questo risultato.</span>
-      <span class="muted" id="msg-uguale" hidden>Era già salvato così: non ho riscritto niente.</span>
-      <span class="muted" id="msg-cancellato" hidden>Risultato salvato cancellato.</span>
+      <span class="ok" id="msg-ok" hidden>Salvato: la pagina usa già questo risultato.</span>
+      <span class="muted" id="msg-uguale" hidden>Era già salvato così: non è cambiato niente.</span>
+      <span class="muted" id="msg-cancellato" hidden>Risultato tolto.</span>
       <span class="bad" id="msg-numeri" hidden>Scrivi i gol delle due squadre, da 0 a 20.</span>
-      <span class="bad" id="msg-errore" hidden>Non salvato: serve essere editor della pagina.</span>
+      <span class="bad" id="msg-errore" hidden>Non salvato: questo browser non permette di salvare.</span>
     </p>
     <div class="fir-pg" id="partite-giornata" data-draw="pg-elenco" data-source="partite risultati"></div>
-    <h3 class="fir-h3gap">La partita scelta</h3>
-    <p class="fir-sim-head" id="sim-intestazione" data-draw="sim-testa" data-source="esposizione_partita">—</p>
-    <div class="fir-grid2">
-      <div id="sim-cosa-blocco">
-        <h3>Cosa serve ai conti</h3>
-        <p class="fir-hint">Le giocate ancora aperte su questa partita, con la probabilità che dice la quota presa e quella di FIR.</p>
-        <div class="fir-sim-cosa" data-draw="sim-cosa" data-source="gambe esposizione_partita"></div>
-      </div>
-      <div id="sim-tabellone" data-embeddable>
-        <h3>Il tabellone dei risultati</h3>
-        <p class="fir-hint">In ogni casella, quanto guadagnano o perdono tutti i conti insieme se la partita finisce così: vincita meno posta dei ticket che vincono, meno la posta di quelli che perdono. Le multiple che restano vive valgono zero finché non si giocano le altre partite. Il confronto è con la partita non ancora giocata: se un risultato è già salvato, qui non conta, e la sua casella (col bordo colorato) è quello che ha fatto ai conti. Quella che stai provando ha il contorno. Passa sopra una casella per il dettaglio per conto; toccala per provarla, senza salvare.</p>
-        <div class="fir-sim-grid" data-draw="sim-griglia" data-source="ticket gambe"></div>
+
+    <div id="pg-riposo" hidden>
+      <div class="fir-pg-pannello" id="pg-pannello" data-draw-libero>
+        <p class="fir-sim-head" id="sim-intestazione" data-draw="sim-testa" data-source="esposizione_partita">—</p>
+        <div class="fir-pg-due">
+          <div id="sim-tabellone" data-embeddable>
+            <h3>Il tabellone dei risultati</h3>
+            <p class="fir-hint">Ogni casella dice quanto guadagnano (verde) o perdono (rosso) tutti i conti insieme se la partita finisce così. Il tuo risultato ha il bordo pieno, la prova quello tratteggiato. Tocca una casella per provarla.</p>
+            <div class="fir-sim-grid" data-draw="sim-griglia" data-source="ticket gambe"></div>
+            <details class="fir-come">
+              <summary>Come si legge</summary>
+              <p>Il conto è vincita meno posta per i ticket che vincono e meno la posta per quelli che perdono. Le multiple che restano aperte per le altre partite valgono zero finché non si giocano. Il confronto è sempre con la partita non ancora giocata: la casella del tuo risultato dice quello che ha fatto ai conti. Le altre prove in corso restano ferme. Passa sopra una casella per il dettaglio conto per conto.</p>
+            </details>
+          </div>
+          <div id="sim-cosa-blocco">
+            <h3>Cosa serve ai conti</h3>
+            <p class="fir-hint">Le giocate ancora aperte su questa partita, con la probabilità che dice la quota presa e quella di FIR.</p>
+            <div class="fir-sim-cosa" data-draw="sim-cosa" data-source="gambe esposizione_partita"></div>
+          </div>
+        </div>
+        <h3>Conto per conto</h3>
+        <p class="fir-hint">Per ogni conto: le sue giocate su questa partita, i ticket e le poste in gioco, e quanto guadagna o perde. La colonna evidenziata è il tuo risultato e cambia appena salvi o provi; le ultime due, per confronto, sono il risultato che conviene di più al conto e quello che gli fa più male. Sigle: 1, X, 2 il segno; O2,5 almeno 3 gol; U2,5 al massimo 2; GG segnano tutte e due; NG almeno una resta a zero.</p>
+        <div class="fir-wrap">
+          <table class="fir-gt" id="sim-conti">
+            <thead><tr><th>Conto</th><th>Gioca</th><th class="num">Ticket</th><th class="num">In gioco</th><th class="num fir-col-tuo" id="sim-conti-tuo">Col tuo risultato</th><th>Il migliore</th><th>Il peggiore</th></tr></thead>
+            <tbody data-draw="sim-conti" data-source="esposizione_partita"></tbody>
+          </table>
+        </div>
       </div>
     </div>
-    <h3 class="fir-h3gap">Conto per conto</h3>
-    <div class="fir-wrap">
-      <table class="fir-gt" id="sim-conti">
-        <thead><tr><th>Conto</th><th>Gioca</th><th class="num">Ticket</th><th class="num">Poste in gioco</th><th>Risultato migliore</th><th>Risultato peggiore</th></tr></thead>
-        <tbody data-draw="sim-conti" data-source="esposizione_partita"></tbody>
-      </table>
-    </div>
-    <h3 class="fir-h3gap">Con i risultati che stai provando</h3>
-    <p class="fir-hint">«Adesso» è il patrimonio provvisorio di ogni conto, con i risultati del feed e quelli salvati qui sopra. «Con i risultati provati» aggiunge le tue prove, su tutte le partite insieme; se provi una partita che ha già un risultato salvato, la prova lo sostituisce solo qui.</p>
+
+    <h3 class="fir-h3gap">I conti con i tuoi risultati</h3>
+    <p class="fir-hint">Il patrimonio di ogni conto senza i risultati che hai inserito (solo quelli ufficiali) e con i tuoi. Se stai provando un risultato, compare anche la colonna della prova.</p>
     <div class="fir-sim-lista" data-draw="sim-lista"></div>
     <div class="fir-wrap">
       <table class="fir-gt" id="sim-esito">
-        <thead><tr><th>Conto</th><th class="num">Adesso</th><th class="num">Con i risultati provati</th><th class="num">Differenza</th><th>Ticket che cambiano con la prova</th></tr></thead>
+        <thead id="sim-esito-testa"></thead>
         <tbody data-draw="sim-esito" data-source="conti_live"></tbody>
       </table>
     </div>
@@ -352,12 +467,12 @@
   <section id="fine-giornata" data-scheda="giornata" role="tabpanel">
       <div id="blocco-scenari">
         <h2>Dove può finire la giornata</h2>
-        <p class="fir-lede">Patrimonio di ogni conto, dai ticket aperti tutti persi a tutti vinti.</p>
+        <p class="fir-lede">Ogni conto rispetto ai 10.000 € di partenza: quanto è su o giù adesso, come ci è arrivato giornata per giornata e dove può finire la giornata in corso. L'ombra va da «peggio» (tutti i ticket ancora aperti persi) a «meglio» (tutti vinti), più scura vicino a quello che si aspetta FIR (il cerchio). Fra parentesi il patrimonio del conto. Si aggiorna con i risultati che inserisci.</p>
         <div class="fir-legend">
-          <span><i class="fir-sw track"></i>da tutto perso a tutto vinto</span>
-          <span><i class="fir-sw c0"></i>alle quote del bookmaker</span>
-          <span><i class="fir-sw ring"></i>secondo FIR</span>
-          <span><i class="fir-sw ref"></i>10.000 € iniziali</span>
+          <span><i class="fir-sw ok"></i>adesso, su o giù dalla partenza</span>
+          <span><i class="fir-sw track fir-sw-ombra"></i>da tutto perso a tutto vinto</span>
+          <span><i class="fir-sw ring"></i>atteso secondo FIR</span>
+          <span><i class="fir-sw ref"></i>partenza, 10.000 €</span>
         </div>
         <div class="fir-chart dash-skeleton" id="grafico-scenari" data-draw="grafico-scenari" data-source="dettaglio"></div>
       </div>
