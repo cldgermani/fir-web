@@ -8446,7 +8446,7 @@
    "giocata": "OU O2.5",
    "quota": 1.78,
    "prob_fir": 0.5561,
-   "stato": "IN ATTESA"
+   "stato": "VINTA"
   },
   {
    "ticket": "TK-MD16-SAGGIO-roma-juventus-2",
@@ -8457,7 +8457,7 @@
    "giocata": "1X2 X",
    "quota": 3.65,
    "prob_fir": 0.2698,
-   "stato": "IN ATTESA"
+   "stato": "PERSA"
   },
   {
    "ticket": "TK-MD16-SAGGIO-fiorentina-bologna-1",

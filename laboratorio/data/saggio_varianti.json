@@ -14,39 +14,39 @@
   },
   {
    "variante": "TRIO",
-   "saldo": 8821.07,
-   "giocate": 307,
-   "poste": 21772.0,
-   "netto": -1178.93,
-   "roi": -0.0541,
-   "vinte": 143,
-   "clv_medio": -0.0383,
-   "clv_n": 279,
-   "aperte": 21
+   "saldo": 8812.83,
+   "giocate": 313,
+   "poste": 22211.0,
+   "netto": -1187.17,
+   "roi": -0.0534,
+   "vinte": 146,
+   "clv_medio": -0.0388,
+   "clv_n": 284,
+   "aperte": 15
   },
   {
    "variante": "PESI",
-   "saldo": 8072.18,
-   "giocate": 306,
-   "poste": 21149.0,
-   "netto": -1927.82,
-   "roi": -0.0912,
-   "vinte": 133,
-   "clv_medio": -0.0395,
-   "clv_n": 278,
-   "aperte": 19
+   "saldo": 7970.34,
+   "giocate": 311,
+   "poste": 21468.0,
+   "netto": -2029.66,
+   "roi": -0.0945,
+   "vinte": 135,
+   "clv_medio": -0.0402,
+   "clv_n": 282,
+   "aperte": 14
   },
   {
    "variante": "MERCATO",
-   "saldo": 9176.91,
-   "giocate": 38,
-   "poste": 2489.0,
-   "netto": -823.09,
-   "roi": -0.3307,
+   "saldo": 9092.91,
+   "giocate": 39,
+   "poste": 2573.0,
+   "netto": -907.09,
+   "roi": -0.3525,
    "vinte": 11,
    "clv_medio": 0.094,
    "clv_n": 23,
-   "aperte": 4
+   "aperte": 3
   },
   {
    "variante": "CONSENSO",
@@ -74,15 +74,15 @@
   },
   {
    "variante": "SAGGIO",
-   "saldo": 8764.57,
-   "giocate": 218,
-   "poste": 13110.0,
-   "netto": -1235.43,
-   "roi": -0.0942,
-   "vinte": 99,
-   "clv_medio": -0.0033,
-   "clv_n": 202,
-   "aperte": 13
+   "saldo": 8834.27,
+   "giocate": 221,
+   "poste": 13330.0,
+   "netto": -1165.73,
+   "roi": -0.0875,
+   "vinte": 101,
+   "clv_medio": -0.0035,
+   "clv_n": 205,
+   "aperte": 10
   }
  ],
  "meta": [
@@ -108,7 +108,7 @@
   },
   {
    "label": "verdetto",
-   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: -2.1 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
+   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: +12.3 € ogni 100 contro +21.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
   },
   {
    "label": "dalla_giornata",

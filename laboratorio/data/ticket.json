@@ -5841,13 +5841,13 @@
    "giornata": 16,
    "gambe": 1,
    "giocate": "Roma – Juventus OU O2.5 @1.78",
-   "gambe_vinte": 0,
+   "gambe_vinte": 1,
    "posta": 90.0,
    "quota": 1.78,
    "vincita_potenziale": 160.2,
    "ev_stimato": -0.0101,
-   "stato": "APERTO",
-   "vincita": 0.0,
+   "stato": "VINTO",
+   "vincita": 160.2,
    "bookmaker": "onexbet"
   },
   {
@@ -5861,7 +5861,7 @@
    "quota": 3.65,
    "vincita_potenziale": 146.0,
    "ev_stimato": -0.0153,
-   "stato": "APERTO",
+   "stato": "PERSO",
    "vincita": 0.0,
    "bookmaker": "onexbet"
   },

@@ -333,9 +333,9 @@
   {
    "variante": "MERCATO",
    "giornata": 16,
-   "netto": 0.0,
+   "netto": -84.0,
    "giocate": 4,
-   "decise": 0,
+   "decise": 1,
    "vinte": 0,
    "poste": 249.0,
    "clv_medio": null
@@ -453,10 +453,10 @@
   {
    "variante": "PESI",
    "giornata": 16,
-   "netto": 21.6,
+   "netto": -80.24,
    "giocate": 24,
-   "decise": 5,
-   "vinte": 3,
+   "decise": 10,
+   "vinte": 5,
    "poste": 1559.0,
    "clv_medio": -0.0894
   },
@@ -663,10 +663,10 @@
   {
    "variante": "SAGGIO",
    "giornata": 16,
-   "netto": -49.85,
+   "netto": 19.85,
    "giocate": 19,
-   "decise": 6,
-   "vinte": 2,
+   "decise": 9,
+   "vinte": 4,
    "poste": 1100.0,
    "clv_medio": -0.0285
   },
@@ -783,10 +783,10 @@
   {
    "variante": "TRIO",
    "giornata": 16,
-   "netto": -3.6,
+   "netto": -11.84,
    "giocate": 25,
-   "decise": 4,
-   "vinte": 2,
+   "decise": 10,
+   "vinte": 5,
    "poste": 1761.0,
    "clv_medio": -0.0691
   }
@@ -814,7 +814,7 @@
   },
   {
    "label": "verdetto",
-   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: -2.1 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
+   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: +12.3 € ogni 100 contro +21.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
   },
   {
    "label": "dalla_giornata",

@@ -9,9 +9,9 @@
    "rosso_medio_conto": 0.556,
    "atteso_su_100_saggio": -0.41,
    "atteso_su_100_conto": -2.31,
-   "partite_finite": 0,
-   "netto_su_100_saggio": null,
-   "netto_su_100_conto": null,
+   "partite_finite": 1,
+   "netto_su_100_saggio": 23.2,
+   "netto_su_100_conto": -1.8,
    "migliorata": true
   },
   {
@@ -23,9 +23,9 @@
    "rosso_medio_conto": 0.501,
    "atteso_su_100_saggio": -0.23,
    "atteso_su_100_conto": -0.91,
-   "partite_finite": 2,
-   "netto_su_100_saggio": 29.3,
-   "netto_su_100_conto": 86.0,
+   "partite_finite": 4,
+   "netto_su_100_saggio": 30.9,
+   "netto_su_100_conto": 42.3,
    "migliorata": true
   },
   {
@@ -37,9 +37,9 @@
    "rosso_medio_conto": 0.558,
    "atteso_su_100_saggio": -0.21,
    "atteso_su_100_conto": -1.93,
-   "partite_finite": 3,
-   "netto_su_100_saggio": -12.6,
-   "netto_su_100_conto": 26.5,
+   "partite_finite": 5,
+   "netto_su_100_saggio": 5.8,
+   "netto_su_100_conto": 20.7,
    "migliorata": true
   },
   {
@@ -51,9 +51,9 @@
    "rosso_medio_conto": 0.502,
    "atteso_su_100_saggio": -0.21,
    "atteso_su_100_conto": -1.22,
-   "partite_finite": 3,
-   "netto_su_100_saggio": -12.6,
-   "netto_su_100_conto": 73.0,
+   "partite_finite": 5,
+   "netto_su_100_saggio": 5.8,
+   "netto_su_100_conto": 9.3,
    "migliorata": true
   },
   {
@@ -65,9 +65,9 @@
    "rosso_medio_conto": 0.521,
    "atteso_su_100_saggio": -0.27,
    "atteso_su_100_conto": -1.13,
-   "partite_finite": 3,
-   "netto_su_100_saggio": -12.6,
-   "netto_su_100_conto": 43.0,
+   "partite_finite": 4,
+   "netto_su_100_saggio": -3.3,
+   "netto_su_100_conto": 26.1,
    "migliorata": true
   },
   {
@@ -79,9 +79,9 @@
    "rosso_medio_conto": 0.49,
    "atteso_su_100_saggio": -0.21,
    "atteso_su_100_conto": -0.87,
-   "partite_finite": 3,
-   "netto_su_100_saggio": -12.6,
-   "netto_su_100_conto": 82.7,
+   "partite_finite": 5,
+   "netto_su_100_saggio": 5.8,
+   "netto_su_100_conto": 66.6,
    "migliorata": true
   },
   {
@@ -93,9 +93,9 @@
    "rosso_medio_conto": 0.501,
    "atteso_su_100_saggio": -0.23,
    "atteso_su_100_conto": -0.99,
-   "partite_finite": 2,
-   "netto_su_100_saggio": 29.3,
-   "netto_su_100_conto": 86.0,
+   "partite_finite": 4,
+   "netto_su_100_saggio": 30.9,
+   "netto_su_100_conto": 42.1,
    "migliorata": true
   },
   {
@@ -107,9 +107,9 @@
    "rosso_medio_conto": 0.451,
    "atteso_su_100_saggio": -0.21,
    "atteso_su_100_conto": -3.94,
-   "partite_finite": 3,
-   "netto_su_100_saggio": -12.6,
-   "netto_su_100_conto": 32.6,
+   "partite_finite": 5,
+   "netto_su_100_saggio": 5.8,
+   "netto_su_100_conto": 1.5,
    "migliorata": true
   },
   {
@@ -121,9 +121,9 @@
    "rosso_medio_conto": 0.501,
    "atteso_su_100_saggio": -0.21,
    "atteso_su_100_conto": -1.12,
-   "partite_finite": 3,
-   "netto_su_100_saggio": -12.6,
-   "netto_su_100_conto": -2.1,
+   "partite_finite": 5,
+   "netto_su_100_saggio": 5.8,
+   "netto_su_100_conto": -13.1,
    "migliorata": true
   },
   {
@@ -164,11 +164,11 @@
   },
   {
    "label": "verdetto",
-   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: -2.1 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
+   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: +12.3 € ogni 100 contro +21.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
   },
   {
    "label": "verdetto_testo",
-   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: -2.1 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
+   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: +12.3 € ogni 100 contro +21.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
   },
   {
    "label": "migliorata",

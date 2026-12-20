@@ -1382,7 +1382,7 @@
   {
    "partita": "Milan – Como",
    "calcio_inizio": "2026-12-19T17:00:00Z",
-   "risultato": null,
+   "risultato": "1–1",
    "saggio_tipo": "in ombra",
    "conti": {
     "PORT-BEST": {
@@ -1396,7 +1396,7 @@
      "prob_rosso": 0.501,
      "atteso_su_100": -0.08,
      "peggiore_su_100": -100.0,
-     "netto": null,
+     "netto": 27.5,
      "guadagno_per_risultato": {
       "0-0": 85.0,
       "0-1": 47.0,
@@ -1437,7 +1437,7 @@
      "prob_rosso": 0.532,
      "atteso_su_100": -0.41,
      "peggiore_su_100": -100.0,
-     "netto": null,
+     "netto": 33.07,
      "guadagno_per_risultato": {
       "0-0": 44.82,
       "0-1": 36.92,
@@ -1477,7 +1477,7 @@
      "prob_rosso": 0.564,
      "atteso_su_100": -1.14,
      "peggiore_su_100": -100.0,
-     "netto": null,
+     "netto": -41.7,
      "guadagno_per_risultato": {
       "0-0": 91.19,
       "0-1": 91.19,
@@ -1519,7 +1519,7 @@
      "prob_rosso": 0.532,
      "atteso_su_100": -0.45,
      "peggiore_su_100": -100.0,
-     "netto": null,
+     "netto": 37.5,
      "guadagno_per_risultato": {
       "0-0": 56.32,
       "0-1": 43.66,
@@ -1560,7 +1560,7 @@
      "prob_rosso": 0.501,
      "atteso_su_100": -0.87,
      "peggiore_su_100": -100.0,
-     "netto": null,
+     "netto": 27.0,
      "guadagno_per_risultato": {
       "0-0": 83.5,
       "0-1": 45.5,
@@ -1601,7 +1601,7 @@
      "prob_rosso": 0.438,
      "atteso_su_100": -3.83,
      "peggiore_su_100": -73.36,
-     "netto": null,
+     "netto": -9.02,
      "guadagno_per_risultato": {
       "0-0": -18.78,
       "0-1": -1.76,
@@ -1643,7 +1643,7 @@
      "prob_rosso": 0.457,
      "atteso_su_100": -0.98,
      "peggiore_su_100": -100.0,
-     "netto": null,
+     "netto": 0.67,
      "guadagno_per_risultato": {
       "0-0": 38.32,
       "0-1": 25.66,
@@ -1681,42 +1681,42 @@
       "atteso_su_100": -2.48,
       "peggiore_su_100": -100.0,
       "posta": 25.0,
-      "netto": null
+      "netto": 13.0
      },
      "PORT-EV": {
       "prob_rosso": 0.358,
       "atteso_su_100": -2.5,
       "peggiore_su_100": -100.0,
       "posta": 5.2,
-      "netto": null
+      "netto": 2.7
      },
      "PORT-SHRINK": {
       "prob_rosso": 0.358,
       "atteso_su_100": -2.52,
       "peggiore_su_100": -100.0,
       "posta": 8.33,
-      "netto": null
+      "netto": 4.33
      },
      "PORT-SINGLE": {
       "prob_rosso": 0.358,
       "atteso_su_100": -2.48,
       "peggiore_su_100": -100.0,
       "posta": 25.0,
-      "netto": null
+      "netto": 13.0
      },
      "PORT-STRUCT": {
       "prob_rosso": 0.272,
       "atteso_su_100": -3.2,
       "peggiore_su_100": -100.0,
       "posta": 12.8,
-      "netto": null
+      "netto": -12.8
      },
      "PORT-TRIPLE": {
       "prob_rosso": 0.358,
       "atteso_su_100": -2.52,
       "peggiore_su_100": -100.0,
       "posta": 8.33,
-      "netto": null
+      "netto": 4.33
      }
     },
     "OU1.5": {
@@ -1725,7 +1725,7 @@
       "atteso_su_100": -7.38,
       "peggiore_su_100": -100.0,
       "posta": 8.0,
-      "netto": null
+      "netto": 1.76
      }
     },
     "OU2.5": {
@@ -1734,42 +1734,42 @@
       "atteso_su_100": 0.12,
       "peggiore_su_100": -100.0,
       "posta": 25.0,
-      "netto": null
+      "netto": 28.5
      },
      "PORT-EV": {
       "prob_rosso": 0.532,
       "atteso_su_100": 0.13,
       "peggiore_su_100": -100.0,
       "posta": 31.2,
-      "netto": null
+      "netto": 35.57
      },
      "PORT-FK": {
       "prob_rosso": 0.532,
       "atteso_su_100": 0.13,
       "peggiore_su_100": -100.0,
       "posta": 15.0,
-      "netto": null
+      "netto": 17.1
      },
      "PORT-SHRINK": {
       "prob_rosso": 0.532,
       "atteso_su_100": 0.12,
       "peggiore_su_100": -100.0,
       "posta": 33.33,
-      "netto": null
+      "netto": 38.0
      },
      "PORT-SINGLE": {
       "prob_rosso": 0.532,
       "atteso_su_100": 0.12,
       "peggiore_su_100": -100.0,
       "posta": 25.0,
-      "netto": null
+      "netto": 28.5
      },
      "PORT-TRIPLE": {
       "prob_rosso": 0.532,
       "atteso_su_100": 0.12,
       "peggiore_su_100": -100.0,
       "posta": 8.33,
-      "netto": null
+      "netto": 9.5
      }
     },
     "OU3.5": {
@@ -1778,42 +1778,42 @@
       "atteso_su_100": 0.34,
       "peggiore_su_100": -100.0,
       "posta": 125.0,
-      "netto": null
+      "netto": 52.5
      },
      "PORT-BEST": {
       "prob_rosso": 0.293,
       "atteso_su_100": 1.76,
       "peggiore_su_100": -100.0,
       "posta": 25.0,
-      "netto": null
+      "netto": 11.0
      },
      "PORT-SHRINK": {
       "prob_rosso": 0.293,
       "atteso_su_100": 0.36,
       "peggiore_su_100": -100.0,
       "posta": 8.33,
-      "netto": null
+      "netto": 3.5
      },
      "PORT-SINGLE": {
       "prob_rosso": 0.293,
       "atteso_su_100": 0.32,
       "peggiore_su_100": -100.0,
       "posta": 25.0,
-      "netto": null
+      "netto": 10.5
      },
      "PORT-STRUCT": {
       "prob_rosso": 0.293,
       "atteso_su_100": 0.42,
       "peggiore_su_100": -100.0,
       "posta": 4.8,
-      "netto": null
+      "netto": 2.02
      },
      "PORT-TRIPLE": {
       "prob_rosso": 0.293,
       "atteso_su_100": 0.36,
       "peggiore_su_100": -100.0,
       "posta": 8.33,
-      "netto": null
+      "netto": 3.5
      }
     },
     "BTTS": {
@@ -1822,42 +1822,42 @@
       "atteso_su_100": 0.28,
       "peggiore_su_100": -100.0,
       "posta": 25.0,
-      "netto": null
+      "netto": -25.0
      },
      "PORT-EV": {
       "prob_rosso": 0.564,
       "atteso_su_100": -1.54,
       "peggiore_su_100": -100.0,
       "posta": 5.2,
-      "netto": null
+      "netto": -5.2
      },
      "PORT-FK": {
       "prob_rosso": 0.564,
       "atteso_su_100": -1.45,
       "peggiore_su_100": -100.0,
       "posta": 58.8,
-      "netto": null
+      "netto": -58.8
      },
      "PORT-SHRINK": {
       "prob_rosso": 0.564,
       "atteso_su_100": -1.44,
       "peggiore_su_100": -100.0,
       "posta": 8.33,
-      "netto": null
+      "netto": -8.33
      },
      "PORT-SINGLE": {
       "prob_rosso": 0.564,
       "atteso_su_100": -1.44,
       "peggiore_su_100": -100.0,
       "posta": 25.0,
-      "netto": null
+      "netto": -25.0
      },
      "PORT-TRIPLE": {
       "prob_rosso": 0.564,
       "atteso_su_100": -1.44,
       "peggiore_su_100": -100.0,
       "posta": 16.66,
-      "netto": null
+      "netto": -16.66
      }
     }
    },
@@ -1869,7 +1869,7 @@
     "prob_rosso": 0.293,
     "atteso_su_100": 0.34,
     "peggiore_su_100": -100.0,
-    "netto": null,
+    "netto": 52.5,
     "guadagno_per_risultato": {
      "0-0": 52.5,
      "0-1": 52.5,
@@ -1902,7 +1902,7 @@
   {
    "partita": "Roma – Juventus",
    "calcio_inizio": "2026-12-19T19:45:00Z",
-   "risultato": null,
+   "risultato": "0–3",
    "saggio_tipo": "conto vero",
    "conti": {
     "LO STOLTO": {
@@ -1914,7 +1914,7 @@
      "prob_rosso": 0.668,
      "atteso_su_100": -1.74,
      "peggiore_su_100": -100.0,
-     "netto": null,
+     "netto": -2.6,
      "guadagno_per_risultato": {
       "0-0": -145.0,
       "0-1": -145.0,
@@ -1954,7 +1954,7 @@
      "prob_rosso": 0.365,
      "atteso_su_100": -2.19,
      "peggiore_su_100": -100.0,
-     "netto": null,
+     "netto": 2.75,
      "guadagno_per_risultato": {
       "0-0": -75.0,
       "0-1": -41.75,
@@ -1997,7 +1997,7 @@
      "prob_rosso": 0.508,
      "atteso_su_100": -2.49,
      "peggiore_su_100": -100.0,
-     "netto": null,
+     "netto": -19.46,
      "guadagno_per_risultato": {
       "0-0": -55.47,
       "0-1": -48.55,
@@ -2037,7 +2037,7 @@
      "prob_rosso": 0.668,
      "atteso_su_100": -1.73,
      "peggiore_su_100": -100.0,
-     "netto": null,
+     "netto": -0.26,
      "guadagno_per_risultato": {
       "0-0": -44.4,
       "0-1": -44.4,
@@ -2077,7 +2077,7 @@
      "prob_rosso": 0.365,
      "atteso_su_100": -2.19,
      "peggiore_su_100": -100.0,
-     "netto": null,
+     "netto": 2.75,
      "guadagno_per_risultato": {
       "0-0": -75.0,
       "0-1": -41.75,
@@ -2120,7 +2120,7 @@
      "prob_rosso": 0.444,
      "atteso_su_100": -1.68,
      "peggiore_su_100": -100.0,
-     "netto": null,
+     "netto": 29.66,
      "guadagno_per_risultato": {
       "0-0": -66.65,
       "0-1": -44.49,
@@ -2160,7 +2160,7 @@
      "prob_rosso": 0.365,
      "atteso_su_100": -2.19,
      "peggiore_su_100": -100.0,
-     "netto": null,
+     "netto": 2.75,
      "guadagno_per_risultato": {
       "0-0": -75.0,
       "0-1": -41.75,
@@ -2202,7 +2202,7 @@
      "prob_rosso": 0.508,
      "atteso_su_100": -4.02,
      "peggiore_su_100": -100.0,
-     "netto": null,
+     "netto": -24.96,
      "guadagno_per_risultato": {
       "0-0": -18.86,
       "0-1": -24.96,
@@ -2245,7 +2245,7 @@
      "prob_rosso": 0.508,
      "atteso_su_100": -2.27,
      "peggiore_su_100": -100.0,
-     "netto": null,
+     "netto": -25.92,
      "guadagno_per_risultato": {
       "0-0": -66.65,
       "0-1": -55.57,
@@ -2283,70 +2283,70 @@
       "atteso_su_100": -1.52,
       "peggiore_su_100": -100.0,
       "posta": 40.0,
-      "netto": null
+      "netto": -40.0
      },
      "LO STOLTO": {
       "prob_rosso": 0.508,
       "atteso_su_100": -2.65,
       "peggiore_su_100": -100.0,
       "posta": 65.0,
-      "netto": null
+      "netto": -65.0
      },
      "PORT-BEST": {
       "prob_rosso": 0.508,
       "atteso_su_100": -2.76,
       "peggiore_su_100": -100.0,
       "posta": 50.0,
-      "netto": null
+      "netto": -16.75
      },
      "PORT-EV": {
       "prob_rosso": 0.508,
       "atteso_su_100": -2.69,
       "peggiore_su_100": -100.0,
       "posta": 36.4,
-      "netto": null
+      "netto": -29.48
      },
      "PORT-FK": {
       "prob_rosso": 0.508,
       "atteso_su_100": -2.65,
       "peggiore_su_100": -100.0,
       "posta": 19.6,
-      "netto": null
+      "netto": -19.6
      },
      "PORT-LEADER": {
       "prob_rosso": 0.508,
       "atteso_su_100": -2.76,
       "peggiore_su_100": -100.0,
       "posta": 50.0,
-      "netto": null
+      "netto": -16.75
      },
      "PORT-SHRINK": {
       "prob_rosso": 0.508,
       "atteso_su_100": -2.8,
       "peggiore_su_100": -100.0,
       "posta": 24.99,
-      "netto": null
+      "netto": -2.83
      },
      "PORT-SINGLE": {
       "prob_rosso": 0.508,
       "atteso_su_100": -2.76,
       "peggiore_su_100": -100.0,
       "posta": 50.0,
-      "netto": null
+      "netto": -16.75
      },
      "PORT-STRUCT": {
       "prob_rosso": 0.508,
       "atteso_su_100": -2.79,
       "peggiore_su_100": -100.0,
       "posta": 20.8,
-      "netto": null
+      "netto": -20.8
      },
      "PORT-TRIPLE": {
       "prob_rosso": 0.508,
       "atteso_su_100": -2.68,
       "peggiore_su_100": -100.0,
       "posta": 49.99,
-      "netto": null
+      "netto": -38.91
      }
     },
     "OU1.5": {
@@ -2355,7 +2355,7 @@
       "atteso_su_100": -3.34,
       "peggiore_su_100": -100.0,
       "posta": 8.67,
-      "netto": null
+      "netto": 1.91
      }
     },
     "OU2.5": {
@@ -2364,63 +2364,63 @@
       "atteso_su_100": -1.01,
       "peggiore_su_100": -100.0,
       "posta": 90.0,
-      "netto": null
+      "netto": 70.2
      },
      "LO STOLTO": {
       "prob_rosso": 0.444,
       "atteso_su_100": -1.01,
       "peggiore_su_100": -100.0,
       "posta": 80.0,
-      "netto": null
+      "netto": 62.4
      },
      "PORT-BEST": {
       "prob_rosso": 0.444,
       "atteso_su_100": -1.0,
       "peggiore_su_100": -100.0,
       "posta": 25.0,
-      "netto": null
+      "netto": 19.5
      },
      "PORT-EV": {
       "prob_rosso": 0.444,
       "atteso_su_100": -1.06,
       "peggiore_su_100": -100.0,
       "posta": 10.4,
-      "netto": null
+      "netto": 8.11
      },
      "PORT-FK": {
       "prob_rosso": 0.444,
       "atteso_su_100": -1.01,
       "peggiore_su_100": -100.0,
       "posta": 24.8,
-      "netto": null
+      "netto": 19.34
      },
      "PORT-LEADER": {
       "prob_rosso": 0.444,
       "atteso_su_100": -1.0,
       "peggiore_su_100": -100.0,
       "posta": 25.0,
-      "netto": null
+      "netto": 19.5
      },
      "PORT-SHRINK": {
       "prob_rosso": 0.444,
       "atteso_su_100": -1.01,
       "peggiore_su_100": -100.0,
       "posta": 41.66,
-      "netto": null
+      "netto": 32.49
      },
      "PORT-SINGLE": {
       "prob_rosso": 0.444,
       "atteso_su_100": -1.0,
       "peggiore_su_100": -100.0,
       "posta": 25.0,
-      "netto": null
+      "netto": 19.5
      },
      "PORT-TRIPLE": {
       "prob_rosso": 0.444,
       "atteso_su_100": -1.02,
       "peggiore_su_100": -100.0,
       "posta": 16.66,
-      "netto": null
+      "netto": 12.99
      }
     },
     "OU3.5": {
@@ -2429,7 +2429,7 @@
       "atteso_su_100": -2.88,
       "peggiore_su_100": -100.0,
       "posta": 8.0,
-      "netto": null
+      "netto": 3.84
      }
     },
     "BTTS": {
@@ -2438,7 +2438,7 @@
       "atteso_su_100": -8.25,
       "peggiore_su_100": -100.0,
       "posta": 8.0,
-      "netto": null
+      "netto": -8.0
      }
     }
    },
@@ -2451,7 +2451,7 @@
     "prob_rosso": 0.255,
     "atteso_su_100": -1.17,
     "peggiore_su_100": -100.0,
-    "netto": null,
+    "netto": 30.2,
     "guadagno_per_risultato": {
      "0-0": 16.0,
      "0-1": -130.0,
@@ -5546,11 +5546,11 @@
   },
   {
    "label": "verdetto",
-   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: -2.1 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
+   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: +12.3 € ogni 100 contro +21.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
   },
   {
    "label": "verdetto_testo",
-   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: -2.1 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
+   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: +12.3 € ogni 100 contro +21.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
   },
   {
    "label": "migliorata",

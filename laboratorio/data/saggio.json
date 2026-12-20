@@ -11,8 +11,8 @@
    "p": 0.5561,
    "ev": -0.0101,
    "posta": 90.0,
-   "esito": null,
-   "netto": null,
+   "esito": "VINTA",
+   "netto": 70.2,
    "perche": "Il Saggio la vede al 56%, il mercato senza margine al 56%; alla quota 1.78 vale -1.0%. Posta scelta guardando tutti i risultati insieme."
   },
   {
@@ -26,8 +26,8 @@
    "p": 0.2698,
    "ev": -0.0153,
    "posta": 40.0,
-   "esito": null,
-   "netto": null,
+   "esito": "PERSA",
+   "netto": -40.0,
    "perche": "Il Saggio la vede al 27%, il mercato senza margine al 27%; alla quota 3.65 vale -1.5%. Posta scelta guardando tutti i risultati insieme."
   },
   {
@@ -204,7 +204,7 @@
   },
   {
    "label": "verdetto",
-   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: -2.1 € ogni 100 contro +53.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
+   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: +12.3 € ogni 100 contro +21.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
   }
  ]
 }
