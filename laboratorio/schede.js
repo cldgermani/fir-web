@@ -231,6 +231,24 @@
     }
     const tutti = { s: 'Tutti i conti', per: riga(pg.data), tot: d3.sum(rows, (r) => r.tot) };
     if (prova.size) { const d = d3.sum([...prova.values()]), iO = colonne.findIndex((c) => c.k === ora); tutti.prova = d; if (iO >= 0 && tutti.per[iO]) tutti.per[iO] = { ...tutti.per[iO], netto: tutti.per[iO].netto + d, prova: d }; }
+    // 20/12 sera: per conto e giornata: ticket, vinti, persi, aperti, giocato, vincita se vincessero tutti,
+    // scoperto (poste aperte) e vincita possibile degli aperti, prove comprese. La cornice della barra è fissa:
+    // da «tutto perso» (−giocato) a «tutto vinto» (vincite potenziali − giocato); dentro, la forbice e il pallino.
+    const quadro = new Map();
+    const nuovoQ = () => ({ n: 0, v: 0, p: 0, a: 0, gioc: 0, pot: 0, scop: 0, potA: 0 });
+    const somma = (o, t, st) => { o.n++; o.gioc += t.posta; o.pot += t.vincita_potenziale; if (st === 'VINTO') o.v++; else if (st === 'PERSO') o.p++; else { o.a++; o.scop += t.posta; o.potA += t.vincita_potenziale; } };
+    if (PB) {
+      const sc = F.simScenario(PB, PA);
+      for (const t of PB.ticket) {
+        const st = sc.stato.get(t.ticket);
+        for (const k of [t.strategia + '|' + t.giornata, 'Tutti i conti|' + t.giornata, t.strategia + '|*', 'Tutti i conti|*']) {
+          if (!quadro.has(k)) quadro.set(k, nuovoQ());
+          somma(quadro.get(k), t, st);
+        }
+      }
+    }
+    const q = (s, mdsC) => { const o = nuovoQ(); let c = 0; for (const m of mdsC) { const x = quadro.get(s + '|' + m); if (x) { c++; for (const k in o) o[k] += x[k]; } } return c ? o : null; };
+    const oggi = new Map([...rows, { s: 'Tutti i conti' }].map((r) => [r.s, q(r.s, [ora])]).filter(([, v]) => v));
     tutti.serie = [{ md: 0, v: 0 }].concat(mds.map((m) => ({ md: m, v: d3.sum(rows, (r) => { const p = r.serie.filter((x) => x.md <= m).pop(); return p ? p.v : 0; }) })));
     const mx = d3.max(rows.flatMap((r) => r.per.filter(Boolean).map((p) => Math.abs(p.netto)))) || 1;
     const mxT = d3.max(tutti.per.filter(Boolean), (p) => Math.abs(p.netto)) || 1;
@@ -244,11 +262,26 @@
       tg.type = 'button';
       tg.addEventListener('click', () => { F.sim.clear(); if (F.pgBozza) F.pgBozza.clear(); F.simRidisegna(); });
     }
+    const barra = (box, g, netto, w, etichetta) => {
+      const h3 = 22, min = -g.gioc, max = g.pot - g.gioc, lo = netto - g.scop, hi = netto - g.scop + g.potA;
+      const x = d3.scaleLinear().domain([Math.min(min, lo, netto, 0), Math.max(max, hi, netto, 0)]).range([4, w - 4]).clamp(true);
+      const sv = d3.select(box).append('svg').attr('class', 'fir-tcx-barra').attr('width', w).attr('height', h3).attr('role', 'img')
+        .attr('aria-label', `${etichetta}: da ${F.eurS0(min)} se tutto perso a ${F.eurS0(max)} se tutto vinto` + (g.a ? `; ora fra ${F.eurS0(lo)} e ${F.eurS0(hi)}` : '') + `, netto ${F.eurS0(netto)}`);
+      sv.append('rect').attr('x', x(min)).attr('width', Math.max(1, x(max) - x(min))).attr('y', 9).attr('height', 4).attr('rx', 2).attr('class', 'fir-tcx-cornice');
+      sv.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 3).attr('y2', h3 - 3).attr('class', 'fir-tcx-zero');
+      if (g.a) {
+        if (lo < 0) sv.append('rect').attr('x', x(lo)).attr('width', Math.max(1, x(Math.min(hi, 0)) - x(lo))).attr('y', 7).attr('height', 8).attr('rx', 2).attr('class', 'fir-tcx-fr bad');
+        if (hi > 0) sv.append('rect').attr('x', x(Math.max(lo, 0))).attr('width', Math.max(1, x(hi) - x(Math.max(lo, 0)))).attr('y', 7).attr('height', 8).attr('rx', 2).attr('class', 'fir-tcx-fr ok');
+      }
+      sv.append('circle').attr('cx', x(netto)).attr('cy', 11).attr('r', 4.5).attr('class', 'fir-tcx-pt ' + cls(netto));
+      return sv;
+    };
     const wrap = F.el(el, 'div', 'fir-wrap');
     const tb = F.el(wrap, 'table', 'fir-tcx');
     const h = tb.createTHead().insertRow();
     F.el(h, 'th', '', 'Conto');
     colonne.forEach((c) => { const th = F.el(h, 'th', 'num' + (c.k === ora ? '' : ' fir-tcx-vecchia'), c.et); if (c.k === ora) F.el(th, 'span', 'fir-md-tag', 'in corso'); });
+    F.el(h, 'th', 'fir-tcx-fork', `MD${ora}: dove può finire`);
     F.el(h, 'th', 'num', 'Totale');
     F.el(h, 'th', 'fir-tcx-sp', 'Andamento');
     F.el(h, 'th', '', 'Posto');
@@ -264,14 +297,34 @@
         td.style.background = fondo(p.netto, tutto ? mxT : mx);
         F.el(td, 'b', cls(p.netto), Math.round(p.netto) ? F.eurS0(p.netto) : '0 €');
         if (colonne[i].k === ora) F.el(td, 'span', 'fir-tcx-sub', p.prova ? `prova ${F.eurS0(p.prova)}` : `${p.aperti} aperti`);
+        else { const gq = q(r.s, colonne[i].mds); if (gq) { const cc = F.el(td, 'span', 'fir-tcx-sub fir-tcx-conta'); const vp = (t2, st) => { const a = F.el(cc, 'button', 'fir-tcx-vai', t2); a.type = 'button'; a.title = 'Vedi i ticket'; a.addEventListener('click', (ev) => { ev.stopPropagation(); F.vaiTicket(tutto ? '' : r.s, colonne[i].mds.length === 1 ? colonne[i].k : '', st); }); }; vp(`${gq.n} tk`, ''); cc.append(' · '); vp(`${gq.v} V`, 'VINTO'); cc.append(' · '); vp(`${gq.p} P`, 'PERSO'); if (gq.a) { cc.append(' · '); vp(`${gq.a} A`, 'APERTO'); } barra(td, gq, p.netto, 104, colonne[i].et); } }
         if (p.prova) td.classList.add('fir-tcx-prova');
         td.addEventListener('pointermove', (ev) => tip.show(ev, [[`${tutto ? r.s : F.short(r.s)} · ${colonne[i].et}`], [`Netto ${F.eurS(p.netto)}`, cls(p.netto)], colonne[i].k === ora ? [`${p.aperti} ticket ancora aperti`, 'muted'] : ['incassato meno le poste dei ticket decisi', 'muted']]));
         td.addEventListener('pointerleave', () => tip.hide());
       });
+      const iO2 = colonne.findIndex((c) => c.k === ora), g2 = oggi.get(r.s), n2 = iO2 >= 0 && r.per[iO2] ? r.per[iO2].netto : 0;
+      {
+        const c3 = F.el(tr, 'td', 'fir-tcx-fork');
+        if (g2) {
+          const lo = n2 - g2.scop, hi = n2 - g2.scop + g2.potA;
+          barra(c3, g2, n2, 190, `MD${ora}`);
+          const ai = F.el(c3, 'span', 'fir-tcx-sub fir-tcx-forbici');
+          if (g2.a) { F.el(ai, 'span', 'fir-tcx-lungo', 'se gli aperti: '); ai.append('tutti persi '); F.el(ai, 'span', cls(lo), F.eurS0(lo)); ai.append(' · tutti vinti '); F.el(ai, 'span', cls(hi), F.eurS0(hi)); } else ai.textContent = 'giornata chiusa';
+          const cr = F.el(c3, 'span', 'fir-tcx-sub fir-tcx-cr'); cr.textContent = `a inizio giornata: da ${F.eurS0(-g2.gioc)} a ${F.eurS0(g2.pot - g2.gioc)}`;
+          // vinti, persi, aperti e scoperto: ognuno porta ai ticket del conto in questa giornata
+          const nn = F.el(c3, 'span', 'fir-tcx-sub fir-tcx-conta');
+          const vai = (testo, stato, c) => { const a = F.el(nn, 'button', 'fir-tcx-vai' + (c ? ' ' + c : ''), testo); a.type = 'button'; a.title = 'Vedi i ticket'; a.addEventListener('click', () => F.vaiTicket(tutto ? '' : r.s, ora, stato)); return a; };
+          vai(`${g2.v} ${g2.v === 1 ? 'vinto' : 'vinti'}`, 'VINTO'); nn.append(' · ');
+          vai(`${g2.p} ${g2.p === 1 ? 'perso' : 'persi'}`, 'PERSO'); nn.append(' · ');
+          vai(`${g2.a} ${g2.a === 1 ? 'aperto' : 'aperti'}`, 'APERTO');
+          if (g2.a) { nn.append(' · '); vai(`${F.eur0(g2.scop)} scoperti`, 'APERTO', 'fir-tcx-scop'); }
+        }
+      }
       const ct = F.el(tr, 'td', 'num fir-tcx-t');
       F.el(ct, 'b', cls(r.tot), F.eurS0(r.tot));
       if (r.prova) ct.classList.add('fir-tcx-prova');
       F.el(ct, 'span', 'fir-tcx-sub', `(${F.eur0(tutto ? START * rows.length + r.tot : START + r.tot)})`);
+      { const gq = quadro.get(r.s + '|*'); if (gq) { const cc = F.el(ct, 'span', 'fir-tcx-sub fir-tcx-conta'); const vp = (t2, st) => { const a = F.el(cc, 'button', 'fir-tcx-vai', t2); a.type = 'button'; a.title = 'Vedi i ticket'; a.addEventListener('click', () => F.vaiTicket(tutto ? '' : r.s, '', st)); }; vp(`${gq.n} tk`, ''); cc.append(' · '); vp(`${gq.v} V`, 'VINTO'); cc.append(' · '); vp(`${gq.p} P`, 'PERSO'); if (gq.a) { cc.append(' · '); vp(`${gq.a} A`, 'APERTO'); } barra(ct, gq, r.tot, 116, 'Totale'); } }
       const cs = F.el(tr, 'td', 'fir-tcx-sp');
       const w = 130, hh = 32, x = d3.scalePoint().domain(r.serie.map((p) => p.md)).range([3, w - 3]);
       const y = d3.scaleLinear().domain(d3.extent(r.serie.map((p) => p.v).concat(0))).range([hh - 3, 3]);
@@ -361,3 +414,15 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia); else avvia();
 })();
+
+// 20/12 sera: dal tabellone ai ticket di un conto in una giornata, già filtrati per stato (risultati salvati, non le prove)
+window.FIR.vaiTicket = (strategia, md, stato) => {
+  const F = window.FIR;
+  F.mdT = md === '' || md == null ? '' : String(md); F.strategia = strategia || ''; F.stato = stato || ''; F.ticketScelto = '';
+  document.querySelectorAll('#filtro-stato').forEach((s) => { s.value = F.stato; });
+  F.scheda('ticket', true);
+  ['filtro-giornata', 'filtro-strategia', 'ticket', 'conteggio', 'muro', 'muro-dettaglio'].forEach((n) => dash.draw(n));
+  const g = document.getElementById('giocate');
+  // la scheda Ticket finisce di disegnarsi dopo: si riallinea per un attimo finché l'elenco resta fermo
+  if (g) { let n = 0; const vai = () => { const fisso = document.querySelector('.fir-tc-fissa.fissa'); const su = fisso ? fisso.getBoundingClientRect().bottom + 8 : 70; const d = g.getBoundingClientRect().top - su; if (Math.abs(d) > 4) window.scrollTo(0, window.scrollY + d); if (++n < 12) setTimeout(vai, 100); }; requestAnimationFrame(vai); }
+};

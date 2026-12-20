@@ -420,6 +420,23 @@
   .fir-tc-fissa.fissa .fir-tcx-sub { font-size: 0.85em; }
   .fir-tc-fissa.fissa .fir-tcx-avviso { padding: 4px 8px; margin: 2px 0 6px; }
   @media (max-width: 599px) { .fir-tc-fissa.fissa { max-height: 40vh; } .fir-tc-fissa.fissa .fir-tc-fissa-testa .muted, .fir-tc-fissa.fissa .fir-tcx-vecchia, .fir-tc-fissa.fissa .fir-tcx-avviso-lungo { display: none; } }
+  /* 20/12 sera: la giornata in corso, scoperto e dove può finire */
+  .fir-tcx .fir-tcx-fr.ok { fill: color-mix(in srgb, var(--color-ok) 45%, transparent); }
+  .fir-tcx .fir-tcx-fr.bad { fill: color-mix(in srgb, var(--color-bad) 40%, transparent); }
+  .fir-tcx-fork svg { display: block; }
+  .fir-tcx-fork { min-width: 200px; }
+  .fir-tcx-fork .fir-tcx-sub { white-space: nowrap; }
+  .fir-tcx-forbici .ok, .fir-tcx-forbici .bad { font-weight: 600; }
+  .fir-tcx-conta { margin-top: 2px; }
+  .fir-tcx-vai { font: inherit; color: var(--color-fg); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-fg) 35%, transparent); text-underline-offset: 2px; }
+  .fir-tcx-vai:hover { text-decoration-color: var(--color-fg); }
+  .fir-tcx-scop { font-weight: 600; }
+  .fir-tcx .fir-tcx-cornice { fill: color-mix(in srgb, var(--color-fg) 14%, transparent); }
+  .fir-tcx-barra { display: block; margin: 3px 0 0 auto; }
+  .fir-tcx-fork .fir-tcx-barra { margin: 0; }
+  .fir-tcx-c .fir-tcx-conta, .fir-tcx-t .fir-tcx-conta { white-space: nowrap; font-size: 10.5px; }
+  .fir-tcx-cr { color: var(--color-fg-muted); }
+  @media (max-width: 599px) { .fir table.fir-tcx td.fir-tcx-n b { word-break: normal; white-space: nowrap; } .fir-tcx-fork { min-width: 194px; } .fir-tcx-fork .fir-tcx-sub { white-space: normal; } .fir-tcx-fork .fir-tcx-lungo, .fir-tcx-fork .fir-tcx-cr { display: none; } }
   .fir-tcx-prova { outline: 2px dashed var(--color-fg); outline-offset: -3px; }
   .fir-tcx-avviso { border: 2px dashed var(--color-fg); border-radius: var(--cds-radius); padding: 8px 12px; margin: 6px 0 10px; font-size: var(--cds-font-size-caption); }
   .fir-tcx-avviso button { margin-left: 6px; }
@@ -491,7 +508,7 @@
       <h2>Il tabellone dei conti</h2>
       <button type="button" class="fir-tc-pin" id="tc-pin" aria-pressed="false">Tienilo in vista mentre scorri</button>
     </div>
-    <p class="fir-hint">Ogni casella è il netto della giornata, cioè incassato meno le poste dei ticket decisi: verde guadagno, rosso perdita, più intenso se è più grande. Poi il totale dalla partenza (fra parentesi il patrimonio), la sua linea e il posto in classifica. <b data-draw="tc-md">—</b>, in corso: <span data-draw="tc-stato" data-source="partite risultati">—</span>; si aggiorna con i risultati che inserisci.</p>
+    <p class="fir-hint">Ogni casella è il netto della giornata, cioè incassato meno le poste dei ticket decisi (vinti o persi; gli aperti non contano ancora): verde guadagno, rosso perdita, più intenso se è più grande. Sotto: ticket (tk), vinti (V), persi (P), aperti (A), e una barra. La barra grigia va da «tutto perso» a «tutto vinto» come si vedeva a inizio giornata; il pallino è il netto; la parte colorata è dove si può ancora finire con i ticket aperti, e si stringe a ogni risultato. Lo scoperto sono le poste dei ticket ancora aperti. Tocca un numero per vedere quei ticket. Poi il totale dalla partenza (fra parentesi il patrimonio), la sua linea e il posto in classifica. <b data-draw="tc-md">—</b>, in corso: <span data-draw="tc-stato" data-source="partite risultati">—</span>; si aggiorna con i risultati che inserisci.</p>
     <div class="fir-tc-fissa" id="tc-fissa">
       <div class="fir-tc-fissa-testa"><b>Il tabellone dei conti</b> <span class="muted">resta qui mentre scorri e provi i risultati</span> <button type="button" class="fir-tc-pin" id="tc-sgancia">Sgancia</button></div>
       <div class="fir-tc-tab dash-skeleton" id="tabellone-righe" data-draw="tc-tabella" data-source="per_giornata"></div>
@@ -822,7 +839,7 @@
 <script src="disegni.js?v=baeaae55"></script>
 <script src="gioco.js?v=c2680599"></script>
 <script src="simula.js?v=0c984aa5"></script>
-<script src="schede.js?v=d0395ead"></script>
+<script src="schede.js?v=add434ab"></script>
 
 </div>
 <footer class="sito-piede">
