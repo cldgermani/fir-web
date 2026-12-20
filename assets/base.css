@@ -101,3 +101,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* 19/12: con la quarta voce (Il Saggio) la barra resta su una riga anche sul telefono */
 @media (max-width: 480px) { .sito-lungo { display: none; } }
+
+/* 20/12: cosa vuol dire FIR, accanto al nome */
+.fir-sigla { font-weight: 400; font-size: 0.6em; color: var(--color-fg-muted); white-space: nowrap; }
