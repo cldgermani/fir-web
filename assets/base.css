@@ -87,7 +87,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .home-figura img { width: 120px; height: 120px; display: block; }
 .home-figura figcaption { display: grid; gap: 2px; }
 .home-figura b { font-size: 1.05rem; font-weight: var(--cds-font-weight-medium); }
-.home-figura i { font-style: normal; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .04em; }
+.home-figura i { font-style: normal; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .home-figura span { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: 4px; }
 .home-figura em { font-style: normal; font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
 @media (max-width: 599px) { .home-figure { grid-template-columns: 1fr 1fr; gap: 10px; } .home-figura { padding: 12px 8px; } .home-figura img { width: 88px; height: 88px; } }

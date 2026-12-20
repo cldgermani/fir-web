@@ -1,13 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Il Saggio: un vecchio con la barba lunga e gli occhiali che pesa su una bilancia">
-<g fill="none" stroke="#2b2a27" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="80" cy="80" r="74" fill="#e6efe6" stroke="none"/>
-<path d="M44 150c2-30 14-44 36-44s34 14 36 44" fill="#5f7d68"/>
-<circle cx="80" cy="62" r="24" fill="#f3e2cf"/>
-<path d="M56 56c0-20 48-20 48 0" fill="#ffffff"/>
-<path d="M60 70c2 26 16 38 20 40 4-2 18-14 20-40-6 6-14 6-20 2-6 4-14 4-20-2z" fill="#ffffff"/>
-<circle cx="71" cy="62" r="6" fill="#ffffff"/><circle cx="89" cy="62" r="6" fill="#ffffff"/><path d="M77 62h6"/>
-<circle cx="71" cy="62" r="1.5" fill="#2b2a27"/><circle cx="89" cy="62" r="1.5" fill="#2b2a27"/>
-<path d="M118 92v40M104 132h28M100 96h36"/>
-<path d="M100 96l-7 16h14zM136 96l-7 16h14z" fill="#f2d48a"/>
-<circle cx="118" cy="92" r="3" fill="#2b2a27"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Un vecchio mago col cappello a punta grigio, la barba bianca lunga e il bastone che si illumina">
+<defs>
+<radialGradient id="sf" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#eef2f7"/><stop offset="1" stop-color="#d5dee8"/></radialGradient>
+<linearGradient id="sm" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9aa0a6"/><stop offset="1" stop-color="#6f757c"/></linearGradient>
+<linearGradient id="sc" x1="0" x2="1"><stop offset="0" stop-color="#8b9096"/><stop offset="1" stop-color="#a9aeb3"/></linearGradient>
+<radialGradient id="sl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffe58a" stop-opacity=".8"/><stop offset="1" stop-color="#ffe58a" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="100" cy="100" r="96" fill="url(#sf)"/>
+<ellipse cx="100" cy="186" rx="58" ry="7" fill="#2b2a27" opacity=".12"/>
+<g stroke="#2b2a27" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M58 186c2-34 14-62 42-66 28 4 40 32 42 66z" fill="url(#sm)"/>
+<path d="M100 120v66" fill="none" opacity=".35"/>
+<path d="M150 58v128" stroke="#6b4a2b" stroke-width="5"/>
+<path d="M150 58c-6-6-4-14 2-16 6 2 6 10 0 16" fill="#8a6237"/>
+<circle cx="151" cy="46" r="18" fill="url(#sl)" stroke="none"/>
+<circle cx="151" cy="46" r="5" fill="#fff7c2"/>
+<path d="M142 112c4-4 10-4 12 0 2 6-6 10-12 6z" fill="#f1dcc4"/>
+<path d="M70 72c0-18 60-18 60 0v10H70z" fill="#f1dcc4"/>
+<path d="M68 82c-2 30 12 62 32 76 20-14 34-46 32-76-8 8-22 10-32 4-10 6-24 4-32-4z" fill="#fbfbf9"/>
+<path d="M88 96c6 4 18 4 24 0" fill="none"/>
+<path d="M84 74c4-3 8-3 12 0M104 74c4-3 8-3 12 0" fill="none"/>
+<circle cx="90" cy="80" r="2.4" fill="#2b2a27" stroke="none"/><circle cx="110" cy="80" r="2.4" fill="#2b2a27" stroke="none"/>
+<path d="M100 82c-2 6-2 8 0 10" fill="none"/>
+<path d="M54 70c12-6 80-6 92 0-6 8-86 8-92 0z" fill="url(#sc)"/>
+<path d="M74 66c6-24 16-48 40-60-6 14-4 30 12 60z" fill="url(#sc)"/>
+<path d="M80 58c10 3 30 3 40 0" fill="none" stroke="#5b6066"/>
+</g>
+</svg>

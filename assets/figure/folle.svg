@@ -1,16 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Il Folle: uno scienziato visionario coi capelli bianchi arruffati, gli occhialoni sulla fronte e un'ampolla che fuma">
-<g fill="none" stroke="#2b2a27" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="80" cy="80" r="74" fill="#e4ecf3" stroke="none"/>
-<path d="M42 150c2-28 16-42 38-42s36 14 38 42" fill="#ffffff"/>
-<path d="M74 86v24h12V86" fill="#f3e2cf"/>
-<path d="M80 108v42M70 112l10 10 10-10"/>
-<path d="M50 58c-10-6-8-18 2-18-4-10 8-18 16-10 2-10 18-12 22-2 8-8 20 0 16 10 10 0 12 12 2 18" fill="#ffffff"/>
-<circle cx="80" cy="66" r="22" fill="#f3e2cf"/>
-<path d="M58 52h44" stroke-width="6" stroke="#4a4a46"/>
-<circle cx="68" cy="52" r="6" fill="#9cc3d9"/><circle cx="92" cy="52" r="6" fill="#9cc3d9"/>
-<circle cx="72" cy="68" r="3" fill="#2b2a27"/><circle cx="88" cy="68" r="3" fill="#2b2a27"/>
-<path d="M70 80c6 6 14 6 20 0" />
-<path d="M118 118h16l-4-10v-12h-8v12z" fill="#b8e0a8"/>
-<path d="M122 86c-4-6 2-8 0-14M130 84c4-6-2-10 2-16" stroke="#9a9a94"/>
-<path d="M30 92l10-14-2 10 10-4-12 18 2-10z" fill="#f2d048"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Uno scienziato coi capelli bianchi sparati, gli occhialoni sulla fronte e il camice, con un'ampolla verde che ribolle e una scintilla">
+<defs>
+<radialGradient id="df" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#eaf2f8"/><stop offset="1" stop-color="#cfdeea"/></radialGradient>
+<linearGradient id="da" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b6f08c"/><stop offset="1" stop-color="#5fbf4a"/></linearGradient>
+<radialGradient id="dl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#fff6b0" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="100" cy="100" r="96" fill="url(#df)"/>
+<ellipse cx="100" cy="186" rx="56" ry="7" fill="#2b2a27" opacity=".12"/>
+<circle cx="40" cy="92" r="22" fill="url(#dl)"/>
+<g stroke="#2b2a27" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M58 186c2-34 16-58 42-60 26 2 40 26 42 60z" fill="#fbfbf9"/>
+<path d="M100 126l-14 22 14 38 14-38z" fill="#4c6a8a"/>
+<path d="M92 126l8 12 8-12" fill="#ffffff"/>
+<path d="M70 160h16M114 160h16" fill="none" opacity=".5"/>
+<path d="M90 110v18h20v-18" fill="#f1dcc4"/>
+<path d="M52 70c-14-4-14-20-2-22-10-12 6-26 18-16 0-14 20-18 26-6 8-12 28-8 26 6 14-8 28 6 18 18 12 4 10 20-4 22" fill="#ffffff"/>
+<circle cx="100" cy="82" r="28" fill="#f1dcc4"/>
+<path d="M70 66c8-6 52-6 60 0" fill="none" stroke="#4a4a46" stroke-width="7"/>
+<circle cx="86" cy="64" r="9" fill="#9cc3d9"/><circle cx="114" cy="64" r="9" fill="#9cc3d9"/>
+<path d="M83 61l4-2M111 61l4-2" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M84 76c3-3 7-3 10 0M106 76c3-3 7-3 10 0" fill="none"/>
+<circle cx="89" cy="82" r="3.4" fill="#2b2a27" stroke="none"/><circle cx="111" cy="82" r="3.4" fill="#2b2a27" stroke="none"/>
+<path d="M100 84c-3 6-3 9 0 11" fill="none"/>
+<path d="M88 98c6 8 18 8 24 0" fill="#ffffff"/>
+<path d="M72 88c-4 0-6 6-2 8M128 88c4 0 6 6 2 8" fill="#f1dcc4"/>
+<path d="M140 150c-2-12 4-16 4-28v-12h12v12c0 12 6 16 4 28z" fill="url(#da)"/>
+<path d="M140 108h20" fill="none" stroke-width="3.5"/>
+<circle cx="150" cy="138" r="2.4" fill="#ffffff" stroke="none"/><circle cx="146" cy="130" r="1.8" fill="#ffffff" stroke="none"/>
+<path d="M146 100c-6-8 4-10 0-18M156 98c6-8-4-12 2-20" fill="none" stroke="#9a9a94"/>
+<path d="M126 144l14 4" fill="none" stroke="#f1dcc4" stroke-width="8"/>
+<path d="M34 104l10-16-2 10 12-6-12 18 2-10z" fill="#f2d048"/>
+</g>
+</svg>
