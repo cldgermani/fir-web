@@ -493,6 +493,33 @@
     .fir-dv-n .muted, .fir-dv-oggi { font-size: 10px; }
     .fir-dv-oggi { white-space: normal; }
   }
+
+  /* «Un conto alla volta» e «Questa partita nei conti» */
+  .fir-tk-conti { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--cds-gap-sm) 0 var(--cds-gap-md, 14px); }
+  .fir-tk-chip { border: 1px solid var(--color-border-line); border-radius: 999px; padding: 4px 12px; background: var(--color-panel, transparent); color: var(--color-fg); font: inherit; font-size: var(--cds-font-size-caption, 12.5px); cursor: pointer; }
+  .fir-tk-chip.on { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+  .fir-tk-blocco { margin-bottom: var(--cds-gap-md, 14px); }
+  .fir-tk-blocco h3 { margin: var(--cds-gap-sm) 0 6px; }
+  .fir table.fir-tk-t { width: auto; min-width: min(100%, 720px); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .fir table.fir-tk-t th, .fir table.fir-tk-t td { padding: 6px 10px; vertical-align: middle; text-align: left; white-space: nowrap; }
+  .fir table.fir-tk-t thead th { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .fir table.fir-tk-t tfoot th, .fir table.fir-tk-t tfoot td { border-top: 2px solid var(--color-border-line); font-weight: var(--cds-font-weight-medium); }
+  .fir-tk-t .fir-tk-sep { border-left: 2px solid var(--color-border-line); }
+  .fir-tk-riga { cursor: pointer; }
+  .fir-tk-riga:hover td, .fir-tk-riga:focus-visible td { background: color-mix(in srgb, var(--color-fg) 5%, transparent); }
+  .fir-tk-riga.fir-tk-vuota td { color: var(--color-fg-muted); }
+  .fir-tk-riga.fir-tk-evid td, .fir table.fir-tk-t tr.fir-tk-evid > :first-child { background: color-mix(in srgb, #e8a400 16%, var(--color-bg)); }
+  .fir-tk-nome b { display: block; } .fir-tk-nome span { font-size: var(--cds-font-size-caption); }
+  .fir table.fir-tk-t td.fir-tk-lungo { white-space: normal; min-width: 150px; max-width: 260px; }
+  .fir-tk-bar { position: relative; display: inline-block; width: 110px; height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--color-fg) 6%, transparent); vertical-align: middle; }
+  .fir-tk-bar b { position: absolute; left: 50%; top: -2px; height: 14px; border-left: 1px dashed var(--color-fg-muted); }
+  .fir-tk-bar i { position: absolute; top: 0; height: 10px; border-radius: 3px; }
+  .fir-tk-bar i.ok { background: var(--color-ok); } .fir-tk-bar i.bad { background: var(--color-bad); }
+  .fir-pgc { border: 1px solid var(--color-border-line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; }
+  .fir-pgc:empty { display: none; }
+  .fir-pgc p { margin: 0; }
+  .fir-pgc-vai { justify-self: start; border: 0; background: none; padding: 2px 0; font: inherit; color: var(--color-fg); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  @media (max-width: 599px) { .fir table.fir-tk-t th, .fir table.fir-tk-t td { padding: 5px 6px; } .fir-tk-t .fir-tk-lungo { display: none; } .fir-tk-t .fir-tk-barra { display: none; } .fir-tk-nome b { white-space: normal; } .fir table.fir-tk-t td.fir-tk-nome { white-space: normal; min-width: 104px; max-width: 120px; } .fir table.fir-tk-t tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--color-bg); box-shadow: 1px 0 0 var(--color-border-line); } }
 </style>
 
 <div class="fir">
@@ -541,6 +568,7 @@
     <div id="pg-riposo" hidden>
       <div class="fir-pg-pannello" id="pg-pannello" data-draw-libero>
         <p class="fir-sim-head" id="sim-intestazione" data-draw="sim-testa" data-source="esposizione_partita">—</p>
+        <div class="fir-pgc" id="pg-conti" data-draw="pg-conti" data-source="ticket gambe gambe_live partite conti risultati"></div>
         <div class="fir-pg-due">
           <div id="sim-tabellone" data-embeddable>
             <h3>Il tabellone dei risultati</h3>
@@ -749,7 +777,18 @@
     </div>
   </section>
 
-  <section id="partite" class="fir-scheda-inizio" data-scheda="ticket" role="tabpanel" hidden>
+  <section id="un-conto" class="fir-scheda-inizio" data-scheda="ticket" role="tabpanel" hidden>
+    <h2>Un conto alla volta</h2>
+    <p class="fir-lede">Scegli la giornata e un conto: le due tabelle qui sotto dicono come gli sono andate le giocate, per tipo e partita per partita, accanto a tutti i conti insieme. Anche i ticket in fondo alla scheda passano a quel conto. Le tabelle complete restano più giù.</p>
+    <div class="fir-filters">
+      <select class="dash-select" data-draw="tk-giornata" aria-label="Giornata della scheda" data-source="gambe"></select>
+    </div>
+    <div class="fir-tk-conti" data-draw="tk-conti" data-source="gambe conti" role="group" aria-label="Conto"></div>
+    <div class="fir-tk-blocco" data-draw="tk-tipo" data-source="per_superficie gambe conti"></div>
+    <div class="fir-tk-blocco" data-draw="tk-pp" data-source="ticket gambe gambe_live partite conti risultati"></div>
+  </section>
+
+  <section id="partite" data-scheda="ticket" role="tabpanel" hidden>
     <h2>Partita per partita</h2>
     <p class="fir-lede">Per ogni partita e ogni conto, le giocate fatte: 1, X2, O2,5… con il bordo verde se vinta, rosso e barrata se persa, grigio se in attesa; ×3 vuol dire la stessa giocata in 3 ticket. A destra le poste dei ticket bocciati da una gamba persa su quella partita. Tocca una cella, o il nome di una partita, per vedere le gambe. I risultati si salvano nella scheda <a href="#giornata">Giornata</a>.</p>
     <div class="fir-filters">

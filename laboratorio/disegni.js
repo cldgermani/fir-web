@@ -434,7 +434,7 @@
     const cur = F.mxSel();
     sel.replaceChildren(...mds.map((m) => new Option('Giornata ' + m, String(m))), new Option('Tutte le giornate', ''));
     sel.value = cur;
-    sel.onchange = () => { F.mxMd = sel.value; F.cella = null; ['matrice-testa', 'matrice', 'matrice-dettaglio'].forEach((n) => dash.draw(n)); };
+    sel.onchange = () => { F.mxMd = sel.value; F.cella = null; F.tkEvid = null; ['matrice-testa', 'matrice', 'matrice-dettaglio', 'tk-giornata', 'tk-conti', 'tk-tipo', 'tk-pp'].forEach((n) => dash.draw(n)); };
   });
 
   dash.draw('matrice-testa', (th) => {

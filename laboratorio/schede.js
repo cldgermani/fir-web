@@ -421,10 +421,281 @@ window.FIR.vaiTicket = (strategia, md, stato) => {
   F.mdT = md === '' || md == null ? '' : String(md); F.strategia = strategia || ''; F.stato = stato || ''; F.ticketScelto = '';
   document.querySelectorAll('#filtro-stato').forEach((s) => { s.value = F.stato; });
   // anche la matrice delle partite e «Per tipo di giocata» passano alla stessa giornata (o a tutte, dal totale)
-  F.mxMd = F.mdT; F.cella = null; F.supGiornata = F.mdT || 'tutte'; F.supSel = null;
+  F.mxMd = F.mdT; F.cella = null; F.supGiornata = F.mdT || 'tutte'; F.supSel = null; F.tkConto = strategia || 'Tutti i conti'; F.tkEvid = null;
   F.scheda('ticket', true);
-  ['filtro-giornata', 'filtro-strategia', 'ticket', 'conteggio', 'muro', 'muro-dettaglio', 'mx-giornata', 'matrice-testa', 'matrice', 'matrice-dettaglio', 'sup-giornata', 'sup-testa', 'sup-matrice', 'sup-dettaglio'].forEach((n) => dash.draw(n));
+  ['filtro-giornata', 'filtro-strategia', 'ticket', 'conteggio', 'muro', 'muro-dettaglio', 'mx-giornata', 'matrice-testa', 'matrice', 'matrice-dettaglio', 'sup-giornata', 'sup-testa', 'sup-matrice', 'sup-dettaglio', 'tk-giornata', 'tk-conti', 'tk-tipo', 'tk-pp'].forEach((n) => dash.draw(n));
   const g = document.getElementById('giocate');
   // la scheda Ticket finisce di disegnarsi dopo: si riallinea per un attimo finché l'elenco resta fermo
   if (g) { let n = 0; const vai = () => { const fisso = document.querySelector('.fir-tc-fissa.fissa'); const su = fisso ? fisso.getBoundingClientRect().bottom + 8 : 70; const d = g.getBoundingClientRect().top - su; if (Math.abs(d) > 4) window.scrollTo(0, window.scrollY + d); if (++n < 12) setTimeout(vai, 100); }; requestAnimationFrame(vai); }
 };
+
+// 20/12 sera: «Un conto alla volta» in cima alla scheda Ticket, e il riquadro «Questa partita nei conti» nella scheda Giornata
+(() => {
+  const F = window.FIR, TUTTI = 'Tutti i conti';
+  F.tkConto = TUTTI;
+  F.tkEvid = null;
+  const TK = ['tk-giornata', 'tk-conti', 'tk-tipo', 'tk-pp'];
+  F.tkRidisegna = () => TK.forEach((n) => dash.draw(n));
+
+  // bilancio di ogni partita per un conto (o tutti) in una giornata (o tutte).
+  // Un ticket vinto va alla partita della sua ultima gamba (in ordine di calcio d'inizio); uno perso va a ogni partita
+  // dove ha una gamba persa; uno aperto è «vivo» dove ha già vinto la gamba e «aspetta» dove la gamba è in attesa.
+  // `prove`: conta anche i risultati provati (scheda Giornata); altrimenti solo quelli salvati, come la matrice.
+  F.bilancio = (md, conto, prove) => {
+    const B = F.simBase();
+    if (!B) return null;
+    const sim = prove ? F.simAttivi(B) : new Map();
+    const stTk = F.simScenario(B, sim).stato;
+    const ora = new Map(B.partite.map((r) => [r.partita, r.calcio_inizio || '']));
+    const gamba = (l) => { const sc = sim.get(l.partita); return sc ? (F.esitoGamba(l.giocata, sc[0], sc[1]) ? 'VINTA' : 'PERSA') : (B.legSt.get(l.ticket + '#' + l.gamba) || l.stato); };
+    const sel = (t) => (!md || String(t.giornata) === md) && (conto === TUTTI || t.strategia === conto);
+    const per = new Map(), nuovo = () => ({ inc: 0, nInc: 0, boc: 0, nBoc: 0, vivi: 0, posVivi: 0, asp: 0, posAsp: 0, v: 0, p: 0, a: 0, giocate: [], conti: new Map() });
+    const di = (p) => { let b = per.get(p); if (!b) { b = nuovo(); per.set(p, b); } return b; };
+    const tot = { inc: 0, nInc: 0, boc: 0, nBoc: 0, vivi: 0, posVivi: 0, aperti: 0, posAperti: 0, giocato: 0 };
+    for (const t of B.ticket) {
+      if (!sel(t)) continue;
+      const ls = (B.legs.get(t.ticket) || []).map((l) => ({ ...l, st: gamba(l) }));
+      const s = stTk.get(t.ticket);
+      tot.giocato += t.posta;
+      for (const l of ls) { const b = di(l.partita); b.giocate.push(l); if (l.st === 'VINTA') b.v++; else if (l.st === 'PERSA') b.p++; else b.a++; }
+      const netto = (p, v) => { const b = di(p); b.conti.set(t.strategia, (b.conti.get(t.strategia) || 0) + v); };
+      if (s === 'VINTO') {
+        const vinc = t.stato === 'VINTO' && t.vincita != null ? t.vincita : Math.round(t.vincita_potenziale * 100) / 100;
+        const ult = ls.slice().sort((x, y) => (ora.get(y.partita) || '').localeCompare(ora.get(x.partita) || ''))[0];
+        tot.inc += vinc; tot.nInc++;
+        if (ult) { const b = di(ult.partita); b.inc += vinc; b.nInc++; netto(ult.partita, vinc - t.posta); }
+      } else if (s === 'PERSO') {
+        tot.boc += t.posta; tot.nBoc++;
+        for (const p of new Set(ls.filter((l) => l.st === 'PERSA').map((l) => l.partita))) { const b = di(p); b.boc += t.posta; b.nBoc++; netto(p, -t.posta); }
+      } else {
+        tot.aperti++; tot.posAperti += t.posta;
+        if (ls.some((l) => l.st === 'VINTA')) { tot.vivi++; tot.posVivi += t.posta; }
+        for (const p of new Set(ls.filter((l) => l.st === 'VINTA').map((l) => l.partita))) { const b = di(p); b.vivi++; b.posVivi += t.posta; }
+        for (const p of new Set(ls.filter((l) => l.st !== 'VINTA' && l.st !== 'PERSA').map((l) => l.partita))) { const b = di(p); b.asp++; b.posAsp += t.posta; }
+      }
+    }
+    const partite = new Map(B.partite.map((r) => [r.partita, r]));
+    const righe = [...per.keys()].map((p) => ({ partita: p, info: partite.get(p) || { partita: p }, ...per.get(p) }))
+      .sort((x, y) => (Number(y.info.giornata) || 0) - (Number(x.info.giornata) || 0) || (ora.get(x.partita) || '').localeCompare(ora.get(y.partita) || '') || x.partita.localeCompare(y.partita));
+    return { righe, tot };
+  };
+
+  const md = () => F.mxSel();
+  const nomeConto = (s) => (s === TUTTI ? 'tutti i conti' : F.short(s));
+  const contoOk = () => { const ok = F.mxStrat(); if (F.tkConto !== TUTTI && !ok.includes(F.tkConto)) F.tkConto = TUTTI; return F.tkConto; };
+  const sotto = (id) => { const el = document.getElementById(id); if (!el) return; let n = 0; const vai = () => { const fisso = document.querySelector('.fir-tc-fissa.fissa'); const su = fisso ? fisso.getBoundingClientRect().bottom + 8 : 70; const d = el.getBoundingClientRect().top - su; if (Math.abs(d) > 4) window.scrollTo(0, window.scrollY + d); if (++n < 8) setTimeout(vai, 100); }; requestAnimationFrame(vai); };
+  F.tkSotto = sotto;
+
+  // la giornata di tutta la scheda: matrice, «Per tipo di giocata» e ticket insieme
+  dash.draw('tk-giornata', (sel) => {
+    const mds = F.mxMds();
+    sel.replaceChildren(...mds.map((m) => new Option('Giornata ' + m, String(m))), new Option('Tutte le giornate', ''));
+    sel.value = md();
+    sel.onchange = () => {
+      F.mxMd = sel.value; F.cella = null; F.supGiornata = sel.value || 'tutte'; F.supSel = null; F.mdT = sel.value; F.ticketScelto = ''; F.tkEvid = null;
+      ['mx-giornata', 'matrice-testa', 'matrice', 'matrice-dettaglio', 'sup-giornata', 'sup-testa', 'sup-matrice', 'sup-dettaglio', 'filtro-giornata', 'ticket', 'conteggio', 'muro', 'muro-dettaglio', ...TK].forEach((n) => dash.draw(n));
+    };
+  });
+
+  dash.draw('tk-conti', (el) => {
+    el.replaceChildren();
+    const cur = contoOk();
+    [TUTTI, ...F.mxStrat()].forEach((s) => {
+      const b = F.el(el, 'button', 'fir-tk-chip' + (s === cur ? ' on' : ''), s === TUTTI ? 'Tutti' : F.short(s));
+      b.type = 'button';
+      b.setAttribute('aria-pressed', s === cur ? 'true' : 'false');
+      b.addEventListener('click', () => {
+        F.tkConto = s; F.tkEvid = null; F.strategia = s === TUTTI ? '' : s; F.ticketScelto = '';
+        ['filtro-strategia', 'ticket', 'conteggio', 'muro', 'muro-dettaglio', ...TK].forEach((n) => dash.draw(n));
+      });
+    });
+  });
+
+  const barra = (td, v) => {
+    const w = F.el(td, 'span', 'fir-tk-bar');
+    F.el(w, 'b');
+    if (v == null) return;
+    const i = F.el(w, 'i', v >= 0 ? 'ok' : 'bad');
+    i.style.width = Math.min(50, Math.abs(v) * 50) + '%';
+    i.style[v >= 0 ? 'left' : 'right'] = '50%';
+  };
+  const vp = (td, r) => {
+    if (!r) { F.el(td, 'span', 'muted', 'non giocata'); return; }
+    F.el(td, 'span', 'ok', String(r.vinte)); F.el(td, 'span', 'muted', ' / '); F.el(td, 'span', 'bad', String(r.perse));
+    if (r.attesa) F.el(td, 'span', 'muted', ` · ${r.attesa} in attesa`);
+  };
+  const rend = (td, r) => F.el(td, 'span', !r || r.rendimento == null ? 'muted' : r.rendimento >= 0 ? 'ok' : 'bad', !r || r.rendimento == null ? '—' : F.pct(r.rendimento));
+
+  dash.draw('tk-tipo', (el) => {
+    el.replaceChildren();
+    const p = dash.data('per_superficie');
+    if (p.status !== 'ok' || !p.data) return;
+    const conto = contoOk(), g = md() || 'tutte', tutti = conto === TUTTI;
+    const rows = p.data.filter((r) => r.giornata === g);
+    const mio = new Map(rows.filter((r) => r.strategia === conto).map((r) => [r.giocata, r]));
+    const all = new Map(rows.filter((r) => r.strategia === TUTTI).map((r) => [r.giocata, r]));
+    const giocate = [...all.keys()].sort((a, b) => (mio.has(b) - mio.has(a)) || F.ordineGiocata(a) - F.ordineGiocata(b));
+    F.el(el, 'h3', '', `Per tipo di giocata · ${g === 'tutte' ? 'tutte le giornate' : 'giornata ' + g} · ${tutti ? 'tutti i conti' : F.short(conto) + ' accanto a tutti'}`);
+    if (!giocate.length) { F.el(el, 'p', 'muted', 'Nessuna gamba in questa giornata.'); return; }
+    const wrap = F.el(el, 'div', 'fir-wrap');
+    const t = F.el(wrap, 'table', 'fir-tk-t');
+    const h = t.createTHead().insertRow();
+    [['Giocata'], [`${tutti ? 'Tutti' : F.short(conto)}: vinte / perse`], ['Rendimento'], ['', 'fir-tk-barra']].forEach(([x, c]) => F.el(h, 'th', c || '', x));
+    F.el(h, 'th', 'fir-tk-sep', tutti ? 'Il conto che rende di più' : 'Tutti i conti');
+    const tb = t.createTBody();
+    giocate.forEach((gk) => {
+      const r = mio.get(gk), A = all.get(gk);
+      const tr = tb.insertRow();
+      tr.className = 'fir-tk-riga' + (r ? '' : ' fir-tk-vuota');
+      tr.tabIndex = 0;
+      F.el(tr.insertCell(), 'b', '', F.nomeGiocata(gk));
+      vp(tr.insertCell(), r);
+      rend(tr.insertCell(), r);
+      const cb = tr.insertCell(); cb.className = 'fir-tk-barra'; barra(cb, r ? r.rendimento : null);
+      const c = tr.insertCell(); c.className = 'fir-tk-sep';
+      if (tutti) {
+        const best = rows.filter((x) => x.giocata === gk && x.strategia !== TUTTI && x.rendimento != null).sort((x, y) => y.rendimento - x.rendimento)[0];
+        if (best) { F.el(c, 'span', '', F.short(best.strategia) + ' '); rend(c, best); } else F.el(c, 'span', 'muted', '—');
+      } else { vp(c, A); F.el(c, 'span', 'muted', ' · '); rend(c, A); }
+      const apri = () => {
+        F.supGiornata = g; F.supSel = { giocata: gk, strategia: r ? conto : TUTTI };
+        ['sup-giornata', 'sup-testa', 'sup-matrice', 'sup-dettaglio'].forEach((n) => dash.draw(n));
+        sotto('giocate-scelte');
+      };
+      tr.addEventListener('click', apri);
+      tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(); } });
+    });
+    F.el(el, 'p', 'fir-hint', 'Rendimento: quanto renderebbe 1 € su ogni gamba decisa di quel tipo. Tocca una riga per vedere le gambe, più giù in «Per tipo di giocata».');
+  });
+
+  const eur = (cell, v, n, segno, cls) => {
+    if (!n) { F.el(cell, 'span', 'muted', '—'); return; }
+    F.el(cell, 'span', cls, segno + F.eur0(v));
+    F.el(cell, 'span', 'muted', ` · ${n} tk`);
+  };
+
+  dash.draw('tk-pp', (el) => {
+    el.replaceChildren();
+    const conto = contoOk(), g = md(), tutti = conto === TUTTI;
+    const bil = F.bilancio(g, conto, false);
+    if (!bil) return;
+    F.el(el, 'h3', '', `Partita per partita · ${g ? 'giornata ' + g : 'tutte le giornate'} · ${nomeConto(conto)}`);
+    if (!bil.righe.length) { F.el(el, 'p', 'muted', 'Nessun ticket in questa giornata.'); return; }
+    const wrap = F.el(el, 'div', 'fir-wrap');
+    const t = F.el(wrap, 'table', 'fir-tk-t fir-tk-pp');
+    const h = t.createTHead().insertRow();
+    [['Partita'], ['Giocate', 'fir-tk-lungo'], ['Gambe vinte / perse'], ['Incassato'], ['Bocciato'], ['Ancora vivi'], [tutti ? 'Chi ci guadagna · chi ci perde' : 'Netto', 'fir-tk-sep']].forEach(([x, c]) => F.el(h, 'th', c || '', x));
+    const tb = t.createTBody();
+    const man = F.manual();
+    bil.righe.forEach((b) => {
+      const tr = tb.insertRow();
+      tr.className = 'fir-tk-riga' + (F.tkEvid === b.partita ? ' fir-tk-evid' : '');
+      tr.dataset.partita = b.partita;
+      tr.tabIndex = 0;
+      const c0 = tr.insertCell(); c0.className = 'fir-tk-nome';
+      F.el(c0, 'b', '', b.partita);
+      const m = man.get(b.partita), r = b.info;
+      F.el(c0, 'span', 'muted', r.stato === 'FINITA' ? `${r.risultato} · finita` : m ? `${m.casa}–${m.ospiti} · inserito a mano` : r.calcio_inizio ? F.when(r.calcio_inizio) : '');
+      const c1 = tr.insertCell(); c1.className = 'fir-tk-lungo';
+      const byG = d3.group(b.giocate, (l) => l.giocata + '|' + l.st);
+      [...byG.keys()].sort((x, y) => F.ordineGiocata(x.split('|')[0]) - F.ordineGiocata(y.split('|')[0])).forEach((k) => {
+        const arr = byG.get(k), l = arr[0];
+        F.el(c1, 'span', 'fir-mx-tag ' + F.cls(l.st), F.tag(l.giocata) + (arr.length > 1 ? ' ×' + arr.length : '')).title = F.nomeGiocata(l.giocata);
+        c1.append(' ');
+      });
+      const c2 = tr.insertCell();
+      F.el(c2, 'span', 'ok', String(b.v)); F.el(c2, 'span', 'muted', ' / '); F.el(c2, 'span', 'bad', String(b.p));
+      if (b.a) F.el(c2, 'span', 'muted', ` · ${b.a} in attesa`);
+      eur(tr.insertCell(), b.inc, b.nInc, '+', 'ok');
+      eur(tr.insertCell(), b.boc, b.nBoc, '−', 'bad');
+      const c5 = tr.insertCell();
+      if (b.vivi) { F.el(c5, 'span', '', `${b.vivi} tk`); F.el(c5, 'span', 'muted', ` · ${F.eur0(b.posVivi)} di poste`); }
+      else if (b.asp) F.el(c5, 'span', 'muted', `la aspettano ${b.asp} tk · ${F.eur0(b.posAsp)}`);
+      else F.el(c5, 'span', 'muted', '—');
+      const c6 = tr.insertCell(); c6.className = 'fir-tk-sep';
+      const cc = [...b.conti].filter(([, v]) => Math.round(v)).sort((x, y) => y[1] - x[1]);
+      if (!cc.length) F.el(c6, 'span', 'muted', '—');
+      else if (!tutti) F.el(c6, 'span', cc[0][1] > 0 ? 'ok' : 'bad', F.eurS0(cc[0][1]));
+      else {
+        const best = cc[0], worst = cc[cc.length - 1];
+        if (best[1] > 0) F.el(c6, 'span', 'ok', `${F.short(best[0])} ${F.eurS0(best[1])}`);
+        if (best[1] > 0 && worst[1] < 0) F.el(c6, 'span', 'muted', ' · ');
+        if (worst[1] < 0) F.el(c6, 'span', 'bad', `${F.short(worst[0])} ${F.eurS0(worst[1])}`);
+      }
+      const apri = () => {
+        const ha = b.giocate.some((l) => tutti || l.strategia === conto);
+        F.cella = { partita: b.partita, strategia: tutti || !ha ? null : conto };
+        F.tkEvid = b.partita;
+        tb.querySelectorAll('.fir-tk-evid').forEach((x) => x.classList.remove('fir-tk-evid')); tr.classList.add('fir-tk-evid');
+        ['matrice', 'matrice-dettaglio'].forEach((n) => dash.draw(n));
+        sotto('gambe-scelte');
+      };
+      tr.addEventListener('click', apri);
+      tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(); } });
+    });
+    const T = bil.tot, f = t.createTFoot().insertRow();
+    F.el(f, 'th', '', 'In tutto');
+    F.el(f, 'td', 'fir-tk-lungo muted', `${F.eur0(T.giocato)} giocati`);
+    F.el(f, 'td');
+    eur(F.el(f, 'td'), T.inc, T.nInc, '+', 'ok');
+    eur(F.el(f, 'td'), T.boc, T.nBoc, '−', 'bad');
+    const cv = F.el(f, 'td');
+    if (T.aperti) { F.el(cv, 'span', '', `${T.aperti} tk aperti`); F.el(cv, 'span', 'muted', ` · ${F.eur0(T.posAperti)}`); } else F.el(cv, 'span', 'muted', 'nessun aperto');
+    const cn = F.el(f, 'td', 'fir-tk-sep'), n = T.inc - T.giocato + T.posAperti;
+    F.el(cn, 'span', Math.round(n) > 0 ? 'ok' : Math.round(n) < 0 ? 'bad' : 'muted', F.eurS0(n) + ' sui decisi');
+    F.el(el, 'p', 'fir-hint', 'Incassato: le vincite dei ticket che questa partita ha chiuso vinti (la loro ultima partita). Bocciato: le poste dei ticket persi per una gamba su questa partita; un ticket bocciato da due partite conta in tutte e due, ma una volta sola in fondo. Ancora vivi: i ticket aperti che qui hanno già vinto la gamba. Solo i risultati salvati, non le prove. Tocca una riga per vedere le gambe nella matrice più giù.');
+  });
+
+  // dalla scheda Giornata: la partita nella tabella «Partita per partita», con la riga evidenziata
+  F.vaiPartita = (p) => {
+    const B = F.simBase(), r = B && B.partite.find((x) => x.partita === p);
+    const g = r ? String(r.giornata) : F.mxSel();
+    F.mxMd = g; F.cella = null; F.supGiornata = g || 'tutte'; F.supSel = null; F.mdT = g; F.ticketScelto = ''; F.tkEvid = p;
+    F.scheda('ticket', true);
+    ['filtro-giornata', 'ticket', 'conteggio', 'muro', 'muro-dettaglio', 'mx-giornata', 'matrice-testa', 'matrice', 'matrice-dettaglio', 'sup-giornata', 'sup-testa', 'sup-matrice', 'sup-dettaglio', ...TK].forEach((n) => dash.draw(n));
+    let n = 0;
+    const vai = () => { const tr = [...document.querySelectorAll('.fir-tk-pp tr[data-partita]')].find((x) => x.dataset.partita === p); if (tr) { const fisso = document.querySelector('.fir-tc-fissa.fissa'); const su = (fisso ? fisso.getBoundingClientRect().bottom : 60) + 40; const d = tr.getBoundingClientRect().top - su; if (Math.abs(d) > 4) window.scrollTo(0, window.scrollY + d); } if (++n < 12) setTimeout(vai, 100); };
+    requestAnimationFrame(vai);
+  };
+
+  // il riquadro nella scheda partita: cosa fa questa partita ai ticket, con i risultati salvati e le prove
+  dash.draw('pg-conti', (el) => {
+    el.replaceChildren();
+    const B = F.simBase(), P = B && F.simSel(B);
+    if (!P) return;
+    const r = B.partite.find((x) => x.partita === P);
+    const bil = F.bilancio(r ? String(r.giornata) : '', TUTTI, true);
+    const b = bil && bil.righe.find((x) => x.partita === P);
+    const testa = F.el(el, 'div', 'fir-pgc-testa');
+    F.el(testa, 'b', '', 'Questa partita nei conti');
+    const prova = F.sim.has(P), salvato = F.manual().has(P);
+    F.el(testa, 'span', 'muted', prova ? ' · con la prova' : salvato ? ' · col risultato salvato' : ' · non ancora giocata');
+    const corpo = F.el(el, 'p', 'fir-pgc-corpo');
+    if (!b) corpo.textContent = 'Nessun ticket su questa partita.';
+    else {
+      const pezzo = (cls, txt) => { if (corpo.childNodes.length) F.el(corpo, 'span', 'muted', ' · '); F.el(corpo, 'span', cls, txt); };
+      if (!b.v && !b.p) pezzo('', `${b.giocate.length} gambe in attesa`);
+      else {
+        pezzo('', `${b.giocate.length} gambe: `); F.el(corpo, 'span', 'ok', `${b.v} vinte`); F.el(corpo, 'span', 'muted', ', '); F.el(corpo, 'span', 'bad', `${b.p} perse`);
+        if (b.a) F.el(corpo, 'span', 'muted', `, ${b.a} in attesa`);
+      }
+      if (b.nInc) pezzo('ok', `chiude vinti ${b.nInc} ticket (+${F.eur0(b.inc)})`);
+      if (b.nBoc) pezzo('bad', `ne boccia ${b.nBoc} (−${F.eur0(b.boc)} di poste)`);
+      if (b.vivi) pezzo('', `ne lascia vivi ${b.vivi} (${F.eur0(b.posVivi)} di poste)`);
+      if (b.asp) pezzo('muted', `la aspettano ${b.asp} ticket aperti (${F.eur0(b.posAsp)} di poste)`);
+      const cc = [...b.conti].filter(([, v]) => Math.round(v)).sort((x, y) => y[1] - x[1]);
+      if (cc.length) {
+        const q = F.el(el, 'p', 'fir-pgc-corpo');
+        const best = cc[0], worst = cc[cc.length - 1];
+        if (best[1] > 0) { F.el(q, 'span', 'muted', 'Ci guadagna di più '); F.el(q, 'span', 'ok', `${F.short(best[0])} ${F.eurS0(best[1])}`); }
+        if (best[1] > 0 && worst[1] < 0) F.el(q, 'span', 'muted', ' · ');
+        if (worst[1] < 0) { F.el(q, 'span', 'muted', 'ci perde di più '); F.el(q, 'span', 'bad', `${F.short(worst[0])} ${F.eurS0(worst[1])}`); }
+      }
+    }
+    const a = F.el(el, 'button', 'fir-pgc-vai', 'Vedi le giocate conto per conto ›');
+    a.type = 'button';
+    a.addEventListener('click', () => F.vaiPartita(P));
+  });
+  const ridisegna = F.simRidisegna;
+  F.simRidisegna = () => { ridisegna(); dash.draw('pg-conti'); };
+})();
