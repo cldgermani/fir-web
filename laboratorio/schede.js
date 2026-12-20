@@ -324,3 +324,40 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia); else avvia();
 })();
+
+// 20/12: Laboratorio dal telefono (Claudio ha scelto la 3). Sezioni lunghe chiuse e i conti
+// in una barra in basso: un tocco apre il tabellone fissato in alto.
+(function () {
+  const tel = () => window.matchMedia('(max-width: 599px)').matches;
+  const avvia = () => {
+    document.documentElement.dataset.tel = '3';
+    if (tel()) document.querySelectorAll('details.fir-mob').forEach((d) => { d.open = false; });
+    else {
+      // sul PC la pagina resta com'era: le sezioni tornano fuori dalle tendine del telefono
+      document.querySelectorAll('details.fir-mob').forEach((d) => {
+        d.querySelector(':scope > summary').remove();
+        if (d.id) { const div = document.createElement('div'); div.id = d.id; div.append(...d.childNodes); d.replaceWith(div); } else d.replaceWith(...d.childNodes);
+      });
+    }
+    if (tel()) {
+      const bar = document.createElement('button');
+      bar.type = 'button'; bar.className = 'fir-tc-barra'; bar.id = 'tc-barra';
+      document.body.appendChild(bar);
+      const leggi = () => {
+        const righe = [...document.querySelectorAll('#tabellone-righe tbody tr')];
+        if (!righe.length) return;
+        const cella = (tr) => { const c = tr.querySelector('td.fir-tcx-c:not(.fir-tcx-vecchia)') || [...tr.querySelectorAll('td.fir-tcx-c')].pop(); return c ? c.querySelector('b').textContent : '—'; };
+        const tot = righe.find((tr) => tr.classList.contains('fir-tcx-tot'));
+        const conti = righe.filter((tr) => !tr.classList.contains('fir-tcx-tot')).map((tr) => ({ n: tr.querySelector('.fir-tcx-n b').textContent, v: cella(tr) }));
+        const num = (t) => Number(t.replace(/[^0-9,−-]/g, '').replace('−', '-').replace(',', '.')) || 0;
+        conti.sort((a, b) => num(b.v) - num(a.v));
+        const prova = !!document.querySelector('#tabellone-righe .fir-tcx-prova');
+        bar.innerHTML = `<span><b>Oggi tutti i conti ${tot ? cella(tot) : '—'}</b>${prova ? ' <i>con la prova</i>' : ''}</span><span class="muted">meglio ${conti[0].n} ${conti[0].v} · peggio ${conti[conti.length - 1].n} ${conti[conti.length - 1].v}</span><span class="fir-tc-barra-apri">Tabellone ›</span>`;
+      };
+      new MutationObserver(leggi).observe(document.getElementById('tabellone-righe'), { childList: true, subtree: true });
+      leggi();
+      bar.addEventListener('click', () => { const pin = document.getElementById('tc-pin'); if (pin) pin.click(); });
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia); else avvia();
+})();
