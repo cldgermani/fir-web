@@ -57,10 +57,10 @@ FC.tip = (box) => {
     show(ev, lines) {
       t.replaceChildren(...lines.map((l, i) => FC.el('div', { cls: i ? 'fc-tip-m' : '', text: l })));
       t.hidden = false;
-      const r = box.getBoundingClientRect();
-      const x = ev.clientX - r.left, y = ev.clientY - r.top;
+      const r = box.getBoundingClientRect(), z = box.offsetWidth ? r.width / box.offsetWidth || 1 : 1; // z: ingrandimento del monitor grande
+      const x = (ev.clientX - r.left) / z, y = (ev.clientY - r.top) / z;
       const w = t.offsetWidth, h = t.offsetHeight;
-      t.style.left = Math.max(0, Math.min(r.width - w, x + 12)) + 'px';
+      t.style.left = Math.max(0, Math.min(r.width / z - w, x + 12)) + 'px';
       t.style.top = Math.max(0, y - h - 10) + 'px';
     },
     hide() { t.hidden = true; },

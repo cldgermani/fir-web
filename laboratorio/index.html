@@ -520,6 +520,29 @@
   .fir-pgc p { margin: 0; }
   .fir-pgc-vai { justify-self: start; border: 0; background: none; padding: 2px 0; font: inherit; color: var(--color-fg); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   @media (max-width: 599px) { .fir table.fir-tk-t th, .fir table.fir-tk-t td { padding: 5px 6px; } .fir-tk-t .fir-tk-lungo { display: none; } .fir-tk-t .fir-tk-barra { display: none; } .fir-tk-nome b { white-space: normal; } .fir table.fir-tk-t td.fir-tk-nome { white-space: normal; min-width: 104px; max-width: 120px; } .fir table.fir-tk-t tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--color-bg); box-shadow: 1px 0 0 var(--color-border-line); } }
+
+
+  /* le gambe di una partita o di un tipo di giocata, in tabella */
+  .fir table.fir-gt-g tr.fir-gt-gruppo th { padding-top: 14px; text-align: left; font-weight: var(--cds-font-weight-medium); border-bottom: 1px solid var(--color-border-line); }
+  .fir table.fir-gt-g tbody:first-of-type tr.fir-gt-gruppo th { padding-top: 6px; }
+  .fir table.fir-gt-g td.num, .fir table.fir-gt-g th.num { text-align: right; }
+  .fir table.fir-gt-g .fir-pill { font-size: var(--cds-font-size-caption); padding: 0 7px; }
+  .fir table.fir-gt-g .fir-pill.ok { background: color-mix(in srgb, var(--color-ok) 14%, transparent); }
+  .fir table.fir-gt-g .fir-pill.bad { background: color-mix(in srgb, var(--color-bad) 10%, transparent); }
+  .fir table.fir-gt-g td.fir-tk-lungo { max-width: 340px; }
+  /* monitor grande: le liste di schede vanno su più colonne e i blocchi stretti si allargano */
+  @media (min-width: 1600px) {
+    .fir-prs { max-width: none; grid-template-columns: repeat(auto-fill, minmax(540px, 1fr)); column-gap: var(--cds-gap-md, 14px); }
+    .fir-ints { max-width: none; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); align-items: start; }
+    .fir-ints > :not(.fir-int) { grid-column: 1 / -1; }
+    .fir-bars, .fir-tc-righe { max-width: 1100px; }
+    .fir-gradini { max-width: 1100px; }
+    .fir-tk-bar { width: 160px; }
+  }
+  @media (min-width: 2200px) {
+    .fir-pg { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .fir-pg > .fir-pg-card.aperta, .fir-pg > :not(.fir-pg-card) { grid-column: 1 / -1; }
+  }
 </style>
 
 <div class="fir">

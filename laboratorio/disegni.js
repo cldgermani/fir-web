@@ -506,23 +506,9 @@
     el.replaceChildren();
     if (!F.cella || g.status !== 'ok' || t.status !== 'ok') return;
     const { partita, strategia } = F.cella;
-    const legSt = F.legStates();
-    const tk = new Map(t.data.map((x) => [x.ticket, x]));
     const ls = g.data.filter((l) => l.partita === partita && (!strategia || l.strategia === strategia));
     F.el(el, 'h3', '', partita + (strategia ? ' · ' + strategia : ' · tutte le strategie') + ` · ${ls.length} gambe`);
-    const by = d3.group(ls, (l) => l.strategia);
-    for (const [s, arr] of by) {
-      if (!strategia) F.el(el, 'div', 'muted', s);
-      const ul = F.el(el, 'ul', 'fir-legs');
-      arr.forEach((l) => {
-        const st = legSt.get(l.ticket + '#' + l.gamba) || l.stato;
-        const T = tk.get(l.ticket);
-        const li = F.el(ul, 'li');
-        F.el(li, 'i', 'fir-dot ' + F.cls(st));
-        F.el(li, 'span', '', `${F.nomeGiocata(l.giocata)} @${l.quota.toLocaleString('it-IT')} · FIR ${F.pct0(l.prob_fir)}`);
-        if (T) F.el(li, 'span', 'muted', `· ticket a ${T.gambe} ${T.gambe === 1 ? 'gamba' : 'gambe'}, ${F.eur(T.posta)} @${T.quota.toLocaleString('it-IT')}`);
-      });
-    }
+    F.tabGambe(el, ls, false);
   });
 
   dash.draw('sup-giornata', (sel) => {
@@ -599,19 +585,10 @@
     el.replaceChildren();
     if (!F.supSel || g.status !== 'ok' || t.status !== 'ok') return;
     const { giocata, strategia } = F.supSel;
-    const legSt = F.legStates();
-    const tk = new Map(t.data.map((x) => [x.ticket, x]));
     const ls = g.data.filter((l) => l.giocata === giocata && (strategia === 'Tutti i conti' || l.strategia === strategia)
       && (F.supGiornata === 'tutte' || String(l.giornata) === F.supGiornata));
     F.el(el, 'h3', '', `${F.nomeGiocata(giocata)} · ${strategia === 'Tutti i conti' ? 'tutti i conti' : strategia} · ${F.supGiornata === 'tutte' ? 'tutte le giornate' : 'giornata ' + F.supGiornata} · ${ls.length} gambe`);
-    const ul = F.el(el, 'ul', 'fir-legs');
-    ls.slice().sort((a, b) => a.giornata - b.giornata || a.partita.localeCompare(b.partita)).forEach((l) => {
-      const T = tk.get(l.ticket);
-      const li = F.el(ul, 'li');
-      F.el(li, 'i', 'fir-dot ' + F.cls(legSt.get(l.ticket + '#' + l.gamba) || l.stato));
-      F.el(li, 'span', '', `MD${l.giornata} · ${l.partita} @${l.quota.toLocaleString('it-IT')} · FIR ${F.pct0(l.prob_fir)}`);
-      F.el(li, 'span', 'muted', `· ${F.short(l.strategia)}` + (T ? `, ticket a ${T.gambe} ${T.gambe === 1 ? 'gamba' : 'gambe'}` : ''));
-    });
+    F.tabGambe(el, ls, true);
   });
 
   dash.draw('filtro-giornata', (sel) => {

@@ -262,7 +262,8 @@
       tg.type = 'button';
       tg.addEventListener('click', () => { F.sim.clear(); if (F.pgBozza) F.pgBozza.clear(); F.simRidisegna(); });
     }
-    const barra = (box, g, netto, w, etichetta) => {
+    const barra = (box, g, netto, w0, etichetta) => {
+      const w = Math.round(w0 * F.scalaBarre());
       const h3 = 22, min = -g.gioc, max = g.pot - g.gioc, lo = netto - g.scop, hi = netto - g.scop + g.potA;
       const x = d3.scaleLinear().domain([Math.min(min, lo, netto, 0), Math.max(max, hi, netto, 0)]).range([4, w - 4]).clamp(true);
       const sv = d3.select(box).append('svg').attr('class', 'fir-tcx-barra').attr('width', w).attr('height', h3).attr('role', 'img')
@@ -414,6 +415,10 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia); else avvia();
 })();
+
+// monitor grande: le barre del tabellone si allungano; si ridisegnano se la finestra cambia fascia
+window.FIR.scalaBarre = () => (window.matchMedia('(min-width: 2200px)').matches ? 1.8 : window.matchMedia('(min-width: 1600px)').matches ? 1.45 : 1);
+['(min-width: 1600px)', '(min-width: 2200px)'].forEach((q) => window.matchMedia(q).addEventListener('change', () => dash.draw('tc-tabella')));
 
 // 20/12 sera: dal tabellone ai ticket di un conto in una giornata, già filtrati per stato (risultati salvati, non le prove)
 window.FIR.vaiTicket = (strategia, md, stato) => {
@@ -699,3 +704,60 @@ window.FIR.vaiTicket = (strategia, md, stato) => {
   const ridisegna = F.simRidisegna;
   F.simRidisegna = () => { ridisegna(); dash.draw('pg-conti'); };
 })();
+
+// 20/12 sera: le gambe scelte nella matrice o in «Per tipo di giocata» come tabella: una riga per gamba,
+// raggruppate per conto, con il ticket a cui appartengono (singola o multipla e le sue altre gambe). Tocca una riga: il ticket.
+window.FIR.tabGambe = (el, ls, conPartita) => {
+  const F = window.FIR, t = dash.data('ticket'), g = dash.data('gambe'), tl = dash.data('ticket_live');
+  const legSt = F.legStates();
+  const tk = new Map((t.status === 'ok' ? t.data : []).map((x) => [x.ticket, x]));
+  const live = new Map((tl.status === 'ok' && tl.data ? tl.data : []).map((x) => [x.ticket, x]));
+  const perTk = d3.group(g.status === 'ok' ? g.data : [], (l) => l.ticket);
+  const st = (l) => legSt.get(l.ticket + '#' + l.gamba) || l.stato;
+  const q = (v, d) => (v == null ? '—' : v.toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d }));
+  const wrap = F.el(el, 'div', 'fir-wrap');
+  const tab = F.el(wrap, 'table', 'fir-tk-t fir-gt-g');
+  const h = tab.createTHead().insertRow();
+  [...(conPartita ? [['Partita']] : []), ['Giocata'], ['Quota', 'num'], ['FIR', 'num'], ['Gamba'], ['Ticket', 'fir-tk-sep'], ['Le altre gambe del ticket', 'fir-tk-lungo'], ['Posta', 'num'], ['Quota ticket', 'num'], ['Se vince', 'num'], ['Ticket']].forEach(([x, c]) => F.el(h, 'th', c || '', x));
+  const ordS = F.strategie();
+  const gruppi = d3.group(ls, (l) => l.strategia);
+  const conti = [...gruppi.keys()].sort((a, b) => (ordS.indexOf(a) + 1 || 99) - (ordS.indexOf(b) + 1 || 99));
+  const esito = (td, s, gamba) => F.el(td, 'span', 'fir-pill ' + F.cls(s), gamba ? (s === 'VINTA' ? 'vinta' : s === 'PERSA' ? 'persa' : 'in attesa') : (s === 'VINTO' ? 'vinto' : s === 'PERSO' ? 'perso' : 'aperto'));
+  conti.forEach((s) => {
+    const arr = gruppi.get(s).slice().sort((a, b) => (conPartita ? a.giornata - b.giornata || a.partita.localeCompare(b.partita) : 0) || F.ordineGiocata(a.giocata) - F.ordineGiocata(b.giocata) || (tk.get(a.ticket)?.gambe || 0) - (tk.get(b.ticket)?.gambe || 0));
+    const tb = tab.createTBody();
+    const poste = d3.sum([...new Set(arr.map((l) => l.ticket))], (k) => tk.get(k)?.posta || 0);
+    const hr = tb.insertRow(); hr.className = 'fir-gt-gruppo';
+    const hc = F.el(hr, 'th'); hc.colSpan = conPartita ? 11 : 10;
+    F.el(hc, 'b', '', F.short(s)); F.el(hc, 'span', 'muted', ` · ${arr.length} ${arr.length === 1 ? 'gamba' : 'gambe'} in ${new Set(arr.map((l) => l.ticket)).size} ticket · ${F.eur0(poste)} di poste`);
+    arr.forEach((l) => {
+      const T = tk.get(l.ticket), L = live.get(l.ticket) || { stato_live: T ? T.stato : 'APERTO' };
+      const tr = tb.insertRow(); tr.className = 'fir-tk-riga'; tr.tabIndex = 0;
+      if (conPartita) F.el(tr, 'td', '', `MD${l.giornata} · ${l.partita}`);
+      F.el(F.el(tr, 'td'), 'b', '', F.nomeGiocata(l.giocata));
+      F.el(tr, 'td', 'num', q(l.quota, 2));
+      F.el(tr, 'td', 'num muted', l.prob_fir == null ? '—' : F.pct0(l.prob_fir));
+      esito(F.el(tr, 'td'), st(l), true);
+      F.el(tr, 'td', 'fir-tk-sep', !T ? '—' : T.gambe === 1 ? 'singola' : `multipla a ${T.gambe}`);
+      const ca = F.el(tr, 'td', 'fir-tk-lungo');
+      const altre = (perTk.get(l.ticket) || []).filter((o) => o.gamba !== l.gamba);
+      if (!altre.length) F.el(ca, 'span', 'muted', '—');
+      altre.forEach((o) => { const x = F.el(ca, 'span', 'fir-mx-tag ' + F.cls(st(o)), `${o.partita.split(' – ').map((n) => n.slice(0, 3)).join('–')} ${F.tag(o.giocata)}`); x.title = `${o.partita} · ${F.nomeGiocata(o.giocata)} @${q(o.quota, 2)}`; ca.append(' '); });
+      F.el(tr, 'td', 'num', T ? F.eur0(T.posta) : '—');
+      F.el(tr, 'td', 'num', T ? q(T.quota, 2) : '—');
+      F.el(tr, 'td', 'num', T ? F.eur0(T.vincita_potenziale) : '—');
+      esito(F.el(tr, 'td'), L.stato_live, false);
+      const apri = () => {
+        if (!T) return;
+        F.mdT = String(T.giornata); F.strategia = T.strategia; F.stato = ''; F.ticketScelto = T.ticket;
+        document.querySelectorAll('#filtro-stato').forEach((x) => { x.value = ''; });
+        ['filtro-giornata', 'filtro-strategia', 'ticket', 'conteggio', 'muro', 'muro-dettaglio'].forEach((n) => dash.draw(n));
+        F.tkSotto && F.tkSotto('ticket-scelto');
+      };
+      tr.title = 'Apri questo ticket';
+      tr.addEventListener('click', apri);
+      tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(); } });
+    });
+  });
+  F.el(el, 'p', 'fir-hint', 'Una riga per gamba. «Le altre gambe del ticket» sono le altre partite della stessa multipla, con il colore del loro esito. Tocca una riga per aprire il ticket più giù.');
+};

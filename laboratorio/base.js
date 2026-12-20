@@ -30,15 +30,17 @@
   window.FIR.ordine = (rows) => rows.slice().sort((a, b) => b.netto - a.netto || a.strategia.localeCompare(b.strategia));
   window.FIR.tip = (host) => {
     const t = window.FIR.el(host, 'div', 'fir-tip');
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; // il fumetto si misura dal riquadro che lo contiene
     t.hidden = true;
     return {
       show(ev, lines) {
         t.replaceChildren(...lines.map(([txt, cls]) => window.FIR.el(null, 'div', cls || '', txt)));
         t.hidden = false;
-        const r = host.getBoundingClientRect();
-        let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
-        if (x + t.offsetWidth > host.clientWidth) x = Math.max(0, ev.clientX - r.left - t.offsetWidth - 14);
-        if (y + t.offsetHeight > host.clientHeight + 40) y = Math.max(0, ev.clientY - r.top - t.offsetHeight - 14);
+        const r = host.getBoundingClientRect(), z = host.offsetWidth ? r.width / host.offsetWidth || 1 : 1; // z: ingrandimento del monitor grande
+        const cx = (ev.clientX - r.left) / z, cy = (ev.clientY - r.top) / z;
+        let x = cx + 14, y = cy + 14;
+        if (x + t.offsetWidth > host.clientWidth) x = Math.max(0, cx - t.offsetWidth - 14);
+        if (y + t.offsetHeight > host.clientHeight + 40) y = Math.max(0, cy - t.offsetHeight - 14);
         t.style.left = x + 'px'; t.style.top = y + 'px';
       },
       hide() { t.hidden = true; }
