@@ -79,6 +79,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .home-carta:hover { border-color: var(--color-fg-muted); }
 .home-carta b { font-size: 1.05rem; font-weight: var(--cds-font-weight-medium); }
 .home-carta span { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); }
+/* 20/12: lo spirito di FIR e le quattro figure */
+.home-spirito { margin-top: 28px; }
+.home-spirito h2 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.4rem; margin: 0 0 6px; }
+.home-figure { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 16px; }
+.home-figura { margin: 0; display: grid; justify-items: center; align-content: start; gap: 8px; padding: 16px 14px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); text-align: center; }
+.home-figura img { width: 120px; height: 120px; display: block; }
+.home-figura figcaption { display: grid; gap: 2px; }
+.home-figura b { font-size: 1.05rem; font-weight: var(--cds-font-weight-medium); }
+.home-figura i { font-style: normal; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .04em; }
+.home-figura span { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: 4px; }
+.home-figura em { font-style: normal; font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
+@media (max-width: 599px) { .home-figure { grid-template-columns: 1fr 1fr; gap: 10px; } .home-figura { padding: 12px 8px; } .home-figura img { width: 88px; height: 88px; } }
 
 @media print {
   .sito-barra, .sito-avviso { display: none !important; }

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Il Folle: uno scienziato visionario coi capelli bianchi arruffati, gli occhialoni sulla fronte e un'ampolla che fuma">
+<g fill="none" stroke="#2b2a27" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="80" cy="80" r="74" fill="#e4ecf3" stroke="none"/>
+<path d="M42 150c2-28 16-42 38-42s36 14 38 42" fill="#ffffff"/>
+<path d="M74 86v24h12V86" fill="#f3e2cf"/>
+<path d="M80 108v42M70 112l10 10 10-10"/>
+<path d="M50 58c-10-6-8-18 2-18-4-10 8-18 16-10 2-10 18-12 22-2 8-8 20 0 16 10 10 0 12 12 2 18" fill="#ffffff"/>
+<circle cx="80" cy="66" r="22" fill="#f3e2cf"/>
+<path d="M58 52h44" stroke-width="6" stroke="#4a4a46"/>
+<circle cx="68" cy="52" r="6" fill="#9cc3d9"/><circle cx="92" cy="52" r="6" fill="#9cc3d9"/>
+<circle cx="72" cy="68" r="3" fill="#2b2a27"/><circle cx="88" cy="68" r="3" fill="#2b2a27"/>
+<path d="M70 80c6 6 14 6 20 0" />
+<path d="M118 118h16l-4-10v-12h-8v12z" fill="#b8e0a8"/>
+<path d="M122 86c-4-6 2-8 0-14M130 84c4-6-2-10 2-16" stroke="#9a9a94"/>
+<path d="M30 92l10-14-2 10 10-4-12 18 2-10z" fill="#f2d048"/>
+</g></svg>

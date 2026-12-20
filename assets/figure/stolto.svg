@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Lo Stolto: un ragazzo col berretto a pompon che rincorre una freccia che sale">
+<g fill="none" stroke="#2b2a27" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="80" cy="80" r="74" fill="#f6ead6" stroke="none"/>
+<path d="M40 150c2-28 14-42 34-42s32 14 34 42" fill="#c98b52"/>
+<path d="M68 92v18h12V92" fill="#f3e2cf"/>
+<circle cx="74" cy="72" r="22" fill="#f3e2cf"/>
+<path d="M52 66c2-22 42-22 44 0z" fill="#d1495b"/>
+<circle cx="74" cy="42" r="6" fill="#ffffff"/>
+<path d="M52 66h44"/>
+<circle cx="67" cy="74" r="2.5" fill="#2b2a27"/><circle cx="83" cy="74" r="2.5" fill="#2b2a27"/>
+<path d="M66 84c4 5 12 5 16 0"/>
+<path d="M104 120l12-18 10 8 18-30" stroke="#3f7d4e" stroke-width="4"/>
+<path d="M136 78l9 2-2 9" stroke="#3f7d4e" stroke-width="4"/>
+<path d="M98 104l10-6"/>
+</g></svg>

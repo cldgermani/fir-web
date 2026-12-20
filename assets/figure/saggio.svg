@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Il Saggio: un vecchio con la barba lunga e gli occhiali che pesa su una bilancia">
+<g fill="none" stroke="#2b2a27" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="80" cy="80" r="74" fill="#e6efe6" stroke="none"/>
+<path d="M44 150c2-30 14-44 36-44s34 14 36 44" fill="#5f7d68"/>
+<circle cx="80" cy="62" r="24" fill="#f3e2cf"/>
+<path d="M56 56c0-20 48-20 48 0" fill="#ffffff"/>
+<path d="M60 70c2 26 16 38 20 40 4-2 18-14 20-40-6 6-14 6-20 2-6 4-14 4-20-2z" fill="#ffffff"/>
+<circle cx="71" cy="62" r="6" fill="#ffffff"/><circle cx="89" cy="62" r="6" fill="#ffffff"/><path d="M77 62h6"/>
+<circle cx="71" cy="62" r="1.5" fill="#2b2a27"/><circle cx="89" cy="62" r="1.5" fill="#2b2a27"/>
+<path d="M118 92v40M104 132h28M100 96h36"/>
+<path d="M100 96l-7 16h14zM136 96l-7 16h14z" fill="#f2d48a"/>
+<circle cx="118" cy="92" r="3" fill="#2b2a27"/>
+</g></svg>
