@@ -420,8 +420,10 @@ window.FIR.vaiTicket = (strategia, md, stato) => {
   const F = window.FIR;
   F.mdT = md === '' || md == null ? '' : String(md); F.strategia = strategia || ''; F.stato = stato || ''; F.ticketScelto = '';
   document.querySelectorAll('#filtro-stato').forEach((s) => { s.value = F.stato; });
+  // anche la matrice delle partite e «Per tipo di giocata» passano alla stessa giornata (o a tutte, dal totale)
+  F.mxMd = F.mdT; F.cella = null; F.supGiornata = F.mdT || 'tutte'; F.supSel = null;
   F.scheda('ticket', true);
-  ['filtro-giornata', 'filtro-strategia', 'ticket', 'conteggio', 'muro', 'muro-dettaglio'].forEach((n) => dash.draw(n));
+  ['filtro-giornata', 'filtro-strategia', 'ticket', 'conteggio', 'muro', 'muro-dettaglio', 'mx-giornata', 'matrice-testa', 'matrice', 'matrice-dettaglio', 'sup-giornata', 'sup-testa', 'sup-matrice', 'sup-dettaglio'].forEach((n) => dash.draw(n));
   const g = document.getElementById('giocate');
   // la scheda Ticket finisce di disegnarsi dopo: si riallinea per un attimo finché l'elenco resta fermo
   if (g) { let n = 0; const vai = () => { const fisso = document.querySelector('.fir-tc-fissa.fissa'); const su = fisso ? fisso.getBoundingClientRect().bottom + 8 : 70; const d = g.getBoundingClientRect().top - su; if (Math.abs(d) > 4) window.scrollTo(0, window.scrollY + d); if (++n < 12) setTimeout(vai, 100); }; requestAnimationFrame(vai); }
