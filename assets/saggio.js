@@ -283,11 +283,11 @@
       const r = ris(g.partita), n = giocata(g, g.partita);
       let st = '';
       if (r) { const ok = vince(g, r[0], r[1]); const x = ok ? g.posta * (g.quota - 1) : -g.posta; netto += x; ok ? v++ : pz++; st = ` <i class="${ok ? 'ok' : 'bad'}">${ok ? 'vinta' : 'persa'} ${eurS(x)}</i>`; } else gioco += g.posta;
-      return `<li><span class="fir-sg-cod">${esc(n.cod)}</span> <b>${esc(g.partita)}</b>: ${esc(n.txt)} <span class="muted">@${num(g.quota)} · ${esc(quando(g.calcio_inizio))}</span><span class="fir-sg-posta">${eur(g.posta)}${st}</span><br><span class="muted">${g.perche ? esc(g.perche) : `Il prezzo giusto di Pinnacle la dà al ${Math.round(g.p * 100)}%: alla quota ${num(g.quota)} vale ${g.ev > 0 ? '+' : ''}${(g.ev * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 })}%.`}</span></li>`;
+      return `<li><span class="fir-sg-cod">${esc(n.cod)}</span> <b>${esc(g.partita)}</b>: ${esc(n.txt)} <span class="muted">@${num(g.quota)} · ${esc(quando(g.calcio_inizio))}</span><span class="fir-sg-posta">${eur(g.posta)}${st}</span><br><span class="muted">${g.perche ? esc(g.perche) : g.tipo ? `${esc(g.tipo)}${g.compari && g.compari.length ? ' · la giocano ' + esc(g.compari.map(corto).join(', ')) : ''}` : `Il prezzo giusto di Pinnacle la dà al ${Math.round(g.p * 100)}%: alla quota ${num(g.quota)} vale ${g.ev > 0 ? '+' : ''}${(g.ev * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 })}%.`}</span></li>`;
     });
     const n = meta(fonte, 'clv_n') || 0, dopo = meta(fonte, 'giudizio_dopo') || 50;
     el.innerHTML = (soloTesta ? '' : `<p class="fir-sg-dice"><b>${esc(meta(fonte, 'conto') || 'SAGGIO-PREZZO')}.</b> ${esc(meta(fonte, 'come_ragiona') || '')}</p>`)
-      + `<div class="fir-sg-kpi"><div><span>Partenza (${meta(fonte, 'dal') && String(meta(fonte, 'dal')) > '2026-12-20' ? (fonte === 'saggio_furbo' ? 'MD17' : String(meta(fonte, 'dal')).slice(8, 10) + '/' + String(meta(fonte, 'dal')).slice(5, 7)) : '19/12'})</span><b>${eur(ap)}</b></div><div><span>Patrimonio</span><b>${eur(ap + netto)}</b><i class="${netto > 0 ? 'ok' : netto < 0 ? 'bad' : 'muted'}">${v + pz ? eurS(netto) + ' coi risultati' : 'nessuna giocata decisa'}</i></div><div><span>In gioco</span><b>${eur(gioco)}</b><i class="muted">${R.length - v - pz} giocate aperte</i></div>${fonte === 'saggio_prezzo' ? `<div><span>Si giudica sul CLV</span><b>${n} su ${dopo}</b><i class="muted">giocate per il verdetto</i></div>` : `<div><span>Partite giocate</span><b>${new Set(R.map((g) => g.partita)).size}</b><i class="muted">al massimo ${fonte === 'saggio_furbo' ? 3 : 2} giocate a partita</i></div>`}</div>`
+      + `<div class="fir-sg-kpi"><div><span>Partenza (${meta(fonte, 'dal') && String(meta(fonte, 'dal')) > '2026-12-20' ? (fonte === 'saggio_furbo' || fonte === 'saggio_geppetto' ? 'MD17' : String(meta(fonte, 'dal')).slice(8, 10) + '/' + String(meta(fonte, 'dal')).slice(5, 7)) : '19/12'})</span><b>${eur(ap)}</b></div><div><span>Patrimonio</span><b>${eur(ap + netto)}</b><i class="${netto > 0 ? 'ok' : netto < 0 ? 'bad' : 'muted'}">${v + pz ? eurS(netto) + ' coi risultati' : 'nessuna giocata decisa'}</i></div><div><span>In gioco</span><b>${eur(gioco)}</b><i class="muted">${R.length - v - pz} giocate aperte</i></div>${fonte === 'saggio_prezzo' ? `<div><span>Si giudica sul CLV</span><b>${n} su ${dopo}</b><i class="muted">giocate per il verdetto</i></div>` : `<div><span>Partite giocate</span><b>${new Set(R.map((g) => g.partita)).size}</b><i class="muted">al massimo ${fonte === 'saggio_geppetto' ? 4 : fonte === 'saggio_furbo' ? 3 : 2} giocate a partita</i></div>`}</div>`
       + (soloTesta ? '' : li.length ? `<ul class="fir-sg-gioc">${li.join('')}</ul>` : '<p class="muted">Ancora nessuna giocata.</p>');
   };
   dash.draw('sg-prezzo', (el) => contoSemplice(el, 'saggio_prezzo'));
@@ -305,14 +305,20 @@
     const noi = (n) => /^(SAGGIO|LO STOLTO)/.test(n);
     const ord = R.slice().sort((a, b) => (b.totale ? b.totale.netto_su_100 : -1e9) - (a.totale ? a.totale.netto_su_100 : -1e9));
     const gs = meta('saggio_tabella', 'giornate') || [];
+    const GE = rows('saggio_geppetto_storia');
+    const controGe = (nome) => {
+      const x = (GE || []).find((g) => g.conto === String(nome).replace(' (in ombra)', ''));
+      if (!x || x.scarto_su_100 == null) return '<td class="n muted">—</td>';
+      return `<td class="n"><span class="${x.scarto_su_100 > 0 ? 'ok' : x.scarto_su_100 < 0 ? 'bad' : ''}">${su100(x.scarto_su_100)}</span><i>vinte ${x.giornate_vinte_contro_geppetto} giornate su ${x.giornate}</i></td>`;
+    };
     el.innerHTML = `<p class="fir-sg-stato">Sulle giornate finite (MD${esc(gs.join(', MD'))}): per ogni conto quanto ha fatto ogni 100 € giocati, superficie per superficie, e sotto il posto fra tutti i conti. Il bordo è il migliore della superficie. Le righe «in ombra» sono la regola del Saggio e dello Stolto rigiocata su quelle giornate; quelle «dal vivo» si aggiungono da sole quando finiscono le partite.</p>`
-      + `<div class="fir-sg-scroll"><table class="fir-sg-cf fir-sg-sxc"><thead><tr><th>Conto</th>${cols.map((k) => `<th>${k === 'totale' ? 'Totale' : NOME[k] || esc(k)}</th>`).join('')}</tr></thead><tbody>`
+      + `<div class="fir-sg-scroll"><table class="fir-sg-cf fir-sg-sxc"><thead><tr><th>Conto</th>${cols.map((k) => `<th>${k === 'totale' ? 'Totale' : NOME[k] || esc(k)}</th>`).join('')}${GE ? '<th>Contro Geppetto</th>' : ''}</tr></thead><tbody>`
       + ord.map((r) => `<tr class="${noi(r.conto) ? 'fir-sg-io' : ''}"><td><span>${esc(corto(r.conto))}</span></td>` + cols.map((k) => {
         const x = v(r, k), cm = r.contro_il_migliore && r.contro_il_migliore[k];
         if (!x || !x.giocate) return '<td class="n muted">—</td>';
         return `<td class="n${best[k] != null && Math.abs(x.netto_su_100 - best[k]) < 1e-9 ? ' fir-sg-top' : ''}"><span class="${x.netto_su_100 > 0 ? 'ok' : x.netto_su_100 < 0 ? 'bad' : ''}">${su100(x.netto_su_100)}</span><i>${cm ? `${cm.posto}° su ${cm.su}` : ''} · ${x.giocate} gioc.</i></td>`;
-      }).join('') + '</tr>').join('') + '</tbody></table></div>'
-      + `<p class="fir-sg-nota">${esc(meta('saggio_tabella', 'nota') || '')}</p>`;
+      }).join('') + (GE ? controGe(r.conto) : '') + '</tr>').join('') + '</tbody></table></div>'
+      + `<p class="fir-sg-nota">${esc(meta('saggio_tabella', 'nota') || '')}${GE ? ' «Contro Geppetto»: quanto il conto ha fatto meglio (o peggio) del suo gemello di mercato ogni 100 € giocati, nelle giornate in ombra; i dettagli in «Come sarebbe andato Geppetto».' : ''}</p>`;
   });
 
   // ── la fascia del Saggio in cima alle pagine ──
@@ -547,6 +553,31 @@
 
   dash.draw('fu-testa', (el) => contoSemplice(el, 'saggio_furbo', true));
   dash.draw('fu-ragiona', (el) => { const t = meta('saggio_furbo', 'come_ragiona'); el.innerHTML = t ? `<p class="fir-sg-dice"><b>Come ragiona il Furbo.</b> ${esc(t)}</p>` : ''; });
+  // ── Geppetto (20/12): il nonno al bar, segue il mercato e sbircia i compari; il conto parte dalla MD17 ──
+  dash.draw('ge-testa', (el) => contoSemplice(el, 'saggio_geppetto', true));
+  dash.draw('ge-ragiona', (el) => { const t = meta('saggio_geppetto', 'come_ragiona'); el.innerHTML = t ? `<p class="fir-sg-dice"><b>Come ragiona Geppetto.</b> ${esc(t)}</p>` : ''; });
+  dash.draw('ge-storia', (el) => {
+    const R = rows('saggio_geppetto_storia'), P = rows('saggio_geppetto_bar') || [], B = meta('saggio_geppetto_storia', 'bar');
+    if (!R || !B) { el.textContent = '—'; return; }
+    const cls = (x) => (Math.round(x) > 0 ? 'ok' : Math.round(x) < 0 ? 'bad' : '');
+    const gs = meta('saggio_geppetto_storia', 'giornate') || [];
+    let h = `<p class="fir-sg-frase">Le giornate MD${esc(gs.join(', MD'))} rigiocate con la regola di Geppetto e le quote di allora (in ombra, non è denaro giocato).</p>`
+      + `<div class="fir-sg-kpi"><div><span>Giocate</span><b>${B.giocate}</b><i class="muted">su ${B.partite} partite, ${B.vinte} vinte</i></div><div><span>Giocato</span><b>${eur(B.poste)}</b><i class="muted">25–30 € a giocata</i></div><div><span>Netto</span><b class="${cls(B.netto)}">${eurS(B.netto)}</b><i class="muted">${su100(B.netto_su_100)} ogni 100 €</i></div><div><span>CLV medio</span><b>${B.clv_medio == null ? '—' : (B.clv_medio * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%'}</b><i class="muted">su ${B.clv_n || 0} giocate con la chiusura</i></div></div>`
+      + `<p class="fir-sg-frase">Giornata per giornata: ${Object.entries(B.per_giornata || {}).map(([k, v]) => `MD${esc(k)} <b class="${cls(v)}">${eurS(v)}</b>`).join(' · ')}.</p>`
+      + `<div class="fir-sg-scroll"><table class="fir-sg-cf"><thead><tr><th>Perché gioca</th><th>Giocate</th><th>Poste</th><th>Netto</th><th>Netto su 100</th></tr></thead><tbody>`
+      + Object.entries(B.per_tipo || {}).map(([k, v]) => `<tr><td><span>${esc(k)}</span></td><td class="n">${v.giocate}</td><td class="n">${eur(v.poste)}</td><td class="n ${cls(v.netto)}">${eurS(v.netto)}</td><td class="n">${su100(v.poste ? v.netto / v.poste * 100 : null)}</td></tr>`).join('')
+      + '</tbody></table></div>';
+    if (P.length) {
+      h += `<h4>Partita per partita</h4><div class="fir-sg-scroll"><table class="fir-sg-cf fir-sg-ge"><thead><tr><th>Partita</th><th>Le giocate di Geppetto</th><th>Netto</th></tr></thead><tbody>`
+        + P.slice().sort((a, b) => a.giornata - b.giornata).map((x) => `<tr><td><span>MD${x.giornata} · ${esc(x.partita)}</span> <i class="muted">${esc(x.risultato || '')}</i></td><td>${(x.giocate || []).map((g) => { const n = giocata(g, x.partita); return `<div class="fir-sg-ge-g"><span class="fir-mx-tag ${g.esito === 'VINTA' ? 'ok' : g.esito === 'PERSA' ? 'bad' : ''}">${esc(n.cod)}</span> @${num(g.quota)} · ${eur(g.posta)} · ${esc(g.tipo)}<span class="muted">${g.compari && g.compari.length ? ' · la giocano ' + esc(g.compari.map(corto).join(', ')) : ' · nessun compare'}</span></div>`; }).join('')}</td><td class="n ${cls(x.netto)}">${eurS(x.netto)}</td></tr>`).join('')
+        + '</tbody></table></div>';
+    }
+    h += `<h4>Ogni conto contro il suo Geppetto</h4><p class="fir-sg-frase">${esc(meta('saggio_geppetto_storia', 'gemello') || '')}</p>`
+      + `<div class="fir-sg-scroll"><table class="fir-sg-cf"><thead><tr><th>Conto</th><th>Ticket</th><th>Poste</th><th>Netto del conto</th><th>Netto del suo Geppetto</th><th>Scarto su 100</th><th>Giornate vinte</th><th>CLV sulle gambe diverse</th></tr></thead><tbody>`
+      + R.slice().sort((a, b) => (b.scarto_su_100 ?? -1e9) - (a.scarto_su_100 ?? -1e9)).map((v) => `<tr class="${/^(SAGGIO|LO STOLTO|IL FURBO)/.test(v.conto) ? 'fir-sg-io' : ''}"><td><span>${esc(corto(v.conto))}</span> <i class="muted">· ${esc(v.tipo || '')}</i></td><td class="n">${v.ticket ?? '—'}</td><td class="n">${v.poste == null ? '—' : eur(v.poste)}</td><td class="n ${cls(v.netto)}">${eurS(v.netto)}</td><td class="n ${cls(v.netto_geppetto)}">${eurS(v.netto_geppetto)}</td><td class="n"><b class="${cls(v.scarto_su_100)}">${su100(v.scarto_su_100)}</b></td><td class="n">${v.giornate_vinte_contro_geppetto} su ${v.giornate}</td><td class="n">${v.clv_n ? `${(v.clv_conto_diverse * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 })}% contro ${(v.clv_geppetto_diverse * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 })}%` : '—'}</td></tr>`).join('')
+      + `</tbody></table></div><p class="fir-sg-nota">Scarto su 100: quanto il conto ha fatto meglio (verde) o peggio (rosso) del suo Geppetto ogni 100 € giocati. ${esc(meta('saggio_geppetto_storia', 'attenzione') || '')}</p>`;
+    el.innerHTML = h;
+  });
   dash.draw('st-testa', (el) => contoSemplice(el, 'saggio_stolto', true));
   dash.draw('st-ragiona', (el) => { const t = meta('saggio_stolto', 'come_ragiona'); el.innerHTML = t ? `<p class="fir-sg-dice"><b>Come ragiona lo Stolto.</b> ${esc(t)}</p>` : ''; });
   dash.draw('st-storia', (el) => {

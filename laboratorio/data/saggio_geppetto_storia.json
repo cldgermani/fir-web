@@ -1,0 +1,768 @@
+{
+ "rows": [
+  {
+   "conto": "PORT-SHRINK",
+   "tipo": "laboratorio",
+   "ticket": 42,
+   "poste": 1031.0,
+   "gambe": 83,
+   "gambe_diverse": 45,
+   "netto": 350.43,
+   "netto_geppetto": -516.69,
+   "su_100": 34.0,
+   "geppetto_su_100": -50.1,
+   "scarto_su_100": 84.1,
+   "ticket_diversi": 32,
+   "scarto_sui_diversi_su_100": 110.5,
+   "clv_conto_diverse": 0.0035,
+   "clv_geppetto_diverse": -0.0457,
+   "clv_n": 13,
+   "giornate_vinte_contro_geppetto": 3,
+   "giornate": 3,
+   "per_giornata": {
+    "14": {
+     "conto": -224.03,
+     "geppetto": -277.0
+    },
+    "15": {
+     "conto": 529.96,
+     "geppetto": -177.19
+    },
+    "16": {
+     "conto": 44.5,
+     "geppetto": -62.5
+    }
+   },
+   "superfici": {
+    "1X2": 45.2,
+    "OU2.5": -20.0,
+    "OU3.5": 164.3,
+    "BTTS": 0.0
+   }
+  },
+  {
+   "conto": "PORT-EV",
+   "tipo": "laboratorio",
+   "ticket": 43,
+   "poste": 1060.0,
+   "gambe": 109,
+   "gambe_diverse": 51,
+   "netto": 458.76,
+   "netto_geppetto": -235.19,
+   "su_100": 43.3,
+   "geppetto_su_100": -22.2,
+   "scarto_su_100": 65.5,
+   "ticket_diversi": 30,
+   "scarto_sui_diversi_su_100": 94.0,
+   "clv_conto_diverse": -0.0214,
+   "clv_geppetto_diverse": -0.0398,
+   "clv_n": 13,
+   "giornate_vinte_contro_geppetto": 3,
+   "giornate": 3,
+   "per_giornata": {
+    "14": {
+     "conto": -111.3,
+     "geppetto": -125.66
+    },
+    "15": {
+     "conto": 588.78,
+     "geppetto": -79.77
+    },
+    "16": {
+     "conto": -18.72,
+     "geppetto": -29.76
+    }
+   },
+   "superfici": {
+    "1X2": 44.3,
+    "OU1.5": 0.0,
+    "OU2.5": -73.6,
+    "OU3.5": 151.9
+   }
+  },
+  {
+   "conto": "PORT-BEST",
+   "tipo": "laboratorio",
+   "ticket": 31,
+   "poste": 755.0,
+   "gambe": 31,
+   "gambe_diverse": 17,
+   "netto": 262.89,
+   "netto_geppetto": 1.02,
+   "su_100": 34.8,
+   "geppetto_su_100": 0.1,
+   "scarto_su_100": 34.7,
+   "ticket_diversi": 17,
+   "scarto_sui_diversi_su_100": 63.4,
+   "clv_conto_diverse": null,
+   "clv_geppetto_diverse": null,
+   "clv_n": 0,
+   "giornate_vinte_contro_geppetto": 2,
+   "giornate": 2,
+   "per_giornata": {
+    "15": {
+     "conto": 146.64,
+     "geppetto": 23.52
+    },
+    "16": {
+     "conto": 116.25,
+     "geppetto": -22.5
+    }
+   },
+   "superfici": {
+    "1X2": 39.6,
+    "OU2.5": 4.8,
+    "OU3.5": 132.0,
+    "BTTS": -27.5
+   }
+  },
+  {
+   "conto": "PORT-LEADER",
+   "tipo": "laboratorio",
+   "ticket": 27,
+   "poste": 675.0,
+   "gambe": 27,
+   "gambe_diverse": 13,
+   "netto": 237.5,
+   "netto_geppetto": 26.0,
+   "su_100": 35.2,
+   "geppetto_su_100": 3.9,
+   "scarto_su_100": 31.3,
+   "ticket_diversi": 13,
+   "scarto_sui_diversi_su_100": 65.1,
+   "clv_conto_diverse": null,
+   "clv_geppetto_diverse": null,
+   "clv_n": 0,
+   "giornate_vinte_contro_geppetto": 2,
+   "giornate": 2,
+   "per_giornata": {
+    "15": {
+     "conto": 191.75,
+     "geppetto": 35.5
+    },
+    "16": {
+     "conto": 45.75,
+     "geppetto": -9.5
+    }
+   },
+   "superfici": {
+    "1X2": 13.8,
+    "OU2.5": 0.0,
+    "OU3.5": 220.7,
+    "BTTS": 6.0
+   }
+  },
+  {
+   "conto": "PORT-SINGLE",
+   "tipo": "laboratorio",
+   "ticket": 50,
+   "poste": 1230.0,
+   "gambe": 50,
+   "gambe_diverse": 27,
+   "netto": 235.46,
+   "netto_geppetto": -131.48,
+   "su_100": 19.1,
+   "geppetto_su_100": -10.7,
+   "scarto_su_100": 29.8,
+   "ticket_diversi": 27,
+   "scarto_sui_diversi_su_100": 55.3,
+   "clv_conto_diverse": 0.0069,
+   "clv_geppetto_diverse": -0.0444,
+   "clv_n": 6,
+   "giornate_vinte_contro_geppetto": 3,
+   "giornate": 3,
+   "per_giornata": {
+    "14": {
+     "conto": -25.25,
+     "geppetto": -132.0
+    },
+    "15": {
+     "conto": 144.96,
+     "geppetto": 23.52
+    },
+    "16": {
+     "conto": 115.75,
+     "geppetto": -23.0
+    }
+   },
+   "superfici": {
+    "1X2": 39.2,
+    "OU1.5": 0.0,
+    "OU2.5": -5.7,
+    "OU3.5": 88.2,
+    "BTTS": -28.8
+   }
+  },
+  {
+   "conto": "MATRICE",
+   "tipo": "in ombra",
+   "ticket": 6,
+   "poste": 526.0,
+   "gambe": 6,
+   "gambe_diverse": 2,
+   "netto": 358.0,
+   "netto_geppetto": 201.62,
+   "su_100": 68.1,
+   "geppetto_su_100": 38.3,
+   "scarto_su_100": 29.7,
+   "ticket_diversi": 2,
+   "scarto_sui_diversi_su_100": 124.1,
+   "clv_conto_diverse": null,
+   "clv_geppetto_diverse": null,
+   "clv_n": 0,
+   "giornate_vinte_contro_geppetto": 1,
+   "giornate": 2,
+   "per_giornata": {
+    "14": {
+     "conto": 208.0,
+     "geppetto": 208.0
+    },
+    "15": {
+     "conto": 150.0,
+     "geppetto": -6.38
+    }
+   },
+   "superfici": {
+    "1X2": -187.0,
+    "OU2.5": 0.0,
+    "OU3.5": 51.2
+   }
+  },
+  {
+   "conto": "IL FURBO",
+   "tipo": "in ombra",
+   "ticket": 51,
+   "poste": 3125.0,
+   "gambe": 51,
+   "gambe_diverse": 22,
+   "netto": 262.2,
+   "netto_geppetto": -375.35,
+   "su_100": 8.4,
+   "geppetto_su_100": -12.0,
+   "scarto_su_100": 20.4,
+   "ticket_diversi": 22,
+   "scarto_sui_diversi_su_100": 66.8,
+   "clv_conto_diverse": 0.0057,
+   "clv_geppetto_diverse": -0.0474,
+   "clv_n": 8,
+   "giornate_vinte_contro_geppetto": 2,
+   "giornate": 3,
+   "per_giornata": {
+    "14": {
+     "conto": 4.75,
+     "geppetto": -107.75
+    },
+    "15": {
+     "conto": 373.55,
+     "geppetto": -188.15
+    },
+    "16": {
+     "conto": -116.1,
+     "geppetto": -79.45
+    }
+   },
+   "superfici": {
+    "1X2": 34.1,
+    "OU1.5": 0.0,
+    "OU2.5": -28.2,
+    "OU3.5": 44.5,
+    "BTTS": -88.5
+   }
+  },
+  {
+   "conto": "PORT-FK",
+   "tipo": "laboratorio",
+   "ticket": 15,
+   "poste": 1054.0,
+   "gambe": 52,
+   "gambe_diverse": 27,
+   "netto": -348.67,
+   "netto_geppetto": -556.82,
+   "su_100": -33.1,
+   "geppetto_su_100": -52.8,
+   "scarto_su_100": 19.7,
+   "ticket_diversi": 12,
+   "scarto_sui_diversi_su_100": 23.4,
+   "clv_conto_diverse": -0.0342,
+   "clv_geppetto_diverse": -0.0414,
+   "clv_n": 9,
+   "giornate_vinte_contro_geppetto": 1,
+   "giornate": 3,
+   "per_giornata": {
+    "14": {
+     "conto": -237.41,
+     "geppetto": -187.14
+    },
+    "15": {
+     "conto": 84.74,
+     "geppetto": -440.0
+    },
+    "16": {
+     "conto": -196.0,
+     "geppetto": 70.32
+    }
+   },
+   "superfici": {
+    "1X2": 0.0,
+    "BTTS": -271.8
+   }
+  },
+  {
+   "conto": "TRIO",
+   "tipo": "in ombra",
+   "ticket": 57,
+   "poste": 4956.0,
+   "gambe": 57,
+   "gambe_diverse": 35,
+   "netto": 592.1,
+   "netto_geppetto": 100.22,
+   "su_100": 11.9,
+   "geppetto_su_100": 2.0,
+   "scarto_su_100": 9.9,
+   "ticket_diversi": 35,
+   "scarto_sui_diversi_su_100": 17.3,
+   "clv_conto_diverse": -0.0146,
+   "clv_geppetto_diverse": -0.037,
+   "clv_n": 10,
+   "giornate_vinte_contro_geppetto": 1,
+   "giornate": 3,
+   "per_giornata": {
+    "14": {
+     "conto": -442.75,
+     "geppetto": -168.68
+    },
+    "15": {
+     "conto": 1048.13,
+     "geppetto": 180.95
+    },
+    "16": {
+     "conto": -13.28,
+     "geppetto": 87.95
+    }
+   },
+   "superfici": {
+    "1X2": -31.0,
+    "OU1.5": 65.8,
+    "OU2.5": 17.8,
+    "OU3.5": 72.4,
+    "BTTS": -21.7
+   }
+  },
+  {
+   "conto": "PESI",
+   "tipo": "in ombra",
+   "ticket": 57,
+   "poste": 4996.0,
+   "gambe": 57,
+   "gambe_diverse": 35,
+   "netto": 562.47,
+   "netto_geppetto": 83.19,
+   "su_100": 11.3,
+   "geppetto_su_100": 1.7,
+   "scarto_su_100": 9.6,
+   "ticket_diversi": 35,
+   "scarto_sui_diversi_su_100": 16.5,
+   "clv_conto_diverse": -0.0272,
+   "clv_geppetto_diverse": -0.0341,
+   "clv_n": 10,
+   "giornate_vinte_contro_geppetto": 1,
+   "giornate": 3,
+   "per_giornata": {
+    "14": {
+     "conto": -343.37,
+     "geppetto": -287.0
+    },
+    "15": {
+     "conto": 1005.28,
+     "geppetto": 233.01
+    },
+    "16": {
+     "conto": -99.44,
+     "geppetto": 137.18
+    }
+   },
+   "superfici": {
+    "1X2": -17.3,
+    "OU1.5": 29.6,
+    "OU2.5": 25.7,
+    "OU3.5": 61.5,
+    "BTTS": -47.6
+   }
+  },
+  {
+   "conto": "LO STOLTO",
+   "tipo": "in ombra",
+   "ticket": 47,
+   "poste": 2875.0,
+   "gambe": 47,
+   "gambe_diverse": 21,
+   "netto": 136.2,
+   "netto_geppetto": -25.4,
+   "su_100": 4.7,
+   "geppetto_su_100": -0.9,
+   "scarto_su_100": 5.6,
+   "ticket_diversi": 21,
+   "scarto_sui_diversi_su_100": 12.7,
+   "clv_conto_diverse": -0.0027,
+   "clv_geppetto_diverse": -0.0358,
+   "clv_n": 4,
+   "giornate_vinte_contro_geppetto": 2,
+   "giornate": 3,
+   "per_giornata": {
+    "14": {
+     "conto": 69.95,
+     "geppetto": -59.55
+    },
+    "15": {
+     "conto": 255.1,
+     "geppetto": -62.4
+    },
+    "16": {
+     "conto": -188.85,
+     "geppetto": 96.55
+    }
+   },
+   "superfici": {
+    "1X2": 60.7,
+    "OU1.5": 15.9,
+    "OU2.5": 3.0,
+    "OU3.5": -1.8,
+    "BTTS": -11.0
+   }
+  },
+  {
+   "conto": "SAGGIO",
+   "tipo": "in ombra",
+   "ticket": 45,
+   "poste": 2995.0,
+   "gambe": 45,
+   "gambe_diverse": 21,
+   "netto": -227.2,
+   "netto_geppetto": -250.15,
+   "su_100": -7.6,
+   "geppetto_su_100": -8.4,
+   "scarto_su_100": 0.8,
+   "ticket_diversi": 21,
+   "scarto_sui_diversi_su_100": 1.9,
+   "clv_conto_diverse": 0.0137,
+   "clv_geppetto_diverse": -0.0454,
+   "clv_n": 8,
+   "giornate_vinte_contro_geppetto": 1,
+   "giornate": 3,
+   "per_giornata": {
+    "14": {
+     "conto": -616.15,
+     "geppetto": -395.05
+    },
+    "15": {
+     "conto": 383.2,
+     "geppetto": -108.55
+    },
+    "16": {
+     "conto": 5.75,
+     "geppetto": 253.45
+    }
+   },
+   "superfici": {
+    "1X2": -13.8,
+    "OU1.5": 0.0,
+    "OU2.5": -21.7,
+    "OU3.5": 49.3,
+    "BTTS": -57.7
+   }
+  },
+  {
+   "conto": "SAGGIO (dal vivo)",
+   "tipo": "dal vivo",
+   "ticket": 2,
+   "poste": 130.0,
+   "gambe": 2,
+   "gambe_diverse": 1,
+   "netto": 30.2,
+   "netto_geppetto": 30.2,
+   "su_100": 23.2,
+   "geppetto_su_100": 23.2,
+   "scarto_su_100": 0.0,
+   "ticket_diversi": 1,
+   "scarto_sui_diversi_su_100": 0.0,
+   "clv_conto_diverse": null,
+   "clv_geppetto_diverse": null,
+   "clv_n": 0,
+   "giornate_vinte_contro_geppetto": 0,
+   "giornate": 1,
+   "per_giornata": {
+    "16": {
+     "conto": 30.2,
+     "geppetto": 30.2
+    }
+   },
+   "superfici": {
+    "1X2": 0.0,
+    "OU2.5": 0.0
+   }
+  },
+  {
+   "conto": "LO STOLTO (dal vivo)",
+   "tipo": "dal vivo",
+   "ticket": 2,
+   "poste": 145.0,
+   "gambe": 2,
+   "gambe_diverse": 0,
+   "netto": -2.6,
+   "netto_geppetto": -2.6,
+   "su_100": -1.8,
+   "geppetto_su_100": -1.8,
+   "scarto_su_100": 0.0,
+   "ticket_diversi": 0,
+   "scarto_sui_diversi_su_100": null,
+   "clv_conto_diverse": null,
+   "clv_geppetto_diverse": null,
+   "clv_n": 0,
+   "giornate_vinte_contro_geppetto": 0,
+   "giornate": 1,
+   "per_giornata": {
+    "16": {
+     "conto": -2.6,
+     "geppetto": -2.6
+    }
+   },
+   "superfici": {
+    "1X2": 0.0,
+    "OU2.5": 0.0
+   }
+  },
+  {
+   "conto": "PORT-TRIPLE",
+   "tipo": "laboratorio",
+   "ticket": 44,
+   "poste": 1080.0,
+   "gambe": 96,
+   "gambe_diverse": 56,
+   "netto": -94.29,
+   "netto_geppetto": -75.45,
+   "su_100": -8.7,
+   "geppetto_su_100": -7.0,
+   "scarto_su_100": -1.7,
+   "ticket_diversi": 34,
+   "scarto_sui_diversi_su_100": -2.3,
+   "clv_conto_diverse": -0.0135,
+   "clv_geppetto_diverse": -0.0447,
+   "clv_n": 15,
+   "giornate_vinte_contro_geppetto": 1,
+   "giornate": 3,
+   "per_giornata": {
+    "14": {
+     "conto": -173.9,
+     "geppetto": -76.88
+    },
+    "15": {
+     "conto": 204.61,
+     "geppetto": -17.45
+    },
+    "16": {
+     "conto": -125.0,
+     "geppetto": 18.88
+    }
+   },
+   "superfici": {
+    "1X2": 27.0,
+    "OU1.5": 0.0,
+    "OU2.5": -139.2,
+    "OU3.5": 0.0
+   }
+  },
+  {
+   "conto": "PORT-STRUCT",
+   "tipo": "laboratorio",
+   "ticket": 48,
+   "poste": 1172.0,
+   "gambe": 138,
+   "gambe_diverse": 15,
+   "netto": -370.18,
+   "netto_geppetto": -304.86,
+   "su_100": -31.6,
+   "geppetto_su_100": -26.0,
+   "scarto_su_100": -5.6,
+   "ticket_diversi": 13,
+   "scarto_sui_diversi_su_100": -20.7,
+   "clv_conto_diverse": -0.0359,
+   "clv_geppetto_diverse": -0.0216,
+   "clv_n": 4,
+   "giornate_vinte_contro_geppetto": 1,
+   "giornate": 3,
+   "per_giornata": {
+    "14": {
+     "conto": -208.22,
+     "geppetto": -147.37
+    },
+    "15": {
+     "conto": -21.32,
+     "geppetto": 34.51
+    },
+    "16": {
+     "conto": -140.64,
+     "geppetto": -192.0
+    }
+   },
+   "superfici": {
+    "1X2": 0.0,
+    "OU1.5": 0.0,
+    "OU2.5": 0.0,
+    "OU3.5": 70.4,
+    "BTTS": 0.0
+   }
+  },
+  {
+   "conto": "CONSENSO",
+   "tipo": "in ombra",
+   "ticket": 2,
+   "poste": 126.0,
+   "gambe": 2,
+   "gambe_diverse": 1,
+   "netto": 45.0,
+   "netto_geppetto": 93.62,
+   "su_100": 35.7,
+   "geppetto_su_100": 74.3,
+   "scarto_su_100": -38.6,
+   "ticket_diversi": 1,
+   "scarto_sui_diversi_su_100": -187.0,
+   "clv_conto_diverse": null,
+   "clv_geppetto_diverse": null,
+   "clv_n": 0,
+   "giornate_vinte_contro_geppetto": 0,
+   "giornate": 1,
+   "per_giornata": {
+    "15": {
+     "conto": 45.0,
+     "geppetto": 93.62
+    }
+   },
+   "superfici": {
+    "1X2": -187.0,
+    "OU2.5": 0.0
+   }
+  },
+  {
+   "conto": "PREZZO",
+   "tipo": "in ombra",
+   "ticket": 2,
+   "poste": 126.0,
+   "gambe": 2,
+   "gambe_diverse": 1,
+   "netto": 45.0,
+   "netto_geppetto": 93.62,
+   "su_100": 35.7,
+   "geppetto_su_100": 74.3,
+   "scarto_su_100": -38.6,
+   "ticket_diversi": 1,
+   "scarto_sui_diversi_su_100": -187.0,
+   "clv_conto_diverse": null,
+   "clv_geppetto_diverse": null,
+   "clv_n": 0,
+   "giornate_vinte_contro_geppetto": 0,
+   "giornate": 1,
+   "per_giornata": {
+    "15": {
+     "conto": 45.0,
+     "geppetto": 93.62
+    }
+   },
+   "superfici": {
+    "1X2": -187.0,
+    "OU2.5": 0.0
+   }
+  },
+  {
+   "conto": "MERCATO",
+   "tipo": "in ombra",
+   "ticket": 4,
+   "poste": 317.0,
+   "gambe": 4,
+   "gambe_diverse": 3,
+   "netto": -146.0,
+   "netto_geppetto": 137.64,
+   "su_100": -46.1,
+   "geppetto_su_100": 43.4,
+   "scarto_su_100": -89.5,
+   "ticket_diversi": 3,
+   "scarto_sui_diversi_su_100": -130.7,
+   "clv_conto_diverse": null,
+   "clv_geppetto_diverse": null,
+   "clv_n": 0,
+   "giornate_vinte_contro_geppetto": 0,
+   "giornate": 2,
+   "per_giornata": {
+    "15": {
+     "conto": -55.0,
+     "geppetto": 117.62
+    },
+    "16": {
+     "conto": -91.0,
+     "geppetto": 20.02
+    }
+   },
+   "superfici": {
+    "1X2": -187.0,
+    "OU1.5": -123.0,
+    "OU2.5": 0.0
+   }
+  }
+ ],
+ "meta": [
+  {
+   "label": "giornate",
+   "value": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "label": "gemello",
+   "value": "Il nonno prudente: niente modelli, segue il mercato. Non gioca per conto suo: accanto a ogni conto fa lo stesso ticket, sulle stesse partite e superfici, con le stesse gambe e la stessa posta, ma su ogni gamba sceglie il favorito del mercato (quello che Pinnacle vede più probabile) alla quota di 1xBet. Dove il conto ha già scelto il favorito la giocata è identica; la differenza fra il conto e il suo Geppetto viene solo da dove i nostri modelli sono andati contro il mercato."
+  },
+  {
+   "label": "attenzione",
+   "value": "Poche giornate: il netto dipende quasi tutto da qualche risultato. Lo scarto conta quando si ripete giornata dopo giornata; il CLV delle gambe diverse dice già adesso chi ha scelto il prezzo migliore, il conto o il mercato."
+  },
+  {
+   "label": "aggiornato",
+   "value": "2026-12-20T19:40:15Z"
+  },
+  {
+   "label": "bar",
+   "value": {
+    "partite": 25,
+    "giocate": 88,
+    "vinte": 49,
+    "poste": 2520.0,
+    "netto": -46.1,
+    "netto_su_100": -1.8,
+    "per_giornata": {
+     "14": -255.7,
+     "15": 163.6,
+     "16": 46.0
+    },
+    "per_tipo": {
+     "favorito con i compari": {
+      "giocate": 41,
+      "poste": 1230.0,
+      "netto": 52.8
+     },
+     "dritta del bar": {
+      "giocate": 24,
+      "poste": 600.0,
+      "netto": -23.0
+     },
+     "favorito da solo": {
+      "giocate": 23,
+      "poste": 690.0,
+      "netto": -75.9
+     }
+    },
+    "clv_medio": -0.0276,
+    "clv_n": 20
+   }
+  }
+ ]
+}

@@ -120,10 +120,16 @@
 #dash-root .fir-sg-furbo h4 { margin: 0 0 6px; }
 #dash-root table.fir-sg-chivince td b { font-size: .7rem; }
 /* 20/12: tre conti in parallelo */
-.fir-sg-teste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fir-sg-teste { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
 .fir-sg-tre { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .fir-sg-pp > summary { grid-template-columns: minmax(170px, 1.1fr) 1fr 1fr 1fr; }
 .fir-sg-ragiona2 { margin: 0 0 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
 @media (max-width: 1000px) { .fir-sg-teste, .fir-sg-tre { grid-template-columns: 1fr; } .fir-sg-pp > summary { grid-template-columns: 1fr; } }
 #dash-root .fir-sg-tre table.fir-sg-mx { width: 100%; border-spacing: 2px; }
 #dash-root .fir-sg-tre table.fir-sg-mx td { min-width: 0; padding: 3px 2px; }
+
+/* Geppetto (20/12): le sue giocate partita per partita */
+.fir-sg-ge td { vertical-align: top; }
+.fir-sg-ge-g { padding: 2px 0; }
+.fir-sg-ge th:nth-child(2), .fir-sg-ge td:nth-child(2) { text-align: left; }
+.fir-sg-ge td:first-child { white-space: nowrap; }

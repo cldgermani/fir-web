@@ -1,0 +1,1456 @@
+{
+ "rows": [
+  {
+   "giornata": 14,
+   "partita": "Bologna – Roma",
+   "risultato": "1–0",
+   "netto": -90.0,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "O2.5",
+     "quota": 1.93,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "LO STOLTO",
+      "PORT-EV",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "1X2",
+     "sel": "2",
+     "quota": 1.84,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "YES",
+     "quota": 1.76,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [],
+     "esito": "PERSA"
+    }
+   ]
+  },
+  {
+   "giornata": 14,
+   "partita": "Monza – Como",
+   "risultato": "2–0",
+   "netto": -68.4,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.72,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "LO STOLTO",
+      "PORT-EV",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "1X2",
+     "sel": "2",
+     "quota": 1.49,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [
+      "SAGGIO"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "YES",
+     "quota": 1.64,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [
+      "PORT-STRUCT"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "OU",
+     "sel": "O2.5",
+     "quota": 1.51,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [],
+     "esito": "PERSA"
+    }
+   ]
+  },
+  {
+   "giornata": 14,
+   "partita": "Frosinone – Inter",
+   "risultato": "4–4",
+   "netto": 62.3,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "O3.5",
+     "quota": 1.71,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "DC",
+     "sel": "1X",
+     "quota": 2.64,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "esito": "VINTA"
+    }
+   ]
+  },
+  {
+   "giornata": 14,
+   "partita": "Napoli – Lecce",
+   "risultato": "0–1",
+   "netto": 81.6,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.65,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "LO STOLTO",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "OU",
+     "sel": "U2.5",
+     "quota": 2.44,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "NO",
+     "quota": 1.87,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [
+      "LO STOLTO"
+     ],
+     "esito": "VINTA"
+    }
+   ]
+  },
+  {
+   "giornata": 14,
+   "partita": "Genoa – Torino",
+   "risultato": "2–2",
+   "netto": -78.0,
+   "giocate": [
+    {
+     "sup": "1X2",
+     "sel": "1",
+     "quota": 2.33,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "SAGGIO"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "OU",
+     "sel": "O1.5",
+     "quota": 1.4,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [
+      "PORT-STRUCT"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "OU",
+     "sel": "U2.5",
+     "quota": 1.71,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [
+      "PORT-STRUCT"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "NO",
+     "quota": 1.82,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [],
+     "esito": "PERSA"
+    }
+   ]
+  },
+  {
+   "giornata": 14,
+   "partita": "Lazio – Atalanta",
+   "risultato": "2–2",
+   "netto": -32.7,
+   "giocate": [
+    {
+     "sup": "1X2",
+     "sel": "1",
+     "quota": 2.07,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "OU",
+     "sel": "O2.5",
+     "quota": 1.49,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "LO STOLTO",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "YES",
+     "quota": 1.42,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "PORT-SHRINK",
+      "PORT-STRUCT"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.74,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "LO STOLTO",
+      "PORT-EV"
+     ],
+     "esito": "PERSA"
+    }
+   ]
+  },
+  {
+   "giornata": 14,
+   "partita": "Juventus – Udinese",
+   "risultato": "4–0",
+   "netto": -15.4,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "O2.5",
+     "quota": 1.86,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "LO STOLTO",
+      "PORT-EV",
+      "PORT-FK"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.4,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "LO STOLTO",
+      "PORT-STRUCT"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "1X2",
+     "sel": "1",
+     "quota": 1.46,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "PORT-STRUCT"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "YES",
+     "quota": 1.99,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-TRIPLE"
+     ],
+     "esito": "PERSA"
+    }
+   ]
+  },
+  {
+   "giornata": 14,
+   "partita": "Milan – Parma",
+   "risultato": "1–0",
+   "netto": 9.3,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.65,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "LO STOLTO",
+      "PORT-STRUCT",
+      "SAGGIO"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "OU",
+     "sel": "O2.5",
+     "quota": 1.53,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "LO STOLTO",
+      "PORT-STRUCT"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "NO",
+     "quota": 1.66,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [],
+     "esito": "VINTA"
+    }
+   ]
+  },
+  {
+   "giornata": 14,
+   "partita": "Venezia – Sassuolo",
+   "risultato": "2–1",
+   "netto": -19.4,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.45,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "LO STOLTO",
+      "PORT-EV",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "DC",
+     "sel": "X2",
+     "quota": 1.71,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "OU",
+     "sel": "U2.5",
+     "quota": 2.19,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "IL FURBO",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "YES",
+     "quota": 1.57,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [
+      "PORT-STRUCT"
+     ],
+     "esito": "VINTA"
+    }
+   ]
+  },
+  {
+   "giornata": 14,
+   "partita": "Fiorentina – Cagliari",
+   "risultato": "3–1",
+   "netto": -105.0,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.47,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "LO STOLTO",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "OU",
+     "sel": "U2.5",
+     "quota": 2.25,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "IL FURBO",
+      "LO STOLTO",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "DC",
+     "sel": "X2",
+     "quota": 2.31,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "NO",
+     "quota": 2.08,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-TRIPLE"
+     ],
+     "esito": "PERSA"
+    }
+   ]
+  },
+  {
+   "giornata": 15,
+   "partita": "Udinese – Frosinone",
+   "risultato": "2–3",
+   "netto": 109.85,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "O2.5",
+     "quota": 1.65,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "LO STOLTO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "1X2",
+     "sel": "2",
+     "quota": 2.34,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "OU",
+     "sel": "O3.5",
+     "quota": 2.43,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "IL FURBO",
+      "LO STOLTO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "YES",
+     "quota": 1.48,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [
+      "PORT-STRUCT"
+     ],
+     "esito": "VINTA"
+    }
+   ]
+  },
+  {
+   "giornata": 15,
+   "partita": "Cagliari – Venezia",
+   "risultato": "0–0",
+   "netto": 20.3,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "U2.5",
+     "quota": 1.86,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "SAGGIO"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "1X2",
+     "sel": "1",
+     "quota": 2.72,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "NO",
+     "quota": 1.98,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "LO STOLTO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "esito": "VINTA"
+    }
+   ]
+  },
+  {
+   "giornata": 15,
+   "partita": "Lecce – Sassuolo",
+   "risultato": "0–1",
+   "netto": 4.8,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "O2.5",
+     "quota": 1.85,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "LO STOLTO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "1X2",
+     "sel": "2",
+     "quota": 2.75,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "SAGGIO"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "YES",
+     "quota": 1.6,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [
+      "PORT-STRUCT"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.41,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [],
+     "esito": "VINTA"
+    }
+   ]
+  },
+  {
+   "giornata": 15,
+   "partita": "Como – Bologna",
+   "risultato": "2–1",
+   "netto": -62.4,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.42,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "NO",
+     "quota": 1.92,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "LO STOLTO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "OU",
+     "sel": "U2.5",
+     "quota": 2.12,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "DC",
+     "sel": "X2",
+     "quota": 2.44,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "esito": "PERSA"
+    }
+   ]
+  },
+  {
+   "giornata": 15,
+   "partita": "Lazio – Roma",
+   "risultato": "2–1",
+   "netto": 73.35,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "O2.5",
+     "quota": 1.71,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "LO STOLTO",
+      "PORT-EV",
+      "PORT-LEADER",
+      "SAGGIO",
+      "SAGGIO-PREZZO"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "DC",
+     "sel": "1X",
+     "quota": 1.81,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.53,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [
+      "PORT-STRUCT"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "YES",
+     "quota": 1.53,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [
+      "PORT-STRUCT"
+     ],
+     "esito": "VINTA"
+    }
+   ]
+  },
+  {
+   "giornata": 15,
+   "partita": "Inter – Torino",
+   "risultato": "3–3",
+   "netto": 49.05,
+   "giocate": [
+    {
+     "sup": "BTTS",
+     "sel": "YES",
+     "quota": 1.76,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "OU",
+     "sel": "O3.5",
+     "quota": 2.05,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "IL FURBO",
+      "LO STOLTO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "esito": "VINTA"
+    }
+   ]
+  },
+  {
+   "giornata": 15,
+   "partita": "Parma – Fiorentina",
+   "risultato": "1–0",
+   "netto": -76.8,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.44,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "LO STOLTO",
+      "PORT-STRUCT"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "1X2",
+     "sel": "2",
+     "quota": 1.65,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "SAGGIO"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "OU",
+     "sel": "O2.5",
+     "quota": 1.8,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "LO STOLTO"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "YES",
+     "quota": 1.75,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [],
+     "esito": "PERSA"
+    }
+   ]
+  },
+  {
+   "giornata": 15,
+   "partita": "Napoli – Milan",
+   "risultato": "1–1",
+   "netto": -16.0,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.4,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "PORT-EV",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "1X2",
+     "sel": "1",
+     "quota": 2.35,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "SAGGIO"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "OU",
+     "sel": "U2.5",
+     "quota": 2.08,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-EV",
+      "PORT-SHRINK",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "NO",
+     "quota": 2.19,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-TRIPLE"
+     ],
+     "esito": "PERSA"
+    }
+   ]
+  },
+  {
+   "giornata": 15,
+   "partita": "Atalanta – Genoa",
+   "risultato": "3–0",
+   "netto": 33.3,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "O2.5",
+     "quota": 1.76,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "LO STOLTO",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.48,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [
+      "PORT-STRUCT"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "YES",
+     "quota": 1.61,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [
+      "PORT-STRUCT"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "1X2",
+     "sel": "1",
+     "quota": 1.87,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [
+      "LO STOLTO"
+     ],
+     "esito": "VINTA"
+    }
+   ]
+  },
+  {
+   "giornata": 15,
+   "partita": "Juventus – Monza",
+   "risultato": "1–2",
+   "netto": 28.15,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "O2.5",
+     "quota": 1.76,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "LO STOLTO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "1X2",
+     "sel": "1",
+     "quota": 1.48,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "PORT-STRUCT",
+      "SAGGIO"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "YES",
+     "quota": 1.85,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-TRIPLE"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.47,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [],
+     "esito": "VINTA"
+    }
+   ]
+  },
+  {
+   "giornata": 16,
+   "partita": "Frosinone – Lazio",
+   "risultato": "2–6",
+   "netto": 5.1,
+   "giocate": [
+    {
+     "sup": "1X2",
+     "sel": "2",
+     "quota": 2.17,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.97,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "LO STOLTO"
+     ],
+     "esito": "PERSA"
+    }
+   ]
+  },
+  {
+   "giornata": 16,
+   "partita": "Lecce – Inter",
+   "risultato": "1–5",
+   "netto": 62.4,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "O2.5",
+     "quota": 1.41,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "LO STOLTO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-LEADER",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "YES",
+     "quota": 1.72,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "OU",
+     "sel": "O3.5",
+     "quota": 2.14,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "IL FURBO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "esito": "VINTA"
+    }
+   ]
+  },
+  {
+   "giornata": 16,
+   "partita": "Sassuolo – Parma",
+   "risultato": "4–1",
+   "netto": -28.4,
+   "giocate": [
+    {
+     "sup": "DC",
+     "sel": "X2",
+     "quota": 1.99,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-EV",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-TRIPLE"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "OU",
+     "sel": "U2.5",
+     "quota": 2.04,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "YES",
+     "quota": 1.72,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [],
+     "esito": "VINTA"
+    }
+   ]
+  },
+  {
+   "giornata": 16,
+   "partita": "Milan – Como",
+   "risultato": "1–1",
+   "netto": 29.1,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.42,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "LO STOLTO",
+      "PORT-BEST",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "OU",
+     "sel": "U2.5",
+     "quota": 2.14,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "NO",
+     "quota": 2.26,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "DC",
+     "sel": "1X",
+     "quota": 1.52,
+     "posta": 25.0,
+     "tipo": "dritta del bar",
+     "compari": [
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "esito": "VINTA"
+    }
+   ]
+  },
+  {
+   "giornata": 16,
+   "partita": "Roma – Juventus",
+   "risultato": "0–3",
+   "netto": -22.2,
+   "giocate": [
+    {
+     "sup": "OU",
+     "sel": "O2.5",
+     "quota": 1.78,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "IL FURBO",
+      "LO STOLTO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "1X2",
+     "sel": "1",
+     "quota": 1.98,
+     "posta": 30.0,
+     "tipo": "favorito con i compari",
+     "compari": [
+      "LO STOLTO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "esito": "PERSA"
+    },
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.48,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [
+      "PORT-STRUCT"
+     ],
+     "esito": "VINTA"
+    },
+    {
+     "sup": "BTTS",
+     "sel": "YES",
+     "quota": 1.6,
+     "posta": 30.0,
+     "tipo": "favorito da solo",
+     "compari": [
+      "PORT-STRUCT"
+     ],
+     "esito": "PERSA"
+    }
+   ]
+  }
+ ],
+ "meta": []
+}
