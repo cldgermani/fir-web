@@ -108,3 +108,14 @@
 .fir-sg-teste .fir-sg-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .fir-sg-due-stretta { grid-template-columns: 1fr; }
 #sim-tabellone .fir-sg-mx td { padding: 4px 2px; }
+
+/* 20/12: il tabellone di ogni conto (scelta sopra il tabellone) e il Furbo nella scheda della partita */
+#dash-root .fir-tab-chi { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 8px; }
+#dash-root .fir-tab-chi .muted { font-size: var(--cds-font-size-caption); margin-right: 2px; }
+#dash-root .fir-tab-chip { font: inherit; font-size: var(--cds-font-size-caption); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; min-height: 30px; }
+#dash-root .fir-tab-chip.fir-tab-chip-sg { border-style: dashed; }
+#dash-root .fir-tab-chip.on { background: var(--color-fg); color: var(--color-panel); border-color: var(--color-fg); border-style: solid; }
+#dash-root .fir-tab-gioca { margin: 0 0 8px; }
+#dash-root .fir-sg-furbo { margin-top: 14px; padding: 12px; border: 1px solid var(--color-border-line); border-radius: 10px; }
+#dash-root .fir-sg-furbo h4 { margin: 0 0 6px; }
+#dash-root table.fir-sg-chivince td b { font-size: .7rem; }

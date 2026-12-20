@@ -1,0 +1,37 @@
+{
+ "rows": [],
+ "meta": [
+  {
+   "label": "conto",
+   "value": "IL FURBO"
+  },
+  {
+   "label": "apertura",
+   "value": 10000.0
+  },
+  {
+   "label": "dal",
+   "value": "2026-12-21T00:00:00Z"
+  },
+  {
+   "label": "logica",
+   "value": "pesca dalle giocate di tutti"
+  },
+  {
+   "label": "come_ragiona",
+   "value": "Non ha idee sue: pesca dalle giocate di tutti. Prima di ogni partita mette nello stesso cesto quello che giocano i conti del laboratorio, il Saggio con le sue varianti, Saggio-Prezzo e lo Stolto, su tutte le superfici, alla quota di 1xBet. Poi prova ogni combinazione di 1, 2 o 3 di quelle giocate e ogni modo di dividere la posta (circa 125 €, come il Saggio), calcola quanto vince o perde con ogni risultato e la pesa con le probabilità del Saggio. Tiene quella che rende di più con al massimo il 35% di probabilità di chiudere in rosso. Non può avere gratis la casella migliore di ogni conto: per prendere il 2–2 dello Stolto deve pagare la posta dello Stolto, che si perde dove lo Stolto perde. Sceglie la miscela, non il meglio di ogni casella."
+  },
+  {
+   "label": "saldo",
+   "value": 10000.0
+  },
+  {
+   "label": "in_gioco",
+   "value": 0
+  },
+  {
+   "label": "aggiornato",
+   "value": "2026-12-20T12:14:14Z"
+  }
+ ]
+}

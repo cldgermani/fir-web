@@ -1,0 +1,5720 @@
+{
+ "rows": [
+  {
+   "partita": "Frosinone – Lazio",
+   "giornata": 16,
+   "calcio_inizio": "2026-12-18T17:30:00Z",
+   "risultato": "2–6",
+   "budget": 125.0,
+   "tetto_rosso": 0.35,
+   "cesto": [
+    {
+     "giocata": "OU U3.5",
+     "quota": 1.97,
+     "da": [
+      "LO STOLTO"
+     ],
+     "p": 0.5152,
+     "valore": 0.0149
+    },
+    {
+     "giocata": "1X2 2",
+     "quota": 2.17,
+     "da": [
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "p": 0.4562,
+     "valore": -0.0101
+    },
+    {
+     "giocata": "1X2 1",
+     "quota": 3.29,
+     "da": [
+      "LO STOLTO",
+      "PESI",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "p": 0.2985,
+     "valore": -0.0178
+    },
+    {
+     "giocata": "DC 12",
+     "quota": 1.29,
+     "da": [
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-STRUCT"
+     ],
+     "p": 0.7547,
+     "valore": -0.0264
+    },
+    {
+     "giocata": "OU O1.5",
+     "quota": 1.1,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.8736,
+     "valore": -0.039
+    },
+    {
+     "giocata": "OU O2.5",
+     "quota": 1.39,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.6861,
+     "valore": -0.0463
+    },
+    {
+     "giocata": "BTTS YES",
+     "quota": 1.33,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.6953,
+     "valore": -0.0753
+    }
+   ],
+   "furbo": [
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.97,
+     "book": "1xbet",
+     "posta": 85.0,
+     "p": 0.5152,
+     "ev": 0.0149,
+     "da": [
+      "LO STOLTO"
+     ],
+     "perche": "la propongono LO STOLTO; il Saggio la vede al 52%, alla quota 1.97 vale +1.5%"
+    },
+    {
+     "sup": "1X2",
+     "sel": "1",
+     "quota": 3.29,
+     "book": "1xbet",
+     "posta": 40.0,
+     "p": 0.2985,
+     "ev": -0.0178,
+     "da": [
+      "LO STOLTO",
+      "PESI",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "perche": "la propongono LO STOLTO, PESI, SAGGIO, TRIO; il Saggio la vede al 30%, alla quota 3.29 vale -1.8%"
+    }
+   ],
+   "posta": 125.0,
+   "stat": {
+    "prob_rosso": 0.342,
+    "atteso": 0.55,
+    "atteso_su_100": 0.4,
+    "peggiore": -125.0,
+    "caselle_rosse_0_4": 9
+   },
+   "nota": null,
+   "netto": -125.0,
+   "griglia": {
+    "0-0": 0.0313,
+    "0-1": 0.0554,
+    "0-2": 0.0528,
+    "0-3": 0.033,
+    "0-4": 0.0161,
+    "1-0": 0.0397,
+    "1-1": 0.1003,
+    "1-2": 0.0868,
+    "1-3": 0.0554,
+    "1-4": 0.0269,
+    "2-0": 0.0344,
+    "2-1": 0.0618,
+    "2-2": 0.0787,
+    "2-3": 0.0469,
+    "2-4": 0.0226,
+    "3-0": 0.0196,
+    "3-1": 0.0358,
+    "3-2": 0.0332,
+    "3-3": 0.0283,
+    "3-4": 0.0127,
+    "4-0": 0.0087,
+    "4-1": 0.0158,
+    "4-2": 0.0145,
+    "4-3": 0.009,
+    "4-4": 0.0058
+   },
+   "altri_tetti": [
+    {
+     "tetto_rosso": 0.25,
+     "giocate": [
+      "1X2 2 @2.17 60€",
+      "1X2 1 @3.29 40€",
+      "OU U3.5 @1.97 25€"
+     ],
+     "prob_rosso": 0.245,
+     "atteso_su_100": -0.8,
+     "atteso": -0.95,
+     "netto": 5.2,
+     "guadagno_per_risultato": {
+      "0-0": -75.75,
+      "0-1": 54.45,
+      "0-2": 54.45,
+      "0-3": 54.45,
+      "0-4": 5.2,
+      "1-0": 55.85,
+      "1-1": -75.75,
+      "1-2": 54.45,
+      "1-3": 5.2,
+      "1-4": 5.2,
+      "2-0": 55.85,
+      "2-1": 55.85,
+      "2-2": -125.0,
+      "2-3": 5.2,
+      "2-4": 5.2,
+      "3-0": 55.85,
+      "3-1": 6.6,
+      "3-2": 6.6,
+      "3-3": -125.0,
+      "3-4": 5.2,
+      "4-0": 6.6,
+      "4-1": 6.6,
+      "4-2": 6.6,
+      "4-3": 6.6,
+      "4-4": -125.0
+     }
+    },
+    {
+     "tetto_rosso": 0.5,
+     "giocate": [
+      "OU U3.5 @1.97 125€"
+     ],
+     "prob_rosso": 0.485,
+     "atteso_su_100": 1.5,
+     "atteso": 1.86,
+     "netto": -125.0,
+     "guadagno_per_risultato": {
+      "0-0": 121.25,
+      "0-1": 121.25,
+      "0-2": 121.25,
+      "0-3": 121.25,
+      "0-4": -125.0,
+      "1-0": 121.25,
+      "1-1": 121.25,
+      "1-2": 121.25,
+      "1-3": -125.0,
+      "1-4": -125.0,
+      "2-0": 121.25,
+      "2-1": 121.25,
+      "2-2": -125.0,
+      "2-3": -125.0,
+      "2-4": -125.0,
+      "3-0": 121.25,
+      "3-1": -125.0,
+      "3-2": -125.0,
+      "3-3": -125.0,
+      "3-4": -125.0,
+      "4-0": -125.0,
+      "4-1": -125.0,
+      "4-2": -125.0,
+      "4-3": -125.0,
+      "4-4": -125.0
+     }
+    },
+    {
+     "tetto_rosso": 0.65,
+     "giocate": [
+      "OU U3.5 @1.97 125€"
+     ],
+     "prob_rosso": 0.485,
+     "atteso_su_100": 1.5,
+     "atteso": 1.86,
+     "netto": -125.0,
+     "guadagno_per_risultato": {
+      "0-0": 121.25,
+      "0-1": 121.25,
+      "0-2": 121.25,
+      "0-3": 121.25,
+      "0-4": -125.0,
+      "1-0": 121.25,
+      "1-1": 121.25,
+      "1-2": 121.25,
+      "1-3": -125.0,
+      "1-4": -125.0,
+      "2-0": 121.25,
+      "2-1": 121.25,
+      "2-2": -125.0,
+      "2-3": -125.0,
+      "2-4": -125.0,
+      "3-0": 121.25,
+      "3-1": -125.0,
+      "3-2": -125.0,
+      "3-3": -125.0,
+      "3-4": -125.0,
+      "4-0": -125.0,
+      "4-1": -125.0,
+      "4-2": -125.0,
+      "4-3": -125.0,
+      "4-4": -125.0
+     }
+    }
+   ],
+   "chi_vince_di_piu": {
+    "0-0": {
+     "conto": "LO STOLTO",
+     "su_100": -24.2
+    },
+    "0-1": {
+     "conto": "PORT-SINGLE",
+     "su_100": 117.0
+    },
+    "0-2": {
+     "conto": "PORT-SINGLE",
+     "su_100": 117.0
+    },
+    "0-3": {
+     "conto": "PORT-SINGLE",
+     "su_100": 117.0
+    },
+    "0-4": {
+     "conto": "PORT-SINGLE",
+     "su_100": 117.0
+    },
+    "1-0": {
+     "conto": "TRIO",
+     "su_100": 229.0
+    },
+    "1-1": {
+     "conto": "PORT-STRUCT",
+     "su_100": -21.0
+    },
+    "1-2": {
+     "conto": "PORT-SINGLE",
+     "su_100": 117.0
+    },
+    "1-3": {
+     "conto": "PORT-SINGLE",
+     "su_100": 117.0
+    },
+    "1-4": {
+     "conto": "PORT-SINGLE",
+     "su_100": 117.0
+    },
+    "2-0": {
+     "conto": "TRIO",
+     "su_100": 229.0
+    },
+    "2-1": {
+     "conto": "TRIO",
+     "su_100": 229.0
+    },
+    "2-2": {
+     "conto": "PORT-STRUCT",
+     "su_100": 12.1
+    },
+    "2-3": {
+     "conto": "PORT-SINGLE",
+     "su_100": 117.0
+    },
+    "2-4": {
+     "conto": "PORT-SINGLE",
+     "su_100": 117.0
+    },
+    "3-0": {
+     "conto": "TRIO",
+     "su_100": 229.0
+    },
+    "3-1": {
+     "conto": "TRIO",
+     "su_100": 229.0
+    },
+    "3-2": {
+     "conto": "TRIO",
+     "su_100": 229.0
+    },
+    "3-3": {
+     "conto": "PORT-STRUCT",
+     "su_100": 12.1
+    },
+    "3-4": {
+     "conto": "PORT-SINGLE",
+     "su_100": 117.0
+    },
+    "4-0": {
+     "conto": "TRIO",
+     "su_100": 229.0
+    },
+    "4-1": {
+     "conto": "TRIO",
+     "su_100": 229.0
+    },
+    "4-2": {
+     "conto": "TRIO",
+     "su_100": 229.0
+    },
+    "4-3": {
+     "conto": "TRIO",
+     "su_100": 229.0
+    },
+    "4-4": {
+     "conto": "PORT-STRUCT",
+     "su_100": 12.1
+    }
+   },
+   "inviluppo_atteso_su_100": 120.3,
+   "conti": {
+    "LO STOLTO": {
+     "giocate": [
+      "1X2 1 @3.29 80€",
+      "OU U3.5 @1.97 50€"
+     ],
+     "posta": 130.0,
+     "prob_rosso": 0.701,
+     "atteso_su_100": -0.5,
+     "peggiore_su_100": -100.0,
+     "netto": -130.0,
+     "netto_su_100": -100.0
+    },
+    "PESI": {
+     "giocate": [
+      "1X2 1 @3.29 100€"
+     ],
+     "posta": 100.0,
+     "prob_rosso": 0.701,
+     "atteso_su_100": -1.8,
+     "peggiore_su_100": -100.0,
+     "netto": -100.0,
+     "netto_su_100": -100.0
+    },
+    "PORT-BEST": {
+     "giocate": [
+      "1X2 2 @2.17 25€"
+     ],
+     "posta": 25.0,
+     "prob_rosso": 0.544,
+     "atteso_su_100": -1.0,
+     "peggiore_su_100": -100.0,
+     "netto": 29.25,
+     "netto_su_100": 117.0
+    },
+    "PORT-EV": {
+     "giocate": [
+      "1X2 2 @2.17 5€",
+      "1X2 2 @2.17 9€",
+      "DC 12 @1.29 9€",
+      "DC 12 @1.29 9€"
+     ],
+     "posta": 31.21,
+     "prob_rosso": 0.544,
+     "atteso_su_100": -1.9,
+     "peggiore_su_100": -100.0,
+     "netto": 21.26,
+     "netto_su_100": 68.1
+    },
+    "PORT-FK": {
+     "giocate": [
+      "1X2 2 @2.17 10€",
+      "DC 12 @1.29 5€"
+     ],
+     "posta": 14.4,
+     "prob_rosso": 0.544,
+     "atteso_su_100": -1.5,
+     "peggiore_su_100": -100.0,
+     "netto": 12.8,
+     "netto_su_100": 88.9
+    },
+    "PORT-LEADER": {
+     "giocate": [
+      "1X2 2 @2.17 25€"
+     ],
+     "posta": 25.0,
+     "prob_rosso": 0.544,
+     "atteso_su_100": -1.0,
+     "peggiore_su_100": -100.0,
+     "netto": 29.25,
+     "netto_su_100": 117.0
+    },
+    "PORT-SHRINK": {
+     "giocate": [
+      "1X2 2 @2.17 8€",
+      "1X2 2 @2.17 8€"
+     ],
+     "posta": 16.66,
+     "prob_rosso": 0.544,
+     "atteso_su_100": -1.0,
+     "peggiore_su_100": -100.0,
+     "netto": 19.49,
+     "netto_su_100": 117.0
+    },
+    "PORT-SINGLE": {
+     "giocate": [
+      "1X2 2 @2.17 25€"
+     ],
+     "posta": 25.0,
+     "prob_rosso": 0.544,
+     "atteso_su_100": -1.0,
+     "peggiore_su_100": -100.0,
+     "netto": 29.25,
+     "netto_su_100": 117.0
+    },
+    "PORT-STRUCT": {
+     "giocate": [
+      "OU O1.5 @1.1 5€",
+      "DC 12 @1.29 5€",
+      "OU O2.5 @1.39 8€",
+      "BTTS YES @1.33 8€",
+      "BTTS YES @1.33 8€"
+     ],
+     "posta": 33.6,
+     "prob_rosso": 0.405,
+     "atteso_su_100": -5.6,
+     "peggiore_su_100": -100.0,
+     "netto": 10.27,
+     "netto_su_100": 30.6
+    },
+    "PORT-TRIPLE": {
+     "giocate": [
+      "1X2 2 @2.17 8€",
+      "1X2 2 @2.17 8€"
+     ],
+     "posta": 16.66,
+     "prob_rosso": 0.544,
+     "atteso_su_100": -1.0,
+     "peggiore_su_100": -100.0,
+     "netto": 19.49,
+     "netto_su_100": 117.0
+    },
+    "SAGGIO": {
+     "giocate": [
+      "1X2 1 @3.29 50€",
+      "1X2 2 @2.17 75€"
+     ],
+     "posta": 125.0,
+     "prob_rosso": 0.245,
+     "atteso_su_100": -1.3,
+     "peggiore_su_100": -100.0,
+     "netto": 37.75,
+     "netto_su_100": 30.2
+    },
+    "TRIO": {
+     "giocate": [
+      "1X2 1 @3.29 59€"
+     ],
+     "posta": 59.0,
+     "prob_rosso": 0.701,
+     "atteso_su_100": -1.8,
+     "peggiore_su_100": -100.0,
+     "netto": -59.0,
+     "netto_su_100": -100.0
+    }
+   }
+  },
+  {
+   "partita": "Lecce – Inter",
+   "giornata": 16,
+   "calcio_inizio": "2026-12-18T19:45:00Z",
+   "risultato": "1–5",
+   "budget": 125.0,
+   "tetto_rosso": 0.35,
+   "cesto": [
+    {
+     "giocata": "OU O3.5",
+     "quota": 2.14,
+     "da": [
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "p": 0.4811,
+     "valore": 0.0296
+    },
+    {
+     "giocata": "1X2 2",
+     "quota": 1.33,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.7475,
+     "valore": -0.0058
+    },
+    {
+     "giocata": "OU U2.5",
+     "quota": 2.86,
+     "da": [
+      "SAGGIO"
+     ],
+     "p": 0.3467,
+     "valore": -0.0084
+    },
+    {
+     "giocata": "OU U3.5",
+     "quota": 1.83,
+     "da": [
+      "LO STOLTO"
+     ],
+     "p": 0.5189,
+     "valore": -0.0505
+    },
+    {
+     "giocata": "BTTS YES",
+     "quota": 1.72,
+     "da": [
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "p": 0.5514,
+     "valore": -0.0517
+    },
+    {
+     "giocata": "OU O1.5",
+     "quota": 1.09,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.8625,
+     "valore": -0.0599
+    },
+    {
+     "giocata": "OU O2.5",
+     "quota": 1.41,
+     "da": [
+      "LO STOLTO",
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-LEADER",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "TRIO"
+     ],
+     "p": 0.6533,
+     "valore": -0.0788
+    }
+   ],
+   "furbo": [
+    {
+     "sup": "OU",
+     "sel": "O3.5",
+     "quota": 2.14,
+     "book": "1xbet",
+     "posta": 80.0,
+     "p": 0.4811,
+     "ev": 0.0296,
+     "da": [
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "perche": "la propongono PESI, BEST, EV, FK, LEADER, SHRINK, SINGLE, STRUCT, TRIPLE, SAGGIO, TRIO; il Saggio la vede al 48%, alla quota 2.14 vale +3.0%"
+    },
+    {
+     "sup": "OU",
+     "sel": "U2.5",
+     "quota": 2.86,
+     "book": "1xbet",
+     "posta": 45.0,
+     "p": 0.3467,
+     "ev": -0.0084,
+     "da": [
+      "SAGGIO"
+     ],
+     "perche": "la propongono SAGGIO; il Saggio la vede al 35%, alla quota 2.86 vale -0.8%"
+    }
+   ],
+   "posta": 125.0,
+   "stat": {
+    "prob_rosso": 0.172,
+    "atteso": 1.99,
+    "atteso_su_100": 1.6,
+    "peggiore": -125.0,
+    "caselle_rosse_0_4": 4
+   },
+   "nota": null,
+   "netto": 46.2,
+   "griglia": {
+    "0-0": 0.0279,
+    "0-1": 0.084,
+    "0-2": 0.117,
+    "0-3": 0.0701,
+    "0-4": 0.051,
+    "1-0": 0.0256,
+    "1-1": 0.0786,
+    "1-2": 0.0761,
+    "1-3": 0.0718,
+    "1-4": 0.0519,
+    "2-0": 0.0135,
+    "2-1": 0.0229,
+    "2-2": 0.0358,
+    "2-3": 0.0372,
+    "2-4": 0.0267,
+    "3-0": 0.003,
+    "3-1": 0.0081,
+    "3-2": 0.0111,
+    "3-3": 0.0117,
+    "3-4": 0.0093,
+    "4-0": 0.0008,
+    "4-1": 0.0022,
+    "4-2": 0.003,
+    "4-3": 0.0027,
+    "4-4": 0.0022
+   },
+   "altri_tetti": [
+    {
+     "tetto_rosso": 0.25,
+     "giocate": [
+      "OU O3.5 @2.14 80€",
+      "OU U2.5 @2.86 45€"
+     ],
+     "prob_rosso": 0.172,
+     "atteso_su_100": 1.6,
+     "atteso": 1.99,
+     "netto": 46.2,
+     "guadagno_per_risultato": {
+      "0-0": 3.7,
+      "0-1": 3.7,
+      "0-2": 3.7,
+      "0-3": -125.0,
+      "0-4": 46.2,
+      "1-0": 3.7,
+      "1-1": 3.7,
+      "1-2": -125.0,
+      "1-3": 46.2,
+      "1-4": 46.2,
+      "2-0": 3.7,
+      "2-1": -125.0,
+      "2-2": 46.2,
+      "2-3": 46.2,
+      "2-4": 46.2,
+      "3-0": -125.0,
+      "3-1": 46.2,
+      "3-2": 46.2,
+      "3-3": 46.2,
+      "3-4": 46.2,
+      "4-0": 46.2,
+      "4-1": 46.2,
+      "4-2": 46.2,
+      "4-3": 46.2,
+      "4-4": 46.2
+     }
+    },
+    {
+     "tetto_rosso": 0.5,
+     "giocate": [
+      "OU O3.5 @2.14 80€",
+      "OU U2.5 @2.86 45€"
+     ],
+     "prob_rosso": 0.172,
+     "atteso_su_100": 1.6,
+     "atteso": 1.99,
+     "netto": 46.2,
+     "guadagno_per_risultato": {
+      "0-0": 3.7,
+      "0-1": 3.7,
+      "0-2": 3.7,
+      "0-3": -125.0,
+      "0-4": 46.2,
+      "1-0": 3.7,
+      "1-1": 3.7,
+      "1-2": -125.0,
+      "1-3": 46.2,
+      "1-4": 46.2,
+      "2-0": 3.7,
+      "2-1": -125.0,
+      "2-2": 46.2,
+      "2-3": 46.2,
+      "2-4": 46.2,
+      "3-0": -125.0,
+      "3-1": 46.2,
+      "3-2": 46.2,
+      "3-3": 46.2,
+      "3-4": 46.2,
+      "4-0": 46.2,
+      "4-1": 46.2,
+      "4-2": 46.2,
+      "4-3": 46.2,
+      "4-4": 46.2
+     }
+    },
+    {
+     "tetto_rosso": 0.65,
+     "giocate": [
+      "OU O3.5 @2.14 125€"
+     ],
+     "prob_rosso": 0.519,
+     "atteso_su_100": 3.0,
+     "atteso": 3.7,
+     "netto": 142.5,
+     "guadagno_per_risultato": {
+      "0-0": -125.0,
+      "0-1": -125.0,
+      "0-2": -125.0,
+      "0-3": -125.0,
+      "0-4": 142.5,
+      "1-0": -125.0,
+      "1-1": -125.0,
+      "1-2": -125.0,
+      "1-3": 142.5,
+      "1-4": 142.5,
+      "2-0": -125.0,
+      "2-1": -125.0,
+      "2-2": 142.5,
+      "2-3": 142.5,
+      "2-4": 142.5,
+      "3-0": -125.0,
+      "3-1": 142.5,
+      "3-2": 142.5,
+      "3-3": 142.5,
+      "3-4": 142.5,
+      "4-0": 142.5,
+      "4-1": 142.5,
+      "4-2": 142.5,
+      "4-3": 142.5,
+      "4-4": 142.5
+     }
+    }
+   ],
+   "chi_vince_di_piu": {
+    "0-0": {
+     "conto": "SAGGIO",
+     "su_100": 14.4
+    },
+    "0-1": {
+     "conto": "SAGGIO",
+     "su_100": 14.4
+    },
+    "0-2": {
+     "conto": "SAGGIO",
+     "su_100": 14.4
+    },
+    "0-3": {
+     "conto": "LO STOLTO",
+     "su_100": 59.3
+    },
+    "0-4": {
+     "conto": "PORT-LEADER",
+     "su_100": 77.5
+    },
+    "1-0": {
+     "conto": "SAGGIO",
+     "su_100": 14.4
+    },
+    "1-1": {
+     "conto": "PORT-FK",
+     "su_100": 31.7
+    },
+    "1-2": {
+     "conto": "LO STOLTO",
+     "su_100": 59.3
+    },
+    "1-3": {
+     "conto": "PORT-SHRINK",
+     "su_100": 95.3
+    },
+    "1-4": {
+     "conto": "PORT-SHRINK",
+     "su_100": 95.3
+    },
+    "2-0": {
+     "conto": "SAGGIO",
+     "su_100": 14.4
+    },
+    "2-1": {
+     "conto": "LO STOLTO",
+     "su_100": 59.3
+    },
+    "2-2": {
+     "conto": "PORT-SHRINK",
+     "su_100": 95.3
+    },
+    "2-3": {
+     "conto": "PORT-SHRINK",
+     "su_100": 95.3
+    },
+    "2-4": {
+     "conto": "PORT-SHRINK",
+     "su_100": 95.3
+    },
+    "3-0": {
+     "conto": "LO STOLTO",
+     "su_100": 59.3
+    },
+    "3-1": {
+     "conto": "PORT-SHRINK",
+     "su_100": 95.3
+    },
+    "3-2": {
+     "conto": "PORT-SHRINK",
+     "su_100": 95.3
+    },
+    "3-3": {
+     "conto": "PORT-SHRINK",
+     "su_100": 95.3
+    },
+    "3-4": {
+     "conto": "PORT-SHRINK",
+     "su_100": 95.3
+    },
+    "4-0": {
+     "conto": "PORT-LEADER",
+     "su_100": 77.5
+    },
+    "4-1": {
+     "conto": "PORT-SHRINK",
+     "su_100": 95.3
+    },
+    "4-2": {
+     "conto": "PORT-SHRINK",
+     "su_100": 95.3
+    },
+    "4-3": {
+     "conto": "PORT-SHRINK",
+     "su_100": 95.3
+    },
+    "4-4": {
+     "conto": "PORT-SHRINK",
+     "su_100": 95.3
+    }
+   },
+   "inviluppo_atteso_su_100": 60.5,
+   "conti": {
+    "LO STOLTO": {
+     "giocate": [
+      "OU O2.5 @1.41 65€",
+      "OU U3.5 @1.83 50€"
+     ],
+     "posta": 115.0,
+     "prob_rosso": 0.828,
+     "atteso_su_100": -6.7,
+     "peggiore_su_100": -20.4,
+     "netto": -23.35,
+     "netto_su_100": -20.3
+    },
+    "PESI": {
+     "giocate": [
+      "OU O3.5 @2.14 100€",
+      "OU O2.5 @1.41 100€",
+      "BTTS YES @1.72 100€"
+     ],
+     "posta": 300.0,
+     "prob_rosso": 0.42,
+     "atteso_su_100": -3.4,
+     "peggiore_su_100": -100.0,
+     "netto": 227.0,
+     "netto_su_100": 75.7
+    },
+    "PORT-BEST": {
+     "giocate": [
+      "OU O3.5 @2.14 25€",
+      "BTTS YES @1.72 25€",
+      "OU O2.5 @1.41 25€"
+     ],
+     "posta": 75.0,
+     "prob_rosso": 0.42,
+     "atteso_su_100": -3.4,
+     "peggiore_su_100": -100.0,
+     "netto": 56.75,
+     "netto_su_100": 75.7
+    },
+    "PORT-EV": {
+     "giocate": [
+      "OU O3.5 @2.14 5€",
+      "BTTS YES @1.72 5€",
+      "OU O2.5 @1.41 9€",
+      "OU O3.5 @2.14 26€"
+     ],
+     "posta": 45.07,
+     "prob_rosso": 0.519,
+     "atteso_su_100": -0.1,
+     "peggiore_su_100": -100.0,
+     "netto": 42.87,
+     "netto_su_100": 95.1
+    },
+    "PORT-FK": {
+     "giocate": [
+      "OU O3.5 @2.14 15€",
+      "BTTS YES @1.72 49€"
+     ],
+     "posta": 64.0,
+     "prob_rosso": 0.449,
+     "atteso_su_100": -3.3,
+     "peggiore_su_100": -100.0,
+     "netto": 52.38,
+     "netto_su_100": 81.8
+    },
+    "PORT-LEADER": {
+     "giocate": [
+      "OU O3.5 @2.14 25€",
+      "OU O2.5 @1.41 25€"
+     ],
+     "posta": 50.0,
+     "prob_rosso": 0.519,
+     "atteso_su_100": -2.5,
+     "peggiore_su_100": -100.0,
+     "netto": 38.75,
+     "netto_su_100": 77.5
+    },
+    "PORT-SHRINK": {
+     "giocate": [
+      "OU O3.5 @2.14 8€",
+      "OU O3.5 @2.14 8€",
+      "BTTS YES @1.72 8€",
+      "OU O3.5 @2.14 25€",
+      "BTTS YES @1.72 25€"
+     ],
+     "posta": 74.99,
+     "prob_rosso": 0.519,
+     "atteso_su_100": -0.7,
+     "peggiore_su_100": -100.0,
+     "netto": 71.49,
+     "netto_su_100": 95.3
+    },
+    "PORT-SINGLE": {
+     "giocate": [
+      "OU O3.5 @2.14 25€",
+      "BTTS YES @1.72 25€",
+      "OU O2.5 @1.41 25€"
+     ],
+     "posta": 75.0,
+     "prob_rosso": 0.42,
+     "atteso_su_100": -3.4,
+     "peggiore_su_100": -100.0,
+     "netto": 56.75,
+     "netto_su_100": 75.7
+    },
+    "PORT-STRUCT": {
+     "giocate": [
+      "OU O1.5 @1.09 5€",
+      "OU O2.5 @1.41 5€",
+      "1X2 2 @1.33 8€",
+      "1X2 2 @1.33 8€",
+      "BTTS YES @1.72 8€",
+      "OU O3.5 @2.14 24€"
+     ],
+     "posta": 57.6,
+     "prob_rosso": 0.519,
+     "atteso_su_100": -0.8,
+     "peggiore_su_100": -100.0,
+     "netto": 40.8,
+     "netto_su_100": 70.8
+    },
+    "PORT-TRIPLE": {
+     "giocate": [
+      "OU O3.5 @2.14 8€",
+      "OU O3.5 @2.14 8€",
+      "BTTS YES @1.72 8€",
+      "OU O2.5 @1.41 8€"
+     ],
+     "posta": 33.32,
+     "prob_rosso": 0.519,
+     "atteso_su_100": -1.8,
+     "peggiore_su_100": -100.0,
+     "netto": 28.41,
+     "netto_su_100": 85.3
+    },
+    "SAGGIO": {
+     "giocate": [
+      "OU O3.5 @2.14 75€",
+      "OU U2.5 @2.86 50€"
+     ],
+     "posta": 125.0,
+     "prob_rosso": 0.172,
+     "atteso_su_100": 1.4,
+     "peggiore_su_100": -100.0,
+     "netto": 35.5,
+     "netto_su_100": 28.4
+    },
+    "TRIO": {
+     "giocate": [
+      "OU O3.5 @2.14 100€",
+      "OU O2.5 @1.41 100€"
+     ],
+     "posta": 200.0,
+     "prob_rosso": 0.519,
+     "atteso_su_100": -2.5,
+     "peggiore_su_100": -100.0,
+     "netto": 155.0,
+     "netto_su_100": 77.5
+    }
+   }
+  },
+  {
+   "partita": "Sassuolo – Parma",
+   "giornata": 16,
+   "calcio_inizio": "2026-12-19T14:00:00Z",
+   "risultato": "4–1",
+   "budget": 125.0,
+   "tetto_rosso": 0.35,
+   "cesto": [
+    {
+     "giocata": "1X2 2",
+     "quota": 4.28,
+     "da": [
+      "PESI",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "p": 0.2359,
+     "valore": 0.0095
+    },
+    {
+     "giocata": "OU U2.5",
+     "quota": 2.04,
+     "da": [
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-TRIPLE",
+      "SAGGIO"
+     ],
+     "p": 0.4845,
+     "valore": -0.0115
+    },
+    {
+     "giocata": "DC X2",
+     "quota": 1.99,
+     "da": [
+      "PORT-EV",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-TRIPLE"
+     ],
+     "p": 0.4951,
+     "valore": -0.0148
+    },
+    {
+     "giocata": "OU O2.5",
+     "quota": 1.9,
+     "da": [
+      "LO STOLTO"
+     ],
+     "p": 0.5155,
+     "valore": -0.0206
+    },
+    {
+     "giocata": "OU U3.5",
+     "quota": 1.38,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.7018,
+     "valore": -0.0315
+    },
+    {
+     "giocata": "DC 12",
+     "quota": 1.3,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.7408,
+     "valore": -0.037
+    },
+    {
+     "giocata": "BTTS NO",
+     "quota": 2.02,
+     "da": [
+      "LO STOLTO"
+     ],
+     "p": 0.4536,
+     "valore": -0.0837
+    }
+   ],
+   "furbo": [
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.38,
+     "book": "1xbet",
+     "posta": 95.0,
+     "p": 0.7018,
+     "ev": -0.0315,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "perche": "la propongono STRUCT; il Saggio la vede al 70%, alla quota 1.38 vale -3.1%"
+    },
+    {
+     "sup": "1X2",
+     "sel": "2",
+     "quota": 4.28,
+     "book": "1xbet",
+     "posta": 30.0,
+     "p": 0.2359,
+     "ev": 0.0095,
+     "da": [
+      "PESI",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "perche": "la propongono PESI, SAGGIO, TRIO; il Saggio la vede al 24%, alla quota 4.28 vale +1.0%"
+    }
+   ],
+   "posta": 125.0,
+   "stat": {
+    "prob_rosso": 0.232,
+    "atteso": -2.7,
+    "atteso_su_100": -2.2,
+    "peggiore": -125.0,
+    "caselle_rosse_0_4": 9
+   },
+   "nota": null,
+   "netto": -125.0,
+   "griglia": {
+    "0-0": 0.0674,
+    "0-1": 0.0618,
+    "0-2": 0.0366,
+    "0-3": 0.0147,
+    "0-4": 0.0045,
+    "1-0": 0.1101,
+    "1-1": 0.1224,
+    "1-2": 0.0568,
+    "1-3": 0.0227,
+    "1-4": 0.0069,
+    "2-0": 0.0862,
+    "2-1": 0.1004,
+    "2-2": 0.0563,
+    "2-3": 0.0175,
+    "2-4": 0.0053,
+    "3-0": 0.0453,
+    "3-1": 0.0525,
+    "3-2": 0.0308,
+    "3-3": 0.0116,
+    "3-4": 0.0027,
+    "4-0": 0.0179,
+    "4-1": 0.0207,
+    "4-2": 0.0121,
+    "4-3": 0.0048,
+    "4-4": 0.0014
+   },
+   "altri_tetti": [
+    {
+     "tetto_rosso": 0.25,
+     "giocate": [
+      "OU U3.5 @1.38 95€",
+      "1X2 2 @4.28 30€"
+     ],
+     "prob_rosso": 0.232,
+     "atteso_su_100": -2.2,
+     "atteso": -2.7,
+     "netto": -125.0,
+     "guadagno_per_risultato": {
+      "0-0": 6.1,
+      "0-1": 134.5,
+      "0-2": 134.5,
+      "0-3": 134.5,
+      "0-4": 3.4,
+      "1-0": 6.1,
+      "1-1": 6.1,
+      "1-2": 134.5,
+      "1-3": 3.4,
+      "1-4": 3.4,
+      "2-0": 6.1,
+      "2-1": 6.1,
+      "2-2": -125.0,
+      "2-3": 3.4,
+      "2-4": 3.4,
+      "3-0": 6.1,
+      "3-1": -125.0,
+      "3-2": -125.0,
+      "3-3": -125.0,
+      "3-4": 3.4,
+      "4-0": -125.0,
+      "4-1": -125.0,
+      "4-2": -125.0,
+      "4-3": -125.0,
+      "4-4": -125.0
+     }
+    },
+    {
+     "tetto_rosso": 0.5,
+     "giocate": [
+      "OU U2.5 @2.04 65€",
+      "1X2 2 @4.28 60€"
+     ],
+     "prob_rosso": 0.378,
+     "atteso_su_100": -0.1,
+     "atteso": -0.18,
+     "netto": -125.0,
+     "guadagno_per_risultato": {
+      "0-0": 7.6,
+      "0-1": 264.4,
+      "0-2": 264.4,
+      "0-3": 131.8,
+      "0-4": 131.8,
+      "1-0": 7.6,
+      "1-1": 7.6,
+      "1-2": 131.8,
+      "1-3": 131.8,
+      "1-4": 131.8,
+      "2-0": 7.6,
+      "2-1": -125.0,
+      "2-2": -125.0,
+      "2-3": 131.8,
+      "2-4": 131.8,
+      "3-0": -125.0,
+      "3-1": -125.0,
+      "3-2": -125.0,
+      "3-3": -125.0,
+      "3-4": 131.8,
+      "4-0": -125.0,
+      "4-1": -125.0,
+      "4-2": -125.0,
+      "4-3": -125.0,
+      "4-4": -125.0
+     }
+    },
+    {
+     "tetto_rosso": 0.65,
+     "giocate": [
+      "OU U2.5 @2.04 65€",
+      "1X2 2 @4.28 60€"
+     ],
+     "prob_rosso": 0.378,
+     "atteso_su_100": -0.1,
+     "atteso": -0.18,
+     "netto": -125.0,
+     "guadagno_per_risultato": {
+      "0-0": 7.6,
+      "0-1": 264.4,
+      "0-2": 264.4,
+      "0-3": 131.8,
+      "0-4": 131.8,
+      "1-0": 7.6,
+      "1-1": 7.6,
+      "1-2": 131.8,
+      "1-3": 131.8,
+      "1-4": 131.8,
+      "2-0": 7.6,
+      "2-1": -125.0,
+      "2-2": -125.0,
+      "2-3": 131.8,
+      "2-4": 131.8,
+      "3-0": -125.0,
+      "3-1": -125.0,
+      "3-2": -125.0,
+      "3-3": -125.0,
+      "3-4": 131.8,
+      "4-0": -125.0,
+      "4-1": -125.0,
+      "4-2": -125.0,
+      "4-3": -125.0,
+      "4-4": -125.0
+     }
+    }
+   ],
+   "chi_vince_di_piu": {
+    "0-0": {
+     "conto": "PORT-FK",
+     "su_100": 104.0
+    },
+    "0-1": {
+     "conto": "TRIO",
+     "su_100": 328.0
+    },
+    "0-2": {
+     "conto": "TRIO",
+     "su_100": 328.0
+    },
+    "0-3": {
+     "conto": "TRIO",
+     "su_100": 328.0
+    },
+    "0-4": {
+     "conto": "TRIO",
+     "su_100": 328.0
+    },
+    "1-0": {
+     "conto": "PORT-FK",
+     "su_100": 104.0
+    },
+    "1-1": {
+     "conto": "PORT-FK",
+     "su_100": 104.0
+    },
+    "1-2": {
+     "conto": "TRIO",
+     "su_100": 328.0
+    },
+    "1-3": {
+     "conto": "TRIO",
+     "su_100": 328.0
+    },
+    "1-4": {
+     "conto": "TRIO",
+     "su_100": 328.0
+    },
+    "2-0": {
+     "conto": "PORT-FK",
+     "su_100": 104.0
+    },
+    "2-1": {
+     "conto": "PORT-STRUCT",
+     "su_100": 36.2
+    },
+    "2-2": {
+     "conto": "PORT-SHRINK",
+     "su_100": 99.0
+    },
+    "2-3": {
+     "conto": "TRIO",
+     "su_100": 328.0
+    },
+    "2-4": {
+     "conto": "TRIO",
+     "su_100": 328.0
+    },
+    "3-0": {
+     "conto": "LO STOLTO",
+     "su_100": 96.0
+    },
+    "3-1": {
+     "conto": "LO STOLTO",
+     "su_100": -5.0
+    },
+    "3-2": {
+     "conto": "LO STOLTO",
+     "su_100": -5.0
+    },
+    "3-3": {
+     "conto": "PORT-SHRINK",
+     "su_100": 99.0
+    },
+    "3-4": {
+     "conto": "TRIO",
+     "su_100": 328.0
+    },
+    "4-0": {
+     "conto": "LO STOLTO",
+     "su_100": 96.0
+    },
+    "4-1": {
+     "conto": "LO STOLTO",
+     "su_100": -5.0
+    },
+    "4-2": {
+     "conto": "LO STOLTO",
+     "su_100": -5.0
+    },
+    "4-3": {
+     "conto": "LO STOLTO",
+     "su_100": -5.0
+    },
+    "4-4": {
+     "conto": "PORT-SHRINK",
+     "su_100": 99.0
+    }
+   },
+   "inviluppo_atteso_su_100": 134.1,
+   "conti": {
+    "LO STOLTO": {
+     "giocate": [
+      "OU O2.5 @1.9 65€",
+      "BTTS NO @2.02 65€"
+     ],
+     "posta": 130.0,
+     "prob_rosso": 0.546,
+     "atteso_su_100": -5.2,
+     "peggiore_su_100": -100.0,
+     "netto": -6.5,
+     "netto_su_100": -5.0
+    },
+    "PESI": {
+     "giocate": [
+      "1X2 2 @4.28 100€"
+     ],
+     "posta": 100.0,
+     "prob_rosso": 0.764,
+     "atteso_su_100": 0.9,
+     "peggiore_su_100": -100.0,
+     "netto": -100.0,
+     "netto_su_100": -100.0
+    },
+    "PORT-EV": {
+     "giocate": [
+      "DC X2 @1.99 9€",
+      "DC X2 @1.99 9€",
+      "OU U2.5 @2.04 9€",
+      "OU U2.5 @2.04 9€"
+     ],
+     "posta": 34.68,
+     "prob_rosso": 0.515,
+     "atteso_su_100": -1.3,
+     "peggiore_su_100": -100.0,
+     "netto": -34.68,
+     "netto_su_100": -100.0
+    },
+    "PORT-FK": {
+     "giocate": [
+      "OU U2.5 @2.04 5€"
+     ],
+     "posta": 4.6,
+     "prob_rosso": 0.515,
+     "atteso_su_100": -1.3,
+     "peggiore_su_100": -100.0,
+     "netto": -4.6,
+     "netto_su_100": -100.0
+    },
+    "PORT-LEADER": {
+     "giocate": [
+      "DC X2 @1.99 25€"
+     ],
+     "posta": 25.0,
+     "prob_rosso": 0.505,
+     "atteso_su_100": -1.5,
+     "peggiore_su_100": -100.0,
+     "netto": -25.0,
+     "netto_su_100": -100.0
+    },
+    "PORT-SHRINK": {
+     "giocate": [
+      "DC X2 @1.99 8€"
+     ],
+     "posta": 8.33,
+     "prob_rosso": 0.505,
+     "atteso_su_100": -1.4,
+     "peggiore_su_100": -100.0,
+     "netto": -8.33,
+     "netto_su_100": -100.0
+    },
+    "PORT-STRUCT": {
+     "giocate": [
+      "DC 12 @1.3 5€",
+      "OU U3.5 @1.38 8€",
+      "OU U3.5 @1.38 8€"
+     ],
+     "posta": 20.8,
+     "prob_rosso": 0.298,
+     "atteso_su_100": -3.3,
+     "peggiore_su_100": -100.0,
+     "netto": -14.56,
+     "netto_su_100": -70.0
+    },
+    "PORT-TRIPLE": {
+     "giocate": [
+      "DC X2 @1.99 8€",
+      "DC X2 @1.99 8€",
+      "OU U2.5 @2.04 8€",
+      "OU U2.5 @2.04 25€"
+     ],
+     "posta": 49.99,
+     "prob_rosso": 0.515,
+     "atteso_su_100": -1.3,
+     "peggiore_su_100": -100.0,
+     "netto": -49.99,
+     "netto_su_100": -100.0
+    },
+    "SAGGIO": {
+     "giocate": [
+      "OU U2.5 @2.04 60€",
+      "1X2 2 @4.28 60€"
+     ],
+     "posta": 120.0,
+     "prob_rosso": 0.378,
+     "atteso_su_100": -0.1,
+     "peggiore_su_100": -100.0,
+     "netto": -120.0,
+     "netto_su_100": -100.0
+    },
+    "TRIO": {
+     "giocate": [
+      "1X2 2 @4.28 100€"
+     ],
+     "posta": 100.0,
+     "prob_rosso": 0.764,
+     "atteso_su_100": 0.9,
+     "peggiore_su_100": -100.0,
+     "netto": -100.0,
+     "netto_su_100": -100.0
+    }
+   }
+  },
+  {
+   "partita": "Milan – Como",
+   "giornata": 16,
+   "calcio_inizio": "2026-12-19T17:00:00Z",
+   "risultato": "1–1",
+   "budget": 125.0,
+   "tetto_rosso": 0.35,
+   "cesto": [
+    {
+     "giocata": "OU U3.5",
+     "quota": 1.42,
+     "da": [
+      "LO STOLTO",
+      "PESI",
+      "PORT-BEST",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "p": 0.7066,
+     "valore": 0.0034
+    },
+    {
+     "giocata": "OU U2.5",
+     "quota": 2.14,
+     "da": [
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE",
+      "TRIO"
+     ],
+     "p": 0.4679,
+     "valore": 0.0012
+    },
+    {
+     "giocata": "BTTS NO",
+     "quota": 2.26,
+     "da": [
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE",
+      "TRIO"
+     ],
+     "p": 0.436,
+     "valore": -0.0145
+    },
+    {
+     "giocata": "OU U1.5",
+     "quota": 4.09,
+     "da": [
+      "MERCATO",
+      "PESI",
+      "TRIO"
+     ],
+     "p": 0.2408,
+     "valore": -0.0152
+    },
+    {
+     "giocata": "DC 1X",
+     "quota": 1.52,
+     "da": [
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "p": 0.6415,
+     "valore": -0.0249
+    },
+    {
+     "giocata": "OU O2.5",
+     "quota": 1.83,
+     "da": [
+      "LO STOLTO"
+     ],
+     "p": 0.5321,
+     "valore": -0.0262
+    },
+    {
+     "giocata": "DC 12",
+     "quota": 1.33,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.7279,
+     "valore": -0.0319
+    },
+    {
+     "giocata": "OU O1.5",
+     "quota": 1.22,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.7592,
+     "valore": -0.0738
+    }
+   ],
+   "furbo": [
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.42,
+     "book": "1xbet",
+     "posta": 125.0,
+     "p": 0.7066,
+     "ev": 0.0034,
+     "da": [
+      "LO STOLTO",
+      "PESI",
+      "PORT-BEST",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "perche": "la propongono LO STOLTO, PESI, BEST, SHRINK, SINGLE, STRUCT, TRIPLE, SAGGIO, TRIO; il Saggio la vede al 71%, alla quota 1.42 vale +0.3%"
+    }
+   ],
+   "posta": 125.0,
+   "stat": {
+    "prob_rosso": 0.293,
+    "atteso": 0.42,
+    "atteso_su_100": 0.3,
+    "peggiore": -125.0,
+    "caselle_rosse_0_4": 15
+   },
+   "nota": null,
+   "netto": 52.5,
+   "griglia": {
+    "0-0": 0.0746,
+    "0-1": 0.0814,
+    "0-2": 0.0527,
+    "0-3": 0.0304,
+    "0-4": 0.0101,
+    "1-0": 0.0848,
+    "1-1": 0.1201,
+    "1-2": 0.087,
+    "1-3": 0.0378,
+    "1-4": 0.0125,
+    "2-0": 0.0543,
+    "2-1": 0.0905,
+    "2-2": 0.0644,
+    "2-3": 0.0237,
+    "2-4": 0.0078,
+    "3-0": 0.0308,
+    "3-1": 0.0388,
+    "3-2": 0.0246,
+    "3-3": 0.0118,
+    "3-4": 0.0033,
+    "4-0": 0.01,
+    "4-1": 0.0126,
+    "4-2": 0.0079,
+    "4-3": 0.0034,
+    "4-4": 0.0012
+   },
+   "altri_tetti": [
+    {
+     "tetto_rosso": 0.25,
+     "giocate": [
+      "DC 1X @1.52 45€",
+      "OU U3.5 @1.42 45€",
+      "OU O2.5 @1.83 35€"
+     ],
+     "prob_rosso": 0.241,
+     "atteso_su_100": -1.5,
+     "atteso": -1.89,
+     "netto": 7.3,
+     "guadagno_per_risultato": {
+      "0-0": 7.3,
+      "0-1": -61.1,
+      "0-2": -61.1,
+      "0-3": 2.95,
+      "0-4": -60.95,
+      "1-0": 7.3,
+      "1-1": 7.3,
+      "1-2": 2.95,
+      "1-3": -60.95,
+      "1-4": -60.95,
+      "2-0": 7.3,
+      "2-1": 71.35,
+      "2-2": 7.45,
+      "2-3": -60.95,
+      "2-4": -60.95,
+      "3-0": 71.35,
+      "3-1": 7.45,
+      "3-2": 7.45,
+      "3-3": 7.45,
+      "3-4": -60.95,
+      "4-0": 7.45,
+      "4-1": 7.45,
+      "4-2": 7.45,
+      "4-3": 7.45,
+      "4-4": 7.45
+     }
+    },
+    {
+     "tetto_rosso": 0.5,
+     "giocate": [
+      "OU U3.5 @1.42 125€"
+     ],
+     "prob_rosso": 0.293,
+     "atteso_su_100": 0.3,
+     "atteso": 0.42,
+     "netto": 52.5,
+     "guadagno_per_risultato": {
+      "0-0": 52.5,
+      "0-1": 52.5,
+      "0-2": 52.5,
+      "0-3": 52.5,
+      "0-4": -125.0,
+      "1-0": 52.5,
+      "1-1": 52.5,
+      "1-2": 52.5,
+      "1-3": -125.0,
+      "1-4": -125.0,
+      "2-0": 52.5,
+      "2-1": 52.5,
+      "2-2": -125.0,
+      "2-3": -125.0,
+      "2-4": -125.0,
+      "3-0": 52.5,
+      "3-1": -125.0,
+      "3-2": -125.0,
+      "3-3": -125.0,
+      "3-4": -125.0,
+      "4-0": -125.0,
+      "4-1": -125.0,
+      "4-2": -125.0,
+      "4-3": -125.0,
+      "4-4": -125.0
+     }
+    },
+    {
+     "tetto_rosso": 0.65,
+     "giocate": [
+      "OU U3.5 @1.42 125€"
+     ],
+     "prob_rosso": 0.293,
+     "atteso_su_100": 0.3,
+     "atteso": 0.42,
+     "netto": 52.5,
+     "guadagno_per_risultato": {
+      "0-0": 52.5,
+      "0-1": 52.5,
+      "0-2": 52.5,
+      "0-3": 52.5,
+      "0-4": -125.0,
+      "1-0": 52.5,
+      "1-1": 52.5,
+      "1-2": 52.5,
+      "1-3": -125.0,
+      "1-4": -125.0,
+      "2-0": 52.5,
+      "2-1": 52.5,
+      "2-2": -125.0,
+      "2-3": -125.0,
+      "2-4": -125.0,
+      "3-0": 52.5,
+      "3-1": -125.0,
+      "3-2": -125.0,
+      "3-3": -125.0,
+      "3-4": -125.0,
+      "4-0": -125.0,
+      "4-1": -125.0,
+      "4-2": -125.0,
+      "4-3": -125.0,
+      "4-4": -125.0
+     }
+    }
+   ],
+   "chi_vince_di_piu": {
+    "0-0": {
+     "conto": "MERCATO",
+     "su_100": 309.0
+    },
+    "0-1": {
+     "conto": "MERCATO",
+     "su_100": 309.0
+    },
+    "0-2": {
+     "conto": "PORT-FK",
+     "su_100": 123.6
+    },
+    "0-3": {
+     "conto": "PORT-FK",
+     "su_100": 80.1
+    },
+    "0-4": {
+     "conto": "PORT-FK",
+     "su_100": 80.1
+    },
+    "1-0": {
+     "conto": "MERCATO",
+     "su_100": 309.0
+    },
+    "1-1": {
+     "conto": "PORT-EV",
+     "su_100": 79.5
+    },
+    "1-2": {
+     "conto": "LO STOLTO",
+     "su_100": 62.5
+    },
+    "1-3": {
+     "conto": "PORT-STRUCT",
+     "su_100": 4.6
+    },
+    "1-4": {
+     "conto": "PORT-STRUCT",
+     "su_100": 4.6
+    },
+    "2-0": {
+     "conto": "PORT-FK",
+     "su_100": 123.6
+    },
+    "2-1": {
+     "conto": "LO STOLTO",
+     "su_100": 62.5
+    },
+    "2-2": {
+     "conto": "LO STOLTO",
+     "su_100": -8.5
+    },
+    "2-3": {
+     "conto": "PORT-STRUCT",
+     "su_100": 4.6
+    },
+    "2-4": {
+     "conto": "PORT-STRUCT",
+     "su_100": 4.6
+    },
+    "3-0": {
+     "conto": "PORT-FK",
+     "su_100": 80.1
+    },
+    "3-1": {
+     "conto": "PORT-STRUCT",
+     "su_100": 4.6
+    },
+    "3-2": {
+     "conto": "PORT-STRUCT",
+     "su_100": 4.6
+    },
+    "3-3": {
+     "conto": "LO STOLTO",
+     "su_100": -8.5
+    },
+    "3-4": {
+     "conto": "PORT-STRUCT",
+     "su_100": 4.6
+    },
+    "4-0": {
+     "conto": "PORT-FK",
+     "su_100": 80.1
+    },
+    "4-1": {
+     "conto": "PORT-STRUCT",
+     "su_100": 4.6
+    },
+    "4-2": {
+     "conto": "PORT-STRUCT",
+     "su_100": 4.6
+    },
+    "4-3": {
+     "conto": "PORT-STRUCT",
+     "su_100": 4.6
+    },
+    "4-4": {
+     "conto": "LO STOLTO",
+     "su_100": -8.5
+    }
+   },
+   "inviluppo_atteso_su_100": 115.5,
+   "conti": {
+    "LO STOLTO": {
+     "giocate": [
+      "OU U3.5 @1.42 50€",
+      "OU O2.5 @1.83 50€"
+     ],
+     "posta": 100.0,
+     "prob_rosso": 0.761,
+     "atteso_su_100": -1.1,
+     "peggiore_su_100": -29.0,
+     "netto": -29.0,
+     "netto_su_100": -29.0
+    },
+    "MERCATO": {
+     "giocate": [
+      "OU U1.5 @4.09 91€"
+     ],
+     "posta": 91.0,
+     "prob_rosso": 0.759,
+     "atteso_su_100": -1.5,
+     "peggiore_su_100": -100.0,
+     "netto": -91.0,
+     "netto_su_100": -100.0
+    },
+    "PESI": {
+     "giocate": [
+      "OU U2.5 @2.14 76€",
+      "OU U1.5 @4.09 69€",
+      "BTTS NO @2.26 76€",
+      "OU U3.5 @1.42 76€"
+     ],
+     "posta": 297.0,
+     "prob_rosso": 0.652,
+     "atteso_su_100": -0.6,
+     "peggiore_su_100": -100.0,
+     "netto": -26.44,
+     "netto_su_100": -8.9
+    },
+    "PORT-BEST": {
+     "giocate": [
+      "OU U2.5 @2.14 25€",
+      "DC 1X @1.52 25€",
+      "BTTS NO @2.3 25€",
+      "OU U3.5 @1.44 25€"
+     ],
+     "posta": 100.0,
+     "prob_rosso": 0.501,
+     "atteso_su_100": -0.1,
+     "peggiore_su_100": -100.0,
+     "netto": 27.5,
+     "netto_su_100": 27.5
+    },
+    "PORT-EV": {
+     "giocate": [
+      "OU U2.5 @2.14 5€",
+      "BTTS NO @2.26 5€",
+      "DC 1X @1.52 5€",
+      "OU U2.5 @2.14 26€"
+     ],
+     "posta": 41.6,
+     "prob_rosso": 0.532,
+     "atteso_su_100": -0.4,
+     "peggiore_su_100": -100.0,
+     "netto": 33.07,
+     "netto_su_100": 79.5
+    },
+    "PORT-FK": {
+     "giocate": [
+      "OU U2.5 @2.14 15€",
+      "BTTS NO @2.26 10€",
+      "BTTS NO @2.26 49€"
+     ],
+     "posta": 73.8,
+     "prob_rosso": 0.564,
+     "atteso_su_100": -1.1,
+     "peggiore_su_100": -100.0,
+     "netto": -41.7,
+     "netto_su_100": -56.5
+    },
+    "PORT-SHRINK": {
+     "giocate": [
+      "OU U2.5 @2.14 8€",
+      "DC 1X @1.52 8€",
+      "BTTS NO @2.26 8€",
+      "OU U3.5 @1.42 8€",
+      "OU U2.5 @2.14 25€"
+     ],
+     "posta": 58.32,
+     "prob_rosso": 0.532,
+     "atteso_su_100": -0.4,
+     "peggiore_su_100": -100.0,
+     "netto": 37.5,
+     "netto_su_100": 64.3
+    },
+    "PORT-SINGLE": {
+     "giocate": [
+      "OU U2.5 @2.14 25€",
+      "BTTS NO @2.26 25€",
+      "DC 1X @1.52 25€",
+      "OU U3.5 @1.42 25€"
+     ],
+     "posta": 100.0,
+     "prob_rosso": 0.501,
+     "atteso_su_100": -0.9,
+     "peggiore_su_100": -100.0,
+     "netto": 27.0,
+     "netto_su_100": 27.0
+    },
+    "PORT-STRUCT": {
+     "giocate": [
+      "OU U3.5 @1.42 5€",
+      "DC 12 @1.33 5€",
+      "DC 12 @1.33 8€",
+      "OU O1.5 @1.22 8€"
+     ],
+     "posta": 25.6,
+     "prob_rosso": 0.438,
+     "atteso_su_100": -3.8,
+     "peggiore_su_100": -73.4,
+     "netto": -9.02,
+     "netto_su_100": -35.2
+    },
+    "PORT-TRIPLE": {
+     "giocate": [
+      "OU U2.5 @2.14 8€",
+      "BTTS NO @2.26 8€",
+      "BTTS NO @2.26 8€",
+      "DC 1X @1.52 8€",
+      "OU U3.5 @1.42 8€"
+     ],
+     "posta": 41.65,
+     "prob_rosso": 0.457,
+     "atteso_su_100": -1.0,
+     "peggiore_su_100": -100.0,
+     "netto": 0.67,
+     "netto_su_100": 1.6
+    },
+    "SAGGIO": {
+     "giocate": [
+      "OU U3.5 @1.42 125€"
+     ],
+     "posta": 125.0,
+     "prob_rosso": 0.293,
+     "atteso_su_100": 0.3,
+     "peggiore_su_100": -100.0,
+     "netto": 52.5,
+     "netto_su_100": 42.0
+    },
+    "TRIO": {
+     "giocate": [
+      "OU U2.5 @2.14 87€",
+      "BTTS NO @2.26 87€",
+      "OU U1.5 @4.09 36€",
+      "OU U3.5 @1.42 87€"
+     ],
+     "posta": 297.0,
+     "prob_rosso": 0.471,
+     "atteso_su_100": -0.5,
+     "peggiore_su_100": -100.0,
+     "netto": 12.72,
+     "netto_su_100": 4.3
+    }
+   }
+  },
+  {
+   "partita": "Roma – Juventus",
+   "giornata": 16,
+   "calcio_inizio": "2026-12-19T19:45:00Z",
+   "risultato": "0–3",
+   "budget": 125.0,
+   "tetto_rosso": 0.35,
+   "cesto": [
+    {
+     "giocata": "OU O2.5",
+     "quota": 1.78,
+     "da": [
+      "LO STOLTO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "p": 0.5561,
+     "valore": -0.0101
+    },
+    {
+     "giocata": "1X2 X",
+     "quota": 3.65,
+     "da": [
+      "SAGGIO"
+     ],
+     "p": 0.2698,
+     "valore": -0.0153
+    },
+    {
+     "giocata": "1X2 1",
+     "quota": 1.98,
+     "da": [
+      "LO STOLTO",
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "TRIO"
+     ],
+     "p": 0.4916,
+     "valore": -0.0265
+    },
+    {
+     "giocata": "DC 12",
+     "quota": 1.33,
+     "da": [
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "p": 0.7302,
+     "valore": -0.0288
+    },
+    {
+     "giocata": "OU U3.5",
+     "quota": 1.48,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.6559,
+     "valore": -0.0292
+    },
+    {
+     "giocata": "DC 1X",
+     "quota": 1.27,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.7614,
+     "valore": -0.033
+    },
+    {
+     "giocata": "OU O1.5",
+     "quota": 1.22,
+     "da": [
+      "PORT-EV"
+     ],
+     "p": 0.7919,
+     "valore": -0.0339
+    },
+    {
+     "giocata": "BTTS YES",
+     "quota": 1.6,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.5731,
+     "valore": -0.0831
+    }
+   ],
+   "furbo": [
+    {
+     "sup": "OU",
+     "sel": "O2.5",
+     "quota": 1.78,
+     "book": "1xbet",
+     "posta": 90.0,
+     "p": 0.5561,
+     "ev": -0.0101,
+     "da": [
+      "LO STOLTO",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "perche": "la propongono LO STOLTO, BEST, EV, FK, LEADER, SHRINK, SINGLE, TRIPLE, SAGGIO, TRIO; il Saggio la vede al 56%, alla quota 1.78 vale -1.0%"
+    },
+    {
+     "sup": "1X2",
+     "sel": "X",
+     "quota": 3.65,
+     "book": "1xbet",
+     "posta": 35.0,
+     "p": 0.2698,
+     "ev": -0.0153,
+     "da": [
+      "SAGGIO"
+     ],
+     "perche": "la propongono SAGGIO; il Saggio la vede al 27%, alla quota 3.65 vale -1.5%"
+    }
+   ],
+   "posta": 125.0,
+   "stat": {
+    "prob_rosso": 0.255,
+    "atteso": -1.44,
+    "atteso_su_100": -1.2,
+    "peggiore": -125.0,
+    "caselle_rosse_0_4": 4
+   },
+   "nota": null,
+   "netto": 35.2,
+   "griglia": {
+    "0-0": 0.0638,
+    "0-1": 0.0613,
+    "0-2": 0.034,
+    "0-3": 0.0132,
+    "0-4": 0.0037,
+    "1-0": 0.0829,
+    "1-1": 0.1249,
+    "1-2": 0.062,
+    "1-3": 0.0228,
+    "1-4": 0.0063,
+    "2-0": 0.0769,
+    "2-1": 0.0861,
+    "2-2": 0.0646,
+    "2-3": 0.0205,
+    "2-4": 0.0056,
+    "3-0": 0.0508,
+    "3-1": 0.0543,
+    "3-2": 0.0292,
+    "3-3": 0.0145,
+    "3-4": 0.0034,
+    "4-0": 0.0248,
+    "4-1": 0.0263,
+    "4-2": 0.014,
+    "4-3": 0.005,
+    "4-4": 0.0019
+   },
+   "altri_tetti": [
+    {
+     "tetto_rosso": 0.25,
+     "giocate": [
+      "1X2 1 @1.98 65€",
+      "1X2 X @3.65 35€",
+      "OU O2.5 @1.78 25€"
+     ],
+     "prob_rosso": 0.239,
+     "atteso_su_100": -2.0,
+     "atteso": -2.51,
+     "netto": -80.5,
+     "guadagno_per_risultato": {
+      "0-0": 2.75,
+      "0-1": -125.0,
+      "0-2": -125.0,
+      "0-3": -80.5,
+      "0-4": -80.5,
+      "1-0": 3.7,
+      "1-1": 2.75,
+      "1-2": -80.5,
+      "1-3": -80.5,
+      "1-4": -80.5,
+      "2-0": 3.7,
+      "2-1": 48.2,
+      "2-2": 47.25,
+      "2-3": -80.5,
+      "2-4": -80.5,
+      "3-0": 48.2,
+      "3-1": 48.2,
+      "3-2": 48.2,
+      "3-3": 47.25,
+      "3-4": -80.5,
+      "4-0": 48.2,
+      "4-1": 48.2,
+      "4-2": 48.2,
+      "4-3": 48.2,
+      "4-4": 47.25
+     }
+    },
+    {
+     "tetto_rosso": 0.5,
+     "giocate": [
+      "OU O2.5 @1.78 125€"
+     ],
+     "prob_rosso": 0.444,
+     "atteso_su_100": -1.0,
+     "atteso": -1.26,
+     "netto": 97.5,
+     "guadagno_per_risultato": {
+      "0-0": -125.0,
+      "0-1": -125.0,
+      "0-2": -125.0,
+      "0-3": 97.5,
+      "0-4": 97.5,
+      "1-0": -125.0,
+      "1-1": -125.0,
+      "1-2": 97.5,
+      "1-3": 97.5,
+      "1-4": 97.5,
+      "2-0": -125.0,
+      "2-1": 97.5,
+      "2-2": 97.5,
+      "2-3": 97.5,
+      "2-4": 97.5,
+      "3-0": 97.5,
+      "3-1": 97.5,
+      "3-2": 97.5,
+      "3-3": 97.5,
+      "3-4": 97.5,
+      "4-0": 97.5,
+      "4-1": 97.5,
+      "4-2": 97.5,
+      "4-3": 97.5,
+      "4-4": 97.5
+     }
+    },
+    {
+     "tetto_rosso": 0.65,
+     "giocate": [
+      "OU O2.5 @1.78 125€"
+     ],
+     "prob_rosso": 0.444,
+     "atteso_su_100": -1.0,
+     "atteso": -1.26,
+     "netto": 97.5,
+     "guadagno_per_risultato": {
+      "0-0": -125.0,
+      "0-1": -125.0,
+      "0-2": -125.0,
+      "0-3": 97.5,
+      "0-4": 97.5,
+      "1-0": -125.0,
+      "1-1": -125.0,
+      "1-2": 97.5,
+      "1-3": 97.5,
+      "1-4": 97.5,
+      "2-0": -125.0,
+      "2-1": 97.5,
+      "2-2": 97.5,
+      "2-3": 97.5,
+      "2-4": 97.5,
+      "3-0": 97.5,
+      "3-1": 97.5,
+      "3-2": 97.5,
+      "3-3": 97.5,
+      "3-4": 97.5,
+      "4-0": 97.5,
+      "4-1": 97.5,
+      "4-2": 97.5,
+      "4-3": 97.5,
+      "4-4": 97.5
+     }
+    }
+   ],
+   "chi_vince_di_piu": {
+    "0-0": {
+     "conto": "SAGGIO",
+     "su_100": 12.3
+    },
+    "0-1": {
+     "conto": "PORT-SINGLE",
+     "su_100": -55.7
+    },
+    "0-2": {
+     "conto": "PORT-SINGLE",
+     "su_100": -55.7
+    },
+    "0-3": {
+     "conto": "PORT-SHRINK",
+     "su_100": 44.5
+    },
+    "0-4": {
+     "conto": "PORT-SHRINK",
+     "su_100": 44.5
+    },
+    "1-0": {
+     "conto": "PESI",
+     "su_100": 98.0
+    },
+    "1-1": {
+     "conto": "SAGGIO",
+     "su_100": 12.3
+    },
+    "1-2": {
+     "conto": "PORT-SHRINK",
+     "su_100": 44.5
+    },
+    "1-3": {
+     "conto": "PORT-SHRINK",
+     "su_100": 44.5
+    },
+    "1-4": {
+     "conto": "PORT-SHRINK",
+     "su_100": 44.5
+    },
+    "2-0": {
+     "conto": "PESI",
+     "su_100": 98.0
+    },
+    "2-1": {
+     "conto": "PESI",
+     "su_100": 98.0
+    },
+    "2-2": {
+     "conto": "SAGGIO",
+     "su_100": 135.5
+    },
+    "2-3": {
+     "conto": "PORT-SHRINK",
+     "su_100": 44.5
+    },
+    "2-4": {
+     "conto": "PORT-SHRINK",
+     "su_100": 44.5
+    },
+    "3-0": {
+     "conto": "PESI",
+     "su_100": 98.0
+    },
+    "3-1": {
+     "conto": "PESI",
+     "su_100": 98.0
+    },
+    "3-2": {
+     "conto": "PESI",
+     "su_100": 98.0
+    },
+    "3-3": {
+     "conto": "SAGGIO",
+     "su_100": 135.5
+    },
+    "3-4": {
+     "conto": "PORT-SHRINK",
+     "su_100": 44.5
+    },
+    "4-0": {
+     "conto": "PESI",
+     "su_100": 98.0
+    },
+    "4-1": {
+     "conto": "PESI",
+     "su_100": 98.0
+    },
+    "4-2": {
+     "conto": "PESI",
+     "su_100": 98.0
+    },
+    "4-3": {
+     "conto": "PESI",
+     "su_100": 98.0
+    },
+    "4-4": {
+     "conto": "SAGGIO",
+     "su_100": 135.5
+    }
+   },
+   "inviluppo_atteso_su_100": 62.6,
+   "conti": {
+    "LO STOLTO": {
+     "giocate": [
+      "OU O2.5 @1.78 80€",
+      "1X2 1 @1.98 65€"
+     ],
+     "posta": 145.0,
+     "prob_rosso": 0.668,
+     "atteso_su_100": -1.7,
+     "peggiore_su_100": -100.0,
+     "netto": -2.6,
+     "netto_su_100": -1.8
+    },
+    "PESI": {
+     "giocate": [
+      "1X2 1 @1.98 100€"
+     ],
+     "posta": 100.0,
+     "prob_rosso": 0.508,
+     "atteso_su_100": -2.6,
+     "peggiore_su_100": -100.0,
+     "netto": -100.0,
+     "netto_su_100": -100.0
+    },
+    "PORT-BEST": {
+     "giocate": [
+      "1X2 1 @1.98 25€",
+      "OU O2.5 @1.78 25€",
+      "DC 12 @1.33 25€"
+     ],
+     "posta": 75.0,
+     "prob_rosso": 0.365,
+     "atteso_su_100": -2.2,
+     "peggiore_su_100": -100.0,
+     "netto": 2.75,
+     "netto_su_100": 3.7
+    },
+    "PORT-EV": {
+     "giocate": [
+      "1X2 1 @1.98 5€",
+      "OU O2.5 @1.78 5€",
+      "OU O2.5 @1.78 5€",
+      "DC 12 @1.33 5€",
+      "OU O1.5 @1.22 9€",
+      "1X2 1 @1.98 26€"
+     ],
+     "posta": 55.47,
+     "prob_rosso": 0.508,
+     "atteso_su_100": -2.5,
+     "peggiore_su_100": -100.0,
+     "netto": -19.46,
+     "netto_su_100": -35.1
+    },
+    "PORT-FK": {
+     "giocate": [
+      "1X2 1 @1.98 20€",
+      "OU O2.5 @1.78 15€",
+      "OU O2.5 @1.78 10€"
+     ],
+     "posta": 44.4,
+     "prob_rosso": 0.668,
+     "atteso_su_100": -1.7,
+     "peggiore_su_100": -100.0,
+     "netto": -0.26,
+     "netto_su_100": -0.6
+    },
+    "PORT-LEADER": {
+     "giocate": [
+      "1X2 1 @1.98 25€",
+      "OU O2.5 @1.78 25€",
+      "DC 12 @1.33 25€"
+     ],
+     "posta": 75.0,
+     "prob_rosso": 0.365,
+     "atteso_su_100": -2.2,
+     "peggiore_su_100": -100.0,
+     "netto": 2.75,
+     "netto_su_100": 3.7
+    },
+    "PORT-SHRINK": {
+     "giocate": [
+      "1X2 1 @1.98 8€",
+      "OU O2.5 @1.78 8€",
+      "OU O2.5 @1.78 8€",
+      "DC 12 @1.33 8€",
+      "DC 12 @1.33 8€",
+      "OU O2.5 @1.78 25€"
+     ],
+     "posta": 66.65,
+     "prob_rosso": 0.444,
+     "atteso_su_100": -1.7,
+     "peggiore_su_100": -100.0,
+     "netto": 29.66,
+     "netto_su_100": 44.5
+    },
+    "PORT-SINGLE": {
+     "giocate": [
+      "1X2 1 @1.98 25€",
+      "OU O2.5 @1.78 25€",
+      "DC 12 @1.33 25€"
+     ],
+     "posta": 75.0,
+     "prob_rosso": 0.365,
+     "atteso_su_100": -2.2,
+     "peggiore_su_100": -100.0,
+     "netto": 2.75,
+     "netto_su_100": 3.7
+    },
+    "PORT-STRUCT": {
+     "giocate": [
+      "DC 1X @1.27 5€",
+      "1X2 1 @1.98 8€",
+      "1X2 1 @1.98 8€",
+      "OU U3.5 @1.48 8€",
+      "BTTS YES @1.6 8€"
+     ],
+     "posta": 36.8,
+     "prob_rosso": 0.508,
+     "atteso_su_100": -4.0,
+     "peggiore_su_100": -100.0,
+     "netto": -24.96,
+     "netto_su_100": -67.8
+    },
+    "PORT-TRIPLE": {
+     "giocate": [
+      "1X2 1 @1.98 8€",
+      "1X2 1 @1.98 8€",
+      "OU O2.5 @1.78 8€",
+      "OU O2.5 @1.78 8€",
+      "DC 12 @1.33 8€",
+      "1X2 1 @1.98 25€"
+     ],
+     "posta": 66.65,
+     "prob_rosso": 0.508,
+     "atteso_su_100": -2.3,
+     "peggiore_su_100": -100.0,
+     "netto": -25.92,
+     "netto_su_100": -38.9
+    },
+    "SAGGIO": {
+     "giocate": [
+      "OU O2.5 @1.78 90€",
+      "1X2 X @3.65 40€"
+     ],
+     "posta": 130.0,
+     "prob_rosso": 0.255,
+     "atteso_su_100": -1.2,
+     "peggiore_su_100": -100.0,
+     "netto": 30.2,
+     "netto_su_100": 23.2
+    },
+    "TRIO": {
+     "giocate": [
+      "1X2 1 @1.98 100€",
+      "OU O2.5 @1.78 100€"
+     ],
+     "posta": 200.0,
+     "prob_rosso": 0.668,
+     "atteso_su_100": -1.8,
+     "peggiore_su_100": -100.0,
+     "netto": -22.0,
+     "netto_su_100": -11.0
+    }
+   }
+  },
+  {
+   "partita": "Fiorentina – Bologna",
+   "giornata": 16,
+   "calcio_inizio": "2026-12-20T11:30:00Z",
+   "risultato": null,
+   "budget": 125.0,
+   "tetto_rosso": 0.35,
+   "cesto": [
+    {
+     "giocata": "1X2 2",
+     "quota": 3.42,
+     "da": [
+      "PESI",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "p": 0.2912,
+     "valore": -0.0039
+    },
+    {
+     "giocata": "OU O2.5",
+     "quota": 2.01,
+     "da": [
+      "LO STOLTO",
+      "PESI",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-TRIPLE",
+      "TRIO"
+     ],
+     "p": 0.491,
+     "valore": -0.0131
+    },
+    {
+     "giocata": "1X2 X",
+     "quota": 3.44,
+     "da": [
+      "LO STOLTO"
+     ],
+     "p": 0.2852,
+     "valore": -0.0188
+    },
+    {
+     "giocata": "OU O1.5",
+     "quota": 1.3,
+     "da": [
+      "PORT-STRUCT",
+      "SAGGIO"
+     ],
+     "p": 0.7539,
+     "valore": -0.0199
+    },
+    {
+     "giocata": "DC 12",
+     "quota": 1.36,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.7148,
+     "valore": -0.0279
+    },
+    {
+     "giocata": "DC X2",
+     "quota": 1.68,
+     "da": [
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "p": 0.5765,
+     "valore": -0.0315
+    },
+    {
+     "giocata": "OU O3.5",
+     "quota": 3.3,
+     "da": [
+      "PESI",
+      "TRIO"
+     ],
+     "p": 0.2914,
+     "valore": -0.0383
+    },
+    {
+     "giocata": "OU U3.5",
+     "quota": 1.34,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.7086,
+     "valore": -0.0505
+    },
+    {
+     "giocata": "BTTS YES",
+     "quota": 1.71,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.5547,
+     "valore": -0.0515
+    }
+   ],
+   "furbo": [
+    {
+     "sup": "OU",
+     "sel": "O2.5",
+     "quota": 2.01,
+     "book": "1xbet",
+     "posta": 65.0,
+     "p": 0.491,
+     "ev": -0.0131,
+     "da": [
+      "LO STOLTO",
+      "PESI",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-TRIPLE",
+      "TRIO"
+     ],
+     "perche": "la propongono LO STOLTO, PESI, EV, FK, LEADER, SHRINK, TRIPLE, TRIO; il Saggio la vede al 49%, alla quota 2.01 vale -1.3%"
+    },
+    {
+     "sup": "1X2",
+     "sel": "X",
+     "quota": 3.44,
+     "book": "1xbet",
+     "posta": 40.0,
+     "p": 0.2852,
+     "ev": -0.0188,
+     "da": [
+      "LO STOLTO"
+     ],
+     "perche": "la propongono LO STOLTO; il Saggio la vede al 29%, alla quota 3.44 vale -1.9%"
+    },
+    {
+     "sup": "1X2",
+     "sel": "2",
+     "quota": 3.42,
+     "book": "1xbet",
+     "posta": 20.0,
+     "p": 0.2912,
+     "ev": -0.0039,
+     "da": [
+      "PESI",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "perche": "la propongono PESI, SAGGIO, TRIO; il Saggio la vede al 29%, alla quota 3.42 vale -0.4%"
+    }
+   ],
+   "posta": 125.0,
+   "stat": {
+    "prob_rosso": 0.298,
+    "atteso": -1.68,
+    "atteso_su_100": -1.3,
+    "peggiore": -125.0,
+    "caselle_rosse_0_4": 4
+   },
+   "nota": null,
+   "netto": null,
+   "griglia": {
+    "0-0": 0.0711,
+    "0-1": 0.0699,
+    "0-2": 0.0511,
+    "0-3": 0.0216,
+    "0-4": 0.008,
+    "1-0": 0.1051,
+    "1-1": 0.1395,
+    "1-2": 0.0593,
+    "1-3": 0.0289,
+    "1-4": 0.0107,
+    "2-0": 0.0723,
+    "2-1": 0.0897,
+    "2-2": 0.0596,
+    "2-3": 0.0196,
+    "2-4": 0.0072,
+    "3-0": 0.029,
+    "3-1": 0.0415,
+    "3-2": 0.0299,
+    "3-3": 0.0132,
+    "3-4": 0.0033,
+    "4-0": 0.0103,
+    "4-1": 0.0146,
+    "4-2": 0.0104,
+    "4-3": 0.005,
+    "4-4": 0.0017
+   },
+   "altri_tetti": [
+    {
+     "tetto_rosso": 0.25,
+     "giocate": [
+      "OU O1.5 @1.3 100€",
+      "1X2 2 @3.42 25€"
+     ],
+     "prob_rosso": 0.246,
+     "atteso_su_100": -1.7,
+     "atteso": -2.09,
+     "netto": null,
+     "guadagno_per_risultato": {
+      "0-0": -125.0,
+      "0-1": -39.5,
+      "0-2": 90.5,
+      "0-3": 90.5,
+      "0-4": 90.5,
+      "1-0": -125.0,
+      "1-1": 5.0,
+      "1-2": 90.5,
+      "1-3": 90.5,
+      "1-4": 90.5,
+      "2-0": 5.0,
+      "2-1": 5.0,
+      "2-2": 5.0,
+      "2-3": 90.5,
+      "2-4": 90.5,
+      "3-0": 5.0,
+      "3-1": 5.0,
+      "3-2": 5.0,
+      "3-3": 5.0,
+      "3-4": 90.5,
+      "4-0": 5.0,
+      "4-1": 5.0,
+      "4-2": 5.0,
+      "4-3": 5.0,
+      "4-4": 5.0
+     }
+    },
+    {
+     "tetto_rosso": 0.5,
+     "giocate": [
+      "OU O2.5 @2.01 65€",
+      "1X2 2 @3.42 60€"
+     ],
+     "prob_rosso": 0.388,
+     "atteso_su_100": -0.9,
+     "atteso": -1.09,
+     "netto": null,
+     "guadagno_per_risultato": {
+      "0-0": -125.0,
+      "0-1": 80.2,
+      "0-2": 80.2,
+      "0-3": 210.85,
+      "0-4": 210.85,
+      "1-0": -125.0,
+      "1-1": -125.0,
+      "1-2": 210.85,
+      "1-3": 210.85,
+      "1-4": 210.85,
+      "2-0": -125.0,
+      "2-1": 5.65,
+      "2-2": 5.65,
+      "2-3": 210.85,
+      "2-4": 210.85,
+      "3-0": 5.65,
+      "3-1": 5.65,
+      "3-2": 5.65,
+      "3-3": 5.65,
+      "3-4": 210.85,
+      "4-0": 5.65,
+      "4-1": 5.65,
+      "4-2": 5.65,
+      "4-3": 5.65,
+      "4-4": 5.65
+     }
+    },
+    {
+     "tetto_rosso": 0.65,
+     "giocate": [
+      "1X2 2 @3.42 80€",
+      "1X2 X @3.44 25€",
+      "OU O2.5 @2.01 20€"
+     ],
+     "prob_rosso": 0.634,
+     "atteso_su_100": -0.8,
+     "atteso": -1.05,
+     "netto": null,
+     "guadagno_per_risultato": {
+      "0-0": -39.0,
+      "0-1": 148.6,
+      "0-2": 148.6,
+      "0-3": 188.8,
+      "0-4": 188.8,
+      "1-0": -125.0,
+      "1-1": -39.0,
+      "1-2": 188.8,
+      "1-3": 188.8,
+      "1-4": 188.8,
+      "2-0": -125.0,
+      "2-1": -84.8,
+      "2-2": 1.2,
+      "2-3": 188.8,
+      "2-4": 188.8,
+      "3-0": -84.8,
+      "3-1": -84.8,
+      "3-2": -84.8,
+      "3-3": 1.2,
+      "3-4": 188.8,
+      "4-0": -84.8,
+      "4-1": -84.8,
+      "4-2": -84.8,
+      "4-3": -84.8,
+      "4-4": 1.2
+     }
+    }
+   ],
+   "chi_vince_di_piu": {
+    "0-0": {
+     "conto": "PORT-SINGLE",
+     "su_100": 68.0
+    },
+    "0-1": {
+     "conto": "PORT-SINGLE",
+     "su_100": 68.0
+    },
+    "0-2": {
+     "conto": "SAGGIO",
+     "su_100": 76.1
+    },
+    "0-3": {
+     "conto": "TRIO",
+     "su_100": 117.2
+    },
+    "0-4": {
+     "conto": "TRIO",
+     "su_100": 183.2
+    },
+    "1-0": {
+     "conto": "PORT-STRUCT",
+     "su_100": -55.2
+    },
+    "1-1": {
+     "conto": "PORT-SINGLE",
+     "su_100": 68.0
+    },
+    "1-2": {
+     "conto": "TRIO",
+     "su_100": 117.2
+    },
+    "1-3": {
+     "conto": "TRIO",
+     "su_100": 183.2
+    },
+    "1-4": {
+     "conto": "TRIO",
+     "su_100": 183.2
+    },
+    "2-0": {
+     "conto": "SAGGIO",
+     "su_100": 1.7
+    },
+    "2-1": {
+     "conto": "PORT-STRUCT",
+     "su_100": 52.5
+    },
+    "2-2": {
+     "conto": "LO STOLTO",
+     "su_100": 156.0
+    },
+    "2-3": {
+     "conto": "TRIO",
+     "su_100": 183.2
+    },
+    "2-4": {
+     "conto": "TRIO",
+     "su_100": 183.2
+    },
+    "3-0": {
+     "conto": "LO STOLTO",
+     "su_100": 23.7
+    },
+    "3-1": {
+     "conto": "TRIO",
+     "su_100": 46.4
+    },
+    "3-2": {
+     "conto": "TRIO",
+     "su_100": 46.4
+    },
+    "3-3": {
+     "conto": "LO STOLTO",
+     "su_100": 156.0
+    },
+    "3-4": {
+     "conto": "TRIO",
+     "su_100": 183.2
+    },
+    "4-0": {
+     "conto": "TRIO",
+     "su_100": 46.4
+    },
+    "4-1": {
+     "conto": "TRIO",
+     "su_100": 46.4
+    },
+    "4-2": {
+     "conto": "TRIO",
+     "su_100": 46.4
+    },
+    "4-3": {
+     "conto": "TRIO",
+     "su_100": 46.4
+    },
+    "4-4": {
+     "conto": "LO STOLTO",
+     "su_100": 156.0
+    }
+   },
+   "inviluppo_atteso_su_100": 66.1,
+   "conti": {
+    "LO STOLTO": {
+     "giocate": [
+      "OU O2.5 @2.01 80€",
+      "1X2 X @3.44 50€"
+     ],
+     "posta": 130.0,
+     "prob_rosso": 0.298,
+     "atteso_su_100": -1.5,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PESI": {
+     "giocate": [
+      "1X2 2 @3.42 100€",
+      "OU O2.5 @2.01 100€",
+      "OU O3.5 @3.3 50€"
+     ],
+     "posta": 250.0,
+     "prob_rosso": 0.507,
+     "atteso_su_100": -1.4,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-BEST": {
+     "giocate": [
+      "DC X2 @1.68 25€"
+     ],
+     "posta": 25.0,
+     "prob_rosso": 0.424,
+     "atteso_su_100": -3.2,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-EV": {
+     "giocate": [
+      "DC X2 @1.68 5€",
+      "DC X2 @1.68 5€",
+      "OU O2.5 @2.01 9€",
+      "DC X2 @1.68 26€"
+     ],
+     "posta": 45.07,
+     "prob_rosso": 0.424,
+     "atteso_su_100": -2.8,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-FK": {
+     "giocate": [
+      "DC X2 @1.68 20€",
+      "DC X2 @1.68 15€",
+      "OU O2.5 @2.01 5€"
+     ],
+     "posta": 39.2,
+     "prob_rosso": 0.424,
+     "atteso_su_100": -2.9,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-LEADER": {
+     "giocate": [
+      "DC X2 @1.68 25€",
+      "OU O2.5 @2.01 25€"
+     ],
+     "posta": 50.0,
+     "prob_rosso": 0.509,
+     "atteso_su_100": -2.2,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-SHRINK": {
+     "giocate": [
+      "DC X2 @1.68 8€",
+      "OU O2.5 @2.01 8€",
+      "OU O2.5 @2.01 8€",
+      "DC X2 @1.68 25€"
+     ],
+     "posta": 49.99,
+     "prob_rosso": 0.424,
+     "atteso_su_100": -2.5,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-SINGLE": {
+     "giocate": [
+      "DC X2 @1.68 25€"
+     ],
+     "posta": 25.0,
+     "prob_rosso": 0.424,
+     "atteso_su_100": -3.2,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-STRUCT": {
+     "giocate": [
+      "OU O1.5 @1.3 5€",
+      "OU O1.5 @1.3 5€",
+      "DC 12 @1.36 5€",
+      "OU U3.5 @1.34 8€",
+      "OU U3.5 @1.34 8€",
+      "BTTS YES @1.71 8€",
+      "BTTS YES @1.71 24€"
+     ],
+     "posta": 62.4,
+     "prob_rosso": 0.445,
+     "atteso_su_100": -4.5,
+     "peggiore_su_100": -69.5,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-TRIPLE": {
+     "giocate": [
+      "DC X2 @1.68 8€",
+      "OU O2.5 @2.01 8€",
+      "OU O2.5 @2.01 25€",
+      "DC X2 @1.68 25€"
+     ],
+     "posta": 66.66,
+     "prob_rosso": 0.509,
+     "atteso_su_100": -2.2,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "SAGGIO": {
+     "giocate": [
+      "OU O1.5 @1.3 90€",
+      "1X2 2 @3.42 25€"
+     ],
+     "posta": 115.0,
+     "prob_rosso": 0.246,
+     "atteso_su_100": -1.6,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "TRIO": {
+     "giocate": [
+      "1X2 2 @3.42 100€",
+      "OU O2.5 @2.01 100€",
+      "OU O3.5 @3.3 50€"
+     ],
+     "posta": 250.0,
+     "prob_rosso": 0.507,
+     "atteso_su_100": -1.4,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    }
+   }
+  },
+  {
+   "partita": "Torino – Cagliari",
+   "giornata": 16,
+   "calcio_inizio": "2026-12-20T14:00:00Z",
+   "risultato": null,
+   "budget": 125.0,
+   "tetto_rosso": 0.35,
+   "cesto": [
+    {
+     "giocata": "1X2 1",
+     "quota": 2.11,
+     "da": [
+      "LO STOLTO",
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE",
+      "SAGGIO",
+      "SAGGIO-PREZZO",
+      "TRIO"
+     ],
+     "p": 0.4796,
+     "valore": 0.012
+    },
+    {
+     "giocata": "1X2 X",
+     "quota": 3.35,
+     "da": [
+      "SAGGIO"
+     ],
+     "p": 0.2972,
+     "valore": -0.0045
+    },
+    {
+     "giocata": "OU O2.5",
+     "quota": 2.17,
+     "da": [
+      "LO STOLTO",
+      "PORT-LEADER",
+      "TRIO"
+     ],
+     "p": 0.4564,
+     "valore": -0.0096
+    },
+    {
+     "giocata": "OU U2.5",
+     "quota": 1.8,
+     "da": [
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-SHRINK",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "p": 0.5436,
+     "valore": -0.0215
+    },
+    {
+     "giocata": "OU O1.5",
+     "quota": 1.36,
+     "da": [
+      "PORT-LEADER",
+      "PORT-STRUCT"
+     ],
+     "p": 0.7192,
+     "valore": -0.0219
+    },
+    {
+     "giocata": "OU U3.5",
+     "quota": 1.3,
+     "da": [
+      "PORT-EV",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "p": 0.7479,
+     "valore": -0.0277
+    },
+    {
+     "giocata": "DC 12",
+     "quota": 1.38,
+     "da": [
+      "PORT-EV",
+      "PORT-LEADER",
+      "PORT-STRUCT"
+     ],
+     "p": 0.7028,
+     "valore": -0.0301
+    },
+    {
+     "giocata": "BTTS NO",
+     "quota": 1.87,
+     "da": [
+      "PORT-EV",
+      "PORT-STRUCT"
+     ],
+     "p": 0.4961,
+     "valore": -0.0723
+    }
+   ],
+   "furbo": [
+    {
+     "sup": "1X2",
+     "sel": "1",
+     "quota": 2.11,
+     "book": "1xbet",
+     "posta": 85.0,
+     "p": 0.4796,
+     "ev": 0.012,
+     "da": [
+      "LO STOLTO",
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE",
+      "SAGGIO",
+      "SAGGIO-PREZZO",
+      "TRIO"
+     ],
+     "perche": "la propongono LO STOLTO, PESI, BEST, EV, FK, LEADER, SHRINK, SINGLE, TRIPLE, SAGGIO, SAGGIO-PREZZO, TRIO; il Saggio la vede al 48%, alla quota 2.11 vale +1.2%"
+    },
+    {
+     "sup": "1X2",
+     "sel": "X",
+     "quota": 3.35,
+     "book": "1xbet",
+     "posta": 40.0,
+     "p": 0.2972,
+     "ev": -0.0045,
+     "da": [
+      "SAGGIO"
+     ],
+     "perche": "la propongono SAGGIO; il Saggio la vede al 30%, alla quota 3.35 vale -0.4%"
+    }
+   ],
+   "posta": 125.0,
+   "stat": {
+    "prob_rosso": 0.223,
+    "atteso": 0.84,
+    "atteso_su_100": 0.7,
+    "peggiore": -125.0,
+    "caselle_rosse_0_4": 10
+   },
+   "nota": null,
+   "netto": null,
+   "griglia": {
+    "0-0": 0.0941,
+    "0-1": 0.073,
+    "0-2": 0.0345,
+    "0-3": 0.0114,
+    "0-4": 0.0027,
+    "1-0": 0.1138,
+    "1-1": 0.1387,
+    "1-2": 0.0564,
+    "1-3": 0.018,
+    "1-4": 0.0044,
+    "2-0": 0.0895,
+    "2-1": 0.0876,
+    "2-2": 0.0541,
+    "2-3": 0.0143,
+    "2-4": 0.0035,
+    "3-0": 0.0488,
+    "3-1": 0.0464,
+    "3-2": 0.0222,
+    "3-3": 0.0093,
+    "3-4": 0.0019,
+    "4-0": 0.0194,
+    "4-1": 0.0185,
+    "4-2": 0.0089,
+    "4-3": 0.0029,
+    "4-4": 0.0009
+   },
+   "altri_tetti": [
+    {
+     "tetto_rosso": 0.25,
+     "giocate": [
+      "1X2 1 @2.11 85€",
+      "1X2 X @3.35 40€"
+     ],
+     "prob_rosso": 0.223,
+     "atteso_su_100": 0.7,
+     "atteso": 0.84,
+     "netto": null,
+     "guadagno_per_risultato": {
+      "0-0": 9.0,
+      "0-1": -125.0,
+      "0-2": -125.0,
+      "0-3": -125.0,
+      "0-4": -125.0,
+      "1-0": 54.35,
+      "1-1": 9.0,
+      "1-2": -125.0,
+      "1-3": -125.0,
+      "1-4": -125.0,
+      "2-0": 54.35,
+      "2-1": 54.35,
+      "2-2": 9.0,
+      "2-3": -125.0,
+      "2-4": -125.0,
+      "3-0": 54.35,
+      "3-1": 54.35,
+      "3-2": 54.35,
+      "3-3": 9.0,
+      "3-4": -125.0,
+      "4-0": 54.35,
+      "4-1": 54.35,
+      "4-2": 54.35,
+      "4-3": 54.35,
+      "4-4": 9.0
+     }
+    },
+    {
+     "tetto_rosso": 0.5,
+     "giocate": [
+      "1X2 1 @2.11 85€",
+      "1X2 X @3.35 40€"
+     ],
+     "prob_rosso": 0.223,
+     "atteso_su_100": 0.7,
+     "atteso": 0.84,
+     "netto": null,
+     "guadagno_per_risultato": {
+      "0-0": 9.0,
+      "0-1": -125.0,
+      "0-2": -125.0,
+      "0-3": -125.0,
+      "0-4": -125.0,
+      "1-0": 54.35,
+      "1-1": 9.0,
+      "1-2": -125.0,
+      "1-3": -125.0,
+      "1-4": -125.0,
+      "2-0": 54.35,
+      "2-1": 54.35,
+      "2-2": 9.0,
+      "2-3": -125.0,
+      "2-4": -125.0,
+      "3-0": 54.35,
+      "3-1": 54.35,
+      "3-2": 54.35,
+      "3-3": 9.0,
+      "3-4": -125.0,
+      "4-0": 54.35,
+      "4-1": 54.35,
+      "4-2": 54.35,
+      "4-3": 54.35,
+      "4-4": 9.0
+     }
+    },
+    {
+     "tetto_rosso": 0.65,
+     "giocate": [
+      "1X2 1 @2.11 125€"
+     ],
+     "prob_rosso": 0.52,
+     "atteso_su_100": 1.2,
+     "atteso": 1.49,
+     "netto": null,
+     "guadagno_per_risultato": {
+      "0-0": -125.0,
+      "0-1": -125.0,
+      "0-2": -125.0,
+      "0-3": -125.0,
+      "0-4": -125.0,
+      "1-0": 138.75,
+      "1-1": -125.0,
+      "1-2": -125.0,
+      "1-3": -125.0,
+      "1-4": -125.0,
+      "2-0": 138.75,
+      "2-1": 138.75,
+      "2-2": -125.0,
+      "2-3": -125.0,
+      "2-4": -125.0,
+      "3-0": 138.75,
+      "3-1": 138.75,
+      "3-2": 138.75,
+      "3-3": -125.0,
+      "3-4": -125.0,
+      "4-0": 138.75,
+      "4-1": 138.75,
+      "4-2": 138.75,
+      "4-3": 138.75,
+      "4-4": -125.0
+     }
+    }
+   ],
+   "chi_vince_di_piu": {
+    "0-0": {
+     "conto": "PORT-STRUCT",
+     "su_100": 31.3
+    },
+    "0-1": {
+     "conto": "PORT-STRUCT",
+     "su_100": 48.2
+    },
+    "0-2": {
+     "conto": "PORT-STRUCT",
+     "su_100": 64.8
+    },
+    "0-3": {
+     "conto": "PORT-LEADER",
+     "su_100": 22.8
+    },
+    "0-4": {
+     "conto": "PORT-LEADER",
+     "su_100": 22.8
+    },
+    "1-0": {
+     "conto": "PORT-SINGLE",
+     "su_100": 111.0
+    },
+    "1-1": {
+     "conto": "PORT-TRIPLE",
+     "su_100": 7.1
+    },
+    "1-2": {
+     "conto": "PORT-LEADER",
+     "su_100": 22.8
+    },
+    "1-3": {
+     "conto": "PORT-LEADER",
+     "su_100": 22.8
+    },
+    "1-4": {
+     "conto": "PORT-LEADER",
+     "su_100": 22.8
+    },
+    "2-0": {
+     "conto": "PORT-SINGLE",
+     "su_100": 111.0
+    },
+    "2-1": {
+     "conto": "LO STOLTO",
+     "su_100": 114.3
+    },
+    "2-2": {
+     "conto": "LO STOLTO",
+     "su_100": 19.7
+    },
+    "2-3": {
+     "conto": "PORT-LEADER",
+     "su_100": 22.8
+    },
+    "2-4": {
+     "conto": "PORT-LEADER",
+     "su_100": 22.8
+    },
+    "3-0": {
+     "conto": "LO STOLTO",
+     "su_100": 114.3
+    },
+    "3-1": {
+     "conto": "LO STOLTO",
+     "su_100": 114.3
+    },
+    "3-2": {
+     "conto": "LO STOLTO",
+     "su_100": 114.3
+    },
+    "3-3": {
+     "conto": "LO STOLTO",
+     "su_100": 19.7
+    },
+    "3-4": {
+     "conto": "PORT-LEADER",
+     "su_100": 22.8
+    },
+    "4-0": {
+     "conto": "LO STOLTO",
+     "su_100": 114.3
+    },
+    "4-1": {
+     "conto": "LO STOLTO",
+     "su_100": 114.3
+    },
+    "4-2": {
+     "conto": "LO STOLTO",
+     "su_100": 114.3
+    },
+    "4-3": {
+     "conto": "LO STOLTO",
+     "su_100": 114.3
+    },
+    "4-4": {
+     "conto": "LO STOLTO",
+     "su_100": 19.7
+    }
+   },
+   "inviluppo_atteso_su_100": 67.7,
+   "conti": {
+    "LO STOLTO": {
+     "giocate": [
+      "OU O2.5 @2.17 80€",
+      "1X2 1 @2.11 65€"
+     ],
+     "posta": 145.0,
+     "prob_rosso": 0.544,
+     "atteso_su_100": 0.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PESI": {
+     "giocate": [
+      "1X2 1 @2.11 100€"
+     ],
+     "posta": 100.0,
+     "prob_rosso": 0.52,
+     "atteso_su_100": 1.2,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-BEST": {
+     "giocate": [
+      "1X2 1 @2.11 25€"
+     ],
+     "posta": 25.0,
+     "prob_rosso": 0.52,
+     "atteso_su_100": 1.2,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-EV": {
+     "giocate": [
+      "1X2 1 @2.11 5€",
+      "1X2 1 @2.11 5€",
+      "OU U2.5 @1.8 9€",
+      "OU U2.5 @1.8 9€",
+      "OU U3.5 @1.3 9€",
+      "BTTS NO @1.87 9€",
+      "DC 12 @1.38 9€"
+     ],
+     "posta": 53.75,
+     "prob_rosso": 0.546,
+     "atteso_su_100": -2.6,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-FK": {
+     "giocate": [
+      "1X2 1 @2.11 10€",
+      "OU U2.5 @1.8 5€"
+     ],
+     "posta": 14.4,
+     "prob_rosso": 0.52,
+     "atteso_su_100": 0.1,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-LEADER": {
+     "giocate": [
+      "OU O2.5 @2.17 25€",
+      "1X2 1 @2.11 25€",
+      "OU O1.5 @1.36 25€",
+      "DC 12 @1.38 25€"
+     ],
+     "posta": 100.0,
+     "prob_rosso": 0.518,
+     "atteso_su_100": -1.2,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-SHRINK": {
+     "giocate": [
+      "1X2 1 @2.11 8€",
+      "1X2 1 @2.11 8€",
+      "OU U2.5 @1.8 8€",
+      "OU U2.5 @1.8 8€"
+     ],
+     "posta": 33.32,
+     "prob_rosso": 0.52,
+     "atteso_su_100": -0.5,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-SINGLE": {
+     "giocate": [
+      "1X2 1 @2.11 25€"
+     ],
+     "posta": 25.0,
+     "prob_rosso": 0.52,
+     "atteso_su_100": 1.2,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-STRUCT": {
+     "giocate": [
+      "OU U3.5 @1.3 5€",
+      "OU U3.5 @1.3 5€",
+      "DC 12 @1.38 8€",
+      "OU O1.5 @1.36 8€",
+      "OU U2.5 @1.8 8€",
+      "OU U2.5 @1.8 8€",
+      "BTTS NO @1.87 24€"
+     ],
+     "posta": 65.6,
+     "prob_rosso": 0.504,
+     "atteso_su_100": -4.2,
+     "peggiore_su_100": -83.4,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-TRIPLE": {
+     "giocate": [
+      "1X2 1 @2.11 8€",
+      "1X2 1 @2.11 8€",
+      "OU U2.5 @1.8 8€",
+      "OU U2.5 @1.8 8€",
+      "OU U3.5 @1.3 25€"
+     ],
+     "posta": 58.32,
+     "prob_rosso": 0.32,
+     "atteso_su_100": -1.5,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "SAGGIO": {
+     "giocate": [
+      "1X2 1 @2.11 105€",
+      "1X2 X @3.35 45€"
+     ],
+     "posta": 150.0,
+     "prob_rosso": 0.223,
+     "atteso_su_100": 0.7,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "SAGGIO-PREZZO": {
+     "giocate": [
+      "1X2 1 @2.11 50€"
+     ],
+     "posta": 50.0,
+     "prob_rosso": 0.52,
+     "atteso_su_100": 1.2,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "TRIO": {
+     "giocate": [
+      "1X2 1 @2.11 100€",
+      "OU O2.5 @2.17 100€"
+     ],
+     "posta": 200.0,
+     "prob_rosso": 0.34,
+     "atteso_su_100": 0.1,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    }
+   }
+  },
+  {
+   "partita": "Venezia – Monza",
+   "giornata": 16,
+   "calcio_inizio": "2026-12-20T14:00:00Z",
+   "risultato": null,
+   "budget": 125.0,
+   "tetto_rosso": 0.35,
+   "cesto": [
+    {
+     "giocata": "1X2 X",
+     "quota": 3.62,
+     "da": [
+      "MATRICE",
+      "MERCATO",
+      "PREZZO",
+      "SAGGIO-PREZZO"
+     ],
+     "p": 0.2847,
+     "valore": 0.0305
+    },
+    {
+     "giocata": "OU U2.5",
+     "quota": 2.07,
+     "da": [
+      "SAGGIO"
+     ],
+     "p": 0.4832,
+     "valore": 0.0002
+    },
+    {
+     "giocata": "DC X2",
+     "quota": 1.7,
+     "da": [
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE"
+     ],
+     "p": 0.5852,
+     "valore": -0.0052
+    },
+    {
+     "giocata": "1X2 2",
+     "quota": 3.31,
+     "da": [
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SINGLE",
+      "PORT-TRIPLE",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "p": 0.3005,
+     "valore": -0.0053
+    },
+    {
+     "giocata": "OU O2.5",
+     "quota": 1.88,
+     "da": [
+      "LO STOLTO"
+     ],
+     "p": 0.5168,
+     "valore": -0.0284
+    },
+    {
+     "giocata": "OU U3.5",
+     "quota": 1.4,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.692,
+     "valore": -0.0312
+    },
+    {
+     "giocata": "OU O1.5",
+     "quota": 1.26,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.7666,
+     "valore": -0.0341
+    },
+    {
+     "giocata": "DC 12",
+     "quota": 1.33,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.7153,
+     "valore": -0.0486
+    },
+    {
+     "giocata": "BTTS YES",
+     "quota": 1.64,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.5735,
+     "valore": -0.0595
+    },
+    {
+     "giocata": "BTTS NO",
+     "quota": 2.15,
+     "da": [
+      "LO STOLTO"
+     ],
+     "p": 0.4265,
+     "valore": -0.083
+    }
+   ],
+   "furbo": [
+    {
+     "sup": "OU",
+     "sel": "U2.5",
+     "quota": 2.07,
+     "book": "1xbet",
+     "posta": 65.0,
+     "p": 0.4832,
+     "ev": 0.0002,
+     "da": [
+      "SAGGIO"
+     ],
+     "perche": "la propongono SAGGIO; il Saggio la vede al 48%, alla quota 2.07 vale +0.0%"
+    },
+    {
+     "sup": "1X2",
+     "sel": "2",
+     "quota": 3.31,
+     "book": "1xbet",
+     "posta": 40.0,
+     "p": 0.3005,
+     "ev": -0.0053,
+     "da": [
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SINGLE",
+      "PORT-TRIPLE",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "perche": "la propongono PESI, BEST, EV, FK, LEADER, SINGLE, TRIPLE, SAGGIO, TRIO; il Saggio la vede al 30%, alla quota 3.31 vale -0.5%"
+    },
+    {
+     "sup": "1X2",
+     "sel": "X",
+     "quota": 3.62,
+     "book": "1xbet",
+     "posta": 20.0,
+     "p": 0.2847,
+     "ev": 0.0305,
+     "da": [
+      "MATRICE",
+      "MERCATO",
+      "PREZZO",
+      "SAGGIO-PREZZO"
+     ],
+     "perche": "la propongono MATRICE, MERCATO, PREZZO, SAGGIO-PREZZO; il Saggio la vede al 28%, alla quota 3.62 vale +3.0%"
+    }
+   ],
+   "posta": 125.0,
+   "stat": {
+    "prob_rosso": 0.332,
+    "atteso": 0.41,
+    "atteso_su_100": 0.3,
+    "peggiore": -125.0,
+    "caselle_rosse_0_4": 11
+   },
+   "nota": null,
+   "netto": null,
+   "griglia": {
+    "0-0": 0.0688,
+    "0-1": 0.0656,
+    "0-2": 0.05,
+    "0-3": 0.0245,
+    "0-4": 0.0094,
+    "1-0": 0.099,
+    "1-1": 0.1349,
+    "1-2": 0.0619,
+    "1-3": 0.0315,
+    "1-4": 0.012,
+    "2-0": 0.0649,
+    "2-1": 0.0946,
+    "2-2": 0.0645,
+    "2-3": 0.0205,
+    "2-4": 0.0078,
+    "3-0": 0.0277,
+    "3-1": 0.0419,
+    "3-2": 0.0318,
+    "3-3": 0.0145,
+    "3-4": 0.0035,
+    "4-0": 0.0094,
+    "4-1": 0.0142,
+    "4-2": 0.0108,
+    "4-3": 0.0054,
+    "4-4": 0.0019
+   },
+   "altri_tetti": [
+    {
+     "tetto_rosso": 0.25,
+     "giocate": [
+      "OU U3.5 @1.4 90€",
+      "1X2 X @3.62 35€"
+     ],
+     "prob_rosso": 0.227,
+     "atteso_su_100": -1.4,
+     "atteso": -1.74,
+     "netto": null,
+     "guadagno_per_risultato": {
+      "0-0": 127.7,
+      "0-1": 1.0,
+      "0-2": 1.0,
+      "0-3": 1.0,
+      "0-4": -125.0,
+      "1-0": 1.0,
+      "1-1": 127.7,
+      "1-2": 1.0,
+      "1-3": -125.0,
+      "1-4": -125.0,
+      "2-0": 1.0,
+      "2-1": 1.0,
+      "2-2": 1.7,
+      "2-3": -125.0,
+      "2-4": -125.0,
+      "3-0": 1.0,
+      "3-1": -125.0,
+      "3-2": -125.0,
+      "3-3": 1.7,
+      "3-4": -125.0,
+      "4-0": -125.0,
+      "4-1": -125.0,
+      "4-2": -125.0,
+      "4-3": -125.0,
+      "4-4": 1.7
+     }
+    },
+    {
+     "tetto_rosso": 0.5,
+     "giocate": [
+      "1X2 X @3.62 85€",
+      "1X2 2 @3.31 40€"
+     ],
+     "prob_rosso": 0.415,
+     "atteso_su_100": 1.9,
+     "atteso": 2.38,
+     "netto": null,
+     "guadagno_per_risultato": {
+      "0-0": 182.7,
+      "0-1": 7.4,
+      "0-2": 7.4,
+      "0-3": 7.4,
+      "0-4": 7.4,
+      "1-0": -125.0,
+      "1-1": 182.7,
+      "1-2": 7.4,
+      "1-3": 7.4,
+      "1-4": 7.4,
+      "2-0": -125.0,
+      "2-1": -125.0,
+      "2-2": 182.7,
+      "2-3": 7.4,
+      "2-4": 7.4,
+      "3-0": -125.0,
+      "3-1": -125.0,
+      "3-2": -125.0,
+      "3-3": 182.7,
+      "3-4": 7.4,
+      "4-0": -125.0,
+      "4-1": -125.0,
+      "4-2": -125.0,
+      "4-3": -125.0,
+      "4-4": 182.7
+     }
+    },
+    {
+     "tetto_rosso": 0.65,
+     "giocate": [
+      "1X2 X @3.62 85€",
+      "1X2 2 @3.31 40€"
+     ],
+     "prob_rosso": 0.415,
+     "atteso_su_100": 1.9,
+     "atteso": 2.38,
+     "netto": null,
+     "guadagno_per_risultato": {
+      "0-0": 182.7,
+      "0-1": 7.4,
+      "0-2": 7.4,
+      "0-3": 7.4,
+      "0-4": 7.4,
+      "1-0": -125.0,
+      "1-1": 182.7,
+      "1-2": 7.4,
+      "1-3": 7.4,
+      "1-4": 7.4,
+      "2-0": -125.0,
+      "2-1": -125.0,
+      "2-2": 182.7,
+      "2-3": 7.4,
+      "2-4": 7.4,
+      "3-0": -125.0,
+      "3-1": -125.0,
+      "3-2": -125.0,
+      "3-3": 182.7,
+      "3-4": 7.4,
+      "4-0": -125.0,
+      "4-1": -125.0,
+      "4-2": -125.0,
+      "4-3": -125.0,
+      "4-4": 182.7
+     }
+    }
+   ],
+   "chi_vince_di_piu": {
+    "0-0": {
+     "conto": "SAGGIO-PREZZO",
+     "su_100": 262.0
+    },
+    "0-1": {
+     "conto": "TRIO",
+     "su_100": 231.0
+    },
+    "0-2": {
+     "conto": "TRIO",
+     "su_100": 231.0
+    },
+    "0-3": {
+     "conto": "TRIO",
+     "su_100": 231.0
+    },
+    "0-4": {
+     "conto": "TRIO",
+     "su_100": 231.0
+    },
+    "1-0": {
+     "conto": "SAGGIO",
+     "su_100": 24.2
+    },
+    "1-1": {
+     "conto": "SAGGIO-PREZZO",
+     "su_100": 262.0
+    },
+    "1-2": {
+     "conto": "TRIO",
+     "su_100": 231.0
+    },
+    "1-3": {
+     "conto": "TRIO",
+     "su_100": 231.0
+    },
+    "1-4": {
+     "conto": "TRIO",
+     "su_100": 231.0
+    },
+    "2-0": {
+     "conto": "SAGGIO",
+     "su_100": 24.2
+    },
+    "2-1": {
+     "conto": "PORT-STRUCT",
+     "su_100": 50.2
+    },
+    "2-2": {
+     "conto": "SAGGIO-PREZZO",
+     "su_100": 262.0
+    },
+    "2-3": {
+     "conto": "TRIO",
+     "su_100": 231.0
+    },
+    "2-4": {
+     "conto": "TRIO",
+     "su_100": 231.0
+    },
+    "3-0": {
+     "conto": "LO STOLTO",
+     "su_100": 101.5
+    },
+    "3-1": {
+     "conto": "PORT-STRUCT",
+     "su_100": 14.3
+    },
+    "3-2": {
+     "conto": "PORT-STRUCT",
+     "su_100": 14.3
+    },
+    "3-3": {
+     "conto": "SAGGIO-PREZZO",
+     "su_100": 262.0
+    },
+    "3-4": {
+     "conto": "TRIO",
+     "su_100": 231.0
+    },
+    "4-0": {
+     "conto": "LO STOLTO",
+     "su_100": 101.5
+    },
+    "4-1": {
+     "conto": "PORT-STRUCT",
+     "su_100": 14.3
+    },
+    "4-2": {
+     "conto": "PORT-STRUCT",
+     "su_100": 14.3
+    },
+    "4-3": {
+     "conto": "PORT-STRUCT",
+     "su_100": 14.3
+    },
+    "4-4": {
+     "conto": "SAGGIO-PREZZO",
+     "su_100": 262.0
+    }
+   },
+   "inviluppo_atteso_su_100": 158.5,
+   "conti": {
+    "LO STOLTO": {
+     "giocate": [
+      "OU O2.5 @1.88 65€",
+      "BTTS NO @2.15 65€"
+     ],
+     "posta": 130.0,
+     "prob_rosso": 0.573,
+     "atteso_su_100": -5.6,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "MATRICE": {
+     "giocate": [
+      "1X2 X @3.62 29€"
+     ],
+     "posta": 29.0,
+     "prob_rosso": 0.715,
+     "atteso_su_100": 3.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "MERCATO": {
+     "giocate": [
+      "1X2 X @3.62 29€"
+     ],
+     "posta": 29.0,
+     "prob_rosso": 0.715,
+     "atteso_su_100": 3.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PESI": {
+     "giocate": [
+      "1X2 2 @3.31 100€"
+     ],
+     "posta": 100.0,
+     "prob_rosso": 0.699,
+     "atteso_su_100": -0.5,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-BEST": {
+     "giocate": [
+      "1X2 2 @3.31 25€",
+      "DC X2 @1.7 25€"
+     ],
+     "posta": 50.0,
+     "prob_rosso": 0.699,
+     "atteso_su_100": -0.5,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-EV": {
+     "giocate": [
+      "1X2 2 @3.31 5€",
+      "1X2 2 @3.31 9€",
+      "1X2 2 @3.31 13€",
+      "DC X2 @1.7 26€"
+     ],
+     "posta": 52.87,
+     "prob_rosso": 0.699,
+     "atteso_su_100": -0.5,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-FK": {
+     "giocate": [
+      "1X2 2 @3.31 20€",
+      "DC X2 @1.7 49€"
+     ],
+     "posta": 68.6,
+     "prob_rosso": 0.415,
+     "atteso_su_100": -0.5,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-LEADER": {
+     "giocate": [
+      "1X2 2 @3.31 25€",
+      "DC X2 @1.7 25€"
+     ],
+     "posta": 50.0,
+     "prob_rosso": 0.699,
+     "atteso_su_100": -0.5,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-SHRINK": {
+     "giocate": [
+      "DC X2 @1.7 8€",
+      "DC X2 @1.7 8€",
+      "DC X2 @1.7 25€"
+     ],
+     "posta": 41.66,
+     "prob_rosso": 0.415,
+     "atteso_su_100": -0.5,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-SINGLE": {
+     "giocate": [
+      "1X2 2 @3.31 25€",
+      "DC X2 @1.7 25€"
+     ],
+     "posta": 50.0,
+     "prob_rosso": 0.699,
+     "atteso_su_100": -0.5,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-STRUCT": {
+     "giocate": [
+      "OU O1.5 @1.26 5€",
+      "DC 12 @1.33 5€",
+      "DC 12 @1.33 5€",
+      "OU U3.5 @1.4 8€",
+      "OU U3.5 @1.4 8€",
+      "BTTS YES @1.64 8€",
+      "BTTS YES @1.64 24€"
+     ],
+     "posta": 62.4,
+     "prob_rosso": 0.507,
+     "atteso_su_100": -4.9,
+     "peggiore_su_100": -69.8,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-TRIPLE": {
+     "giocate": [
+      "1X2 2 @3.31 8€",
+      "DC X2 @1.7 8€",
+      "1X2 2 @3.31 25€",
+      "DC X2 @1.7 25€"
+     ],
+     "posta": 66.66,
+     "prob_rosso": 0.699,
+     "atteso_su_100": -0.5,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PREZZO": {
+     "giocate": [
+      "1X2 X @3.62 29€"
+     ],
+     "posta": 29.0,
+     "prob_rosso": 0.715,
+     "atteso_su_100": 3.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "SAGGIO": {
+     "giocate": [
+      "OU U2.5 @2.07 90€",
+      "1X2 2 @3.31 60€"
+     ],
+     "posta": 150.0,
+     "prob_rosso": 0.332,
+     "atteso_su_100": -0.2,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "SAGGIO-PREZZO": {
+     "giocate": [
+      "1X2 X @3.62 60€"
+     ],
+     "posta": 60.0,
+     "prob_rosso": 0.715,
+     "atteso_su_100": 3.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "TRIO": {
+     "giocate": [
+      "1X2 2 @3.31 100€"
+     ],
+     "posta": 100.0,
+     "prob_rosso": 0.699,
+     "atteso_su_100": -0.5,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    }
+   }
+  },
+  {
+   "partita": "Genoa – Udinese",
+   "giornata": 16,
+   "calcio_inizio": "2026-12-20T17:00:00Z",
+   "risultato": null,
+   "budget": 125.0,
+   "tetto_rosso": 0.35,
+   "cesto": [
+    {
+     "giocata": "1X2 X",
+     "quota": 3.31,
+     "da": [
+      "MATRICE",
+      "MERCATO",
+      "PREZZO",
+      "SAGGIO",
+      "SAGGIO-PREZZO"
+     ],
+     "p": 0.3168,
+     "valore": 0.0485
+    },
+    {
+     "giocata": "OU O3.5",
+     "quota": 4.39,
+     "da": [
+      "CONSENSO",
+      "MERCATO",
+      "PESI",
+      "TRIO"
+     ],
+     "p": 0.2313,
+     "valore": 0.0152
+    },
+    {
+     "giocata": "OU O1.5",
+     "quota": 1.42,
+     "da": [
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "p": 0.7047,
+     "valore": 0.0006
+    },
+    {
+     "giocata": "BTTS YES",
+     "quota": 1.95,
+     "da": [
+      "LO STOLTO",
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-LEADER",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "TRIO"
+     ],
+     "p": 0.4956,
+     "valore": -0.0335
+    },
+    {
+     "giocata": "1X2 1",
+     "quota": 2.32,
+     "da": [
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE",
+      "TRIO"
+     ],
+     "p": 0.4125,
+     "valore": -0.0431
+    },
+    {
+     "giocata": "OU O2.5",
+     "quota": 2.4,
+     "da": [
+      "LO STOLTO",
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-TRIPLE",
+      "TRIO"
+     ],
+     "p": 0.3975,
+     "valore": -0.0459
+    },
+    {
+     "giocata": "DC 12",
+     "quota": 1.38,
+     "da": [
+      "PORT-EV",
+      "PORT-SHRINK",
+      "PORT-STRUCT",
+      "PORT-TRIPLE"
+     ],
+     "p": 0.6832,
+     "valore": -0.0571
+    },
+    {
+     "giocata": "OU U3.5",
+     "quota": 1.21,
+     "da": [
+      "PORT-EV",
+      "PORT-STRUCT"
+     ],
+     "p": 0.7687,
+     "valore": -0.0698
+    }
+   ],
+   "furbo": [
+    {
+     "sup": "OU",
+     "sel": "O1.5",
+     "quota": 1.42,
+     "book": "1xbet",
+     "posta": 90.0,
+     "p": 0.7047,
+     "ev": 0.0006,
+     "da": [
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "perche": "la propongono PESI, BEST, EV, FK, LEADER, SHRINK, SINGLE, STRUCT, TRIPLE, SAGGIO, TRIO; il Saggio la vede al 70%, alla quota 1.42 vale +0.1%"
+    },
+    {
+     "sup": "1X2",
+     "sel": "X",
+     "quota": 3.31,
+     "book": "1xbet",
+     "posta": 35.0,
+     "p": 0.3168,
+     "ev": 0.0485,
+     "da": [
+      "MATRICE",
+      "MERCATO",
+      "PREZZO",
+      "SAGGIO",
+      "SAGGIO-PREZZO"
+     ],
+     "perche": "la propongono MATRICE, MERCATO, PREZZO, SAGGIO, SAGGIO-PREZZO; il Saggio la vede al 32%, alla quota 3.31 vale +4.9%"
+    }
+   ],
+   "posta": 125.0,
+   "stat": {
+    "prob_rosso": 0.295,
+    "atteso": 1.76,
+    "atteso_su_100": 1.4,
+    "peggiore": -125.0,
+    "caselle_rosse_0_4": 3
+   },
+   "nota": null,
+   "netto": null,
+   "griglia": {
+    "0-0": 0.091,
+    "0-1": 0.0911,
+    "0-2": 0.0525,
+    "0-3": 0.0133,
+    "0-4": 0.0038,
+    "1-0": 0.1131,
+    "1-1": 0.1651,
+    "1-2": 0.0543,
+    "1-3": 0.0209,
+    "1-4": 0.006,
+    "2-0": 0.0895,
+    "2-1": 0.0676,
+    "2-2": 0.0494,
+    "2-3": 0.0165,
+    "2-4": 0.0048,
+    "3-0": 0.0311,
+    "3-1": 0.0358,
+    "3-2": 0.0206,
+    "3-3": 0.01,
+    "3-4": 0.0025,
+    "4-0": 0.0124,
+    "4-1": 0.0142,
+    "4-2": 0.0082,
+    "4-3": 0.0031,
+    "4-4": 0.0011
+   },
+   "altri_tetti": [
+    {
+     "tetto_rosso": 0.25,
+     "giocate": [
+      "1X2 1 @2.32 55€",
+      "1X2 X @3.31 40€",
+      "OU O3.5 @4.39 30€"
+     ],
+     "prob_rosso": 0.211,
+     "atteso_su_100": 0.0,
+     "atteso": 0.03,
+     "netto": null,
+     "guadagno_per_risultato": {
+      "0-0": 7.4,
+      "0-1": -125.0,
+      "0-2": -125.0,
+      "0-3": -125.0,
+      "0-4": 6.7,
+      "1-0": 2.6,
+      "1-1": 7.4,
+      "1-2": -125.0,
+      "1-3": 6.7,
+      "1-4": 6.7,
+      "2-0": 2.6,
+      "2-1": 2.6,
+      "2-2": 139.1,
+      "2-3": 6.7,
+      "2-4": 6.7,
+      "3-0": 2.6,
+      "3-1": 134.3,
+      "3-2": 134.3,
+      "3-3": 139.1,
+      "3-4": 6.7,
+      "4-0": 134.3,
+      "4-1": 134.3,
+      "4-2": 134.3,
+      "4-3": 134.3,
+      "4-4": 139.1
+     }
+    },
+    {
+     "tetto_rosso": 0.5,
+     "giocate": [
+      "OU O1.5 @1.42 90€",
+      "1X2 X @3.31 35€"
+     ],
+     "prob_rosso": 0.295,
+     "atteso_su_100": 1.4,
+     "atteso": 1.76,
+     "netto": null,
+     "guadagno_per_risultato": {
+      "0-0": -9.15,
+      "0-1": -125.0,
+      "0-2": 2.8,
+      "0-3": 2.8,
+      "0-4": 2.8,
+      "1-0": -125.0,
+      "1-1": 118.65,
+      "1-2": 2.8,
+      "1-3": 2.8,
+      "1-4": 2.8,
+      "2-0": 2.8,
+      "2-1": 2.8,
+      "2-2": 118.65,
+      "2-3": 2.8,
+      "2-4": 2.8,
+      "3-0": 2.8,
+      "3-1": 2.8,
+      "3-2": 2.8,
+      "3-3": 118.65,
+      "3-4": 2.8,
+      "4-0": 2.8,
+      "4-1": 2.8,
+      "4-2": 2.8,
+      "4-3": 2.8,
+      "4-4": 118.65
+     }
+    },
+    {
+     "tetto_rosso": 0.65,
+     "giocate": [
+      "1X2 X @3.31 95€",
+      "OU O3.5 @4.39 30€"
+     ],
+     "prob_rosso": 0.513,
+     "atteso_su_100": 4.0,
+     "atteso": 5.06,
+     "netto": null,
+     "guadagno_per_risultato": {
+      "0-0": 189.45,
+      "0-1": -125.0,
+      "0-2": -125.0,
+      "0-3": -125.0,
+      "0-4": 6.7,
+      "1-0": -125.0,
+      "1-1": 189.45,
+      "1-2": -125.0,
+      "1-3": 6.7,
+      "1-4": 6.7,
+      "2-0": -125.0,
+      "2-1": -125.0,
+      "2-2": 321.15,
+      "2-3": 6.7,
+      "2-4": 6.7,
+      "3-0": -125.0,
+      "3-1": 6.7,
+      "3-2": 6.7,
+      "3-3": 321.15,
+      "3-4": 6.7,
+      "4-0": 6.7,
+      "4-1": 6.7,
+      "4-2": 6.7,
+      "4-3": 6.7,
+      "4-4": 321.15
+     }
+    }
+   ],
+   "chi_vince_di_piu": {
+    "0-0": {
+     "conto": "MATRICE",
+     "su_100": 231.0
+    },
+    "0-1": {
+     "conto": "PORT-STRUCT",
+     "su_100": -60.8
+    },
+    "0-2": {
+     "conto": "SAGGIO",
+     "su_100": 13.6
+    },
+    "0-3": {
+     "conto": "PORT-EV",
+     "su_100": 63.3
+    },
+    "0-4": {
+     "conto": "CONSENSO",
+     "su_100": 339.0
+    },
+    "1-0": {
+     "conto": "PORT-SHRINK",
+     "su_100": 62.3
+    },
+    "1-1": {
+     "conto": "MATRICE",
+     "su_100": 231.0
+    },
+    "1-2": {
+     "conto": "LO STOLTO",
+     "su_100": 117.5
+    },
+    "1-3": {
+     "conto": "CONSENSO",
+     "su_100": 339.0
+    },
+    "1-4": {
+     "conto": "CONSENSO",
+     "su_100": 339.0
+    },
+    "2-0": {
+     "conto": "PORT-SHRINK",
+     "su_100": 80.0
+    },
+    "2-1": {
+     "conto": "LO STOLTO",
+     "su_100": 117.5
+    },
+    "2-2": {
+     "conto": "CONSENSO",
+     "su_100": 339.0
+    },
+    "2-3": {
+     "conto": "CONSENSO",
+     "su_100": 339.0
+    },
+    "2-4": {
+     "conto": "CONSENSO",
+     "su_100": 339.0
+    },
+    "3-0": {
+     "conto": "PORT-FK",
+     "su_100": 115.7
+    },
+    "3-1": {
+     "conto": "CONSENSO",
+     "su_100": 339.0
+    },
+    "3-2": {
+     "conto": "CONSENSO",
+     "su_100": 339.0
+    },
+    "3-3": {
+     "conto": "CONSENSO",
+     "su_100": 339.0
+    },
+    "3-4": {
+     "conto": "CONSENSO",
+     "su_100": 339.0
+    },
+    "4-0": {
+     "conto": "CONSENSO",
+     "su_100": 339.0
+    },
+    "4-1": {
+     "conto": "CONSENSO",
+     "su_100": 339.0
+    },
+    "4-2": {
+     "conto": "CONSENSO",
+     "su_100": 339.0
+    },
+    "4-3": {
+     "conto": "CONSENSO",
+     "su_100": 339.0
+    },
+    "4-4": {
+     "conto": "CONSENSO",
+     "su_100": 339.0
+    }
+   },
+   "inviluppo_atteso_su_100": 165.7,
+   "conti": {
+    "CONSENSO": {
+     "giocate": [
+      "OU O3.5 @4.39 100€"
+     ],
+     "posta": 100.0,
+     "prob_rosso": 0.769,
+     "atteso_su_100": 1.5,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "LO STOLTO": {
+     "giocate": [
+      "BTTS YES @1.95 65€",
+      "OU O2.5 @2.4 65€"
+     ],
+     "posta": 130.0,
+     "prob_rosso": 0.602,
+     "atteso_su_100": -4.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "MATRICE": {
+     "giocate": [
+      "1X2 X @3.31 52€"
+     ],
+     "posta": 52.0,
+     "prob_rosso": 0.683,
+     "atteso_su_100": 4.8,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "MERCATO": {
+     "giocate": [
+      "OU O3.5 @4.39 100€",
+      "1X2 X @3.31 52€"
+     ],
+     "posta": 152.0,
+     "prob_rosso": 0.513,
+     "atteso_su_100": 2.7,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PESI": {
+     "giocate": [
+      "OU O3.5 @4.39 60€",
+      "OU O2.5 @2.4 60€",
+      "1X2 1 @2.32 60€",
+      "OU O1.5 @1.42 60€",
+      "BTTS YES @1.95 60€"
+     ],
+     "posta": 300.0,
+     "prob_rosso": 0.616,
+     "atteso_su_100": -2.1,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-BEST": {
+     "giocate": [
+      "OU O2.5 @2.4 25€",
+      "1X2 1 @2.32 25€",
+      "OU O1.5 @1.42 25€",
+      "BTTS YES @1.95 25€"
+     ],
+     "posta": 100.0,
+     "prob_rosso": 0.621,
+     "atteso_su_100": -3.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-EV": {
+     "giocate": [
+      "OU O2.5 @2.4 5€",
+      "1X2 1 @2.32 5€",
+      "OU O1.5 @1.42 5€",
+      "BTTS YES @1.95 5€",
+      "DC 12 @1.38 9€",
+      "OU U3.5 @1.21 9€",
+      "OU O2.5 @2.4 13€",
+      "OU O2.5 @2.4 13€"
+     ],
+     "posta": 64.14,
+     "prob_rosso": 0.602,
+     "atteso_su_100": -4.6,
+     "peggiore_su_100": -83.6,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-FK": {
+     "giocate": [
+      "OU O2.5 @2.4 20€",
+      "1X2 1 @2.32 15€",
+      "OU O1.5 @1.42 10€"
+     ],
+     "posta": 44.4,
+     "prob_rosso": 0.513,
+     "atteso_su_100": -3.5,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-LEADER": {
+     "giocate": [
+      "OU O2.5 @2.4 25€",
+      "1X2 1 @2.32 25€",
+      "OU O1.5 @1.42 25€",
+      "BTTS YES @1.95 25€"
+     ],
+     "posta": 100.0,
+     "prob_rosso": 0.621,
+     "atteso_su_100": -3.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-SHRINK": {
+     "giocate": [
+      "OU O2.5 @2.4 8€",
+      "1X2 1 @2.32 8€",
+      "1X2 1 @2.32 8€",
+      "OU O1.5 @1.42 8€",
+      "DC 12 @1.38 8€",
+      "1X2 1 @2.32 25€"
+     ],
+     "posta": 66.65,
+     "prob_rosso": 0.588,
+     "atteso_su_100": -4.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-SINGLE": {
+     "giocate": [
+      "OU O2.5 @2.4 25€",
+      "1X2 1 @2.32 25€",
+      "OU O1.5 @1.42 25€",
+      "BTTS YES @1.95 25€"
+     ],
+     "posta": 100.0,
+     "prob_rosso": 0.621,
+     "atteso_su_100": -3.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-STRUCT": {
+     "giocate": [
+      "OU O1.5 @1.42 5€",
+      "DC 12 @1.38 5€",
+      "OU U3.5 @1.21 8€",
+      "BTTS YES @1.95 24€"
+     ],
+     "posta": 41.6,
+     "prob_rosso": 0.504,
+     "atteso_su_100": -3.9,
+     "peggiore_su_100": -76.7,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-TRIPLE": {
+     "giocate": [
+      "OU O2.5 @2.4 8€",
+      "1X2 1 @2.32 8€",
+      "1X2 1 @2.32 8€",
+      "OU O1.5 @1.42 8€",
+      "BTTS YES @1.95 8€",
+      "BTTS YES @1.95 8€",
+      "DC 12 @1.38 8€"
+     ],
+     "posta": 58.31,
+     "prob_rosso": 0.531,
+     "atteso_su_100": -3.7,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PREZZO": {
+     "giocate": [
+      "1X2 X @3.31 52€"
+     ],
+     "posta": 52.0,
+     "prob_rosso": 0.683,
+     "atteso_su_100": 4.8,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "SAGGIO": {
+     "giocate": [
+      "OU O1.5 @1.42 120€",
+      "1X2 X @3.31 30€"
+     ],
+     "posta": 150.0,
+     "prob_rosso": 0.295,
+     "atteso_su_100": 1.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "SAGGIO-PREZZO": {
+     "giocate": [
+      "1X2 X @3.31 105€"
+     ],
+     "posta": 105.0,
+     "prob_rosso": 0.683,
+     "atteso_su_100": 4.8,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "TRIO": {
+     "giocate": [
+      "OU O3.5 @4.39 60€",
+      "OU O2.5 @2.4 60€",
+      "1X2 1 @2.32 60€",
+      "OU O1.5 @1.42 60€",
+      "BTTS YES @1.95 60€"
+     ],
+     "posta": 300.0,
+     "prob_rosso": 0.616,
+     "atteso_su_100": -2.1,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    }
+   }
+  },
+  {
+   "partita": "Atalanta – Napoli",
+   "giornata": 16,
+   "calcio_inizio": "2026-12-20T19:45:00Z",
+   "risultato": null,
+   "budget": 125.0,
+   "tetto_rosso": 0.35,
+   "cesto": [
+    {
+     "giocata": "OU U3.5",
+     "quota": 1.77,
+     "da": [
+      "LO STOLTO",
+      "MATRICE",
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "TRIO"
+     ],
+     "p": 0.5876,
+     "valore": 0.0401
+    },
+    {
+     "giocata": "1X2 1",
+     "quota": 2.64,
+     "da": [
+      "PESI",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "p": 0.3759,
+     "valore": -0.0075
+    },
+    {
+     "giocata": "1X2 2",
+     "quota": 2.58,
+     "da": [
+      "SAGGIO"
+     ],
+     "p": 0.3804,
+     "valore": -0.0187
+    },
+    {
+     "giocata": "DC 12",
+     "quota": 1.29,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.7563,
+     "valore": -0.0244
+    },
+    {
+     "giocata": "DC 1X",
+     "quota": 1.56,
+     "da": [
+      "PORT-EV",
+      "PORT-FK"
+     ],
+     "p": 0.6196,
+     "valore": -0.0334
+    },
+    {
+     "giocata": "BTTS NO",
+     "quota": 2.81,
+     "da": [
+      "PESI",
+      "TRIO"
+     ],
+     "p": 0.3431,
+     "valore": -0.0358
+    },
+    {
+     "giocata": "OU O2.5",
+     "quota": 1.47,
+     "da": [
+      "PORT-EV",
+      "PORT-STRUCT"
+     ],
+     "p": 0.65,
+     "valore": -0.0445
+    },
+    {
+     "giocata": "OU O1.5",
+     "quota": 1.12,
+     "da": [
+      "PORT-STRUCT"
+     ],
+     "p": 0.8403,
+     "valore": -0.0589
+    },
+    {
+     "giocata": "OU U2.5",
+     "quota": 2.68,
+     "da": [
+      "LO STOLTO",
+      "PESI",
+      "TRIO"
+     ],
+     "p": 0.35,
+     "valore": -0.062
+    },
+    {
+     "giocata": "BTTS YES",
+     "quota": 1.39,
+     "da": [
+      "PORT-EV",
+      "PORT-STRUCT"
+     ],
+     "p": 0.6569,
+     "valore": -0.087
+    }
+   ],
+   "furbo": [
+    {
+     "sup": "OU",
+     "sel": "U3.5",
+     "quota": 1.77,
+     "book": "1xbet",
+     "posta": 75.0,
+     "p": 0.5876,
+     "ev": 0.0401,
+     "da": [
+      "LO STOLTO",
+      "MATRICE",
+      "PESI",
+      "PORT-BEST",
+      "PORT-EV",
+      "PORT-FK",
+      "PORT-LEADER",
+      "PORT-SHRINK",
+      "PORT-SINGLE",
+      "PORT-STRUCT",
+      "PORT-TRIPLE",
+      "TRIO"
+     ],
+     "perche": "la propongono LO STOLTO, MATRICE, PESI, BEST, EV, FK, LEADER, SHRINK, SINGLE, STRUCT, TRIPLE, TRIO; il Saggio la vede al 59%, alla quota 1.77 vale +4.0%"
+    },
+    {
+     "sup": "1X2",
+     "sel": "1",
+     "quota": 2.64,
+     "book": "1xbet",
+     "posta": 50.0,
+     "p": 0.3759,
+     "ev": -0.0075,
+     "da": [
+      "PESI",
+      "SAGGIO",
+      "TRIO"
+     ],
+     "perche": "la propongono PESI, SAGGIO, TRIO; il Saggio la vede al 38%, alla quota 2.64 vale -0.8%"
+    }
+   ],
+   "posta": 125.0,
+   "stat": {
+    "prob_rosso": 0.257,
+    "atteso": 2.63,
+    "atteso_su_100": 2.1,
+    "peggiore": -125.0,
+    "caselle_rosse_0_4": 9
+   },
+   "nota": null,
+   "netto": null,
+   "griglia": {
+    "0-0": 0.0427,
+    "0-1": 0.0595,
+    "0-2": 0.0449,
+    "0-3": 0.0293,
+    "0-4": 0.0113,
+    "1-0": 0.0576,
+    "1-1": 0.1001,
+    "1-2": 0.0906,
+    "1-3": 0.0462,
+    "1-4": 0.0178,
+    "2-0": 0.0452,
+    "2-1": 0.0872,
+    "2-2": 0.0767,
+    "2-3": 0.0365,
+    "2-4": 0.0141,
+    "3-0": 0.0306,
+    "3-1": 0.0459,
+    "3-2": 0.0349,
+    "3-3": 0.0207,
+    "3-4": 0.0075,
+    "4-0": 0.0121,
+    "4-1": 0.0182,
+    "4-2": 0.0139,
+    "4-3": 0.0071,
+    "4-4": 0.0032
+   },
+   "altri_tetti": [
+    {
+     "tetto_rosso": 0.25,
+     "giocate": [
+      "1X2 1 @2.64 50€",
+      "1X2 2 @2.58 50€",
+      "OU U3.5 @1.77 25€"
+     ],
+     "prob_rosso": 0.244,
+     "atteso_su_100": -0.2,
+     "atteso": -0.31,
+     "netto": null,
+     "guadagno_per_risultato": {
+      "0-0": -80.75,
+      "0-1": 48.25,
+      "0-2": 48.25,
+      "0-3": 48.25,
+      "0-4": 4.0,
+      "1-0": 51.25,
+      "1-1": -80.75,
+      "1-2": 48.25,
+      "1-3": 4.0,
+      "1-4": 4.0,
+      "2-0": 51.25,
+      "2-1": 51.25,
+      "2-2": -125.0,
+      "2-3": 4.0,
+      "2-4": 4.0,
+      "3-0": 51.25,
+      "3-1": 7.0,
+      "3-2": 7.0,
+      "3-3": -125.0,
+      "3-4": 4.0,
+      "4-0": 7.0,
+      "4-1": 7.0,
+      "4-2": 7.0,
+      "4-3": 7.0,
+      "4-4": -125.0
+     }
+    },
+    {
+     "tetto_rosso": 0.5,
+     "giocate": [
+      "OU U3.5 @1.77 125€"
+     ],
+     "prob_rosso": 0.412,
+     "atteso_su_100": 4.0,
+     "atteso": 5.02,
+     "netto": null,
+     "guadagno_per_risultato": {
+      "0-0": 96.25,
+      "0-1": 96.25,
+      "0-2": 96.25,
+      "0-3": 96.25,
+      "0-4": -125.0,
+      "1-0": 96.25,
+      "1-1": 96.25,
+      "1-2": 96.25,
+      "1-3": -125.0,
+      "1-4": -125.0,
+      "2-0": 96.25,
+      "2-1": 96.25,
+      "2-2": -125.0,
+      "2-3": -125.0,
+      "2-4": -125.0,
+      "3-0": 96.25,
+      "3-1": -125.0,
+      "3-2": -125.0,
+      "3-3": -125.0,
+      "3-4": -125.0,
+      "4-0": -125.0,
+      "4-1": -125.0,
+      "4-2": -125.0,
+      "4-3": -125.0,
+      "4-4": -125.0
+     }
+    },
+    {
+     "tetto_rosso": 0.65,
+     "giocate": [
+      "OU U3.5 @1.77 125€"
+     ],
+     "prob_rosso": 0.412,
+     "atteso_su_100": 4.0,
+     "atteso": 5.02,
+     "netto": null,
+     "guadagno_per_risultato": {
+      "0-0": 96.25,
+      "0-1": 96.25,
+      "0-2": 96.25,
+      "0-3": 96.25,
+      "0-4": -125.0,
+      "1-0": 96.25,
+      "1-1": 96.25,
+      "1-2": 96.25,
+      "1-3": -125.0,
+      "1-4": -125.0,
+      "2-0": 96.25,
+      "2-1": 96.25,
+      "2-2": -125.0,
+      "2-3": -125.0,
+      "2-4": -125.0,
+      "3-0": 96.25,
+      "3-1": -125.0,
+      "3-2": -125.0,
+      "3-3": -125.0,
+      "3-4": -125.0,
+      "4-0": -125.0,
+      "4-1": -125.0,
+      "4-2": -125.0,
+      "4-3": -125.0,
+      "4-4": -125.0
+     }
+    }
+   ],
+   "chi_vince_di_piu": {
+    "0-0": {
+     "conto": "LO STOLTO",
+     "su_100": 122.5
+    },
+    "0-1": {
+     "conto": "LO STOLTO",
+     "su_100": 122.5
+    },
+    "0-2": {
+     "conto": "LO STOLTO",
+     "su_100": 122.5
+    },
+    "0-3": {
+     "conto": "PORT-SHRINK",
+     "su_100": 77.0
+    },
+    "0-4": {
+     "conto": "SAGGIO",
+     "su_100": 3.2
+    },
+    "1-0": {
+     "conto": "TRIO",
+     "su_100": 146.9
+    },
+    "1-1": {
+     "conto": "LO STOLTO",
+     "su_100": 122.5
+    },
+    "1-2": {
+     "conto": "PORT-SHRINK",
+     "su_100": 77.0
+    },
+    "1-3": {
+     "conto": "PORT-STRUCT",
+     "su_100": 25.8
+    },
+    "1-4": {
+     "conto": "PORT-STRUCT",
+     "su_100": 25.8
+    },
+    "2-0": {
+     "conto": "TRIO",
+     "su_100": 146.9
+    },
+    "2-1": {
+     "conto": "PORT-SHRINK",
+     "su_100": 77.0
+    },
+    "2-2": {
+     "conto": "PORT-STRUCT",
+     "su_100": 17.4
+    },
+    "2-3": {
+     "conto": "PORT-STRUCT",
+     "su_100": 25.8
+    },
+    "2-4": {
+     "conto": "PORT-STRUCT",
+     "su_100": 25.8
+    },
+    "3-0": {
+     "conto": "TRIO",
+     "su_100": 78.3
+    },
+    "3-1": {
+     "conto": "SAGGIO",
+     "su_100": 58.4
+    },
+    "3-2": {
+     "conto": "SAGGIO",
+     "su_100": 58.4
+    },
+    "3-3": {
+     "conto": "PORT-STRUCT",
+     "su_100": 17.4
+    },
+    "3-4": {
+     "conto": "PORT-STRUCT",
+     "su_100": 25.8
+    },
+    "4-0": {
+     "conto": "SAGGIO",
+     "su_100": 58.4
+    },
+    "4-1": {
+     "conto": "SAGGIO",
+     "su_100": 58.4
+    },
+    "4-2": {
+     "conto": "SAGGIO",
+     "su_100": 58.4
+    },
+    "4-3": {
+     "conto": "SAGGIO",
+     "su_100": 58.4
+    },
+    "4-4": {
+     "conto": "PORT-STRUCT",
+     "su_100": 17.4
+    }
+   },
+   "inviluppo_atteso_su_100": 78.2,
+   "conti": {
+    "LO STOLTO": {
+     "giocate": [
+      "OU U3.5 @1.77 65€",
+      "OU U2.5 @2.68 65€"
+     ],
+     "posta": 130.0,
+     "prob_rosso": 0.65,
+     "atteso_su_100": -1.1,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "MATRICE": {
+     "giocate": [
+      "OU U3.5 @1.77 100€"
+     ],
+     "posta": 100.0,
+     "prob_rosso": 0.412,
+     "atteso_su_100": 4.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PESI": {
+     "giocate": [
+      "OU U3.5 @1.77 86€",
+      "OU U2.5 @2.68 85€",
+      "BTTS NO @2.81 78€",
+      "1X2 1 @2.64 50€"
+     ],
+     "posta": 299.0,
+     "prob_rosso": 0.573,
+     "atteso_su_100": -1.7,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-BEST": {
+     "giocate": [
+      "OU U3.5 @1.77 25€"
+     ],
+     "posta": 25.0,
+     "prob_rosso": 0.412,
+     "atteso_su_100": 4.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-EV": {
+     "giocate": [
+      "OU U3.5 @1.77 5€",
+      "DC 1X @1.56 9€",
+      "DC 1X @1.56 9€",
+      "OU O2.5 @1.47 9€",
+      "BTTS YES @1.39 13€",
+      "OU O2.5 @1.47 13€",
+      "BTTS YES @1.39 13€",
+      "OU U3.5 @1.77 26€"
+     ],
+     "posta": 96.21,
+     "prob_rosso": 0.692,
+     "atteso_su_100": -2.7,
+     "peggiore_su_100": -66.9,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-FK": {
+     "giocate": [
+      "OU U3.5 @1.77 20€",
+      "DC 1X @1.56 5€",
+      "OU U3.5 @1.77 49€"
+     ],
+     "posta": 73.2,
+     "prob_rosso": 0.412,
+     "atteso_su_100": 3.6,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-LEADER": {
+     "giocate": [
+      "OU U3.5 @1.77 25€"
+     ],
+     "posta": 25.0,
+     "prob_rosso": 0.412,
+     "atteso_su_100": 4.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-SHRINK": {
+     "giocate": [
+      "OU U3.5 @1.77 8€",
+      "OU U3.5 @1.77 25€"
+     ],
+     "posta": 33.33,
+     "prob_rosso": 0.412,
+     "atteso_su_100": 4.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-SINGLE": {
+     "giocate": [
+      "OU U3.5 @1.77 25€"
+     ],
+     "posta": 25.0,
+     "prob_rosso": 0.412,
+     "atteso_su_100": 4.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-STRUCT": {
+     "giocate": [
+      "OU O1.5 @1.12 5€",
+      "DC 12 @1.29 5€",
+      "OU U3.5 @1.77 8€",
+      "BTTS YES @1.39 8€",
+      "BTTS YES @1.39 8€",
+      "OU O2.5 @1.47 8€",
+      "OU O2.5 @1.47 8€",
+      "OU O2.5 @1.47 24€"
+     ],
+     "posta": 73.6,
+     "prob_rosso": 0.383,
+     "atteso_su_100": -4.4,
+     "peggiore_su_100": -80.8,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "PORT-TRIPLE": {
+     "giocate": [
+      "OU U3.5 @1.77 8€",
+      "OU U3.5 @1.77 8€",
+      "OU U3.5 @1.77 25€"
+     ],
+     "posta": 41.66,
+     "prob_rosso": 0.412,
+     "atteso_su_100": 4.0,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "SAGGIO": {
+     "giocate": [
+      "1X2 1 @2.64 75€",
+      "1X2 2 @2.58 50€"
+     ],
+     "posta": 125.0,
+     "prob_rosso": 0.244,
+     "atteso_su_100": -1.2,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    },
+    "TRIO": {
+     "giocate": [
+      "BTTS NO @2.81 77€",
+      "OU U3.5 @1.77 77€",
+      "OU U2.5 @2.68 76€",
+      "1X2 1 @2.64 67€"
+     ],
+     "posta": 297.0,
+     "prob_rosso": 0.486,
+     "atteso_su_100": -1.6,
+     "peggiore_su_100": -100.0,
+     "netto": null,
+     "netto_su_100": null
+    }
+   }
+  }
+ ],
+ "meta": [
+  {
+   "label": "conto",
+   "value": "IL FURBO"
+  },
+  {
+   "label": "apertura",
+   "value": 10000.0
+  },
+  {
+   "label": "dal",
+   "value": "2026-12-21T00:00:00Z"
+  },
+  {
+   "label": "logica",
+   "value": "pesca dalle giocate di tutti"
+  },
+  {
+   "label": "come_ragiona",
+   "value": "Non ha idee sue: pesca dalle giocate di tutti. Prima di ogni partita mette nello stesso cesto quello che giocano i conti del laboratorio, il Saggio con le sue varianti, Saggio-Prezzo e lo Stolto, su tutte le superfici, alla quota di 1xBet. Poi prova ogni combinazione di 1, 2 o 3 di quelle giocate e ogni modo di dividere la posta (circa 125 €, come il Saggio), calcola quanto vince o perde con ogni risultato e la pesa con le probabilità del Saggio. Tiene quella che rende di più con al massimo il 35% di probabilità di chiudere in rosso. Non può avere gratis la casella migliore di ogni conto: per prendere il 2–2 dello Stolto deve pagare la posta dello Stolto, che si perde dove lo Stolto perde. Sceglie la miscela, non il meglio di ogni casella."
+  },
+  {
+   "label": "saldo",
+   "value": 10000.0
+  },
+  {
+   "label": "in_gioco",
+   "value": 0
+  },
+  {
+   "label": "aggiornato",
+   "value": "2026-12-20T12:14:14Z"
+  }
+ ]
+}

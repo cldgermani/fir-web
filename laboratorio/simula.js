@@ -721,10 +721,38 @@
       const P = F.simSel(B);
       if (!P) return;
       const G = F.simGriglia(B, P);
-      if (!G.dep.length) { F.el(el, 'p', 'muted', 'Nessun ticket ancora in gioco dipende da questa partita: qualunque risultato non cambia i conti.'); return; }
+      // 20/12 (Claudio): un tabellone per ogni conto, non solo il calderone di tutti. Il Saggio, Saggio-Prezzo,
+      // lo Stolto e il Furbo hanno conti a parte (giocate singole): la loro casella si calcola dalle loro giocate.
+      const lab = F.strategie().filter((s) => G.cells.some((c) => Math.round((c.per.get(s) || 0) * 100)));
+      const extra = (F.sgConti ? F.sgConti(P) : []).filter((x) => !lab.includes(x.chiave));   // Saggio e Stolto stanno già fra i conti
+      const bello = (s) => (s === 'SAGGIO' ? 'Saggio' : s === 'LO STOLTO' ? 'Stolto' : F.short(s));
+      lab.sort((a, b) => /^PORT-/.test(b) - /^PORT-/.test(a));
+      if (!G.dep.length && !extra.length) { F.el(el, 'p', 'muted', 'Nessun ticket ancora in gioco dipende da questa partita: qualunque risultato non cambia i conti.'); return; }
+      const scelte = [...(G.dep.length ? [{ k: 'TUTTI', nome: 'Tutti i conti' }] : []), ...lab.map((s) => ({ k: s, nome: bello(s) })),
+        ...extra.map((x) => ({ k: x.chiave, nome: x.corto + (x.ombra ? ' (in ombra)' : ''), x }))];
+      if (!scelte.some((o) => o.k === F.tabConto)) F.tabConto = scelte[0].k;
+      const scelto = scelte.find((o) => o.k === F.tabConto);
+      const extraVal = (x, c) => x.gs.reduce((t, g) => t + (F.sgVince(g, c.h, c.a) ? g.posta * (g.quota - 1) : -g.posta), 0);
+      const valore = (c) => (scelto.k === 'TUTTI' ? c.tot : scelto.x ? extraVal(scelto.x, c) : c.per.get(scelto.k) || 0);
+      const bar = F.el(el, 'div', 'fir-tab-chi');
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', 'Di quale conto è il tabellone');
+      F.el(bar, 'span', 'muted', 'Tabellone di:');
+      scelte.forEach((o) => {
+        const b = F.el(bar, 'button', 'fir-tab-chip' + (o.k === scelto.k ? ' on' : '') + (o.x ? ' fir-tab-chip-sg' : ''), o.nome);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', String(o.k === scelto.k));
+        b.addEventListener('click', () => { F.tabConto = o.k; dash.draw('sim-griglia'); });
+      });
+      if (scelto.x) {
+        const d = F.el(el, 'p', 'fir-hint fir-tab-gioca');
+        F.el(d, 'b', '', `${scelto.x.nome} ${scelto.x.ombra ? 'avrebbe giocato' : 'gioca'}: `);
+        d.append(scelto.x.gs.map((g) => `${F.sgCod(g, P)} ${Math.round(g.posta)} € @${String(g.quota).replace('.', ',')}`).join(' + ') + '.');
+        if (scelto.x.ombra) F.el(d, 'span', 'muted', ' In ombra: è quello che avrebbe giocato, senza soldi; il suo conto parte dalla MD17.');
+      } else if (scelto.k !== 'TUTTI') F.el(el, 'p', 'fir-hint fir-tab-gioca', `Solo i ticket di ${scelto.nome}: le multiple contano per quello che fanno a tutto il ticket.`);
       const man = F.manual().get(P), mh = man ? intero(man.casa) : null, ma = man ? intero(man.ospiti) : null;
       const [casa, osp] = F.squadre(P);
-      const mx = d3.max(G.cells, (c) => Math.abs(c.tot)) || 1;
+      const mx = d3.max(G.cells, (c) => Math.abs(valore(c))) || 1;
       const cur = F.sim.get(P);
       const ev = F.evid && F.evid.p === P && Date.now() - F.evid.t < 2500 ? F.evid : null;
       const tip = F.tip(el);
@@ -744,16 +772,22 @@
           const salv = man && mh === h && ma === a, prova = cur && cur[0] === h && cur[1] === a;
           const b = F.el(td, 'button', 'fir-sc-c' + (prova ? ' sel' : '') + (salv ? ' man' : '') + (ev && ev.h === h && ev.a === a ? ' appena' : ''));
           b.type = 'button';
-          if (Math.round(c.tot)) b.style.background = `color-mix(in srgb, var(${c.tot > 0 ? '--color-ok' : '--color-bad'}) ${Math.round(10 + 45 * Math.abs(c.tot) / mx)}%, var(--color-panel))`;
+          const v = valore(c);
+          if (Math.round(v)) b.style.background = `color-mix(in srgb, var(${v > 0 ? '--color-ok' : '--color-bad'}) ${Math.round(10 + 45 * Math.abs(v) / mx)}%, var(--color-panel))`;
           F.el(b, 'span', '', `${h}–${a}`);
-          F.el(b, 'b', '', F.eurS0(c.tot));
+          F.el(b, 'b', '', F.eurS0(v));
           if (salv || prova) F.el(b, 'em', 'fir-sc-etic', prova ? 'prova' : 'tuo');
-          b.setAttribute('aria-label', `${casa} ${h}, ${osp} ${a}: tutti i conti ${F.eurS(c.tot)}; ${c.vinti} ticket vinti, ${c.persi} persi, ${c.vivi} restano aperti.${salv ? ' È il tuo risultato.' : ''}${prova ? ' È la prova in corso.' : ''} Tocca per provarlo.`);
+          b.setAttribute('aria-label', `${casa} ${h}, ${osp} ${a}: ${scelto.nome} ${F.eurS(v)}` + (scelto.x ? '.' : `; ${c.vinti} ticket vinti, ${c.persi} persi, ${c.vivi} restano aperti.`) + `${salv ? ' È il tuo risultato.' : ''}${prova ? ' È la prova in corso.' : ''} Tocca per provarlo.`);
           if (salv || prova) b.setAttribute('aria-current', 'true');
-          const lines = [[`${casa} ${h}–${a} ${osp}` + (salv ? ' · il tuo risultato' : prova ? ' · in prova' : '')], [`Tutti i conti ${F.eurS(c.tot)}`]];
-          strat.forEach((s) => { const d = c.per.get(s); if (d) lines.push([`${F.short(s)} ${F.eurS(d)}`, d > 0 ? 'ok' : 'bad']); });
-          lines.push([`${c.vinti} ticket vinti, ${c.persi} persi, ${c.vivi} restano aperti`, 'muted']);
-          if (c.vivi) lines.push([`gli aperti, se vincono anche le altre gambe, incassano ${F.eur(c.potVivi)}`, 'muted']);
+          const lines = [[`${casa} ${h}–${a} ${osp}` + (salv ? ' · il tuo risultato' : prova ? ' · in prova' : '')], [`${scelto.nome} ${F.eurS(v)}`]];
+          if (scelto.k === 'TUTTI') strat.forEach((s) => { const d = c.per.get(s); if (d) lines.push([`${F.short(s)} ${F.eurS(d)}`, d > 0 ? 'ok' : 'bad']); });
+          if (!scelto.x) {
+            lines.push([`${c.vinti} ticket vinti, ${c.persi} persi, ${c.vivi} restano aperti`, 'muted']);
+            if (c.vivi) lines.push([`gli aperti, se vincono anche le altre gambe, incassano ${F.eur(c.potVivi)}`, 'muted']);
+          }
+          extra.filter((x) => x.chiave !== scelto.k).forEach((x) => { const d = extraVal(x, c); lines.push([`${x.corto}${x.ombra ? ' (in ombra)' : ''} ${F.eurS(d)}`, d > 0 ? 'ok' : d < 0 ? 'bad' : 'muted']); });
+          const pv = F.sgProb ? F.sgProb(P, h, a) : null;
+          if (pv != null) lines.push([`il Saggio dà a questo risultato il ${Math.round(pv * 1000) / 10}%`.replace('.', ','), 'muted']);
           b.addEventListener('pointermove', (e) => tip.show(e, lines));
           b.addEventListener('pointerleave', () => tip.hide());
           b.addEventListener('click', () => { F.pgBozza.delete(P); F.pgSegna(P, h, a); F.simProva(P, h, a); });

@@ -1,0 +1,576 @@
+{
+ "rows": [
+  {
+   "conto": "MATRICE",
+   "partite": 6,
+   "poste": 526.0,
+   "netto": 358.0,
+   "netto_su_100": 68.1,
+   "atteso_su_100": 4.1,
+   "rosso_medio": 0.467
+  },
+  {
+   "conto": "CONSENSO",
+   "partite": 2,
+   "poste": 126.0,
+   "netto": 45.0,
+   "netto_su_100": 35.7,
+   "atteso_su_100": 3.4,
+   "rosso_medio": 0.58
+  },
+  {
+   "conto": "PREZZO",
+   "partite": 2,
+   "poste": 126.0,
+   "netto": 45.0,
+   "netto_su_100": 35.7,
+   "atteso_su_100": 3.4,
+   "rosso_medio": 0.58
+  },
+  {
+   "conto": "PORT-LEADER",
+   "partite": 14,
+   "poste": 675.0,
+   "netto": 237.5,
+   "netto_su_100": 35.2,
+   "atteso_su_100": -1.5,
+   "rosso_medio": 0.507
+  },
+  {
+   "conto": "PORT-BEST",
+   "partite": 13,
+   "poste": 755.0,
+   "netto": 262.89,
+   "netto_su_100": 34.8,
+   "atteso_su_100": -1.2,
+   "rosso_medio": 0.495
+  },
+  {
+   "conto": "PORT-SHRINK",
+   "partite": 23,
+   "poste": 1105.89,
+   "netto": 309.0,
+   "netto_su_100": 27.9,
+   "atteso_su_100": -1.1,
+   "rosso_medio": 0.484
+  },
+  {
+   "conto": "PORT-SINGLE",
+   "partite": 21,
+   "poste": 1230.0,
+   "netto": 235.46,
+   "netto_su_100": 19.1,
+   "atteso_su_100": -1.5,
+   "rosso_medio": 0.497
+  },
+  {
+   "conto": "TRIO",
+   "partite": 25,
+   "poste": 4956.0,
+   "netto": 592.1,
+   "netto_su_100": 11.9,
+   "atteso_su_100": -1.0,
+   "rosso_medio": 0.536
+  },
+  {
+   "conto": "PESI",
+   "partite": 25,
+   "poste": 4996.0,
+   "netto": 562.47,
+   "netto_su_100": 11.3,
+   "atteso_su_100": -1.3,
+   "rosso_medio": 0.571
+  },
+  {
+   "conto": "PORT-EV",
+   "partite": 24,
+   "poste": 1138.02,
+   "netto": 119.82,
+   "netto_su_100": 10.5,
+   "atteso_su_100": -1.9,
+   "rosso_medio": 0.501
+  },
+  {
+   "conto": "IL FURBO (tetto 50%)",
+   "partite": 25,
+   "poste": 3125.0,
+   "netto": 320.6,
+   "netto_su_100": 10.3,
+   "atteso_su_100": 1.2,
+   "rosso_medio": 0.379
+  },
+  {
+   "conto": "IL FURBO",
+   "partite": 25,
+   "poste": 3125.0,
+   "netto": 262.2,
+   "netto_su_100": 8.4,
+   "atteso_su_100": 0.2,
+   "rosso_medio": 0.291
+  },
+  {
+   "conto": "LO STOLTO",
+   "partite": 25,
+   "poste": 3020.0,
+   "netto": 133.6,
+   "netto_su_100": 4.4,
+   "atteso_su_100": -2.5,
+   "rosso_medio": 0.581
+  },
+  {
+   "conto": "PORT-TRIPLE",
+   "partite": 24,
+   "poste": 1163.17,
+   "netto": 41.18,
+   "netto_su_100": 3.5,
+   "atteso_su_100": -1.8,
+   "rosso_medio": 0.496
+  },
+  {
+   "conto": "IL FURBO (tetto 65%)",
+   "partite": 25,
+   "poste": 3125.0,
+   "netto": 74.25,
+   "netto_su_100": 2.4,
+   "atteso_su_100": 1.5,
+   "rosso_medio": 0.453
+  },
+  {
+   "conto": "PORT-FK",
+   "partite": 23,
+   "poste": 1059.18,
+   "netto": 19.07,
+   "netto_su_100": 1.8,
+   "atteso_su_100": -2.0,
+   "rosso_medio": 0.514
+  },
+  {
+   "conto": "SAGGIO",
+   "partite": 25,
+   "poste": 3125.0,
+   "netto": -197.0,
+   "netto_su_100": -6.3,
+   "atteso_su_100": -0.3,
+   "rosso_medio": 0.271
+  },
+  {
+   "conto": "PORT-STRUCT",
+   "partite": 25,
+   "poste": 1154.3,
+   "netto": -112.06,
+   "netto_su_100": -9.7,
+   "atteso_su_100": -3.3,
+   "rosso_medio": 0.498
+  },
+  {
+   "conto": "IL FURBO (tetto 25%)",
+   "partite": 25,
+   "poste": 3125.0,
+   "netto": -439.95,
+   "netto_su_100": -14.1,
+   "atteso_su_100": -0.8,
+   "rosso_medio": 0.223
+  },
+  {
+   "conto": "MERCATO",
+   "partite": 4,
+   "poste": 317.0,
+   "netto": -146.0,
+   "netto_su_100": -46.1,
+   "atteso_su_100": 0.6,
+   "rosso_medio": 0.667
+  }
+ ],
+ "meta": [
+  {
+   "label": "giornate",
+   "value": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "label": "attenzione",
+   "value": "Poche partite: il netto dipende quasi tutto dalla fortuna di qualche risultato. Il numero che conta di più è l'atteso su 100 (quanto rende la scelta con le nostre probabilità) e il rosso medio; il netto si giudica dopo molte giornate."
+  }
+ ],
+ "partite": [
+  {
+   "giornata": 14,
+   "partita": "Bologna – Roma",
+   "risultato": "1–0",
+   "furbo": [
+    "OU O1.5 @1.28 100€",
+    "OU O2.5 @1.93 25€"
+   ],
+   "netto": -125.0,
+   "prob_rosso": 0.225,
+   "atteso_su_100": -0.6,
+   "inviluppo_atteso_su_100": 63.6,
+   "saggio_netto": -125.0,
+   "stolto_netto": -16.5
+  },
+  {
+   "giornata": 14,
+   "partita": "Monza – Como",
+   "risultato": "2–0",
+   "furbo": [
+    "OU U3.5 @1.72 95€",
+    "1X2 X @4.84 30€"
+   ],
+   "netto": 38.4,
+   "prob_rosso": 0.331,
+   "atteso_su_100": 2.1,
+   "inviluppo_atteso_su_100": 64.1,
+   "saggio_netto": -130.0,
+   "stolto_netto": 121.55
+  },
+  {
+   "giornata": 14,
+   "partita": "Frosinone – Inter",
+   "risultato": "4–4",
+   "furbo": [
+    "OU O3.5 @1.71 100€",
+    "1X2 1 @5.43 25€"
+   ],
+   "netto": 46.0,
+   "prob_rosso": 0.31,
+   "atteso_su_100": 3.3,
+   "inviluppo_atteso_su_100": 166.4,
+   "saggio_netto": 0.0,
+   "stolto_netto": -115.0
+  },
+  {
+   "giornata": 14,
+   "partita": "Napoli – Lecce",
+   "risultato": "0–1",
+   "furbo": [
+    "OU U3.5 @1.65 100€",
+    "1X2 X @5.79 25€"
+   ],
+   "netto": 40.0,
+   "prob_rosso": 0.32,
+   "atteso_su_100": 2.9,
+   "inviluppo_atteso_su_100": 70.1,
+   "saggio_netto": -83.75,
+   "stolto_netto": 85.75
+  },
+  {
+   "giornata": 14,
+   "partita": "Genoa – Torino",
+   "risultato": "2–2",
+   "furbo": [
+    "1X2 X @3.31 70€",
+    "1X2 1 @2.33 55€"
+   ],
+   "netto": 106.7,
+   "prob_rosso": 0.271,
+   "atteso_su_100": -0.2,
+   "inviluppo_atteso_su_100": 82.0,
+   "saggio_netto": 78.6,
+   "stolto_netto": 182.0
+  },
+  {
+   "giornata": 14,
+   "partita": "Lazio – Atalanta",
+   "risultato": "2–2",
+   "furbo": [
+    "1X2 1 @2.07 65€",
+    "OU O3.5 @2.27 60€"
+   ],
+   "netto": 11.2,
+   "prob_rosso": 0.329,
+   "atteso_su_100": 0.0,
+   "inviluppo_atteso_su_100": 60.0,
+   "saggio_netto": -120.0,
+   "stolto_netto": -33.15
+  },
+  {
+   "giornata": 14,
+   "partita": "Juventus – Udinese",
+   "risultato": "4–0",
+   "furbo": [
+    "1X2 1 @1.46 90€",
+    "OU U2.5 @2.09 35€"
+   ],
+   "netto": 6.4,
+   "prob_rosso": 0.335,
+   "atteso_su_100": -2.1,
+   "inviluppo_atteso_su_100": 88.9,
+   "saggio_netto": -125.0,
+   "stolto_netto": 18.8
+  },
+  {
+   "giornata": 14,
+   "partita": "Milan – Parma",
+   "risultato": "1–0",
+   "furbo": [
+    "OU U3.5 @1.65 50€",
+    "BTTS YES @2.12 40€",
+    "1X2 1 @1.23 35€"
+   ],
+   "netto": 0.55,
+   "prob_rosso": 0.234,
+   "atteso_su_100": -1.4,
+   "inviluppo_atteso_su_100": 66.6,
+   "saggio_netto": 18.5,
+   "stolto_netto": -7.75
+  },
+  {
+   "giornata": 14,
+   "partita": "Venezia – Sassuolo",
+   "risultato": "2–1",
+   "furbo": [
+    "OU U3.5 @1.45 90€",
+    "OU U2.5 @2.19 35€"
+   ],
+   "netto": 5.5,
+   "prob_rosso": 0.322,
+   "atteso_su_100": -0.9,
+   "inviluppo_atteso_su_100": 114.0,
+   "saggio_netto": 0.5,
+   "stolto_netto": -50.75
+  },
+  {
+   "giornata": 14,
+   "partita": "Fiorentina – Cagliari",
+   "risultato": "3–1",
+   "furbo": [
+    "OU U3.5 @1.47 90€",
+    "OU U2.5 @2.25 35€"
+   ],
+   "netto": -125.0,
+   "prob_rosso": 0.32,
+   "atteso_su_100": 0.5,
+   "inviluppo_atteso_su_100": 84.2,
+   "saggio_netto": -130.0,
+   "stolto_netto": -115.0
+  },
+  {
+   "giornata": 15,
+   "partita": "Udinese – Frosinone",
+   "risultato": "2–3",
+   "furbo": [
+    "OU O3.5 @2.43 70€",
+    "OU U2.5 @2.44 55€"
+   ],
+   "netto": 45.1,
+   "prob_rosso": 0.174,
+   "atteso_su_100": 0.7,
+   "inviluppo_atteso_su_100": 65.1,
+   "saggio_netto": 25.8,
+   "stolto_netto": 135.2
+  },
+  {
+   "giornata": 15,
+   "partita": "Cagliari – Venezia",
+   "risultato": "0–0",
+   "furbo": [
+    "OU U2.5 @1.86 70€",
+    "1X2 1 @2.72 40€",
+    "OU U3.5 @1.3 15€"
+   ],
+   "netto": 24.7,
+   "prob_rosso": 0.344,
+   "atteso_su_100": -0.1,
+   "inviluppo_atteso_su_100": 79.4,
+   "saggio_netto": 51.5,
+   "stolto_netto": 211.9
+  },
+  {
+   "giornata": 15,
+   "partita": "Lecce – Sassuolo",
+   "risultato": "0–1",
+   "furbo": [
+    "OU U2.5 @2.11 75€",
+    "1X2 2 @2.75 50€"
+   ],
+   "netto": 170.75,
+   "prob_rosso": 0.307,
+   "atteso_su_100": -0.1,
+   "inviluppo_atteso_su_100": 108.6,
+   "saggio_netto": 170.75,
+   "stolto_netto": -115.0
+  },
+  {
+   "giornata": 15,
+   "partita": "Como – Bologna",
+   "risultato": "2–1",
+   "furbo": [
+    "OU U3.5 @1.42 125€"
+   ],
+   "netto": 52.5,
+   "prob_rosso": 0.282,
+   "atteso_su_100": 1.9,
+   "inviluppo_atteso_su_100": 112.3,
+   "saggio_netto": 52.5,
+   "stolto_netto": -145.0
+  },
+  {
+   "giornata": 15,
+   "partita": "Lazio – Roma",
+   "risultato": "2–1",
+   "furbo": [
+    "OU O2.5 @1.71 90€",
+    "1X2 1 @3.68 35€"
+   ],
+   "netto": 157.7,
+   "prob_rosso": 0.308,
+   "atteso_su_100": 1.6,
+   "inviluppo_atteso_su_100": 98.2,
+   "saggio_netto": 50.75,
+   "stolto_netto": 6.8
+  },
+  {
+   "giornata": 15,
+   "partita": "Inter – Torino",
+   "risultato": "3–3",
+   "furbo": [
+    "OU O1.5 @1.09 60€",
+    "BTTS YES @1.76 35€",
+    "OU O3.5 @2.05 30€"
+   ],
+   "netto": 63.5,
+   "prob_rosso": 0.322,
+   "atteso_su_100": -1.0,
+   "inviluppo_atteso_su_100": 42.4,
+   "saggio_netto": 109.5,
+   "stolto_netto": 52.5
+  },
+  {
+   "giornata": 15,
+   "partita": "Parma – Fiorentina",
+   "risultato": "1–0",
+   "furbo": [
+    "1X2 2 @1.65 85€",
+    "OU O2.5 @1.8 25€",
+    "1X2 1 @5.66 15€"
+   ],
+   "netto": -40.1,
+   "prob_rosso": 0.291,
+   "atteso_su_100": -0.7,
+   "inviluppo_atteso_su_100": 149.7,
+   "saggio_netto": -125.0,
+   "stolto_netto": -43.0
+  },
+  {
+   "giornata": 15,
+   "partita": "Napoli – Milan",
+   "risultato": "1–1",
+   "furbo": [
+    "1X2 1 @2.35 85€",
+    "1X2 X @3.56 40€"
+   ],
+   "netto": 17.4,
+   "prob_rosso": 0.301,
+   "atteso_su_100": -1.0,
+   "inviluppo_atteso_su_100": 128.2,
+   "saggio_netto": 4.8,
+   "stolto_netto": 63.0
+  },
+  {
+   "giornata": 15,
+   "partita": "Atalanta – Genoa",
+   "risultato": "3–0",
+   "furbo": [
+    "OU O2.5 @1.76 75€",
+    "1X2 2 @4.38 50€"
+   ],
+   "netto": 7.0,
+   "prob_rosso": 0.345,
+   "atteso_su_100": 1.0,
+   "inviluppo_atteso_su_100": 117.8,
+   "saggio_netto": 28.4,
+   "stolto_netto": 104.3
+  },
+  {
+   "giornata": 15,
+   "partita": "Juventus – Monza",
+   "risultato": "1–2",
+   "furbo": [
+    "1X2 1 @1.48 125€"
+   ],
+   "netto": -125.0,
+   "prob_rosso": 0.316,
+   "atteso_su_100": 1.3,
+   "inviluppo_atteso_su_100": 69.9,
+   "saggio_netto": 14.2,
+   "stolto_netto": -15.6
+  },
+  {
+   "giornata": 16,
+   "partita": "Frosinone – Lazio",
+   "risultato": "2–6",
+   "furbo": [
+    "OU U3.5 @1.97 85€",
+    "1X2 1 @3.29 40€"
+   ],
+   "netto": -125.0,
+   "prob_rosso": 0.342,
+   "atteso_su_100": 0.4,
+   "inviluppo_atteso_su_100": 120.3,
+   "saggio_netto": 37.75,
+   "stolto_netto": -130.0
+  },
+  {
+   "giornata": 16,
+   "partita": "Lecce – Inter",
+   "risultato": "1–5",
+   "furbo": [
+    "OU O3.5 @2.14 80€",
+    "OU U2.5 @2.86 45€"
+   ],
+   "netto": 46.2,
+   "prob_rosso": 0.172,
+   "atteso_su_100": 1.6,
+   "inviluppo_atteso_su_100": 60.5,
+   "saggio_netto": 35.5,
+   "stolto_netto": -23.35
+  },
+  {
+   "giornata": 16,
+   "partita": "Sassuolo – Parma",
+   "risultato": "4–1",
+   "furbo": [
+    "OU U3.5 @1.38 95€",
+    "1X2 2 @4.28 30€"
+   ],
+   "netto": -125.0,
+   "prob_rosso": 0.232,
+   "atteso_su_100": -2.2,
+   "inviluppo_atteso_su_100": 134.1,
+   "saggio_netto": -120.0,
+   "stolto_netto": -6.5
+  },
+  {
+   "giornata": 16,
+   "partita": "Milan – Como",
+   "risultato": "1–1",
+   "furbo": [
+    "OU U3.5 @1.42 125€"
+   ],
+   "netto": 52.5,
+   "prob_rosso": 0.293,
+   "atteso_su_100": 0.3,
+   "inviluppo_atteso_su_100": 115.5,
+   "saggio_netto": 52.5,
+   "stolto_netto": -29.0
+  },
+  {
+   "giornata": 16,
+   "partita": "Roma – Juventus",
+   "risultato": "0–3",
+   "furbo": [
+    "OU O2.5 @1.78 90€",
+    "1X2 X @3.65 35€"
+   ],
+   "netto": 35.2,
+   "prob_rosso": 0.255,
+   "atteso_su_100": -1.2,
+   "inviluppo_atteso_su_100": 62.6,
+   "saggio_netto": 30.2,
+   "stolto_netto": -2.6
+  }
+ ]
+}
