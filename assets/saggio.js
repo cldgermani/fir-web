@@ -569,6 +569,8 @@
     const pr = F.sim && F.sim.get(P);
     const r = K.ris(P) || (pr ? [pr[0], pr[1]] : null);
     const pv = (rows('saggio_prevede') || []).find((z) => z.partita === P);
+    // 20/12: con una prova (non salvata) anche le giocate del Saggio e dello Stolto la seguono
+    if (pr && !K.ris(P)) due.forEach((k) => { k.stato = (g) => { if (g.partita !== P) return { s: 'IN ATTESA', netto: 0 }; const ok = vince(g, r[0], r[1]); return { s: ok ? 'VINTA' : 'PERSA', netto: ok ? g.posta * (g.quota - 1) : -g.posta }; }; });
     let h = `<h3>Il Saggio, lo Stolto e il Furbo su questa partita</h3>`;
     const XM = (rows('saggio_matrici') || []).find((z) => z.partita === P);
     if (XM && XM.SAGGIO && XM.conti && XM.conti['LO STOLTO']) {

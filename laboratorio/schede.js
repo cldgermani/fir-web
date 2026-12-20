@@ -220,18 +220,37 @@
       const rr = pg.data.filter((r) => r.strategia === s).sort((a, b) => a.giornata - b.giornata), last = rr[rr.length - 1];
       return { s, per: riga(rr), tot: last.netto_cum, pos: last.pos, v: last.var, nuovo: last.nuovo, serie: [{ md: 0, v: 0 }].concat(rr.map((r) => ({ md: r.giornata, v: r.netto_cum }))), last };
     }).sort((a, b) => b.tot - a.tot || a.s.localeCompare(b.s));
+    // 20/12: le prove («Prova», non salvate) spostano la giornata in corso e il totale, segnate a parte
+    const PB = F.simBase ? F.simBase() : null, PA = PB && F.simAttivi ? F.simAttivi(PB) : new Map();
+    const prova = new Map();
+    if (PA.size) {
+      const con = F.simScenario(PB, PA), senza = F.simScenario(PB, new Map());
+      for (const [k, v] of con.patr) { const d = Math.round((v - (senza.patr.get(k) || 0)) * 100) / 100; if (Math.abs(d) >= 0.5) prova.set(k, d); }
+      const iO = colonne.findIndex((c) => c.k === ora);
+      rows.forEach((r) => { const d = prova.get(r.s); if (!d) return; r.prova = d; r.tot += d; if (iO >= 0 && r.per[iO]) r.per[iO] = { ...r.per[iO], netto: r.per[iO].netto + d, prova: d }; });
+    }
     const tutti = { s: 'Tutti i conti', per: riga(pg.data), tot: d3.sum(rows, (r) => r.tot) };
+    if (prova.size) { const d = d3.sum([...prova.values()]), iO = colonne.findIndex((c) => c.k === ora); tutti.prova = d; if (iO >= 0 && tutti.per[iO]) tutti.per[iO] = { ...tutti.per[iO], netto: tutti.per[iO].netto + d, prova: d }; }
     tutti.serie = [{ md: 0, v: 0 }].concat(mds.map((m) => ({ md: m, v: d3.sum(rows, (r) => { const p = r.serie.filter((x) => x.md <= m).pop(); return p ? p.v : 0; }) })));
     const mx = d3.max(rows.flatMap((r) => r.per.filter(Boolean).map((p) => Math.abs(p.netto)))) || 1;
     const mxT = d3.max(tutti.per.filter(Boolean), (p) => Math.abs(p.netto)) || 1;
     const fondo = (v, m) => (Math.round(v) ? `color-mix(in srgb, var(${v > 0 ? '--color-ok' : '--color-bad'}) ${Math.min(48, Math.round(8 + 40 * Math.abs(v) / m))}%, var(--color-panel))` : 'var(--color-panel)');
+    if (PA.size) {
+      const av = F.el(el, 'p', 'fir-tcx-avviso');
+      F.el(av, 'b', '', 'Con le tue prove, non salvate: ');
+      av.append([...PA].map(([k, v]) => `${k} ${v[0]}–${v[1]}`).join(', ') + '. ');
+      F.el(av, 'span', 'fir-tcx-avviso-lungo', 'Le caselle col bordo tratteggiato le contano; posto e andamento restano quelli dei risultati salvati. ');
+      const tg = F.el(av, 'button', 'fir-pg-piccolo', 'Togli le prove');
+      tg.type = 'button';
+      tg.addEventListener('click', () => { F.sim.clear(); if (F.pgBozza) F.pgBozza.clear(); F.simRidisegna(); });
+    }
     const wrap = F.el(el, 'div', 'fir-wrap');
     const tb = F.el(wrap, 'table', 'fir-tcx');
     const h = tb.createTHead().insertRow();
     F.el(h, 'th', '', 'Conto');
-    colonne.forEach((c) => { const th = F.el(h, 'th', 'num', c.et); if (c.k === ora) F.el(th, 'span', 'fir-md-tag', 'in corso'); });
+    colonne.forEach((c) => { const th = F.el(h, 'th', 'num' + (c.k === ora ? '' : ' fir-tcx-vecchia'), c.et); if (c.k === ora) F.el(th, 'span', 'fir-md-tag', 'in corso'); });
     F.el(h, 'th', 'num', 'Totale');
-    F.el(h, 'th', '', 'Andamento');
+    F.el(h, 'th', 'fir-tcx-sp', 'Andamento');
     F.el(h, 'th', '', 'Posto');
     const body = tb.createTBody();
     const tip = F.tip(el);
@@ -240,16 +259,18 @@
       if (tutto) tr.className = 'fir-tcx-tot';
       const c0 = F.el(tr, 'td', 'fir-tcx-n'); F.el(c0, 'b', '', tutto ? r.s : F.short(r.s));
       r.per.forEach((p, i) => {
-        const td = F.el(tr, 'td', 'num fir-tcx-c');
+        const td = F.el(tr, 'td', 'num fir-tcx-c' + (colonne[i].k === ora ? '' : ' fir-tcx-vecchia'));
         if (!p) { F.el(td, 'span', 'muted', '—'); return; }
         td.style.background = fondo(p.netto, tutto ? mxT : mx);
         F.el(td, 'b', cls(p.netto), Math.round(p.netto) ? F.eurS0(p.netto) : '0 €');
-        if (colonne[i].k === ora) F.el(td, 'span', 'fir-tcx-sub', `${p.aperti} aperti`);
+        if (colonne[i].k === ora) F.el(td, 'span', 'fir-tcx-sub', p.prova ? `prova ${F.eurS0(p.prova)}` : `${p.aperti} aperti`);
+        if (p.prova) td.classList.add('fir-tcx-prova');
         td.addEventListener('pointermove', (ev) => tip.show(ev, [[`${tutto ? r.s : F.short(r.s)} · ${colonne[i].et}`], [`Netto ${F.eurS(p.netto)}`, cls(p.netto)], colonne[i].k === ora ? [`${p.aperti} ticket ancora aperti`, 'muted'] : ['incassato meno le poste dei ticket decisi', 'muted']]));
         td.addEventListener('pointerleave', () => tip.hide());
       });
       const ct = F.el(tr, 'td', 'num fir-tcx-t');
       F.el(ct, 'b', cls(r.tot), F.eurS0(r.tot));
+      if (r.prova) ct.classList.add('fir-tcx-prova');
       F.el(ct, 'span', 'fir-tcx-sub', `(${F.eur0(tutto ? START * rows.length + r.tot : START + r.tot)})`);
       const cs = F.el(tr, 'td', 'fir-tcx-sp');
       const w = 130, hh = 32, x = d3.scalePoint().domain(r.serie.map((p) => p.md)).range([3, w - 3]);
@@ -277,3 +298,29 @@
     if (tuoi) parti.push(`${tuoi} ${tuoi === 1 ? 'risultato inserito' : 'risultati inseriti'} da te`);
     el.textContent = parti.length ? parti.join(', ') : 'tutti i risultati sono ufficiali';
   });
+
+// 20/12: «Tienilo in vista»: il tabellone dei conti resta fisso in alto mentre si scorre (scelta ricordata in questo browser)
+(function () {
+  const K = 'fir:tc-fisso';
+  const box = () => document.getElementById('tc-fissa');
+  const metti = (on) => {
+    const b = box(); if (!b) return;
+    const barra = document.querySelector('.sito-barra');
+    document.documentElement.style.setProperty('--fir-barra-h', (barra ? Math.round(barra.getBoundingClientRect().height) : 52) + 'px');
+    b.classList.toggle('fissa', on);
+    const pin = document.getElementById('tc-pin');
+    if (pin) { pin.setAttribute('aria-pressed', on ? 'true' : 'false'); pin.textContent = on ? 'In vista: sgancia' : 'Tienilo in vista mentre scorri'; }
+    const seg = document.getElementById('tc-segnaposto'); if (seg) seg.hidden = !on;
+    try { localStorage.setItem(K, on ? '1' : '0'); } catch (e) { /* niente */ }
+  };
+  const avvia = () => {
+    const pin = document.getElementById('tc-pin');
+    if (!pin) return;
+    pin.addEventListener('click', () => metti(!box().classList.contains('fissa')));
+    ['tc-sgancia', 'tc-sgancia2'].forEach((id) => { const x = document.getElementById(id); if (x) x.addEventListener('click', () => metti(false)); });
+    let on = false; try { on = localStorage.getItem(K) === '1'; } catch (e) { /* niente */ }
+    if (on) metti(true);
+    window.addEventListener('resize', () => { if (box().classList.contains('fissa')) metti(true); });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia); else avvia();
+})();

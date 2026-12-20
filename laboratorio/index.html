@@ -17,7 +17,7 @@
 </head>
 <body>
 <header class="sito-barra">
-  <nav aria-label="Pagine di FIR"><a class="sito-marchio" href="../index.html">FIR</a><a href="../laboratorio/index.html" aria-current="page">Laboratorio giocate</a><a href="../modelli/index.html">Modelli<span class="sito-lungo">, dati e benchmark</span></a><a href="../saggio/index.html"><span class="sito-lungo">Il </span>Saggio, <span class="sito-lungo">lo </span>Stolto, <span class="sito-lungo">il </span>Furbo</a></nav>
+  <nav aria-label="Pagine di FIR"><a class="sito-marchio" href="../index.html">FIR</a><a href="../laboratorio/index.html" aria-current="page">Laboratorio giocate</a><a href="../modelli/index.html">Modelli<span class="sito-lungo">, dati e benchmark</span></a><a href="../saggio/index.html"><span><span class="sito-lungo">Il </span>Saggio, <span class="sito-lungo">lo </span>Stolto, <span class="sito-lungo">il </span>Furbo</span></a></nav>
 </header>
 <div id="dash-root">
 <meta name="dash-one-writer">
@@ -365,6 +365,22 @@
   .fir-tcx .fir-tcx-pt.ok { fill: var(--color-ok); } .fir-tcx .fir-tcx-pt.bad { fill: var(--color-bad); } .fir-tcx .fir-tcx-pt.muted { fill: var(--color-fg-muted); }
   .fir-tcx-pos { white-space: nowrap; }
   @media (max-width: 599px) { .fir-tcx-sp { display: none; } .fir table.fir-tcx th, .fir table.fir-tcx td { padding: 5px 6px; } .fir-tcx-c { min-width: 60px; } }
+  /* 20/12: il tabellone dei conti si può tenere in vista mentre si scorre (più compatto) */
+  .fir-tc-testa { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .fir-tc-pin { font: inherit; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-fg); border-radius: 999px; background: var(--color-panel); color: var(--color-fg); padding: 4px 12px; cursor: pointer; min-height: 32px; }
+  .fir-tc-pin[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
+  .fir-tc-fissa-testa { display: none; }
+  .fir-tc-fissa.fissa { position: fixed; z-index: 25; left: 50%; transform: translateX(-50%); width: min(1180px, calc(100vw - 16px)); top: var(--fir-barra-h, 52px); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); box-shadow: 0 6px 18px color-mix(in srgb, var(--color-fg) 18%, transparent); padding: 6px 10px; max-height: 46vh; overflow: auto; }
+  .fir-tc-fissa.fissa .fir-tc-fissa-testa { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; justify-content: space-between; font-size: var(--cds-font-size-caption); padding-bottom: 4px; position: sticky; top: -6px; background: var(--color-bg); z-index: 3; }
+  .fir-tc-fissa.fissa table.fir-tcx { font-size: 0.88em; }
+  .fir .fir-tc-fissa.fissa table.fir-tcx th, .fir .fir-tc-fissa.fissa table.fir-tcx td { padding-top: 3px; padding-bottom: 3px; }
+  .fir-tc-fissa.fissa .fir-tcx-sp { display: none; }
+  .fir-tc-fissa.fissa .fir-tcx-sub { font-size: 0.85em; }
+  .fir-tc-fissa.fissa .fir-tcx-avviso { padding: 4px 8px; margin: 2px 0 6px; }
+  @media (max-width: 599px) { .fir-tc-fissa.fissa { max-height: 40vh; } .fir-tc-fissa.fissa .fir-tc-fissa-testa .muted, .fir-tc-fissa.fissa .fir-tcx-vecchia, .fir-tc-fissa.fissa .fir-tcx-avviso-lungo { display: none; } }
+  .fir-tcx-prova { outline: 2px dashed var(--color-fg); outline-offset: -3px; }
+  .fir-tcx-avviso { border: 2px dashed var(--color-fg); border-radius: var(--cds-radius); padding: 8px 12px; margin: 6px 0 10px; font-size: var(--cds-font-size-caption); }
+  .fir-tcx-avviso button { margin-left: 6px; }
   .fir table.fir-tcx td.fir-tcx-n, .fir table.fir-tcx thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--color-bg); }
 
   /* sito, 19/12: dove può finire la giornata */
@@ -431,9 +447,14 @@
   <section id="tabellone-conti" class="fir-tc" aria-label="Il tabellone dei conti">
     <div class="fir-tc-testa">
       <h2>Il tabellone dei conti</h2>
+      <button type="button" class="fir-tc-pin" id="tc-pin" aria-pressed="false">Tienilo in vista mentre scorri</button>
     </div>
     <p class="fir-hint">Ogni casella è il netto della giornata, cioè incassato meno le poste dei ticket decisi: verde guadagno, rosso perdita, più intenso se è più grande. Poi il totale dalla partenza (fra parentesi il patrimonio), la sua linea e il posto in classifica. <b data-draw="tc-md">—</b>, in corso: <span data-draw="tc-stato" data-source="partite risultati">—</span>; si aggiorna con i risultati che inserisci.</p>
-    <div class="fir-tc-tab dash-skeleton" id="tabellone-righe" data-draw="tc-tabella" data-source="per_giornata"></div>
+    <div class="fir-tc-fissa" id="tc-fissa">
+      <div class="fir-tc-fissa-testa"><b>Il tabellone dei conti</b> <span class="muted">resta qui mentre scorri e provi i risultati</span> <button type="button" class="fir-tc-pin" id="tc-sgancia">Sgancia</button></div>
+      <div class="fir-tc-tab dash-skeleton" id="tabellone-righe" data-draw="tc-tabella" data-source="per_giornata"></div>
+    </div>
+    <p class="fir-hint fir-tc-segnaposto" id="tc-segnaposto" hidden>Il tabellone è fissato in alto. <button type="button" class="fir-tc-pin" id="tc-sgancia2">Rimettilo qui</button></p>
     <p class="fir-tc-conf">Quanto vale scegliere il modello (LEADER − SINGLE, G17): <b data-draw="tc-g17-md">—</b> nella giornata in corso, <b data-draw="tc-g17-tot">—</b> in totale dalla MD15. Quanto vale scegliere il bookmaker (BEST − SINGLE, G11): <b data-draw="tc-g11-md">—</b> nella giornata in corso, <b data-draw="tc-g11-tot">—</b> in totale dalla MD15.</p>
     <p class="fir-tc-conf fir-tc-clv" data-draw="tc-chiusura"></p>
   </section>
@@ -741,7 +762,7 @@
       <li><b>Persi per una sola gamba</b>: ticket persi con tutte le altre gambe vinte. <b>Esposizione massima</b>: poste dei ticket aperti che dipendono dalla stessa partita ancora da giocare.</li>
       <li><b>Per tipo di giocata</b>: precisione = gambe vinte / gambe decise; «attesa FIR» = media delle probabilità FIR delle stesse gambe; rendimento a 1 € per gamba = (somma di quota − 1 sulle vinte, −1 sulle perse) / gambe decise. Una giocata con precisione alta ma rendimento negativo indovina, ma a quote troppo basse.</li>
       <li><b>Il tabellone dei conti</b>: netto della giornata = incassato meno le poste dei ticket decisi in quella giornata; totale = somma dei netti da inizio laboratorio fino a quella giornata compresa. È provvisorio finché qualche partita della giornata non ha il risultato del feed o uno salvato e verificato da Claude. LEADER − SINGLE e BEST − SINGLE contano solo le giornate in cui giocavano tutti e due.</li>
-      <li><b>Il tabellone dei risultati</b> (scheda Giornata): per ogni risultato della partita scelta somma, su tutti i conti, vincita meno posta dei ticket che quel risultato fa vincere e la posta di quelli che fa perdere, rispetto alla partita non ancora giocata; le multiple che restano vive valgono zero finché non si giocano le altre partite. Un risultato già salvato per quella partita lì non conta: la sua casella è quello che ha fatto. Esiti sui 90 minuti, con le stesse regole delle giocate. Le prove («Prova») non vengono salvate da nessuna parte e non cambiano né i conti né i risultati salvati.</li>
+      <li><b>Il tabellone dei risultati</b> (scheda Giornata): per ogni risultato della partita scelta somma, su tutti i conti, vincita meno posta dei ticket che quel risultato fa vincere e la posta di quelli che fa perdere, rispetto alla partita non ancora giocata; le multiple che restano vive valgono zero finché non si giocano le altre partite. Un risultato già salvato per quella partita lì non conta: la sua casella è quello che ha fatto. Esiti sui 90 minuti, con le stesse regole delle giocate. Le prove («Prova») non vengono salvate da nessuna parte e non cambiano i risultati salvati; nel tabellone dei conti si vedono a parte, con il bordo tratteggiato, e si tolgono con «Togli le prove».</li>
       <li>Le giocate e il registro ufficiale sono quelli dell'ultimo aggiornamento da FIR, non in diretta.</li>
     </ul>
   </details>

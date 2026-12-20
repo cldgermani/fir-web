@@ -154,7 +154,7 @@
     return { dep, cells };
   };
 
-  window.FIR.simRidisegna = () => ['pg-elenco', 'sim-testa', 'sim-cosa', 'sim-griglia', 'sim-conti', 'sim-lista', 'sim-esito', 'sim-ticket', 'sg-pg'].forEach((n) => dash.draw(n));
+  window.FIR.simRidisegna = () => ['pg-elenco', 'sim-testa', 'sim-cosa', 'sim-griglia', 'sim-conti', 'sim-lista', 'sim-esito', 'sim-ticket', 'sg-pg', 'tc-tabella'].forEach((n) => dash.draw(n));
   window.FIR.simProva = (P, h, a) => {
     const F = window.FIR;
     if (!P || !Number.isInteger(h) || !Number.isInteger(a) || h < 0 || a < 0 || h > 20 || a > 20) return;
@@ -661,7 +661,6 @@
           try { const d = await F.doc(p); await d.delete(); F.pgBozza.delete(p); F.pgAvviso('msg-cancellato'); F.simRidisegna(); }
           catch { F.pgAvviso('msg-errore'); }
         });
-        if (F.sgRiga) F.sgRiga(card, p);
         if (aperta && pan) {
           // 19/12: la scheda si chiude anche da un tasto che resta in vista mentre scorri, e da uno in fondo
           const chiudi = () => {
