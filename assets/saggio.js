@@ -287,7 +287,7 @@
     });
     const n = meta(fonte, 'clv_n') || 0, dopo = meta(fonte, 'giudizio_dopo') || 50;
     el.innerHTML = (soloTesta ? '' : `<p class="fir-sg-dice"><b>${esc(meta(fonte, 'conto') || 'SAGGIO-PREZZO')}.</b> ${esc(meta(fonte, 'come_ragiona') || '')}</p>`)
-      + `<div class="fir-sg-kpi"><div><span>Partenza (19/12)</span><b>${eur(ap)}</b></div><div><span>Patrimonio</span><b>${eur(ap + netto)}</b><i class="${netto > 0 ? 'ok' : netto < 0 ? 'bad' : 'muted'}">${v + pz ? eurS(netto) + ' coi risultati' : 'nessuna giocata decisa'}</i></div><div><span>In gioco</span><b>${eur(gioco)}</b><i class="muted">${R.length - v - pz} giocate aperte</i></div>${fonte === 'saggio_prezzo' ? `<div><span>Si giudica sul CLV</span><b>${n} su ${dopo}</b><i class="muted">giocate per il verdetto</i></div>` : `<div><span>Partite giocate</span><b>${new Set(R.map((g) => g.partita)).size}</b><i class="muted">al massimo 2 giocate a partita</i></div>`}</div>`
+      + `<div class="fir-sg-kpi"><div><span>Partenza (${meta(fonte, 'dal') && String(meta(fonte, 'dal')) > '2026-12-20' ? (fonte === 'saggio_furbo' ? 'MD17' : String(meta(fonte, 'dal')).slice(8, 10) + '/' + String(meta(fonte, 'dal')).slice(5, 7)) : '19/12'})</span><b>${eur(ap)}</b></div><div><span>Patrimonio</span><b>${eur(ap + netto)}</b><i class="${netto > 0 ? 'ok' : netto < 0 ? 'bad' : 'muted'}">${v + pz ? eurS(netto) + ' coi risultati' : 'nessuna giocata decisa'}</i></div><div><span>In gioco</span><b>${eur(gioco)}</b><i class="muted">${R.length - v - pz} giocate aperte</i></div>${fonte === 'saggio_prezzo' ? `<div><span>Si giudica sul CLV</span><b>${n} su ${dopo}</b><i class="muted">giocate per il verdetto</i></div>` : `<div><span>Partite giocate</span><b>${new Set(R.map((g) => g.partita)).size}</b><i class="muted">al massimo ${fonte === 'saggio_furbo' ? 3 : 2} giocate a partita</i></div>`}</div>`
       + (soloTesta ? '' : li.length ? `<ul class="fir-sg-gioc">${li.join('')}</ul>` : '<p class="muted">Ancora nessuna giocata.</p>');
   };
   dash.draw('sg-prezzo', (el) => contoSemplice(el, 'saggio_prezzo'));
@@ -401,6 +401,11 @@
       ris,
       saggio: c ? { nome: 'Il Saggio', G: c.S, stato: (g) => c.st(g), dal: inizio(), io: 'SAGGIO', non: 'nessun prezzo abbastanza buono su questa partita' } : null,
       stolto: rows('saggio_stolto') ? { nome: 'Lo Stolto', G: rows('saggio_stolto'), stato: semplice, dal: String(meta('saggio_stolto', 'dal') || '9999'), io: 'LO STOLTO', non: 'nessuna selezione abbastanza votata con quota fra 1,40 e 4,00' } : null,
+      furbo: (rows('saggio_furbo') || rows('saggio_furbo_partite')) ? (() => {
+        const L = rows('saggio_furbo') || [], vivi = new Set(L.map((g) => g.partita));
+        const O = (rows('saggio_furbo_partite') || []).filter((x) => !vivi.has(x.partita)).flatMap((x) => (x.furbo || []).map((b) => ({ ...b, partita: x.partita, calcio_inizio: x.calcio_inizio, ombra: true })));
+        return { nome: 'Il Furbo', G: L.concat(O), stato: semplice, dal: '0000', io: 'IL FURBO', non: 'nessuna giocata nel cesto dei conti' };
+      })() : null,
       prezzo: rows('saggio_prezzo') ? { nome: 'Saggio-Prezzo', G: rows('saggio_prezzo'), stato: semplice, dal: String(meta('saggio_prezzo', 'dal') || '9999'), io: 'SAGGIO-PREZZO', non: "nessuna quota 1xBet almeno l'1% sopra il prezzo giusto di Pinnacle" } : null,
     };
   };
@@ -423,20 +428,10 @@
   F.sgVince = (g, h, a) => vince(g, h, a);
   F.sgCod = (g, P) => giocata(g, P).cod;
   F.sgProb = (P, h, a) => { const pv = (rows('saggio_prevede') || []).find((z) => z.partita === P); return pv && pv.griglia ? pv.griglia[h + '-' + a] : null; };
-  const furboHtml = (P, r, pv, ca, os) => {
-    const X = (rows('saggio_furbo_partite') || []).find((z) => z.partita === P), fu = furboDi(P);
-    if (!X || !fu) return '';
-    const S = X.conti || {}, A = S.SAGGIO, B = S['LO STOLTO'];
+  const furboExtra = (P, X, fu, r) => {
+    const [ca, os] = P.split("–").map((t) => t.trim());
     const net = r ? fu.gs.reduce((t, g) => t + (vince(g, r[0], r[1]) ? g.posta * (g.quota - 1) : -g.posta), 0) : null;
-    let h = `<div class="fir-sg-furbo"><h4>Il Furbo${net != null ? ` <b class="${net > 0 ? 'ok' : net < 0 ? 'bad' : ''}">${eurS(net)}</b>` : ''}${fu.ombra ? ' <span class="muted">in ombra: il suo conto parte dalla MD17</span>' : ''}</h4>`;
-    h += `<p class="fir-sg-frase">Mette nello stesso cesto le giocate di tutti i conti su questa partita (${X.cesto.length} selezioni diverse, tutte le superfici), prova ogni miscela di 1, 2 o 3 e ogni modo di dividere ${eur(X.budget)}, e tiene quella che rende di più con le probabilità del Saggio, con al massimo il ${pct(X.tetto_rosso)} di rischio di chiudere in rosso.</p>`;
-    h += '<ul class="fir-sg-gioc">' + fu.gs.map((g) => {
-      const n = giocata(g, P), ok = r ? vince(g, r[0], r[1]) : null;
-      return `<li class="${ok === true ? 'v' : ok === false ? 'p' : ''}"><span class="fir-sg-cod">${esc(n.cod)}</span> <b>${esc(n.txt)}</b> <span class="muted">@${num(g.quota)}</span><span class="fir-sg-posta">${eur(g.posta)}</span><br><span class="muted">La propongono ${esc((g.da || []).map(corto).join(', '))}. Il Saggio la vede al ${Math.round(g.p * 100)}%: alla quota ${num(g.quota)} vale ${g.ev > 0 ? '+' : ''}${(g.ev * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 })}%.</span></li>`;
-    }).join('') + '</ul>';
-    if (X.nota) h += `<p class="fir-sg-nota">${esc(X.nota)}.</p>`;
-    h += `<p class="fir-sg-dice"><b>Contro gli altri, ogni 100 € giocati.</b> Rischio di chiudere in rosso: Furbo <b>${pct(X.stat.prob_rosso)}</b>${A ? `, Saggio ${pct(A.prob_rosso)}` : ''}${B ? `, Stolto ${pct(B.prob_rosso)}` : ''}. Atteso: Furbo <b>${su100(X.stat.atteso_su_100)}</b>${A ? `, Saggio ${su100(A.atteso_su_100)}` : ''}${B ? `, Stolto ${su100(B.atteso_su_100)}` : ''}. <span class="muted">Giudice: la griglia dei risultati del Saggio.</span></p>`;
-    h += mxHtml(fu.gs, pv ? pv.griglia : null, r, ca, os, 'il Furbo');
+    let h = '';
     const C = X.chi_vince_di_piu || {};
     if (Object.keys(C).length) {
       let t = `<details class="fir-sg-perche-fc" open><summary>Chi vince di più se finisce così</summary><div class="fir-sg-scroll"><table class="fir-sg-mx fir-sg-chivince" aria-label="Per ogni risultato il conto che guadagna di più ogni 100 euro giocati"><thead><tr><th>${esc(ca.slice(0, 3))} \\ ${esc(os.slice(0, 3))}</th>` + [0, 1, 2, 3, 4].map((a) => `<th>${a}</th>`).join('') + '</tr></thead><tbody>';
@@ -462,20 +457,32 @@
     h += `<details class="fir-sg-perche-fc"><summary>Il cesto: tutte le giocate dei conti su questa partita</summary><div class="fir-sg-scroll"><table class="fir-sg-cf"><thead><tr><th>Giocata</th><th>Quota 1xBet</th><th>Il Saggio la vede</th><th>Valore</th><th>La propongono</th></tr></thead><tbody>`
       + X.cesto.map((c) => { const [sp, sl] = c.giocata.split(' '); const scelta = fu.gs.some((g) => g.sup === sp && g.sel === sl); return `<tr class="${scelta ? 'fir-sg-io' : ''}"><td><span>${esc(giocata({ sup: sp, sel: sl }, P).cod)}</span></td><td class="n">${num(c.quota)}</td><td class="n">${pct(c.p)}</td><td class="n ${c.valore > 0 ? 'ok' : c.valore < 0 ? 'bad' : ''}">${c.valore > 0 ? '+' : ''}${(c.valore * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 })}%</td><td>${esc(c.da.map(corto).join(', '))}</td></tr>`; }).join('')
       + '</tbody></table></div><p class="fir-sg-nota">Evidenziate le giocate che il Furbo ha preso. Valore: quanto rende ogni euro con le probabilità del Saggio alla quota di 1xBet.</p></details>';
-    const ST = rows('saggio_furbo_storia');
-    if (ST && ST.length) {
-      const pick = ST.filter((x) => /^(IL FURBO$|SAGGIO$|LO STOLTO$|IL FURBO \(tetto 50%\))/.test(x.conto) || /^PORT-/.test(x.conto));
-      h += `<details class="fir-sg-perche-fc"><summary>Il Furbo rigiocato sulle giornate passate</summary><p class="fir-sg-frase">Le giornate ${esc((meta('saggio_furbo_storia', 'giornate') || []).join(', '))}, con le giocate e le quote di allora (in ombra, non è denaro giocato), contro ogni conto sulle stesse partite.</p><div class="fir-sg-scroll"><table class="fir-sg-cf"><thead><tr><th>Conto</th><th>Partite</th><th>Poste</th><th>Netto</th><th>Netto su 100</th><th>Atteso su 100</th><th>Rosso medio</th></tr></thead><tbody>`
-        + pick.map((v) => `<tr class="${/FURBO/.test(v.conto) ? 'fir-sg-io' : ''}"><td><span>${esc(corto(v.conto))}</span></td><td class="n">${v.partite}</td><td class="n">${eur(v.poste)}</td><td class="n ${v.netto > 0 ? 'ok' : v.netto < 0 ? 'bad' : ''}">${eurS(v.netto)}</td><td class="n">${su100(v.netto_su_100)}</td><td class="n">${su100(v.atteso_su_100)}</td><td class="n">${pct(v.rosso_medio)}</td></tr>`).join('')
-        + `</tbody></table></div><p class="fir-sg-nota">${esc(meta('saggio_furbo_storia', 'attenzione') || '')}</p></details>`;
-    }
+    return h;
+  };
+  const furboHtml = (P, r, pv, ca, os, soloExtra) => {
+    const X = (rows('saggio_furbo_partite') || []).find((z) => z.partita === P), fu = furboDi(P);
+    if (!X || !fu) return '';
+    const S = X.conti || {}, A = S.SAGGIO, B = S['LO STOLTO'];
+    const net = r ? fu.gs.reduce((t, g) => t + (vince(g, r[0], r[1]) ? g.posta * (g.quota - 1) : -g.posta), 0) : null;
+    if (soloExtra) return furboExtra(P, X, fu, r) ? `<div class="fir-sg-furbo"><h4>Il Furbo da vicino</h4>${furboExtra(P, X, fu, r)}</div>` : '';
+    let h = `<div class="fir-sg-furbo"><h4>Il Furbo${net != null ? ` <b class="${net > 0 ? 'ok' : net < 0 ? 'bad' : ''}">${eurS(net)}</b>` : ''}${fu.ombra ? ' <span class="muted">in ombra: il suo conto parte dalla MD17</span>' : ''}</h4>`;
+    h += `<p class="fir-sg-frase">Mette nello stesso cesto le giocate di tutti i conti su questa partita (${X.cesto.length} selezioni diverse, tutte le superfici), prova ogni miscela di 1, 2 o 3 e ogni modo di dividere ${eur(X.budget)}, e tiene quella che rende di più con le probabilità del Saggio, con al massimo il ${pct(X.tetto_rosso)} di rischio di chiudere in rosso.</p>`;
+    h += '<ul class="fir-sg-gioc">' + fu.gs.map((g) => {
+      const n = giocata(g, P), ok = r ? vince(g, r[0], r[1]) : null;
+      return `<li class="${ok === true ? 'v' : ok === false ? 'p' : ''}"><span class="fir-sg-cod">${esc(n.cod)}</span> <b>${esc(n.txt)}</b> <span class="muted">@${num(g.quota)}</span><span class="fir-sg-posta">${eur(g.posta)}</span><br><span class="muted">La propongono ${esc((g.da || []).map(corto).join(', '))}. Il Saggio la vede al ${Math.round(g.p * 100)}%: alla quota ${num(g.quota)} vale ${g.ev > 0 ? '+' : ''}${(g.ev * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 })}%.</span></li>`;
+    }).join('') + '</ul>';
+    if (X.nota) h += `<p class="fir-sg-nota">${esc(X.nota)}.</p>`;
+    h += `<p class="fir-sg-dice"><b>Contro gli altri, ogni 100 € giocati.</b> Rischio di chiudere in rosso: Furbo <b>${pct(X.stat.prob_rosso)}</b>${A ? `, Saggio ${pct(A.prob_rosso)}` : ''}${B ? `, Stolto ${pct(B.prob_rosso)}` : ''}. Atteso: Furbo <b>${su100(X.stat.atteso_su_100)}</b>${A ? `, Saggio ${su100(A.atteso_su_100)}` : ''}${B ? `, Stolto ${su100(B.atteso_su_100)}` : ''}. <span class="muted">Giudice: la griglia dei risultati del Saggio.</span></p>`;
+    h += mxHtml(fu.gs, pv ? pv.griglia : null, r, ca, os, 'il Furbo');
+    h += furboExtra(P, X, fu, r) + '<p class="fir-hint"><a href="../saggio/index.html#sg-furbo">Come sarebbe andato il Furbo nelle giornate passate ›</a></p>';
     return h + '</div>';
   };
   const chipsDi = (k, gs) => gs.length ? gs.map((g) => { const s = k.stato(g).s; return `<span class="fir-sg-cod${s === 'VINTA' ? ' v' : s === 'PERSA' ? ' p' : ''}">${esc(giocata(g, g.partita).cod)} · ${eur(g.posta)}</span>`; }).join(' ') : '<span class="muted">non gioca</span>';
   const colonna = (k, x, r, pv, ca, os, conMx) => {
     const gs = k.G.filter((g) => g.partita === x.partita).sort((a, b) => b.posta - a.posta);
     const net = gs.reduce((s, g) => s + k.stato(g).netto, 0);
-    let h = `<div class="fir-sg-col"><h4>${esc(k.nome)}${r && gs.length ? ` <b class="${net > 0 ? 'ok' : net < 0 ? 'bad' : ''}">${eurS(net)}</b>` : ''}</h4>`;
+    let h = `<div class="fir-sg-col"><h4>${esc(k.nome)}${r && gs.length ? ` <b class="${net > 0 ? 'ok' : net < 0 ? 'bad' : ''}">${eurS(net)}</b>` : ''}${gs.some((g) => g.ombra) ? ' <span class="muted">in ombra</span>' : ''}</h4>`;
+    if (gs.some((g) => g.ombra)) h += '<p class="fir-sg-nota">In ombra: cosa avrebbe giocato, senza soldi. Il suo conto parte dalla MD17.</p>';
     const nt = (rows('saggio_note') || []).find((z) => z.conto === k.io && z.partita === x.partita);
     if (nt) h += `<p class="fir-sg-nota"><b>Nota:</b> ${esc(String(nt.nota).replace(/alle (\d{1,2}):(\d{2}) UTC/, (m, hh, mm) => `alle ${(Number(hh) + 1) % 24}:${mm} (ora italiana)`))}</p>`;
     if (gs.length) {
@@ -492,20 +499,23 @@
     const K = conti3(), P = rows('saggio_partite');
     if (!K.saggio || !P) { el.textContent = '—'; return; }
     const PV = new Map((rows('saggio_prevede') || []).map((x) => [x.partita, x]));
-    const due = [K.saggio, K.stolto].filter(Boolean);
+    const due = [K.saggio, K.stolto, K.furbo].filter(Boolean);
     const lista = P.filter((x) => due.some((k) => x.calcio_inizio >= k.dal || k.G.some((g) => g.partita === x.partita))).sort((a, b) => (a.calcio_inizio < b.calcio_inizio ? -1 : 1));
     el.innerHTML = lista.map((x) => {
       const [ca, os] = x.partita.split('–').map((t) => t.trim());
       const r = K.ris(x.partita), pv = PV.get(x.partita);
-      const riga = (k) => `<span class="fir-sg-pp-r"><b>${k === K.saggio ? 'Saggio' : 'Stolto'}</b> ${chipsDi(k, k.G.filter((g) => g.partita === x.partita).sort((a, b) => b.posta - a.posta))}</span>`;
+      const riga = (k) => `<span class="fir-sg-pp-r"><b>${k === K.saggio ? 'Saggio' : k === K.stolto ? 'Stolto' : 'Furbo'}</b> ${chipsDi(k, k.G.filter((g) => g.partita === x.partita).sort((a, b) => b.posta - a.posta))}</span>`;
       let h = `<details class="fir-sg-pp"><summary><span class="fir-sg-pp-t"><b>${esc(x.partita)}</b> <span class="muted">${esc(quando(x.calcio_inizio))}${r ? ` · finita <b>${r[0]}–${r[1]}</b>` : ''}</span></span>${due.map(riga).join('')}</summary><div class="fir-sg-pp-b">`;
       if (x.frase) h += `<p class="fir-sg-frase"><b>Il Saggio:</b> ${esc(x.frase)}</p>`;
       const XM = (rows('saggio_matrici') || []).find((z) => z.partita === x.partita);
+      const XF = (rows('saggio_furbo_partite') || []).find((z) => z.partita === x.partita);
       if (XM && XM.SAGGIO && XM.conti && XM.conti['LO STOLTO']) {
-        const A = XM.SAGGIO, B = XM.conti['LO STOLTO'];
-        h += `<p class="fir-sg-dice"><b>La differenza in breve.</b> Rischio di chiudere in rosso: Saggio <b>${pct(A.prob_rosso)}</b>, Stolto <b>${pct(B.prob_rosso)}</b>. Atteso ogni 100 € giocati: Saggio <b>${su100(A.atteso_su_100)}</b>, Stolto <b>${su100(B.atteso_su_100)}</b>. Nel caso peggiore: Saggio ${su100(A.peggiore_su_100)}, Stolto ${su100(B.peggiore_su_100)}.${XM.risultato ? ` Com'è finita: Saggio <b>${eurS(A.netto)}</b>, Stolto <b>${eurS(B.netto)}</b>.` : ''} <span class="muted">Giudice: il prezzo di Pinnacle senza margine.</span></p>`;
+        const A = XM.SAGGIO, B = XM.conti['LO STOLTO'], C = XF && XF.stat ? { prob_rosso: XF.stat.prob_rosso, atteso_su_100: XF.stat.atteso_su_100, peggiore_su_100: XF.posta ? 100 * XF.stat.peggiore / XF.posta : null } : null;
+        const fu = (f) => (C ? `, Furbo <b>${f(C)}</b>` : '');
+        h += `<p class="fir-sg-dice"><b>La differenza in breve.</b> Rischio di chiudere in rosso: Saggio <b>${pct(A.prob_rosso)}</b>, Stolto <b>${pct(B.prob_rosso)}</b>${fu((c) => pct(c.prob_rosso))}. Atteso ogni 100 € giocati: Saggio <b>${su100(A.atteso_su_100)}</b>, Stolto <b>${su100(B.atteso_su_100)}</b>${fu((c) => su100(c.atteso_su_100))}. Nel caso peggiore: Saggio ${su100(A.peggiore_su_100)}, Stolto ${su100(B.peggiore_su_100)}${C ? `, Furbo ${su100(C.peggiore_su_100)}` : ''}.${XM.risultato ? ` Com'è finita: Saggio <b>${eurS(A.netto)}</b>, Stolto <b>${eurS(B.netto)}</b>${XF && XF.netto != null ? `, Furbo <b>${eurS(XF.netto)}</b>${XF.furbo && !(rows('saggio_furbo') || []).some((g) => g.partita === x.partita) ? ' (in ombra)' : ''}` : ''}.` : ''} <span class="muted">Giudice: il prezzo di Pinnacle senza margine; per il Furbo la griglia del Saggio.</span></p>`;
       }
-      h += `<div class="fir-sg-due">${due.map((k) => colonna(k, x, r, pv, ca, os, true)).join('')}</div>`;
+      h += `<div class="fir-sg-due fir-sg-tre">${due.map((k) => colonna(k, x, r, pv, ca, os, true)).join('')}</div>`;
+      h += furboHtml(x.partita, r, pv, ca, os, true);
       if (K.prezzo) {
         const gp = K.prezzo.G.filter((g) => g.partita === x.partita);
         if (gp.length || x.calcio_inizio >= K.prezzo.dal) h += `<p class="fir-sg-frase"><b>Saggio-Prezzo:</b> ${gp.length ? chipsDi(K.prezzo, gp) + ' ' + esc(gp.map((g) => `${giocata(g, x.partita).txt} @${num(g.quota)}: Pinnacle la dà al ${Math.round(g.p * 100)}%, vale ${g.ev > 0 ? '+' : ''}${(g.ev * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 })}%`).join('; ')) : 'non gioca, ' + esc(K.prezzo.non)}.</p>`;
@@ -522,6 +532,21 @@
       return h + '</div></details>';
     }).join('') || '<p class="muted">Nessuna partita.</p>';
   });
+  dash.draw('fu-storia', (el) => {
+    const ST = rows('saggio_furbo_storia');
+    if (!ST || !ST.length) { el.textContent = '—'; return; }
+    {
+      let h = '';
+      const pick = ST.filter((x) => /^(IL FURBO$|SAGGIO$|LO STOLTO$|IL FURBO \(tetto 50%\))/.test(x.conto) || /^PORT-/.test(x.conto));
+      h += `<p class="fir-sg-frase">Le giornate ${esc((meta('saggio_furbo_storia', 'giornate') || []).join(', '))}, con le giocate e le quote di allora (in ombra, non è denaro giocato), contro ogni conto sulle stesse partite.</p><div class="fir-sg-scroll"><table class="fir-sg-cf"><thead><tr><th>Conto</th><th>Partite</th><th>Poste</th><th>Netto</th><th>Netto su 100</th><th>Atteso su 100</th><th>Rosso medio</th></tr></thead><tbody>`
+        + pick.map((v) => `<tr class="${/FURBO/.test(v.conto) ? 'fir-sg-io' : ''}"><td><span>${esc(corto(v.conto))}</span></td><td class="n">${v.partite}</td><td class="n">${eur(v.poste)}</td><td class="n ${v.netto > 0 ? 'ok' : v.netto < 0 ? 'bad' : ''}">${eurS(v.netto)}</td><td class="n">${su100(v.netto_su_100)}</td><td class="n">${su100(v.atteso_su_100)}</td><td class="n">${pct(v.rosso_medio)}</td></tr>`).join('')
+        + `</tbody></table></div><p class="fir-sg-nota">${esc(meta('saggio_furbo_storia', 'attenzione') || '')}</p>`;
+      el.innerHTML = h;
+    }
+  });
+
+  dash.draw('fu-testa', (el) => contoSemplice(el, 'saggio_furbo', true));
+  dash.draw('fu-ragiona', (el) => { const t = meta('saggio_furbo', 'come_ragiona'); el.innerHTML = t ? `<p class="fir-sg-dice"><b>Come ragiona il Furbo.</b> ${esc(t)}</p>` : ''; });
   dash.draw('st-testa', (el) => contoSemplice(el, 'saggio_stolto', true));
   dash.draw('st-ragiona', (el) => { const t = meta('saggio_stolto', 'come_ragiona'); el.innerHTML = t ? `<p class="fir-sg-dice"><b>Come ragiona lo Stolto.</b> ${esc(t)}</p>` : ''; });
   dash.draw('st-storia', (el) => {
@@ -550,7 +575,7 @@
       const A = XM.SAGGIO, Bm = XM.conti['LO STOLTO'];
       h += `<p class="fir-hint">Rischio di chiudere in rosso: Saggio <b>${pct(A.prob_rosso)}</b>, Stolto <b>${pct(Bm.prob_rosso)}</b>. Atteso ogni 100 € giocati: Saggio <b>${su100(A.atteso_su_100)}</b>, Stolto <b>${su100(Bm.atteso_su_100)}</b>. Il giudice è il prezzo di Pinnacle senza margine.</p>`;
     }
-    h += `<div class="fir-sg-due fir-sg-due-stretta">${due.map((k) => colonna(k, x, r, pv, ca, os, true)).join('')}</div>` + furboHtml(P, r, pv, ca, os) + `<p class="fir-hint"><a href="../saggio/index.html#sg-partite">Tutte le partite del Saggio e dello Stolto ›</a></p>`;
+    h += `<div class="fir-sg-due fir-sg-due-stretta">${due.map((k) => colonna(k, x, r, pv, ca, os, true)).join('')}</div>` + furboHtml(P, r, pv, ca, os) + `<p class="fir-hint"><a href="../saggio/index.html#sg-partite">Tutte le partite del Saggio, dello Stolto e del Furbo ›</a></p>`;
     el.innerHTML = h;
   });
 

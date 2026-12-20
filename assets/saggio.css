@@ -119,3 +119,11 @@
 #dash-root .fir-sg-furbo { margin-top: 14px; padding: 12px; border: 1px solid var(--color-border-line); border-radius: 10px; }
 #dash-root .fir-sg-furbo h4 { margin: 0 0 6px; }
 #dash-root table.fir-sg-chivince td b { font-size: .7rem; }
+/* 20/12: tre conti in parallelo */
+.fir-sg-teste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fir-sg-tre { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fir-sg-pp > summary { grid-template-columns: minmax(170px, 1.1fr) 1fr 1fr 1fr; }
+.fir-sg-ragiona2 { margin: 0 0 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
+@media (max-width: 1000px) { .fir-sg-teste, .fir-sg-tre { grid-template-columns: 1fr; } .fir-sg-pp > summary { grid-template-columns: 1fr; } }
+#dash-root .fir-sg-tre table.fir-sg-mx { width: 100%; border-spacing: 2px; }
+#dash-root .fir-sg-tre table.fir-sg-mx td { min-width: 0; padding: 3px 2px; }
