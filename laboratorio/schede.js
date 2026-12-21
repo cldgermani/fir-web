@@ -25,6 +25,8 @@
     sel.onchange = () => { F.tcMd = Number(sel.value); F.tcRidisegna(); };
   });
 
+  // 21/12: una giornata è chiusa quando ogni sua partita ha un risultato (del feed o inserito)
+  window.FIR.mdChiusa = (md) => { const p = dash.data('partite'), man = window.FIR.manual(); if (p.status !== 'ok' || !p.data) return false; const ps = p.data.filter((r) => String(r.giornata) === String(md)); return ps.length > 0 && ps.every((r) => r.stato === 'FINITA' || man.get(r.partita)); };
   dash.draw('tc-md', (el) => { const md = window.FIR.tcSel(); el.textContent = md == null ? '—' : 'MD' + md; });
 
   // provvisorio finché una partita della giornata non ha il risultato del feed o uno salvato e verificato da Claude
@@ -281,8 +283,8 @@
     const tb = F.el(wrap, 'table', 'fir-tcx');
     const h = tb.createTHead().insertRow();
     F.el(h, 'th', '', 'Conto');
-    colonne.forEach((c) => { const th = F.el(h, 'th', 'num' + (c.k === ora ? '' : ' fir-tcx-vecchia'), c.et); if (c.k === ora) F.el(th, 'span', 'fir-md-tag', 'in corso'); });
-    F.el(h, 'th', 'fir-tcx-fork', `MD${ora}: dove può finire`);
+    colonne.forEach((c) => { const th = F.el(h, 'th', 'num' + (c.k === ora ? '' : ' fir-tcx-vecchia'), c.et); if (c.k === ora) F.el(th, 'span', 'fir-md-tag', F.mdChiusa(ora) ? 'chiusa' : 'in corso'); });
+    F.el(h, 'th', 'fir-tcx-fork', F.mdChiusa(ora) ? `MD${ora}: com'è finita` : `MD${ora}: dove può finire`);
     F.el(h, 'th', 'num', 'Totale');
     F.el(h, 'th', 'fir-tcx-sp', 'Andamento');
     F.el(h, 'th', '', 'Posto');
@@ -344,13 +346,14 @@
     const F = window.FIR, p = dash.data('partite'), md = F.tcSel();
     if (p.status !== 'ok' || !p.data || md == null) { el.textContent = '—'; return; }
     const ps = p.data.filter((r) => r.giornata === md), man = F.manual();
-    if (!ps.length) { el.textContent = 'giornata regolata'; return; }
+    if (!ps.length) { el.textContent = ', giornata regolata'; return; }
     let senza = 0, tuoi = 0;
     for (const r of ps) { if (r.stato === 'FINITA') continue; if (man.get(r.partita)) tuoi++; else senza++; }
     const parti = [];
     if (senza) parti.push(`${senza} ${senza === 1 ? 'partita' : 'partite'} ancora senza risultato`);
     if (tuoi) parti.push(`${tuoi} ${tuoi === 1 ? 'risultato inserito' : 'risultati inseriti'} da te`);
-    el.textContent = parti.length ? parti.join(', ') : 'tutti i risultati sono ufficiali';
+    // 21/12: con tutti i risultati la giornata è chiusa, anche se alcuni sono inseriti a mano
+    el.textContent = senza ? ', in corso: ' + parti.join(', ') : ', chiusa: ' + (tuoi ? `tutti i risultati ci sono (${tuoi} ${tuoi === 1 ? 'inserito' : 'inseriti'} a mano)` : 'tutti i risultati sono ufficiali');
   });
 
 // 20/12: «Tienilo in vista»: il tabellone dei conti resta fisso in alto mentre si scorre (scelta ricordata in questo browser)
