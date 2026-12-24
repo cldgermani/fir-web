@@ -293,10 +293,10 @@
     rows.concat([tutti]).forEach((r) => {
       const tutto = r === tutti, tr = body.insertRow();
       if (tutto) tr.className = 'fir-tcx-tot';
-      const c0 = F.el(tr, 'td', 'fir-tcx-n'); F.el(c0, 'b', '', tutto ? r.s : F.short(r.s));
+      const c0 = F.el(tr, 'td', 'fir-tcx-n'); F.el(c0, 'b', '', tutto ? r.s : F.short(r.s)); if (!tutto) F.fermo(c0, r.s);
       r.per.forEach((p, i) => {
         const td = F.el(tr, 'td', 'num fir-tcx-c' + (colonne[i].k === ora ? '' : ' fir-tcx-vecchia'));
-        if (!p) { F.el(td, 'span', 'muted', '—'); return; }
+        if (!p || (!tutto && colonne[i].mds[0] > (F.FERMI[r.s] ?? Infinity))) { F.el(td, 'span', 'muted', p ? 'fermo' : '—'); return; }
         td.style.background = fondo(p.netto, tutto ? mxT : mx);
         F.el(td, 'b', cls(p.netto), Math.round(p.netto) ? F.eurS0(p.netto) : '0 €');
         if (colonne[i].k === ora) F.el(td, 'span', 'fir-tcx-sub', p.prova ? `prova ${F.eurS0(p.prova)}` : `${p.aperti} aperti`);
@@ -339,6 +339,17 @@
       const cp = F.el(tr, 'td', 'fir-tcx-pos');
       if (!tutto) { F.el(cp, 'span', '', r.pos + '° '); cp.append(F.freccia(r.last)); }
     });
+    // i conti che partono alla prossima giornata: in fondo, fuori dal totale finché non giocano
+    const nuovi = F.inArrivo();
+    if (nuovi.length) {
+      const b2 = tb.createTBody();
+      nuovi.forEach((s) => {
+        const tr = b2.insertRow(); tr.className = 'fir-tcx-nuovo';
+        F.el(F.el(tr, 'td', 'fir-tcx-n'), 'b', '', F.short(s));
+        const c = F.el(tr, 'td', 'muted'); c.colSpan = colonne.length + 4;
+        F.el(c, 'span', 'fir-new', `dalla MD${F.DALLA[s]}`); c.append(` con ${F.eur0(START)}`); F.el(c, 'span', 'fir-tcx-nuovo-d', ` · ${F.desc[s]}`);
+      });
+    }
     if (vecchie.length) F.el(el, 'p', 'fir-hint', `Le giornate ${colonne[0].et} sono insieme nella prima colonna; le ultime ${MAXCOL} una per una.`);
   });
   // sul sito i risultati inseriti sono presi per buoni: si contano, senza «da verificare»
@@ -401,7 +412,7 @@
       bar.type = 'button'; bar.className = 'fir-tc-barra'; bar.id = 'tc-barra';
       document.body.appendChild(bar);
       const leggi = () => {
-        const righe = [...document.querySelectorAll('#tabellone-righe tbody tr')];
+        const righe = [...document.querySelectorAll('#tabellone-righe tbody tr:not(.fir-tcx-nuovo)')];
         if (!righe.length) return;
         const cella = (tr) => { const c = tr.querySelector('td.fir-tcx-c:not(.fir-tcx-vecchia)') || [...tr.querySelectorAll('td.fir-tcx-c')].pop(); return c ? c.querySelector('b').textContent : '—'; };
         const tot = righe.find((tr) => tr.classList.contains('fir-tcx-tot'));
@@ -471,10 +482,12 @@ window.FIR.vaiTicket = (strategia, md, stato) => {
         const vinc = t.stato === 'VINTO' && t.vincita != null ? t.vincita : Math.round(t.vincita_potenziale * 100) / 100;
         const ult = ls.slice().sort((x, y) => (ora.get(y.partita) || '').localeCompare(ora.get(x.partita) || ''))[0];
         tot.inc += vinc; tot.nInc++;
-        if (ult) { const b = di(ult.partita); b.inc += vinc; b.nInc++; netto(ult.partita, vinc - t.posta); }
+        if (ult) { const b = di(ult.partita); b.inc += vinc; b.nInc++; }
+        for (const [p, v] of F.dividiTicket(ls, s, vinc - t.posta)) netto(p, v);
       } else if (s === 'PERSO') {
         tot.boc += t.posta; tot.nBoc++;
-        for (const p of new Set(ls.filter((l) => l.st === 'PERSA').map((l) => l.partita))) { const b = di(p); b.boc += t.posta; b.nBoc++; netto(p, -t.posta); }
+        for (const p of new Set(ls.filter((l) => l.st === 'PERSA').map((l) => l.partita))) { const b = di(p); b.boc += t.posta; b.nBoc++; }
+        for (const [p, v] of F.dividiTicket(ls, s, -t.posta)) netto(p, v);
       } else {
         tot.aperti++; tot.posAperti += t.posta;
         if (ls.some((l) => l.st === 'VINTA')) { tot.vivi++; tot.posVivi += t.posta; }
@@ -651,7 +664,7 @@ window.FIR.vaiTicket = (strategia, md, stato) => {
     if (T.aperti) { F.el(cv, 'span', '', `${T.aperti} tk aperti`); F.el(cv, 'span', 'muted', ` · ${F.eur0(T.posAperti)}`); } else F.el(cv, 'span', 'muted', 'nessun aperto');
     const cn = F.el(f, 'td', 'fir-tk-sep'), n = T.inc - T.giocato + T.posAperti;
     F.el(cn, 'span', Math.round(n) > 0 ? 'ok' : Math.round(n) < 0 ? 'bad' : 'muted', F.eurS0(n) + ' sui decisi');
-    F.el(el, 'p', 'fir-hint', 'Incassato: le vincite dei ticket che questa partita ha chiuso vinti (la loro ultima partita). Bocciato: le poste dei ticket persi per una gamba su questa partita; un ticket bocciato da due partite conta in tutte e due, ma una volta sola in fondo. Ancora vivi: i ticket aperti che qui hanno già vinto la gamba. Solo i risultati salvati, non le prove. Tocca una riga per vedere le gambe nella matrice più giù.');
+    F.el(el, 'p', 'fir-hint', 'Incassato: le vincite dei ticket che questa partita ha chiuso vinti (la loro ultima partita). Bocciato: le poste dei ticket persi per una gamba su questa partita; un ticket bocciato da due partite conta in tutte e due, ma una volta sola in fondo. Chi ci guadagna, chi ci perde e il netto seguono invece la cifra per partita della scheda Giornata: le multiple vinte si dividono fra le loro partite, le perse fra quelle che le hanno bocciate. Ancora vivi: i ticket aperti che qui hanno già vinto la gamba. Solo i risultati salvati, non le prove. Tocca una riga per vedere le gambe nella matrice più giù.');
   });
 
   // dalla scheda Giornata: la partita nella tabella «Partita per partita», con la riga evidenziata

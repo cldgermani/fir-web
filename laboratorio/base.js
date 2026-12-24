@@ -14,10 +14,27 @@
     'PORT-SHRINK': 'Valore con probabilità a metà fra FIR e mercato',
     'PORT-BEST': 'Le singole di SINGLE alla quota migliore fra 4 bookmaker',
     'PORT-LEADER': 'Singole a valore col primo della classifica per superficie',
+    'PORT-KELLY': 'FK rifatto: le singole di MKT, con la posta che cresce col vantaggio',
+    'PORT-DOPPIE': 'TRIPLE rifatto: singole e doppie, ogni partita a valore da sola',
+    'PORT-MKT': 'Singole a valore a metà fra FIR e Pinnacle, alla quota migliore fra 4 bookmaker',
+    'PORT-OVER': 'Come MKT, ma solo Over 1,5, 2,5 e 3,5',
+    'PORT-PREZZO': 'Nessun modello: solo quote almeno il 2% sopra il prezzo giusto di Pinnacle',
     'SAGGIO-PREZZO': 'Secondo conto del Saggio: solo quote sopra il prezzo giusto di Pinnacle',
     'LO STOLTO': 'Il contrario del Saggio: segue l\'andamento, non guarda il mercato',
     'SAGGIO': 'Il Saggio: mercato su 1X2 e doppia chance, i modelli migliori sui gol, poste su tutti i risultati insieme'
   };
+  // 24/12: conti fermati (ultima giornata giocata) e conti che partono dopo (prima giornata), come LAB_RETIRED_AFTER e
+  // from_matchday in wia-poc FIR/tools/fir_portfolio.py. I fermati restano come storia; i nuovi si annunciano finché
+  // non arrivano i loro dati.
+  window.FIR.FERMI = { 'PORT-STRUCT': 16, 'PORT-FK': 16, 'PORT-TRIPLE': 16 };
+  window.FIR.DALLA = { 'PORT-KELLY': 17, 'PORT-DOPPIE': 17, 'PORT-MKT': 17, 'PORT-OVER': 17, 'PORT-PREZZO': 17 };
+  window.FIR.inArrivo = () => {
+    const t = dash.data('ticket'), c = dash.data('conti');
+    if (t.status !== 'ok' || c.status !== 'ok') return [];
+    const ci = new Set([...t.data, ...c.data].map((r) => r.strategia));
+    return Object.keys(window.FIR.DALLA).filter((s) => !ci.has(s));
+  };
+  window.FIR.fermo = (parent, s) => { if (window.FIR.FERMI[s]) window.FIR.el(parent, 'span', 'fir-fermo', `fermo dopo la MD${window.FIR.FERMI[s]}`); };
   window.FIR.book = { onexbet: '1xBet', codere_it: 'Codere', williamhill: 'William Hill', unibet_eu: 'Unibet', unibet_nl: 'Unibet', pinnacle: 'Pinnacle' };
   window.FIR.when = (iso) => new Date(iso).toLocaleString('it-IT', { timeZone: 'Europe/Rome', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   window.FIR.key = (partita) => partita.normalize('NFD').replace(/[^A-Za-z0-9]+/g, '_');
@@ -306,7 +323,7 @@
           o.var = prevPos.has(o.strategia) ? prevPos.get(o.strategia) - o.pos : null;
           o.nuovo = !prevPos.has(o.strategia) && md !== mds[0];
         });
-        rows.forEach((o) => prevPos.set(o.strategia, o.pos));
+        rows.forEach((o) => { prevPos.set(o.strategia, o.pos); o.fermo = md > (window.FIR.FERMI[o.strategia] ?? Infinity); });
         out.push(...rows);
       }
       return out;

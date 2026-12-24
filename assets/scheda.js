@@ -25,15 +25,20 @@ window.FIR_SCHEDE_TESTI = {
   },
   conti: {
     'PORT-EV': 'Per ogni partita FIR calcola la probabilità di ogni esito e la confronta con la quota. Se la quota paga più di quanto dovrebbe, con un vantaggio stimato di almeno il 2%, è una giocata «a valore». EV mette insieme queste giocate in singole e multiple fino a 5 partite. Posta fissa, circa 25 € a ticket.',
-    'PORT-STRUCT': 'Gioca gli esiti che FIR ritiene più probabili, senza guardare se la quota conviene. Li mette in singole, triple e multiple fino a 5 partite. Vince spesso ma paga poco: serve a vedere se puntare sul probabile basta. Posta fissa, circa 25 € a ticket.',
-    'PORT-FK': 'Sceglie le giocate a valore come EV, ma la posta cambia: più FIR vede vantaggio, più punta (un quarto della regola di Kelly, mai oltre l\'1% del conto). Per questo le poste vanno da una decina a quasi 40 €.',
+    'PORT-STRUCT': 'Gioca gli esiti che FIR ritiene più probabili, senza guardare se la quota conviene. Li mette in singole, triple e multiple fino a 5 partite. Vince spesso ma paga poco: serve a vedere se puntare sul probabile basta. Posta fissa, circa 25 € a ticket. Fermo dopo la MD16: rigiocato contro il prezzo di Pinnacle perdeva il 9,6% di quanto giocato.',
+    'PORT-FK': 'Sceglie le giocate a valore come EV, ma la posta cambia: più FIR vede vantaggio, più punta (un quarto della regola di Kelly, mai oltre l\'1% del conto). Per questo le poste vanno da una decina a quasi 40 €. Fermo dopo la MD16: rigiocato contro il prezzo di Pinnacle perdeva l\'11,3% di quanto giocato. Al suo posto c\'è KELLY.',
     'PORT-SINGLE': 'Solo singole: una partita per ticket, e solo quando secondo FIR la quota conviene. È il modo più semplice e meno rischioso di giocare il valore. Posta fissa, circa 25 € a ticket.',
-    'PORT-TRIPLE': 'Giocate a valore in singole, doppie e triple. Sta a metà fra SINGLE ed EV: un po\' più di rischio per vincite più alte. Posta fissa, circa 25 € a ticket.',
+    'PORT-TRIPLE': 'Giocate a valore in singole, doppie e triple. Sta a metà fra SINGLE ed EV: un po\' più di rischio per vincite più alte. Posta fissa, circa 25 € a ticket. Fermo dopo la MD16: rigiocato contro il prezzo di Pinnacle perdeva il 6,6% di quanto giocato. Al suo posto c\'è DOPPIE.',
+    'PORT-KELLY': 'È FK rifatto, dalla MD17. Gioca solo singole. Per la probabilità non si fida solo di FIR: prende la via di mezzo fra FIR e Pinnacle, e gioca se la quota migliore fra quattro bookmaker paga almeno il 2% in più del giusto. Più vantaggio vede, più punta, fino all\'1% del conto. Con MKT ha in comune tutto tranne la posta: il confronto dice se conviene puntare di più dove si vede più vantaggio.',
+    'PORT-DOPPIE': 'È TRIPLE rifatto, dalla MD17. Gioca singole e doppie, mai triple. La probabilità è la via di mezzo fra FIR e Pinnacle, e ogni partita deve essere conveniente da sola, non solo il ticket intero. Posta fissa, circa 25 € a ticket. Il confronto con MKT, che gioca solo singole, dice se le doppie aiutano o costano.',
+    'PORT-MKT': 'Dalla MD17. Gioca singole a valore come SINGLE, ma si fida di FIR solo a metà: l\'altra metà della probabilità viene da Pinnacle, il bookmaker che sbaglia meno. Prende la quota più alta fra 1xBet, Codere, William Hill e Unibet. Posta fissa, circa 25 € a ticket. È il metro per KELLY e DOPPIE.',
+    'PORT-OVER': 'Dalla MD17. Ha le regole di MKT, ma gioca solo gli Over 1,5, 2,5 e 3,5, cioè scommette che si segni tanto. Sugli Over FIR vede spesso valore: questo conto serve a capire se ha ragione. Posta fissa, circa 25 € a ticket.',
+    'PORT-PREZZO': 'Dalla MD17. Non usa nessun modello. Calcola il prezzo giusto di Pinnacle, senza margine, e gioca solo quando uno fra quattro bookmaker paga almeno il 2% in più. Gioca poco. Posta fissa, circa 25 € a ticket.',
     'PORT-SHRINK': 'Come TRIPLE, ma più prudente: invece di fidarsi solo di FIR usa una probabilità a metà fra FIR e il mercato. Quando FIR e il bookmaker sono molto lontani spesso è FIR a sbagliare, e così quelle giocate le evita.',
     'PORT-BEST': 'Gioca le stesse singole di SINGLE, con le stesse poste, ma ognuna alla quota più alta fra 1xBet, Codere, William Hill e Unibet. La differenza fra BEST e SINGLE dice quanto vale scegliere il bookmaker. Gioca dalla MD15.',
-    'SAGGIO-PREZZO': 'Il secondo conto del Saggio, dal 19/12 sera. Non crede a nessun modello: gioca solo quando 1xBet paga almeno il 3% sopra il prezzo giusto di Pinnacle, senza margine. È l\'unica regola che ha retto su 14 stagioni provate fuori campione. Posta a un quarto di Kelly, al massimo l\'1% del conto. Si giudica sul CLV dopo 50 giocate.',
-    'LO STOLTO': 'Il contrario del Saggio, dal 19/12 sera. Non guarda mai il mercato e segue l\'andamento. Quattro segnali votano: il modello che ha vinto più soldi nelle ultime 3 giornate, la forma delle squadre, la giocata che ha reso di più e quella uscita più spesso. Gioca le più votate, con quote fra 1,40 e 4,00, al massimo 2 a partita: 25 € con un voto, 40 con due, 50 con tre o più.',
-    'SAGGIO': 'Il conto del Saggio, il controllore che sta sopra tutto FIR. Parte da 10.000 € il 19/12, con le partite ancora da giocare. Sull\'1X2 e la doppia chance crede al mercato, che lì sbaglia meno dei modelli. Sui gol si fida dei modelli che hanno indovinato di più. Poi decide le poste guardando tutti i risultati possibili della partita insieme, per perdere il meno possibile qualunque cosa succeda. Solo singole.',
+    'SAGGIO-PREZZO': 'Il secondo conto del Saggio, dal 19/12 sera. Non crede a nessun modello: gioca solo quando 1xBet paga almeno l\'1% sopra il prezzo giusto di Pinnacle, senza margine. È l\'unica regola che ha retto su 14 stagioni provate fuori campione. Posta a un quarto di Kelly, al massimo l\'1% del conto e, dalla MD17, 50 € a partita. Si giudica sul CLV dopo 50 giocate.',
+    'LO STOLTO': 'Il contrario del Saggio, dal 19/12 sera. Non guarda mai il mercato e segue l\'andamento. Sei segnali votano: il modello che ha vinto più soldi, la forma delle squadre, la giocata che ha reso di più, quella uscita più spesso, le sorprese che tornano e le giocate dove i nostri conti stanno vincendo. Gioca le più votate, al massimo 2 a partita: 50 € con un voto, 65 con due, 80 con tre o più. Dalla MD17 non supera 50 € in tutto su una partita: se le giocate chiedono di più, riduce le poste.',
+    'SAGGIO': 'Il conto del Saggio, il controllore che sta sopra tutto FIR. Parte da 10.000 € il 19/12, con le partite ancora da giocare. Sull\'1X2 e la doppia chance crede al mercato, che lì sbaglia meno dei modelli. Sui gol si fida dei modelli che hanno indovinato di più. Poi decide le poste guardando tutti i risultati possibili della partita insieme, per perdere il meno possibile qualunque cosa succeda. Solo singole. Su ogni partita metteva circa 125 €; dalla MD17 al massimo 50 €.',
     'PORT-LEADER': 'Singole a valore come SINGLE, ma la probabilità non viene da BASE: per ogni tipo di scommessa usa il modello primo in classifica su quella scommessa. La differenza con SINGLE dice quanto vale scegliere il modello. Gioca dalla MD15.'
   }
 };
@@ -255,7 +260,21 @@ window.FIR_SCHEDE_TESTI = {
     return h + '</details>';
   }
 
+  const TETTO = ' Dalla MD17 al massimo 50 € in tutto su una partita: se le giocate chiedono di più, le poste si riducono in proporzione.';
+  const POSTA_KELLY = 'Un decimo della regola di Kelly, al massimo l\'1% del saldo per ticket e il 5% per giornata, euro interi, minimo 2 €.' + TETTO;
+  // un conto che non ha ancora giocato: come ragiona, da quando parte e con che regole
+  const RICALCOLO = { 'PORT-KELLY': '19 singole, −1,8% di quanto giocato', 'PORT-DOPPIE': '21 singole e 36 doppie, −3,6% di quanto giocato', 'PORT-MKT': 'solo singole, −2,2% di quanto giocato' };
+  function nuovo(id) {
+    const righe = [['Regola', FIR.desc[id]], ['Poste', id === 'PORT-KELLY' ? POSTA_KELLY : 'Lo 0,25% del saldo (25 € su 10.000), euro interi, minimo 2 €, al massimo il 5% del saldo per giornata.' + TETTO]];
+    if (RICALCOLO[id]) righe.push(['Rigiocato sulle MD14–16', RICALCOLO[id] + ', contro il prezzo di Pinnacle senza margine.']);
+    return `<h2 id="fir-sk-titolo">${esc(id.replace('PORT-', ''))}<span class="fir-sk-chip">dalla MD${FIR.DALLA[id]}</span></h2><p class="fir-sk-come">${esc(T.conti[id])}</p>`
+      + `<div class="fir-sk-kpi"><div><b>10.000 €</b><span>conto di partenza</span></div><div><b>MD${FIR.DALLA[id]}</b><span>la prima giornata che gioca</span></div><div><b>0</b><span>ticket giocati finora</span></div></div>`
+      + `<details class="fir-sk-tec" open><summary>La parte tecnica</summary><table>${righe.map((r) => `<tr><td class="muted">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></details>`;
+  }
+
   function conto(id) {
+    if (window.FIR && FIR.inArrivo && FIR.inArrivo().includes(id)) return nuovo(id);
+    const fermo = window.FIR && FIR.FERMI && FIR.FERMI[id];
     const D = (k) => (window.dash && dash.data(k)) || {};
     const d = (D('dettaglio').data || []).find((r) => r.strategia === id);
     const k = (D('conti').data || []).find((r) => r.strategia === id) || {};
@@ -275,7 +294,7 @@ window.FIR_SCHEDE_TESTI = {
     if (mie.some((x) => x.giornata === mdOra)) serie.push({ x: 'MD' + mdOra + ' ora', v: ora });
     const ap = tk.filter((t) => { const l = tl.get(t.ticket); return (l ? l.stato_live : t.stato) === 'APERTO'; });
     const nome = id.replace('PORT-', '');
-    let h = `<h2 id="fir-sk-titolo">${esc(nome)}<span class="fir-sk-chip">${id === 'SAGGIO' || id === 'SAGGIO-PREZZO' ? 'conto del Saggio, dal 19/12' : id === 'LO STOLTO' ? 'il contrario del Saggio, dal 19/12' : 'conto di prova'}</span></h2>`;
+    let h = `<h2 id="fir-sk-titolo">${esc(nome)}<span class="fir-sk-chip">${id === 'SAGGIO' || id === 'SAGGIO-PREZZO' ? 'conto del Saggio, dal 19/12' : id === 'LO STOLTO' ? 'il contrario del Saggio, dal 19/12' : fermo ? 'fermo dopo la MD' + fermo : 'conto di prova'}</span></h2>`;
     h += `<p class="fir-sk-come">${esc(T.conti[id] || '')}</p>`;
     h += `<div class="fir-sk-kpi"><div><b class="${cls(oggi)}">${eur(oggi)} oggi</b><span>durante la MD${mdOra}, coi risultati inseriti</span></div>`
       + `<div><b class="${cls(ora)}">${eur(ora)}</b><span>in totale dall'inizio (${Math.round(START + ora).toLocaleString('it-IT')} €)</span></div>`
@@ -294,7 +313,7 @@ window.FIR_SCHEDE_TESTI = {
     h += '<details class="fir-sk-tec"><summary>La parte tecnica</summary><table>'
       + [['Regola', (window.FIR && FIR.desc && FIR.desc[id]) || ''], ['Ticket giocati', String(k.ticket != null ? k.ticket : tk.length)], ['Giocato', Math.round(d.giocato).toLocaleString('it-IT') + ' €'], ['Resa sui ticket chiusi', cl.roi_live != null ? (cl.roi_live * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%' : '—'],
         ['Singole · doppie · multiple', `${d.singole} · ${d.doppie} · ${d.multiple}`], ['Quota media', String(d.quota_media).replace('.', ',')], ['Partite giuste e sbagliate', `${d.gambe_vinte} giuste, ${d.gambe_perse} sbagliate`], ['Partita più esposta', d.esp_partita ? `${d.esp_partita} (${d.esp_max} €)` : '—'],
-        ['Poste', id === 'SAGGIO-PREZZO' ? 'Un quarto della regola di Kelly, al massimo l\'1% del conto per giocata.' : id === 'LO STOLTO' ? '25 € con un voto, 40 con due, 50 con tre o più; quote fra 1,40 e 4,00, al massimo 2 giocate a partita.' : id === 'SAGGIO' ? 'Un quarto della regola di Kelly su tutti i risultati della partita insieme, al massimo l\'1% del conto per giocata e il 3% per partita, minimo 2 €, quote fino a 6.' : id === 'PORT-FK' ? 'Un quarto della regola di Kelly, al massimo l\'1% del saldo per ticket e il 5% per giornata, un solo bookmaker per ticket.' : 'Lo 0,25% del saldo (25 € su 10.000), euro interi, minimo 2 €, al massimo il 5% del saldo per giornata, un solo bookmaker per ticket.']].map((r) => `<tr><td class="muted">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')
+        ['Poste', id === 'SAGGIO-PREZZO' ? 'Un quarto della regola di Kelly, al massimo l\'1% del conto per giocata.' + TETTO : id === 'LO STOLTO' ? '50 € con un voto, 65 con due, 80 con tre o più; quote fra 1,40 e 4,00, al massimo 2 giocate a partita.' + TETTO : id === 'SAGGIO' ? 'Circa 125 € a partita fino alla MD16, divisi fra una o due giocate guardando tutti i risultati insieme, quote fino a 6.' + TETTO : id === 'PORT-FK' ? 'Un quarto della regola di Kelly, al massimo l\'1% del saldo per ticket e il 5% per giornata, un solo bookmaker per ticket.' : id === 'PORT-KELLY' ? POSTA_KELLY : 'Lo 0,25% del saldo (25 € su 10.000), euro interi, minimo 2 €, al massimo il 5% del saldo per giornata, un solo bookmaker per ticket.' + (fermo ? '' : TETTO)]].map((r) => `<tr><td class="muted">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')
       + '</table></details>';
     return h;
   }

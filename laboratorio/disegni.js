@@ -173,7 +173,7 @@
     const START = 10000;
     const mds = [...new Set(p.data.map((r) => r.giornata))].sort((a, b) => a - b);
     const x0 = mds[0] - 1;
-    const series = d3.groups(p.data, (r) => r.strategia).map(([s, rows]) => {
+    const series = d3.groups(p.data.filter((r) => !r.fermo), (r) => r.strategia).map(([s, rows]) => {
       rows = rows.slice().sort((a, b) => a.giornata - b.giornata);
       return { s, pts: [{ giornata: rows[0].giornata - 1, patrimonio: START, start: true }, ...rows], last: rows[rows.length - 1] };
     }).sort((a, b) => b.last.patrimonio - a.last.patrimonio || a.s.localeCompare(b.s));
@@ -212,7 +212,7 @@
         .attr('data-source', 'per_giornata').attr('data-field', 'patrimonio').attr('data-where', 'chiave=' + encodeURIComponent(d.last.chiave));
     });
     const tip = F.tip(el);
-    const all = p.data;
+    const all = p.data.filter((r) => !r.fermo);
     svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
       .on('pointermove', (ev) => {
         const [px] = d3.pointer(ev);
@@ -243,13 +243,13 @@
     order.forEach((s) => {
       const tr = tb.insertRow();
       const name = tr.insertCell();
-      F.el(name, 'strong', '', F.short(s));
+      F.el(name, 'strong', '', F.short(s)); F.fermo(name, s);
       F.el(name, 'div', 'fir-sub', F.desc[s] || '');
       const rows = by.get(s);
       mds.forEach((md) => {
         const r = rows.find((q) => q.giornata === md);
         const td = tr.insertCell(); td.className = 'num';
-        if (!r) { F.el(td, 'span', 'muted', '—'); return; }
+        if (!r || r.fermo) { F.el(td, 'span', 'muted', r ? 'fermo' : '—'); return; }
         const w = 'chiave=' + encodeURIComponent(r.chiave);
         const top = F.el(td, 'div', 'fir-pos');
         F.mark(F.el(top, 'b', '', r.pos + '°'), 'per_giornata', 'pos', w);
@@ -288,7 +288,7 @@
       let fP = 'patrimonio_live', fV = 'vinti_live', fX = 'persi_live', fA = 'aperti_live', fR = 'roi_live';
       if (pgRows) {
         const P = pgRows.get(D0.strategia);
-        if (!P) return;
+        if (!P || P.fermo) return;
         sL = sD = 'per_giornata'; w = wD = 'chiave=' + encodeURIComponent(P.chiave);
         fP = 'patrimonio'; fV = 'vinti'; fX = 'persi'; fA = 'aperti'; fR = 'roi';
         L = { patrimonio_live: P.patrimonio, variazione_live: P.patrimonio / 10000 - 1, vinti_live: P.vinti, persi_live: P.persi, aperti_live: P.aperti, roi_live: P.roi };
@@ -305,6 +305,7 @@
 
       const nm = F.el(row, 'div');
       F.mark(F.el(nm, 'div', 'fir-sname', F.short(D0.strategia)), sL, 'strategia', w);
+      F.fermo(nm, D0.strategia);
       F.el(nm, 'div', 'fir-sdesc', F.desc[D0.strategia] || '');
 
       const pa = F.el(row, 'div', 'num');
@@ -337,6 +338,13 @@
       const ig = F.el(row, 'div', 'num', F.eur0(D.in_gioco));
       if (!pgRows) F.mark(ig, 'dettaglio', 'in_gioco', w);
       F.mark(F.el(row, 'div', 'num ' + (L.roi_live == null ? 'muted' : L.roi_live >= 0 ? 'ok' : 'bad'), F.pct(L.roi_live)), sL, fR, w);
+    });
+    if (md == null) F.inArrivo().forEach((s) => {
+      const row = F.el(el, 'div', 'fir-srow fir-srow-nuovo'), nm = F.el(row, 'div');
+      F.el(nm, 'div', 'fir-sname', F.short(s)); F.el(nm, 'span', 'fir-new', `dalla MD${F.DALLA[s]}`);
+      F.el(nm, 'div', 'fir-sdesc', F.desc[s]);
+      F.el(F.el(row, 'div', 'num'), 'div', 'fir-mid', F.eur0(10000));
+      F.el(row, 'div', 'muted', 'non ha ancora giocato');
     });
   });
 
