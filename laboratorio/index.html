@@ -522,6 +522,57 @@
   @media (max-width: 599px) { .fir table.fir-tk-t th, .fir table.fir-tk-t td { padding: 5px 6px; } .fir-tk-t .fir-tk-lungo { display: none; } .fir-tk-t .fir-tk-barra { display: none; } .fir-tk-nome b { white-space: normal; } .fir table.fir-tk-t td.fir-tk-nome { white-space: normal; min-width: 104px; max-width: 120px; } .fir table.fir-tk-t tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--color-bg); box-shadow: 1px 0 0 var(--color-border-line); } }
 
 
+  /* 24/12: la cifra per partita, i conti fermati e quelli nuovi */
+  .fir-fermo { display: inline-block; padding: 0 7px; border: 1px solid var(--color-border-line); border-radius: 999px; font-size: 11px; font-weight: 400; color: var(--color-fg-muted); white-space: nowrap; }
+  .fir-cl strong + .fir-fermo { margin-left: 6px; }
+  .fir-tcx-n .fir-fermo { display: block; width: fit-content; margin-top: 3px; }
+  .fir table.fir-tcx tr.fir-tcx-nuovo td { white-space: normal; border-top: 1px solid var(--color-border-line); }
+  .fir-tcx-nuovo .fir-new, .fir-srow-nuovo .fir-new { white-space: nowrap; }
+  .fir-sbody .fir-srow.fir-srow-nuovo { cursor: default; }
+  .fir-pg-st { flex: 0 1 300px; }
+  .fir-cf { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; }
+  .fir-cf b { font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+  .fir-cf em { font-style: normal; font-size: 11.5px; color: var(--color-fg-muted); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+  .fir-cf-corso { flex-basis: 100%; color: var(--color-fg-muted); }
+  .fir-pg-card.cambiata > .fir-pg-row { border-color: #e0a100; box-shadow: inset 0 0 0 1px #e0a100; background: #fff8e1; }
+  .fir-cf-badge { justify-self: start; margin-top: 3px; font-size: 11.5px; background: #ffe9a8; color: #6b4e00; border-radius: 4px; padding: 1px 7px; }
+  .fir-cf-avviso { position: sticky; top: 60px; z-index: 7; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 var(--cds-gap-sm); padding: 8px 14px; border: 1px solid #e0a100; border-radius: var(--cds-radius); background: #fff8e1; color: #6b4e00; }
+  .fir-cf-avviso:empty { display: none; }
+  .fir-cf-avviso button { font: inherit; color: inherit; background: none; border: 0; padding: 0; min-height: 40px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .fir-cfr { container-type: inline-size; max-width: 1240px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); padding: 10px 14px; margin: 0 0 var(--cds-gap-md); }
+  .fir-cfr-testa { margin: 0 0 6px; }
+  .fir-cfr-leg { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0 0 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .fir-cfr-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+  .fir-cfr-riga { display: grid; grid-template-columns: 160px minmax(0, 1fr) 70px 290px; gap: 2px 14px; align-items: center; padding: 5px 0; border-top: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .fir-cfr-n { font: inherit; text-align: left; color: inherit; }
+  button.fir-cfr-n { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-border-line); text-underline-offset: 3px; }
+  button.fir-cfr-n:hover { text-decoration-color: currentColor; }
+  .fir-cfr-b { position: relative; height: 12px; }
+  .fir-cfr-b::after { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--color-fg-muted); }
+  .fir-cfr-b i { position: absolute; top: 0; height: 12px; }
+  .fir-cfr i.sv, .fir-cfr-leg i.sv { background: var(--color-ok); } .fir-cfr i.mv, .fir-cfr-leg i.mv { background: color-mix(in srgb, var(--color-ok) 45%, white); }
+  .fir-cfr i.sp, .fir-cfr-leg i.sp { background: color-mix(in srgb, var(--color-bad) 60%, black); } .fir-cfr i.mp, .fir-cfr-leg i.mp { background: var(--color-bad); }
+  .fir-cfr-t { text-align: right; font-size: var(--cds-font-size-body); }
+  .fir-cfr-d { display: grid; color: var(--color-fg-muted); font-size: 11.5px; }
+  @container (max-width: 700px) {
+    .fir-cfr-riga { grid-template-columns: minmax(0, 1fr) auto; }
+    .fir-cfr-n { grid-area: 1 / 1; } .fir-cfr-t { grid-area: 1 / 2; } .fir-cfr-b, .fir-cfr-d { grid-column: 1 / -1; }
+    .fir-cfr-b { margin: 3px 0; }
+  }
+  @media (max-width: 599px) {
+    #cifra-riepilogo > h3 { display: none; }
+    .fir-tcx-nuovo-d { display: none; }
+    .fir-tcx-n .fir-fermo { white-space: normal; padding: 0; border: 0; line-height: 1.2; max-width: 80px; }
+    .fir-cfr { padding: 8px 10px; }
+    button.fir-cfr-n { min-height: 32px; }
+    .fir-pg-row > .fir-pg-st { display: contents; }
+    .fir-pg-st > * { grid-column: 2; grid-row: 1; justify-self: end; }
+    .fir-pg-st > .fir-cf { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; font-size: 12px; }
+    .fir-pg-st > .fir-pg-prova-on { grid-column: 1 / -1; grid-row: 3; justify-self: start; }
+    .fir-pg-row > .fir-pg-f { grid-row: 4; }
+  }
+  @media (min-width: 1600px) { .fir-cfr-passate { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; align-items: start; } .fir-cfr { max-width: none; } #cifra-riepilogo .fir-cfr { max-width: 1240px; } }
+
   /* le gambe di una partita o di un tipo di giocata, in tabella */
   .fir table.fir-gt-g tr.fir-gt-gruppo th { padding-top: 14px; text-align: left; font-weight: var(--cds-font-weight-medium); border-bottom: 1px solid var(--color-border-line); }
   .fir table.fir-gt-g tbody:first-of-type tr.fir-gt-gruppo th { padding-top: 6px; }
@@ -550,7 +601,7 @@
   <header id="intestazione">
     <h1>FIR <span class="fir-sigla">(Forse I Ripiamo)</span> — Laboratorio giocate</h1>
     <p class="fir-lede-top" data-draw="lede">—</p>
-    <p class="fir-lede">Otto strategie, ognuna su un conto virtuale da 10.000 €, sulle stesse partite e alle quote di 1xBet (BEST alla migliore fra quattro bookmaker). Sei dalla MD14, BEST e LEADER dalla MD15. Prova di 10 giornate, MD14–MD23. Dal 19/12 sera ci sono anche i tre conti del <a href="../saggio/index.html">Saggio</a>: SAGGIO, SAGGIO-PREZZO e LO STOLTO, con le stesse regole di conto. I valori segnati come provvisori usano i risultati inseriti a mano.</p>
+    <p class="fir-lede">Ogni strategia ha un conto virtuale da 10.000 € e gioca le stesse partite. Otto hanno giocato fino alla MD16 (sei dalla MD14, BEST e LEADER dalla MD15). Dalla MD17 STRUCT, FK e TRIPLE sono fermi e partono KELLY, DOPPIE, MKT, OVER e PREZZO; ogni conto mette al massimo 50 € su una partita. Prova di 10 giornate, MD14–MD23. Dal 19/12 sera ci sono anche i tre conti del <a href="../saggio/index.html">Saggio</a>: SAGGIO, SAGGIO-PREZZO e LO STOLTO, con le stesse regole di conto. I valori segnati come provvisori usano i risultati inseriti a mano.</p>
   </header>
 
   <section id="tabellone-conti" class="fir-tc" aria-label="Il tabellone dei conti">
@@ -586,6 +637,14 @@
       <span class="bad" id="msg-numeri" hidden>Scrivi i gol delle due squadre, da 0 a 20.</span>
       <span class="bad" id="msg-errore" hidden>Non salvato: questo browser non permette di salvare.</span>
     </p>
+    <p class="fir-cf-avviso" data-draw="cifra-avviso" role="status"></p>
+    <details class="fir-mob" open><summary>Quanto ha portato ogni partita</summary>
+    <div id="cifra-riepilogo">
+      <h3>Quanto ha portato ogni partita</h3>
+      <p class="fir-cfr-leg"><span><i class="sv"></i>singole vinte</span><span><i class="sp"></i>singole perse</span><span><i class="mv"></i>multiple vinte</span><span><i class="mp"></i>multiple bocciate</span></p>
+      <div data-draw="cifra-md" data-source="ticket gambe gambe_live partite conti risultati"></div>
+    </div>
+    </details>
     <div class="fir-pg" id="partite-giornata" data-draw="pg-elenco" data-source="partite risultati saggio saggio_prezzo saggio_stolto"></div>
 
     <div id="pg-riposo" hidden>
@@ -599,7 +658,7 @@
             <div class="fir-sim-grid" data-draw="sim-griglia" data-source="ticket gambe saggio saggio_stolto saggio_prezzo saggio_furbo saggio_furbo_partite saggio_prevede risultati partite"></div>
             <details class="fir-come">
               <summary>Come si legge</summary>
-              <p>Il conto è vincita meno posta per i ticket che vincono e meno la posta per quelli che perdono. Le multiple che restano aperte per le altre partite valgono zero finché non si giocano. Il confronto è sempre con la partita non ancora giocata: la casella del tuo risultato dice quello che ha fatto ai conti. Le altre prove in corso restano ferme. Passa sopra una casella per il dettaglio conto per conto.</p>
+              <p>Il conto è vincita meno posta per i ticket che vincono e meno la posta per quelli che perdono. Le multiple che restano aperte per le altre partite valgono zero finché non si giocano. Il confronto è sempre con la partita non ancora giocata: la casella del tuo risultato dice quello che ha fatto ai conti. Può essere diversa dalla cifra nella riga della partita, che invece divide ogni multipla fra le sue partite. Le altre prove in corso restano ferme. Passa sopra una casella per il dettaglio conto per conto.</p>
             </details>
             <details class="fir-mob" open><summary>Il Saggio, lo Stolto e il Furbo su questa partita</summary>
 <div class="fir-sg-pg" data-draw="sg-pg" data-source="ticket gambe saggio saggio_note saggio_stolto saggio_partite saggio_prevede saggio_matrici saggio_furbo saggio_furbo_partite saggio_furbo_storia risultati partite"></div>
@@ -623,6 +682,12 @@
         </details>
       </div>
     </div>
+
+    <details class="fir-mob" open><summary>Le giornate passate, partita per partita</summary>
+    <h3 class="fir-h3gap">Le giornate passate, partita per partita</h3>
+    <p class="fir-cfr-leg"><span><i class="sv"></i>singole vinte</span><span><i class="sp"></i>singole perse</span><span><i class="mv"></i>multiple vinte</span><span><i class="mp"></i>multiple bocciate</span></p>
+    <div class="fir-cfr-passate" data-draw="cifra-passate" data-source="ticket gambe gambe_live partite conti"></div>
+    </details>
 
     <details class="fir-mob fir-h3gap" open><summary>I conti con i tuoi risultati</summary>
     <h3 class="fir-h3gap">I conti con i tuoi risultati</h3>
@@ -881,8 +946,10 @@
       <li><b>ROI</b>: (vinto − giocato) / giocato, sui ticket già decisi (provvisori compresi nella parte alta della pagina, solo regolati nel registro ufficiale).</li>
       <li><b>Provvisorio</b>: calcolato nella pagina con i risultati inseriti a mano (o già nel feed ma non ancora regolati). Il conto ufficiale cambia solo con il settlement in FIR; se un risultato inserito è sbagliato, il settlement lo corregge.</li>
       <li>Solo chi può modificare la pagina (tu) salva i risultati; chi la apre li vede.</li>
-      <li><b>Regole comuni</b>: posta 0,25% del saldo (25 € su 10.000), euro interi, minimo 2 €, al massimo il 5% del saldo per giornata, un solo bookmaker per ticket.</li>
+      <li><b>Regole comuni</b>: posta 0,25% del saldo (25 € su 10.000), euro interi, minimo 2 €, al massimo il 5% del saldo per giornata, un solo bookmaker per ticket. Dalla MD17 ogni conto mette al massimo 50 € in tutto su una partita: una multipla conta per intero su ognuna delle sue partite, e se le giocate chiedono di più si riducono le poste, non le giocate.</li>
       <li><b>Strategie</b>: STRUCT sceglie per probabilità; EV per valore atteso stimato ≥ +2%; FK come EV ma con posta di Kelly (1/4, max 1%); SINGLE solo singole a valore; TRIPLE singole, doppie e triple a valore; SHRINK come TRIPLE ma con la probabilità a metà fra FIR e mercato (senza margine), per non inseguire le discrepanze più grandi, spesso errori del modello. Dalla MD15 BEST copia le singole di SINGLE con le stesse poste, ognuna alla quota più alta fra 1xBet, Codere, William Hill e Unibet: la differenza fra BEST e SINGLE è quanto vale scegliere il bookmaker. Dalla MD15 LEADER gioca le singole a valore con la previsione del primo della classifica per ogni superficie.</li>
+      <li><b>Cosa cambia dalla MD17</b>: STRUCT, FK e TRIPLE si fermano dopo la MD16, perché rigiocati contro il prezzo di Pinnacle perdevano più degli altri; i loro ticket restano come storia. KELLY è FK rifatto: solo singole, posta che cresce col vantaggio. DOPPIE è TRIPLE rifatto: singole e doppie, ogni partita a valore da sola. MKT gioca le singole a valore con una probabilità a metà fra FIR e Pinnacle, OVER fa lo stesso solo sugli Over, PREZZO gioca solo dove la quota è sopra il prezzo giusto di Pinnacle.</li>
+      <li><b>La cifra di ogni partita</b> (scheda Giornata): una singola va tutta alla sua partita. Una multipla vinta si divide fra le sue partite: più alta la quota della giocata, più grande la parte. Una multipla persa va alle partite che l'hanno bocciata, in parti uguali. La somma delle partite è il netto della giornata.</li>
       <li><b>Budget</b>: il giocato si divide in poste dei ticket già decisi e poste ancora in gioco (ticket aperti). Per i vinti: <i>incassato lordo</i> = posta × quota, cioè la posta che torna indietro più la vincita; <i>guadagno</i> = incassato lordo − poste dei vinti. Per i persi: <i>poste perse</i>. <i>Netto sui ticket decisi</i> = guadagno dei vinti − poste perse = incassato lordo − tutte le poste dei ticket decisi. Esempio: 243,75 € incassati su 125 € di poste vinte e 75 € persi danno 243,75 − 125 − 75 = +43,75 €, non 243,75 − 75.</li>
       <li><b>Dove può finire la giornata</b>: se vincono tutti gli aperti incassi la somma delle loro vincite potenziali; se perdono tutti perdi le poste in gioco. Il patrimonio a fine giornate sta fra il minimo e il massimo. I ticket si sovrappongono sulle stesse partite, quindi gli estremi sono improbabili.</li>
       <li><b>Secondo FIR</b>: patrimonio minimo + vincita potenziale × probabilità FIR delle gambe ancora da giocare (prodotto, come se fossero indipendenti). È l'opinione del modello, non un dato: dove FIR è molto più ottimista del bookmaker di solito sbaglia FIR.</li>
@@ -897,11 +964,12 @@
   </details>
 </div>
 
-<script src="base.js?v=b0e0eee7"></script>
-<script src="disegni.js?v=16997cf1"></script>
+<script src="base.js?v=bef6e60c"></script>
+<script src="disegni.js?v=d3f5617d"></script>
 <script src="gioco.js?v=c2680599"></script>
-<script src="simula.js?v=0c984aa5"></script>
-<script src="schede.js?v=bd356935"></script>
+<script src="simula.js?v=7d7403c5"></script>
+<script src="schede.js?v=5e06e024"></script>
+<script src="cifra.js?v=3581d034"></script>
 
 </div>
 <footer class="sito-piede">
@@ -920,6 +988,6 @@ document.querySelectorAll('a[href="#ricomincia"]').forEach(function (l) {
 });
 </script>
 <script src="../assets/saggio.js?v=106d8560"></script>
-<script src="../assets/scheda.js?v=1c867df4"></script>
+<script src="../assets/scheda.js?v=ee2422ea"></script>
 </body>
 </html>

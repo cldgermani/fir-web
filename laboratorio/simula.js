@@ -580,11 +580,13 @@
       if (!rows.length) { F.el(el, 'p', 'muted', 'Tutte le partite delle giornate in gioco hanno già il risultato ufficiale: non c\'è niente da inserire.'); return; }
       const P = F.simSel(B), man = F.manual(), att = F.simAttivi(B), now = Date.now();
       const nt = new Map((ep.status === 'ok' && ep.data ? ep.data : []).filter((r) => r.strategia === 'Tutti i conti').map((r) => [r.partita, r.ticket]));
+      const cf = new Map(), cifreDi = (md) => { if (!cf.has(md)) cf.set(md, F.cifre(md)); return cf.get(md); };
+      const cambiate = F.cambi && F.cambi.prima ? F.cambiate(cifreDi(F.cambi.prima.md)) : new Map();
       rows.forEach((r) => {
         const p = r.partita, m = man.get(p), s = att.get(p), bz = F.pgBozza.get(p);
         const aperta = p === P && F.pgAperta;
         const [casa, osp] = F.squadre(p);
-        const card = F.el(el, 'div', 'fir-pg-card' + (aperta ? ' aperta' : '') + (p === P ? ' sel' : ''));
+        const card = F.el(el, 'div', 'fir-pg-card' + (aperta ? ' aperta' : '') + (p === P ? ' sel' : '') + (cambiate.has(p) ? ' cambiata' : ''));
         card.dataset.partita = p;
         const row = F.el(card, 'div', 'fir-pg-row' + (p === P ? ' sel' : ''));
         row.dataset.partita = p;
@@ -597,6 +599,7 @@
         nm.append(p);
         const n = nt.get(p) || 0;
         F.el(nb, 'span', 'muted', `MD${r.giornata} · ${F.when(r.calcio_inizio)}` + (n ? ` · ${n} ticket in gioco` : ' · nessun ticket in gioco'));
+        if (cambiate.has(p)) F.el(nb, 'span', 'fir-cf-badge', `↻ cambiata: ${cambiate.get(p)} ${cambiate.get(p) === 1 ? 'multipla' : 'multiple'} con ${F.cambi.p}`);
         nb.addEventListener('click', () => {
           if (p === F.simP && F.pgAperta) F.pgAperta = false;
           else { F.simP = p; F.pgAperta = true; F.pgApre = true; }
@@ -611,8 +614,7 @@
         if (m && mh != null && ma != null) {
           const ch = F.el(st, 'span', 'fir-pg-ris', `${mh}–${ma}`);
           ch.title = 'Il risultato che hai inserito';
-          const d = n ? F.pgImpatto(B, p, mh, ma) : 0;
-          F.el(st, 'span', d > 0 ? 'ok' : d < 0 ? 'bad' : 'muted', n ? `ai conti ${F.eurS0(d)}` : 'nessun ticket in gioco');
+          F.cifraRiga(st, cifreDi(r.giornata), p);
         } else F.el(st, 'span', 'muted', Date.parse(r.calcio_inizio) < now ? 'Manca il risultato' : 'Da giocare');
         if (s) {
           const d = n ? F.pgImpatto(B, p, s[0], s[1]) : 0;
@@ -643,6 +645,7 @@
           if (m && Number(m.casa) === v[0] && Number(m.ospiti) === v[1]) { F.pgBozza.delete(p); F.sim.delete(p); F.pgSegna(p, v[0], v[1]); F.pgAvviso('msg-uguale'); F.simRidisegna(); return; }
           try {
             const d = await F.doc(p);
+            F.cifraPrima(p);
             await d.set({ partita: p, casa: v[0], ospiti: v[1], inserito: new Date().toISOString() });
             F.pgBozza.delete(p); F.sim.delete(p); F.pgSegna(p, v[0], v[1]);
             F.pgAvviso('msg-ok');
@@ -658,7 +661,7 @@
         });
         if (s) btn('fir-pg-piccolo fir-pg-togli', 'Togli la prova', `Togli la prova di ${p}`, () => { F.sim.delete(p); F.pgBozza.delete(p); F.simRidisegna(); });
         if (m) btn('fir-pg-piccolo fir-pg-cancella', 'Togli il risultato', `Togli il risultato inserito di ${p}`, async () => {
-          try { const d = await F.doc(p); await d.delete(); F.pgBozza.delete(p); F.pgAvviso('msg-cancellato'); F.simRidisegna(); }
+          try { const d = await F.doc(p); F.cifraPrima(p); await d.delete(); F.pgBozza.delete(p); F.pgAvviso('msg-cancellato'); F.simRidisegna(); }
           catch { F.pgAvviso('msg-errore'); }
         });
         if (aperta && pan) {
