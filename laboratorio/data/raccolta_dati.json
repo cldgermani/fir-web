@@ -1,0 +1,3251 @@
+{
+ "aggiornato": "2026-12-26",
+ "esportato": "2026-12-26T06:43:56Z",
+ "opta_totali": 300,
+ "opta_usate": 9,
+ "fonti": [
+  {
+   "id": "lega-snapshot",
+   "cosa": "300 statistiche per ogni giocatore, sommate dall'inizio della stagione",
+   "come": "Un programma le scarica da sole ogni mattina e le salva solo se sono cambiate. L'ingresso nel database si fa a mano dopo la giornata.",
+   "modo": "automatica, ingresso a mano",
+   "quando": "ogni mattina",
+   "dove": "player_snapshot, team_match_stat, player_match_delta",
+   "stato": "attiva",
+   "nome": "Lega Serie A (dati Opta): giocatori"
+  },
+  {
+   "id": "lega-calendario",
+   "cosa": "Date, orari, stadio, gol",
+   "come": "Un comando a mano dopo l'ultima partita della giornata.",
+   "modo": "a mano",
+   "quando": "dopo ogni giornata",
+   "dove": "fixture, fixture_observation",
+   "stato": "attiva",
+   "nome": "Lega Serie A: calendario e risultati"
+  },
+  {
+   "id": "lega-formazioni",
+   "cosa": "Modulo, titolari, panchina, cambi e cartellini col minuto, allenatore",
+   "come": "Un comando a mano, partita per partita.",
+   "modo": "a mano",
+   "quando": "uno o due giorni dopo la giornata",
+   "dove": "match_lineup, lineup_player, lineup_staff, card_event",
+   "stato": "attiva",
+   "nome": "Lega Serie A: formazioni ufficiali"
+  },
+  {
+   "id": "lega-2526",
+   "cosa": "Totali di stagione dei giocatori e formazioni dell'anno scorso",
+   "come": "Scaricata una volta sola: non cambia più.",
+   "modo": "una volta",
+   "quando": "ferma",
+   "dove": "prior_team_coach e file della stagione",
+   "stato": "attiva",
+   "nome": "Lega Serie A (dati Opta): stagione 2025/26"
+  },
+  {
+   "id": "fd-stagione",
+   "cosa": "Per ogni partita: gol, xG, tiri, tiri in porta, angoli, falli, cartellini e quote",
+   "come": "Un programma scarica il file ogni mattina e lo salva solo se è cambiato. L'ingresso nel database si fa a mano prima dei forecast.",
+   "modo": "automatica, ingresso a mano",
+   "quando": "ogni mattina",
+   "dove": "ext_match, ext_match_stat, ext_match_odds",
+   "stato": "attiva",
+   "nome": "football-data.co.uk: partite della stagione"
+  },
+  {
+   "id": "fd-anticipate",
+   "cosa": "Quote delle partite che devono ancora giocarsi",
+   "come": "Un programma, due volte a settimana.",
+   "modo": "automatica",
+   "quando": "martedì e venerdì",
+   "dove": "solo file, non nel database",
+   "stato": "attiva",
+   "nome": "football-data.co.uk: quote anticipate"
+  },
+  {
+   "id": "fd-storico",
+   "cosa": "Serie A dal 1993/94, statistiche di partita dal 2005/06",
+   "come": "Scaricato una volta sola.",
+   "modo": "una volta",
+   "quando": "ferma",
+   "dove": "solo file, non nel database",
+   "stato": "attiva",
+   "nome": "football-data.co.uk: stagioni passate"
+  },
+  {
+   "id": "odds-api",
+   "cosa": "Quote di 10 bookmaker, Pinnacle compreso",
+   "come": "Un programma legge le quote all'apertura, a metà settimana e da 40 a 5 minuti prima del via; quelle del laboratorio si prendono a mano.",
+   "modo": "automatica e a mano",
+   "quando": "più volte a giornata",
+   "dove": "market_snapshot, market_odds (solo quelle del laboratorio)",
+   "stato": "attiva",
+   "nome": "The Odds API"
+  },
+  {
+   "id": "oddspapi",
+   "cosa": "Quote di Pinnacle e 1xBet, anche angoli e cartellini",
+   "come": "Un programma le salva accanto a quelle principali, per confronto.",
+   "modo": "automatica, in prova",
+   "quando": "ogni giorno e prima del via",
+   "dove": "solo file, non nel database",
+   "stato": "in prova",
+   "nome": "Secondo fornitore di quote, in prova"
+  },
+  {
+   "id": "sporttip",
+   "cosa": "Quote di un bookmaker svizzero",
+   "come": "Un programma le legge la mattina e prima del via.",
+   "modo": "automatica, in prova",
+   "quando": "mattina e prima del via",
+   "dove": "solo file, non nel database",
+   "stato": "in prova",
+   "nome": "Swisslos Sporttip"
+  },
+  {
+   "id": "api-football",
+   "cosa": "Infortunati e indisponibili",
+   "come": "Il programma gira ogni mattina, ma il piano gratuito non copre questa stagione: finora non ha salvato niente.",
+   "modo": "automatica, ma vuota",
+   "quando": "ogni mattina",
+   "dove": "niente",
+   "stato": "non funziona",
+   "nome": "API-Football"
+  },
+  {
+   "id": "giudice",
+   "cosa": "Squalifiche ufficiali",
+   "come": "Trascritte a mano dal comunicato.",
+   "modo": "a mano",
+   "quando": "dopo ogni giornata",
+   "dove": "availability_declaration, suspension",
+   "stato": "attiva",
+   "nome": "Giudice Sportivo"
+  },
+  {
+   "id": "probabili",
+   "cosa": "Undici probabile e ballottaggi",
+   "come": "Lettura della pagina prima della giornata, poi trascrizione.",
+   "modo": "a mano",
+   "quando": "giovedì e venerdì prima della giornata",
+   "dove": "solo file, non nel database",
+   "stato": "attiva",
+   "nome": "Sito di probabili formazioni"
+  },
+  {
+   "id": "stampa",
+   "cosa": "Scheda di contesto: notizie, assenze, coppe, umore",
+   "come": "Scritta a mano prima della giornata.",
+   "modo": "a mano",
+   "quando": "prima della giornata",
+   "dove": "solo file, non nel database",
+   "stato": "attiva",
+   "nome": "Giornali e siti sportivi"
+  }
+ ],
+ "concetti": [
+  {
+   "id": "gol",
+   "nome": "Gol e risultati",
+   "semplice": "Chi ha segnato, quanto e quando: la base di quasi tutti i modelli.",
+   "dati": [
+    {
+     "id": "gol",
+     "nome": "Gol fatti e gol subiti",
+     "semplice": "I gol di ogni squadra in ogni partita, in casa e fuori.",
+     "fonti": [
+      "lega-calendario",
+      "fd-stagione"
+     ],
+     "grana": "partita",
+     "altri_usi": [
+      "Conti e classifiche: decidono se una giocata è vinta",
+      "Lo Stolto: forma delle ultime 4 partite"
+     ],
+     "nota": null,
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-BASE-v1.0",
+      "FIR-PRIOR-v0.1",
+      "FIR-XGATT-v0.2",
+      "FIR-OPP-v0.1",
+      "FIR-STYLE-v0.1",
+      "FIR-STYLE-v0.2",
+      "FIR-PK-v0.1",
+      "FIR-PKS-v0.1",
+      "FIR-XG-v0.1",
+      "FIR-GXG-v0.1",
+      "FIR-SOT-v0.1",
+      "FIR-SOTK-v0.1",
+      "FIR-TEAM-v0.1"
+     ],
+     "tramite": [
+      "FIR-HYB-v0.1",
+      "FIR-ENS-v0.1"
+     ],
+     "quanti": "160 partite, fino alla giornata 16",
+     "arrivo": [],
+     "voci": []
+    },
+    {
+     "id": "gol-2526",
+     "nome": "Gol della stagione 2025/26",
+     "semplice": "Quanto segnava e subiva ogni squadra l'anno scorso con lo stesso allenatore: il punto di partenza di molti modelli.",
+     "fonti": [
+      "lega-2526"
+     ],
+     "grana": "squadra, stagione",
+     "altri_usi": [],
+     "nota": "Manca l'Udinese: la fonte non dice chi la allenava. Le neopromosse partono dalla media del campionato.",
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-PRIOR-v0.1",
+      "FIR-STYLE-v0.1",
+      "FIR-STYLE-v0.2",
+      "FIR-PK-v0.1",
+      "FIR-PKS-v0.1",
+      "FIR-XG-v0.1",
+      "FIR-GXG-v0.1",
+      "FIR-SOT-v0.1",
+      "FIR-SOTK-v0.1"
+     ],
+     "tramite": [
+      "FIR-HYB-v0.1",
+      "FIR-ENS-v0.1"
+     ],
+     "quanti": "19 squadre",
+     "arrivo": [],
+     "voci": []
+    },
+    {
+     "id": "gol-storico",
+     "nome": "Storico della Serie A",
+     "semplice": "Partite dalla stagione 1993/94, con tiri, angoli e cartellini dal 2005/06. Serve a tarare i modelli, non a prevedere la singola partita.",
+     "fonti": [
+      "fd-storico"
+     ],
+     "grana": "partita",
+     "altri_usi": [
+      "Studio delle sorprese e tasche di pareggi dello Stolto",
+      "Studio degli errori del mercato"
+     ],
+     "nota": null,
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-TEAM-v0.1",
+      "FIR-CORNERS-v0.1",
+      "FIR-CARDS-v0.1",
+      "FIR-CORNERS-BASE-v0.1",
+      "FIR-CARDS-BASE-v0.1"
+     ],
+     "tramite": [],
+     "quanti": "33 stagioni",
+     "arrivo": [],
+     "voci": []
+    },
+    {
+     "id": "gol-primo-tempo",
+     "nome": "Gol del primo tempo",
+     "semplice": "Il risultato all'intervallo.",
+     "fonti": [
+      "fd-stagione"
+     ],
+     "grana": "partita",
+     "altri_usi": [],
+     "nota": null,
+     "stato": "fermo",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "150 partite di quest'anno (fino al 14/12) e 380 dell'anno scorso",
+     "arrivo": [
+      {
+       "per": "Modello per le giocate sul primo tempo",
+       "quando": "fase F6 del piano",
+       "cosa": "Una nuova superficie: risultato e gol del primo tempo",
+       "modelli": [],
+       "scritto": "Piano di sviluppo, § 6, fase F6"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "opta-gol",
+     "nome": "Dettaglio Opta: gol",
+     "semplice": "Gol per giocatore, divisi per piede, testa, area, punizione, rigore, angolo.",
+     "fonti": [
+      "lega-snapshot"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [],
+     "nota": null,
+     "stato": "fermo",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [
+      {
+       "per": "Modello formazioni (F5)",
+       "quando": "dopo la MD23",
+       "cosa": "Valore di ogni giocatore per pesare chi gioca e chi manca",
+       "modelli": [],
+       "scritto": "Piano di sviluppo, § 6, fase F5"
+      }
+     ],
+     "voci": [
+      {
+       "nome": "Gol",
+       "codice": "ls_goals",
+       "vuota": false
+      },
+      {
+       "nome": "Partecipazioni a gol",
+       "codice": "ls_goal_involvements",
+       "vuota": true
+      },
+      {
+       "nome": "Partecipazioni a gol (secondo conteggio)",
+       "codice": "ls_goalinvolvement",
+       "vuota": false
+      },
+      {
+       "nome": "Gol a partita",
+       "codice": "ls_totalgoalavg",
+       "vuota": false
+      },
+      {
+       "nome": "Gol su punizione",
+       "codice": "ls_goals_free_kick",
+       "vuota": false
+      },
+      {
+       "nome": "Gol da palla inattiva",
+       "codice": "ls_setpiecegoal",
+       "vuota": false
+      },
+      {
+       "nome": "Gol da palla inattiva (secondo conteggio)",
+       "codice": "ls_set_piece_goals",
+       "vuota": false
+      },
+      {
+       "nome": "Gol su azione",
+       "codice": "ls_openplaygoal",
+       "vuota": false
+      },
+      {
+       "nome": "Gol da angolo",
+       "codice": "ls_cornergoal",
+       "vuota": false
+      },
+      {
+       "nome": "Gol su rigore",
+       "codice": "ls_penalty_goals",
+       "vuota": false
+      },
+      {
+       "nome": "Gol di testa",
+       "codice": "ls_headed_goals",
+       "vuota": false
+      },
+      {
+       "nome": "Gol di destro",
+       "codice": "ls_right_foot_goals",
+       "vuota": false
+      },
+      {
+       "nome": "Gol di sinistro",
+       "codice": "ls_left_foot_goals",
+       "vuota": false
+      },
+      {
+       "nome": "Gol da fuori area",
+       "codice": "ls_goals_from_outside_box",
+       "vuota": false
+      },
+      {
+       "nome": "Gol da dentro l'area",
+       "codice": "ls_goals_from_inside_box",
+       "vuota": false
+      },
+      {
+       "nome": "Gol da subentrato",
+       "codice": "ls_subsintotalgoal",
+       "vuota": false
+      },
+      {
+       "nome": "Gol decisivi",
+       "codice": "ls_winning_goal",
+       "vuota": false
+      },
+      {
+       "nome": "Autogol",
+       "codice": "ls_own_goal_scored",
+       "vuota": false
+      },
+      {
+       "nome": "Gol subiti",
+       "codice": "ls_goals_conceded",
+       "vuota": false
+      },
+      {
+       "nome": "Gol subiti a partita",
+       "codice": "ls_goals_against_average",
+       "vuota": true
+      },
+      {
+       "nome": "Gol subiti a partita (secondo conteggio)",
+       "codice": "ls_totalgoalconcededavg",
+       "vuota": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xg",
+   "nome": "xG e occasioni",
+   "semplice": "Quanto valevano le occasioni create, non solo i gol arrivati.",
+   "dati": [
+    {
+     "id": "xg-partita",
+     "nome": "xG fatti e xG subiti per partita",
+     "semplice": "I gol attesi di ogni squadra in ogni partita. Ci sono solo per il 2026/27.",
+     "fonti": [
+      "fd-stagione"
+     ],
+     "grana": "partita",
+     "altri_usi": [
+      "Misura del sovra-rendimento: chi segna più di quanto crea"
+     ],
+     "nota": null,
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-XG-v0.1",
+      "FIR-GXG-v0.1"
+     ],
+     "tramite": [
+      "FIR-ENS-v0.1"
+     ],
+     "quanti": "150 partite di quest'anno (fino al 14/12); dell'anno scorso non ci sono",
+     "arrivo": [
+      {
+       "per": "Riferimento xG 2025/26 per i modelli XG e GXG",
+       "quando": "da registrare",
+       "cosa": "Partire dagli xG dell'anno scorso invece che dai gol: i totali Opta li abbiamo già",
+       "modelli": [
+        "FIR-XG-v0.1",
+        "FIR-GXG-v0.1"
+       ],
+       "scritto": "Registro delle prove, § G4, ipotesi «chi vince»"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "xg-opta",
+     "nome": "xG per giocatore",
+     "semplice": "I gol attesi di ogni giocatore dall'inizio della stagione; sommati danno quelli della squadra, solo in attacco.",
+     "fonti": [
+      "lega-snapshot"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [
+      "Indice della formazione probabile (solo descrittivo)",
+      "Pagelle calcolate da noi (per gioco)"
+     ],
+     "nota": null,
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-XGATT-v0.2"
+     ],
+     "tramite": [],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [
+      {
+       "per": "Modello formazioni (F5)",
+       "quando": "dopo la MD23",
+       "cosa": "Spostare i gol attesi secondo chi gioca davvero",
+       "modelli": [],
+       "scritto": "Registro delle prove, § G18, «Dopo la MD23»"
+      }
+     ],
+     "voci": [
+      {
+       "nome": "Gol attesi (xG)",
+       "codice": "ls_xg",
+       "vuota": false
+      }
+     ]
+    },
+    {
+     "id": "opta-xg",
+     "nome": "Dettaglio Opta: occasioni e assist",
+     "semplice": "Grandi occasioni create, segnate e sprecate, assist, passaggi chiave.",
+     "fonti": [
+      "lega-snapshot"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [
+      "Assist: indice della formazione probabile (solo descrittivo)",
+      "Pagelle calcolate da noi (per gioco)"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [
+      {
+       "per": "Modelli su statistiche Opta per partita",
+       "quando": "dopo la MD23",
+       "cosa": "Il valore di ogni partita si ricava per differenza fra due letture; si può dalla MD14",
+       "modelli": [],
+       "scritto": "Registro delle prove, § G4, dati in ordine di valore"
+      }
+     ],
+     "voci": [
+      {
+       "nome": "Gol attesi (xG, secondo conteggio)",
+       "codice": "ls_expectedgoals",
+       "vuota": false
+      },
+      {
+       "nome": "Resa rispetto agli xG",
+       "codice": "ls_xgefficiency",
+       "vuota": true
+      },
+      {
+       "nome": "Grandi occasioni",
+       "codice": "ls_bigchance",
+       "vuota": false
+      },
+      {
+       "nome": "Grandi occasioni segnate",
+       "codice": "ls_bigchanceconvert",
+       "vuota": false
+      },
+      {
+       "nome": "Grandi occasioni sprecate",
+       "codice": "ls_bigchancesquander",
+       "vuota": false
+      },
+      {
+       "nome": "% di grandi occasioni segnate",
+       "codice": "ls_bigchanceconvertperc",
+       "vuota": false
+      },
+      {
+       "nome": "Occasioni create",
+       "codice": "ls_chancecreated",
+       "vuota": false
+      },
+      {
+       "nome": "Assist",
+       "codice": "ls_assists",
+       "vuota": false
+      },
+      {
+       "nome": "Assist gol",
+       "codice": "ls_goal_assists",
+       "vuota": false
+      },
+      {
+       "nome": "Penultimi passaggi prima del gol",
+       "codice": "ls_second_goal_assists",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi che portano al tiro",
+       "codice": "ls_total_attacking_assist",
+       "vuota": false
+      },
+      {
+       "nome": "Assist a partita",
+       "codice": "ls_totalassistavg",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi chiave a partita",
+       "codice": "ls_keypassavg",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi chiave",
+       "codice": "ls_key_passes_attempt_assists",
+       "vuota": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tiri",
+   "nome": "Tiri fatti e tiri subiti",
+   "semplice": "Quante volte una squadra calcia, e quante ne lascia calciare.",
+   "dati": [
+    {
+     "id": "tiri",
+     "nome": "Tiri fatti e tiri subiti",
+     "semplice": "Tutti i tiri di ogni squadra in ogni partita.",
+     "fonti": [
+      "fd-stagione"
+     ],
+     "grana": "partita",
+     "altri_usi": [],
+     "nota": null,
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-TEAM-v0.1",
+      "FIR-CORNERS-v0.1"
+     ],
+     "tramite": [],
+     "quanti": "150 partite di quest'anno (fino al 14/12) e 380 dell'anno scorso",
+     "arrivo": [
+      {
+       "per": "Nuovo modello «ritmo di gioco»",
+       "quando": "da registrare",
+       "cosa": "Tiri fatti più tiri subiti, per dire se sarà una partita aperta",
+       "modelli": [],
+       "scritto": "Registro delle prove, § G4, ipotesi «quanti gol»"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "tiri-porta",
+     "nome": "Tiri in porta fatti e subiti",
+     "semplice": "I tiri finiti nello specchio, per partita.",
+     "fonti": [
+      "fd-stagione"
+     ],
+     "grana": "partita",
+     "altri_usi": [
+      "Misura del sovra-rendimento sulle stagioni passate"
+     ],
+     "nota": null,
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-SOT-v0.1",
+      "FIR-SOTK-v0.1",
+      "FIR-TEAM-v0.1"
+     ],
+     "tramite": [
+      "FIR-ENS-v0.1"
+     ],
+     "quanti": "150 partite di quest'anno (fino al 14/12) e 380 dell'anno scorso",
+     "arrivo": [
+      {
+       "per": "Difesa nei mercati di squadra (porta inviolata, entrambe segnano)",
+       "quando": "da registrare",
+       "cosa": "Misurare la difesa dai tiri in porta concessi invece che dai gol presi",
+       "modelli": [],
+       "scritto": "Registro delle prove, § G4, ipotesi «per squadra»"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "tiri-stile",
+     "nome": "Tiri da palla inattiva sul totale dei tiri",
+     "semplice": "Quanto una squadra vive di angoli e punizioni. È uno dei 5 ingredienti dello stile di gioco.",
+     "fonti": [
+      "lega-snapshot",
+      "lega-2526"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [],
+     "nota": null,
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-STYLE-v0.1",
+      "FIR-STYLE-v0.2"
+     ],
+     "tramite": [
+      "FIR-PKS-v0.1",
+      "FIR-ENS-v0.1"
+     ],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [],
+     "voci": [
+      {
+       "nome": "Tiri da palla inattiva",
+       "codice": "ls_setpieceshots",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri totali",
+       "codice": "ls_total_shots",
+       "vuota": false
+      }
+     ]
+    },
+    {
+     "id": "opta-tiri",
+     "nome": "Dettaglio Opta: tiri",
+     "semplice": "Tiri per piede, di testa, da dentro e da fuori area, murati, pali, rigori.",
+     "fonti": [
+      "lega-snapshot"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [
+      "Pagelle calcolate da noi (per gioco)"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [
+      {
+       "per": "Modelli su statistiche Opta per partita",
+       "quando": "dopo la MD23",
+       "cosa": "Il valore di ogni partita si ricava per differenza fra due letture; si può dalla MD14",
+       "modelli": [],
+       "scritto": "Registro delle prove, § G4, dati in ordine di valore"
+      }
+     ],
+     "voci": [
+      {
+       "nome": "Tiri tentati",
+       "codice": "ls_total_scoring_attempts",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri nello specchio",
+       "codice": "ls_on_target_scoring_attempts",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri in porta (gol compresi)",
+       "codice": "ls_shots_on_target_inc_goals",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri fuori (legni compresi)",
+       "codice": "ls_shots_off_target_inc_woodwork",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri a partita",
+       "codice": "ls_totalshotsavg",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri in porta a partita",
+       "codice": "ls_shotsongoalavg",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri nello specchio a partita",
+       "codice": "ls_totalonframeavg",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri fuori a partita",
+       "codice": "ls_shotsoffgoalavg",
+       "vuota": false
+      },
+      {
+       "nome": "% di tiri in porta",
+       "codice": "ls_shotsongoalperc",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri sbagliati",
+       "codice": "ls_totalshotsmissed",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri falliti",
+       "codice": "ls_shotsfailed",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri murati",
+       "codice": "ls_blocked_shots",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri murati a partita",
+       "codice": "ls_shotsblockedavg",
+       "vuota": false
+      },
+      {
+       "nome": "Legni colpiti",
+       "codice": "ls_hit_woodwork",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri sulla traversa",
+       "codice": "ls_shotscrossbar",
+       "vuota": false
+      },
+      {
+       "nome": "Traverse",
+       "codice": "ls_totalcrossbar",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri sul palo",
+       "codice": "ls_shotsposts",
+       "vuota": false
+      },
+      {
+       "nome": "Pali",
+       "codice": "ls_totalpost",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri da dentro l'area",
+       "codice": "ls_shotsinsidebox",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri da fuori area",
+       "codice": "ls_shotsoutsidebox",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri di destro",
+       "codice": "ls_totalshotsright",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri di sinistro",
+       "codice": "ls_totalshotsleft",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri di testa",
+       "codice": "ls_totalshotshead",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri su azione",
+       "codice": "ls_openplayshots",
+       "vuota": false
+      },
+      {
+       "nome": "Tentativi da palla inattiva",
+       "codice": "ls_attempts_from_set_pieces",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri su punizione",
+       "codice": "ls_freekickshots",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri da angolo",
+       "codice": "ls_cornershots",
+       "vuota": false
+      },
+      {
+       "nome": "Rigori tentati",
+       "codice": "ls_penalty_attempts",
+       "vuota": false
+      },
+      {
+       "nome": "Rigori calciati",
+       "codice": "ls_penalties_taken",
+       "vuota": false
+      },
+      {
+       "nome": "Rigori segnati",
+       "codice": "ls_penalties_successful",
+       "vuota": true
+      },
+      {
+       "nome": "Rigori sbagliati",
+       "codice": "ls_penaltymissed",
+       "vuota": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "passaggi",
+   "nome": "Passaggi e possesso",
+   "semplice": "Come una squadra costruisce il gioco.",
+   "dati": [
+    {
+     "id": "possesso",
+     "nome": "Possesso palla",
+     "semplice": "La percentuale di tempo con la palla. Nessuna delle nostre fonti la dà.",
+     "fonti": [],
+     "grana": "partita",
+     "altri_usi": [],
+     "nota": "I passaggi e i palloni giocati invece li abbiamo: se ne ricava una stima, non il dato vero.",
+     "stato": "manca",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": null,
+     "arrivo": [
+      {
+       "per": "Stile di gioco (STYLE)",
+       "quando": "da decidere",
+       "cosa": "Il progetto iniziale dello stile citava il possesso; al suo posto si usa la quota di lanci lunghi. Si può stimare dai passaggi delle due squadre",
+       "modelli": [
+        "FIR-STYLE-v0.2"
+       ],
+       "scritto": "Registro delle prove, § G2, FIR-STYLE"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "lanci",
+     "nome": "Lanci lunghi sul totale dei passaggi",
+     "semplice": "Quanto una squadra va dritta in avanti. È uno dei 5 ingredienti dello stile.",
+     "fonti": [
+      "lega-snapshot",
+      "lega-2526"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [],
+     "nota": null,
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-STYLE-v0.1",
+      "FIR-STYLE-v0.2"
+     ],
+     "tramite": [
+      "FIR-PKS-v0.1",
+      "FIR-ENS-v0.1"
+     ],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [],
+     "voci": [
+      {
+       "nome": "Lanci lunghi riusciti",
+       "codice": "ls_successful_long_passes",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi totali",
+       "codice": "ls_total_passes",
+       "vuota": false
+      }
+     ]
+    },
+    {
+     "id": "opta-passaggi",
+     "nome": "Dettaglio Opta: passaggi",
+     "semplice": "Passaggi corti, in avanti, all'indietro, per zona del campo, in area, filtranti.",
+     "fonti": [
+      "lega-snapshot"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [
+      "Pagelle calcolate da noi (per gioco)"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [
+      {
+       "per": "Stima del possesso per STYLE",
+       "quando": "dopo la MD23",
+       "cosa": "Quota di passaggi delle due squadre nella stessa partita, da provare come sesto ingrediente dello stile",
+       "modelli": [
+        "FIR-STYLE-v0.2"
+       ],
+       "scritto": null
+      }
+     ],
+     "voci": [
+      {
+       "nome": "% di passaggi riusciti",
+       "codice": "ls_accurate_pass_percentage",
+       "vuota": false
+      },
+      {
+       "nome": "Precisione dei passaggi",
+       "codice": "ls_passing_accuracy",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi a partita",
+       "codice": "ls_totalpassavg",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi riusciti a partita",
+       "codice": "ls_accuratepassavg",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi riusciti (senza cross e angoli)",
+       "codice": "ls_total_successful_passes_excl_crosses_corners",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi corti riusciti",
+       "codice": "ls_successful_short_passes",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi corti",
+       "codice": "ls_shortpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi in avanti",
+       "codice": "ls_forward_passes",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi indietro",
+       "codice": "ls_backward_passes",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi indietro riusciti",
+       "codice": "ls_accuratebackwardpass",
+       "vuota": false
+      },
+      {
+       "nome": "% di passaggi in avanti riusciti",
+       "codice": "ls_accurateforwardpassperc",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi orizzontali",
+       "codice": "ls_horizpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi orizzontali riusciti",
+       "codice": "ls_accuratehorizpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi riusciti nella propria metà campo",
+       "codice": "ls_successful_passes_own_half",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi riusciti nella metà campo avversaria",
+       "codice": "ls_successful_passes_opposition_half",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi nella propria metà campo",
+       "codice": "ls_defhalfpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi in avanti, propria metà campo",
+       "codice": "ls_defhalfforwardpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi indietro, propria metà campo",
+       "codice": "ls_defhalfbackwardpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi orizzontali, propria metà campo",
+       "codice": "ls_defhalfhorizpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi in avanti riusciti, propria metà campo",
+       "codice": "ls_accuratedefhalfforwardpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi indietro riusciti, propria metà campo",
+       "codice": "ls_accuratedefhalfbackwardpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi orizzontali riusciti, propria metà campo",
+       "codice": "ls_accuratedefhalfhorizpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi nella metà campo avversaria",
+       "codice": "ls_offhalfpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi in avanti, metà campo avversaria",
+       "codice": "ls_offhalfforwardpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi indietro, metà campo avversaria",
+       "codice": "ls_offhalfbackwardpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi orizzontali, metà campo avversaria",
+       "codice": "ls_offhalfhorizpass",
+       "vuota": false
+      },
+      {
+       "nome": "% di passaggi riusciti, metà campo avversaria",
+       "codice": "ls_accurateoffhalfpassperc",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi in avanti riusciti, metà campo avversaria",
+       "codice": "ls_accurateoffhalfforwardpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi indietro riusciti, metà campo avversaria",
+       "codice": "ls_accurateoffhalfbackwardpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi orizzontali riusciti, metà campo avversaria",
+       "codice": "ls_accurateoffhalfhorizpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi nell'ultimo terzo",
+       "codice": "ls_offthirdpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi in avanti, ultimo terzo",
+       "codice": "ls_offthirdforwardpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi indietro, ultimo terzo",
+       "codice": "ls_offthirdbackwardpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi orizzontali, ultimo terzo",
+       "codice": "ls_offthirdhorizpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi riusciti, ultimo terzo",
+       "codice": "ls_accurateoffthirdpass",
+       "vuota": false
+      },
+      {
+       "nome": "% di passaggi riusciti, ultimo terzo",
+       "codice": "ls_accurateoffthirdpassperc",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi in avanti riusciti, ultimo terzo",
+       "codice": "ls_accurateoffthirdforwardpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi indietro riusciti, ultimo terzo",
+       "codice": "ls_accurateoffthirdbackwardpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi orizzontali riusciti, ultimo terzo",
+       "codice": "ls_accurateoffthirdhorizpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi in area",
+       "codice": "ls_totalboxentrypass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi in area riusciti",
+       "codice": "ls_accurateboxentrypass",
+       "vuota": false
+      },
+      {
+       "nome": "% di passaggi in area riusciti",
+       "codice": "ls_accurateboxentrypassperc",
+       "vuota": false
+      },
+      {
+       "nome": "Cambi di gioco",
+       "codice": "ls_totalswitchpass",
+       "vuota": false
+      },
+      {
+       "nome": "Cambi di gioco riusciti",
+       "codice": "ls_accurateswitchpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi intelligenti",
+       "codice": "ls_smartpass",
+       "vuota": false
+      },
+      {
+       "nome": "Filtranti",
+       "codice": "ls_through_balls",
+       "vuota": false
+      },
+      {
+       "nome": "Filtranti riusciti",
+       "codice": "ls_accuratethroughpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi all'indietro dal fondo",
+       "codice": "ls_cutbackpass",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi all'indietro dal fondo riusciti",
+       "codice": "ls_accuratecutbackpass",
+       "vuota": false
+      }
+     ]
+    },
+    {
+     "id": "opta-palla",
+     "nome": "Dettaglio Opta: palla e dribbling",
+     "semplice": "Tocchi, palloni giocati e persi, dribbling, rimesse laterali.",
+     "fonti": [
+      "lega-snapshot"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [
+      "Pagelle calcolate da noi (per gioco)"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [
+      {
+       "per": "Modelli su statistiche Opta per partita",
+       "quando": "dopo la MD23",
+       "cosa": "Il valore di ogni partita si ricava per differenza fra due letture; si può dalla MD14",
+       "modelli": [],
+       "scritto": "Registro delle prove, § G4, dati in ordine di valore"
+      }
+     ],
+     "voci": [
+      {
+       "nome": "Tocchi di palla",
+       "codice": "ls_touches",
+       "vuota": false
+      },
+      {
+       "nome": "Tocchi nell'area avversaria",
+       "codice": "ls_total_touches_in_opposition_box",
+       "vuota": false
+      },
+      {
+       "nome": "% di palloni giocati nell'area avversaria",
+       "codice": "ls_oppboxballsplayedperc",
+       "vuota": false
+      },
+      {
+       "nome": "Palloni giocati",
+       "codice": "ls_totalballsplayed",
+       "vuota": false
+      },
+      {
+       "nome": "Palloni giocati, propria metà campo",
+       "codice": "ls_defhalfballsplayed",
+       "vuota": false
+      },
+      {
+       "nome": "Palloni giocati, metà campo avversaria",
+       "codice": "ls_offhalfballsplayed",
+       "vuota": false
+      },
+      {
+       "nome": "Palloni giocati, ultimo terzo",
+       "codice": "ls_offthirdballsplayed",
+       "vuota": false
+      },
+      {
+       "nome": "Azioni con la palla, propria metà campo",
+       "codice": "ls_defhalfballactions",
+       "vuota": false
+      },
+      {
+       "nome": "Azioni con la palla, metà campo avversaria",
+       "codice": "ls_offhalfballactions",
+       "vuota": false
+      },
+      {
+       "nome": "Azioni con la palla, ultimo terzo",
+       "codice": "ls_offthirdballactions",
+       "vuota": false
+      },
+      {
+       "nome": "Palloni persi",
+       "codice": "ls_total_losses_of_possession",
+       "vuota": false
+      },
+      {
+       "nome": "% di palloni persi",
+       "codice": "ls_turnoverperc",
+       "vuota": false
+      },
+      {
+       "nome": "Palloni persi su passaggio",
+       "codice": "ls_turnoverpass",
+       "vuota": false
+      },
+      {
+       "nome": "Palloni persi in difesa",
+       "codice": "ls_defturnover",
+       "vuota": false
+      },
+      {
+       "nome": "Palloni persi in attacco",
+       "codice": "ls_offturnover",
+       "vuota": false
+      },
+      {
+       "nome": "Dribbling riusciti",
+       "codice": "ls_successful_dribbles",
+       "vuota": false
+      },
+      {
+       "nome": "Dribbling falliti",
+       "codice": "ls_unsuccessful_dribbles",
+       "vuota": false
+      },
+      {
+       "nome": "% di dribbling riusciti",
+       "codice": "ls_succdribblingperc",
+       "vuota": false
+      },
+      {
+       "nome": "Dribbling a partita",
+       "codice": "ls_totaldribblingavg",
+       "vuota": false
+      },
+      {
+       "nome": "Rimesse laterali",
+       "codice": "ls_throwin",
+       "vuota": false
+      },
+      {
+       "nome": "Rimesse laterali riuscite",
+       "codice": "ls_succthrowin",
+       "vuota": false
+      },
+      {
+       "nome": "Rimesse laterali sbagliate",
+       "codice": "ls_failthrowin",
+       "vuota": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cross",
+   "nome": "Angoli, cross e palle inattive",
+   "semplice": "Il gioco sulle fasce e da fermo.",
+   "dati": [
+    {
+     "id": "angoli",
+     "nome": "Calci d'angolo fatti e subiti",
+     "semplice": "Gli angoli di ogni partita.",
+     "fonti": [
+      "fd-stagione"
+     ],
+     "grana": "partita",
+     "altri_usi": [],
+     "nota": null,
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-CORNERS-v0.1",
+      "FIR-CORNERS-BASE-v0.1"
+     ],
+     "tramite": [],
+     "quanti": "150 partite di quest'anno (fino al 14/12) e 380 dell'anno scorso",
+     "arrivo": [
+      {
+       "per": "Confronto di CORNERS col mercato",
+       "quando": "quando le quote sugli angoli entreranno nel database",
+       "cosa": "Il modello c'è; manca il metro, cioè le quote sugli angoli caricate",
+       "modelli": [
+        "FIR-CORNERS-v0.1"
+       ],
+       "scritto": "Piano di sviluppo, § 6, fase F6"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "cross-stile",
+     "nome": "Cross su azione",
+     "semplice": "Quanto una squadra gioca sulle fasce. È uno dei 5 ingredienti dello stile.",
+     "fonti": [
+      "lega-snapshot",
+      "lega-2526"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [],
+     "nota": null,
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-STYLE-v0.1",
+      "FIR-STYLE-v0.2"
+     ],
+     "tramite": [
+      "FIR-PKS-v0.1",
+      "FIR-ENS-v0.1"
+     ],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [],
+     "voci": [
+      {
+       "nome": "Cross su azione",
+       "codice": "ls_openplaycross",
+       "vuota": false
+      }
+     ]
+    },
+    {
+     "id": "opta-cross",
+     "nome": "Dettaglio Opta: angoli, cross e palle inattive",
+     "semplice": "Cross per lato e tipo, angoli battuti, punizioni, palle inattive.",
+     "fonti": [
+      "lega-snapshot"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [],
+     "nota": null,
+     "stato": "fermo",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [
+      {
+       "per": "Modelli su statistiche Opta per partita",
+       "quando": "dopo la MD23",
+       "cosa": "Il valore di ogni partita si ricava per differenza fra due letture; si può dalla MD14",
+       "modelli": [],
+       "scritto": "Registro delle prove, § G4, dati in ordine di valore"
+      }
+     ],
+     "voci": [
+      {
+       "nome": "Calci d'angolo",
+       "codice": "ls_corners",
+       "vuota": true
+      },
+      {
+       "nome": "Angoli battuti (corti compresi)",
+       "codice": "ls_corners_taken_incl_short_corners",
+       "vuota": false
+      },
+      {
+       "nome": "Angoli a partita",
+       "codice": "ls_cornerkickavg",
+       "vuota": false
+      },
+      {
+       "nome": "Angoli giocati corti",
+       "codice": "ls_cornerpass",
+       "vuota": false
+      },
+      {
+       "nome": "Cross da angolo",
+       "codice": "ls_cornercross",
+       "vuota": false
+      },
+      {
+       "nome": "Cross da angolo riusciti",
+       "codice": "ls_accuratecornercross",
+       "vuota": false
+      },
+      {
+       "nome": "% di cross da angolo riusciti",
+       "codice": "ls_accuratecornercrossperc",
+       "vuota": false
+      },
+      {
+       "nome": "% di cross riusciti",
+       "codice": "ls_crosses_complete_percentage",
+       "vuota": false
+      },
+      {
+       "nome": "Cross a partita",
+       "codice": "ls_totalcrossavg",
+       "vuota": false
+      },
+      {
+       "nome": "Cross riusciti a partita",
+       "codice": "ls_accuratecrossavg",
+       "vuota": false
+      },
+      {
+       "nome": "Cross e angoli riusciti",
+       "codice": "ls_successful_crosses_and_corners",
+       "vuota": false
+      },
+      {
+       "nome": "Cross e angoli sbagliati",
+       "codice": "ls_unsuccessful_crosses_corners",
+       "vuota": false
+      },
+      {
+       "nome": "Cross su azione riusciti",
+       "codice": "ls_successful_crosses_open_play",
+       "vuota": false
+      },
+      {
+       "nome": "% di cross su azione riusciti",
+       "codice": "ls_accurateopenplaycrossperc",
+       "vuota": false
+      },
+      {
+       "nome": "Cross su azione da sinistra",
+       "codice": "ls_openplaycrossfromleft",
+       "vuota": false
+      },
+      {
+       "nome": "Cross su azione da destra",
+       "codice": "ls_openplaycrossfromright",
+       "vuota": false
+      },
+      {
+       "nome": "Cross su azione riusciti da sinistra",
+       "codice": "ls_accurateopenplaycrossfromleft",
+       "vuota": false
+      },
+      {
+       "nome": "Cross su azione riusciti da destra",
+       "codice": "ls_accurateopenplaycrossfromright",
+       "vuota": false
+      },
+      {
+       "nome": "% di cross su azione riusciti da sinistra",
+       "codice": "ls_accurateopenplaycrossfromleftperc",
+       "vuota": false
+      },
+      {
+       "nome": "% di cross su azione riusciti da destra",
+       "codice": "ls_accurateopenplaycrossfromrightperc",
+       "vuota": false
+      },
+      {
+       "nome": "Cross dalla trequarti",
+       "codice": "ls_earlycross",
+       "vuota": false
+      },
+      {
+       "nome": "Cross dalla trequarti riusciti",
+       "codice": "ls_accurateearlycross",
+       "vuota": false
+      },
+      {
+       "nome": "% di cross dalla trequarti riusciti",
+       "codice": "ls_accurateearlycrossperc",
+       "vuota": false
+      },
+      {
+       "nome": "Cross dalla trequarti da sinistra",
+       "codice": "ls_earlycrossfromleft",
+       "vuota": false
+      },
+      {
+       "nome": "Cross dalla trequarti da destra",
+       "codice": "ls_earlycrossfromright",
+       "vuota": false
+      },
+      {
+       "nome": "Cross dalla trequarti riusciti da sinistra",
+       "codice": "ls_accurateearlycrossfromleft",
+       "vuota": false
+      },
+      {
+       "nome": "Cross dalla trequarti riusciti da destra",
+       "codice": "ls_accurateearlycrossfromright",
+       "vuota": false
+      },
+      {
+       "nome": "% di cross dalla trequarti riusciti da sinistra",
+       "codice": "ls_accurateearlycrossfromleftperc",
+       "vuota": false
+      },
+      {
+       "nome": "% di cross dalla trequarti riusciti da destra",
+       "codice": "ls_accurateearlycrossfromrightperc",
+       "vuota": false
+      },
+      {
+       "nome": "Cross dal fondo",
+       "codice": "ls_latecross",
+       "vuota": false
+      },
+      {
+       "nome": "Cross dal fondo riusciti",
+       "codice": "ls_accuratelatecross",
+       "vuota": false
+      },
+      {
+       "nome": "% di cross dal fondo riusciti",
+       "codice": "ls_accuratelatecrossperc",
+       "vuota": false
+      },
+      {
+       "nome": "Cross dal fondo da sinistra",
+       "codice": "ls_latecrossfromleft",
+       "vuota": false
+      },
+      {
+       "nome": "Cross dal fondo da destra",
+       "codice": "ls_latecrossfromright",
+       "vuota": false
+      },
+      {
+       "nome": "Cross dal fondo riusciti da sinistra",
+       "codice": "ls_accuratelatecrossfromleft",
+       "vuota": false
+      },
+      {
+       "nome": "Cross dal fondo riusciti da destra",
+       "codice": "ls_accuratelatecrossfromright",
+       "vuota": false
+      },
+      {
+       "nome": "% di cross dal fondo riusciti da sinistra",
+       "codice": "ls_accuratelatecrossfromleftperc",
+       "vuota": false
+      },
+      {
+       "nome": "% di cross dal fondo riusciti da destra",
+       "codice": "ls_accuratelatecrossfromrightperc",
+       "vuota": false
+      },
+      {
+       "nome": "Palle inattive",
+       "codice": "ls_totalsetpiece",
+       "vuota": false
+      },
+      {
+       "nome": "Passaggi da palla inattiva",
+       "codice": "ls_setpiecepass",
+       "vuota": false
+      },
+      {
+       "nome": "Cross da palla inattiva",
+       "codice": "ls_setpiececross",
+       "vuota": false
+      },
+      {
+       "nome": "Cross da palla inattiva riusciti",
+       "codice": "ls_accuratesetpiececross",
+       "vuota": false
+      },
+      {
+       "nome": "% di cross da palla inattiva riusciti",
+       "codice": "ls_accuratesetpiececrossperc",
+       "vuota": false
+      },
+      {
+       "nome": "Punizioni",
+       "codice": "ls_freekick",
+       "vuota": false
+      },
+      {
+       "nome": "Punizioni giocate con un passaggio",
+       "codice": "ls_freekickpass",
+       "vuota": false
+      },
+      {
+       "nome": "Cross su punizione",
+       "codice": "ls_freekickcross",
+       "vuota": false
+      },
+      {
+       "nome": "Cross su punizione riusciti",
+       "codice": "ls_accuratefreekickcross",
+       "vuota": false
+      },
+      {
+       "nome": "% di cross su punizione riusciti",
+       "codice": "ls_accuratefreekickcrossperc",
+       "vuota": false
+      },
+      {
+       "nome": "Punizioni pericolose",
+       "codice": "ls_freekickdanger",
+       "vuota": false
+      },
+      {
+       "nome": "Cross da rimessa laterale",
+       "codice": "ls_throwincross",
+       "vuota": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duelli",
+   "nome": "Recuperi, duelli e difesa",
+   "semplice": "Quanto una squadra pressa, contrasta e vince i palloni.",
+   "dati": [
+    {
+     "id": "recuperi",
+     "nome": "Recuperi in zona d'attacco e di difesa",
+     "semplice": "Dove una squadra riprende il pallone: dice quanto pressa. È uno dei 5 ingredienti dello stile.",
+     "fonti": [
+      "lega-snapshot",
+      "lega-2526"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [],
+     "nota": null,
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-STYLE-v0.1",
+      "FIR-STYLE-v0.2"
+     ],
+     "tramite": [
+      "FIR-PKS-v0.1",
+      "FIR-ENS-v0.1"
+     ],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [],
+     "voci": [
+      {
+       "nome": "Recuperi in zona di difesa",
+       "codice": "ls_defrecovery",
+       "vuota": false
+      },
+      {
+       "nome": "Recuperi in zona d'attacco",
+       "codice": "ls_offrecovery",
+       "vuota": false
+      }
+     ]
+    },
+    {
+     "id": "aerei",
+     "nome": "Duelli aerei vinti",
+     "semplice": "Quanto una squadra è forte di testa. È uno dei 5 ingredienti dello stile.",
+     "fonti": [
+      "lega-snapshot",
+      "lega-2526"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [],
+     "nota": null,
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-STYLE-v0.1",
+      "FIR-STYLE-v0.2"
+     ],
+     "tramite": [
+      "FIR-PKS-v0.1",
+      "FIR-ENS-v0.1"
+     ],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [],
+     "voci": [
+      {
+       "nome": "Duelli aerei vinti",
+       "codice": "ls_aerial_duels_won",
+       "vuota": false
+      }
+     ]
+    },
+    {
+     "id": "opta-duelli",
+     "nome": "Dettaglio Opta: duelli e recuperi",
+     "semplice": "Contrasti, intercetti, respinte, duelli a terra e in aria, per metà campo.",
+     "fonti": [
+      "lega-snapshot"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [
+      "Pagelle calcolate da noi (per gioco)"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [
+      {
+       "per": "Modelli su statistiche Opta per partita",
+       "quando": "dopo la MD23",
+       "cosa": "Il valore di ogni partita si ricava per differenza fra due letture; si può dalla MD14",
+       "modelli": [],
+       "scritto": "Registro delle prove, § G4, dati in ordine di valore"
+      }
+     ],
+     "voci": [
+      {
+       "nome": "Palloni recuperati",
+       "codice": "ls_recoveries",
+       "vuota": false
+      },
+      {
+       "nome": "Recuperi a partita",
+       "codice": "ls_totalrecoveryavg",
+       "vuota": false
+      },
+      {
+       "nome": "Contrasti vinti",
+       "codice": "ls_tackles_won",
+       "vuota": false
+      },
+      {
+       "nome": "Contrasti totali",
+       "codice": "ls_total_tackles",
+       "vuota": false
+      },
+      {
+       "nome": "% di contrasti vinti",
+       "codice": "ls_tackles_won_perc",
+       "vuota": false
+      },
+      {
+       "nome": "Contrasti falliti",
+       "codice": "ls_failtackle",
+       "vuota": false
+      },
+      {
+       "nome": "Intercetti",
+       "codice": "ls_interceptions",
+       "vuota": false
+      },
+      {
+       "nome": "Respinte",
+       "codice": "ls_total_clearances",
+       "vuota": false
+      },
+      {
+       "nome": "Respinte di testa",
+       "codice": "ls_headclearance",
+       "vuota": false
+      },
+      {
+       "nome": "Respinte di piede",
+       "codice": "ls_footclearance",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli",
+       "codice": "ls_duels",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli vinti",
+       "codice": "ls_duels_won",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli persi",
+       "codice": "ls_duels_lost",
+       "vuota": false
+      },
+      {
+       "nome": "% di duelli vinti",
+       "codice": "ls_duels_won_perc",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli a terra",
+       "codice": "ls_ground_duels",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli a terra vinti",
+       "codice": "ls_ground_duels_won",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli a terra persi",
+       "codice": "ls_ground_duels_lost",
+       "vuota": false
+      },
+      {
+       "nome": "% di duelli a terra vinti",
+       "codice": "ls_groundduelswonperc",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli aerei",
+       "codice": "ls_aerial_duels",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli aerei persi",
+       "codice": "ls_aerial_duels_lost",
+       "vuota": false
+      },
+      {
+       "nome": "% di palloni alti vinti",
+       "codice": "ls_aerials_won_perc",
+       "vuota": true
+      },
+      {
+       "nome": "% di duelli aerei vinti",
+       "codice": "ls_aerial_duels_won_perc",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli, propria metà campo",
+       "codice": "ls_defhalfduels",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli vinti, propria metà campo",
+       "codice": "ls_defhalfduelswon",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli persi, propria metà campo",
+       "codice": "ls_defhalfduelslost",
+       "vuota": false
+      },
+      {
+       "nome": "% di duelli vinti, propria metà campo",
+       "codice": "ls_defhalftotalduelswonperc",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli a terra, propria metà campo",
+       "codice": "ls_defhalfgroundduels",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli a terra vinti, propria metà campo",
+       "codice": "ls_defhalfgroundduelswon",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli a terra persi, propria metà campo",
+       "codice": "ls_defhalfgroundduelslost",
+       "vuota": false
+      },
+      {
+       "nome": "% di duelli a terra vinti, propria metà campo",
+       "codice": "ls_defhalfgroundduelswonperc",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli aerei, propria metà campo",
+       "codice": "ls_defhalfaerialduels",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli aerei vinti, propria metà campo",
+       "codice": "ls_defhalfaerialduelswon",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli aerei persi, propria metà campo",
+       "codice": "ls_defhalfaerialduelslost",
+       "vuota": false
+      },
+      {
+       "nome": "% di duelli aerei vinti, propria metà campo",
+       "codice": "ls_defhalfaerialduelswonperc",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli, metà campo avversaria",
+       "codice": "ls_offhalfduels",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli vinti, metà campo avversaria",
+       "codice": "ls_offhalfduelswon",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli persi, metà campo avversaria",
+       "codice": "ls_offhalfduelslost",
+       "vuota": false
+      },
+      {
+       "nome": "% di duelli vinti, metà campo avversaria",
+       "codice": "ls_offhalfduelswonperc",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli a terra, metà campo avversaria",
+       "codice": "ls_offhalfgroundduels",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli a terra vinti, metà campo avversaria",
+       "codice": "ls_offhalfgroundduelswon",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli a terra persi, metà campo avversaria",
+       "codice": "ls_offhalfgroundduelslost",
+       "vuota": false
+      },
+      {
+       "nome": "% di duelli a terra vinti, metà campo avversaria",
+       "codice": "ls_offhalfgroundduelswonperc",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli aerei, metà campo avversaria",
+       "codice": "ls_offhalfaerialduels",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli aerei vinti, metà campo avversaria",
+       "codice": "ls_offhalfaerialduelswon",
+       "vuota": false
+      },
+      {
+       "nome": "Duelli aerei persi, metà campo avversaria",
+       "codice": "ls_offhalfaerialduelslost",
+       "vuota": false
+      },
+      {
+       "nome": "% di duelli aerei vinti, metà campo avversaria",
+       "codice": "ls_offhalfaerialduelswonperc",
+       "vuota": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cartellini",
+   "nome": "Falli, cartellini e arbitro",
+   "semplice": "La disciplina: serve per le giocate sui cartellini e per le squalifiche.",
+   "dati": [
+    {
+     "id": "gialli",
+     "nome": "Cartellini gialli",
+     "semplice": "Gli ammoniti di ogni squadra in ogni partita.",
+     "fonti": [
+      "fd-stagione",
+      "lega-formazioni"
+     ],
+     "grana": "partita",
+     "altri_usi": [
+      "Conto delle squalifiche e dei diffidati"
+     ],
+     "nota": null,
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-CARDS-v0.1",
+      "FIR-CARDS-BASE-v0.1"
+     ],
+     "tramite": [],
+     "quanti": "150 partite di quest'anno (fino al 14/12) e 380 dell'anno scorso",
+     "arrivo": [
+      {
+       "per": "Confronto di CARDS col mercato",
+       "quando": "quando le quote sui cartellini entreranno nel database",
+       "cosa": "Il modello c'è; manca il metro, cioè le quote sui cartellini caricate",
+       "modelli": [
+        "FIR-CARDS-v0.1"
+       ],
+       "scritto": "Piano di sviluppo, § 6, fase F6"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "falli",
+     "nome": "Falli fatti e subiti",
+     "semplice": "I falli di ogni squadra in ogni partita.",
+     "fonti": [
+      "fd-stagione"
+     ],
+     "grana": "partita",
+     "altri_usi": [],
+     "nota": null,
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-CARDS-v0.1"
+     ],
+     "tramite": [],
+     "quanti": "150 partite di quest'anno (fino al 14/12) e 380 dell'anno scorso",
+     "arrivo": [],
+     "voci": []
+    },
+    {
+     "id": "rossi",
+     "nome": "Cartellini rossi",
+     "semplice": "Le espulsioni, per partita e con il minuto.",
+     "fonti": [
+      "fd-stagione",
+      "lega-formazioni"
+     ],
+     "grana": "partita",
+     "altri_usi": [
+      "Prova R-ROSSO-1: il mercato si accorge in tempo delle squalifiche?",
+      "Conto delle squalifiche"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "150 partite di quest'anno (fino al 14/12) e 380 dell'anno scorso",
+     "arrivo": [
+      {
+       "per": "Prova R-ROSSO-1",
+       "quando": "conto dopo la MD23",
+       "cosa": "Dire se conviene giocare quando manca uno squalificato; per ora è solo una misura",
+       "modelli": [],
+       "scritto": "Registro delle prove, § R-ROSSO-1"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "arbitro",
+     "nome": "Arbitro designato e suoi cartellini",
+     "semplice": "Chi arbitra e quanto ammonisce di solito.",
+     "fonti": [],
+     "grana": "partita",
+     "altri_usi": [],
+     "nota": null,
+     "stato": "manca",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": null,
+     "arrivo": [
+      {
+       "per": "CARDS v0.2",
+       "quando": "da raccogliere, senza data",
+       "cosa": "Aggiungere l'effetto dell'arbitro al modello dei cartellini",
+       "modelli": [
+        "FIR-CARDS-v0.1"
+       ],
+       "scritto": "Registro delle prove, § R-RACCOLTA, riga C4"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "opta-cartellini",
+     "nome": "Dettaglio Opta: falli e cartellini",
+     "semplice": "Falli per tipo, rigori causati, fuorigioco, cartellini per giocatore.",
+     "fonti": [
+      "lega-snapshot"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [
+      "Pagelle calcolate da noi (per gioco)"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [
+      {
+       "per": "CARDS, a livello di giocatore",
+       "quando": "dopo la MD23",
+       "cosa": "Pesare chi gioca: un undici con tanti ammoniti abituali porta più cartellini",
+       "modelli": [
+        "FIR-CARDS-v0.1"
+       ],
+       "scritto": null
+      }
+     ],
+     "voci": [
+      {
+       "nome": "Falli fatti",
+       "codice": "ls_fouls_committed",
+       "vuota": false
+      },
+      {
+       "nome": "Falli fatti (secondo conteggio)",
+       "codice": "ls_total_fouls_conceded",
+       "vuota": false
+      },
+      {
+       "nome": "Falli fatti a partita",
+       "codice": "ls_foulcommitedavg",
+       "vuota": false
+      },
+      {
+       "nome": "Falli subiti",
+       "codice": "ls_fouls_suffered",
+       "vuota": false
+      },
+      {
+       "nome": "Falli subiti (secondo conteggio)",
+       "codice": "ls_total_fouls_won",
+       "vuota": false
+      },
+      {
+       "nome": "Falli subiti a partita",
+       "codice": "ls_foulsufferedavg",
+       "vuota": false
+      },
+      {
+       "nome": "Falli su tentativo di contrasto",
+       "codice": "ls_foul_attempted_tackle",
+       "vuota": false
+      },
+      {
+       "nome": "Falli per trattenuta",
+       "codice": "ls_foulholding",
+       "vuota": false
+      },
+      {
+       "nome": "Falli per spinta",
+       "codice": "ls_foulpushing",
+       "vuota": false
+      },
+      {
+       "nome": "Falli da rigore",
+       "codice": "ls_penaltyfoul",
+       "vuota": false
+      },
+      {
+       "nome": "Rigori causati",
+       "codice": "ls_penalties_conceded",
+       "vuota": false
+      },
+      {
+       "nome": "Falli di mano",
+       "codice": "ls_handballs_conceded",
+       "vuota": false
+      },
+      {
+       "nome": "Ammonizioni",
+       "codice": "ls_yellow_cards",
+       "vuota": false
+      },
+      {
+       "nome": "Espulsioni",
+       "codice": "ls_red_cards",
+       "vuota": false
+      },
+      {
+       "nome": "Espulsioni per doppio giallo",
+       "codice": "ls_yellow_red_cards",
+       "vuota": true
+      },
+      {
+       "nome": "Rossi per secondo giallo",
+       "codice": "ls_red_card_2nd_yellow",
+       "vuota": false
+      },
+      {
+       "nome": "Rossi diretti",
+       "codice": "ls_straight_red_cards",
+       "vuota": false
+      },
+      {
+       "nome": "Rossi totali",
+       "codice": "ls_total_red_cards",
+       "vuota": false
+      },
+      {
+       "nome": "Fuorigioco",
+       "codice": "ls_total_offside",
+       "vuota": false
+      },
+      {
+       "nome": "Fuorigioco (secondo conteggio)",
+       "codice": "ls_offsides",
+       "vuota": false
+      },
+      {
+       "nome": "Fuorigioco a partita",
+       "codice": "ls_fouloffsideavg",
+       "vuota": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "portiere",
+   "nome": "Portiere",
+   "semplice": "Parate, uscite, porte inviolate.",
+   "dati": [
+    {
+     "id": "opta-portiere",
+     "nome": "Dettaglio Opta: portiere",
+     "semplice": "Parate, tiri in porta subiti, rigori parati, uscite, prese.",
+     "fonti": [
+      "lega-snapshot"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [
+      "Pagelle calcolate da noi (per gioco)"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [
+      {
+       "per": "Mercati di squadra (porta inviolata, entrambe segnano)",
+       "quando": "da registrare",
+       "cosa": "Aggiungere la qualità del portiere alla difesa",
+       "modelli": [],
+       "scritto": "Registro delle prove, § G4, ipotesi «per squadra»"
+      }
+     ],
+     "voci": [
+      {
+       "nome": "Tiri parati",
+       "codice": "ls_shotssaved",
+       "vuota": false
+      },
+      {
+       "nome": "Parate",
+       "codice": "ls_saves_made",
+       "vuota": false
+      },
+      {
+       "nome": "Parate su tiri da fuori area",
+       "codice": "ls_saves_made_from_outside_box",
+       "vuota": false
+      },
+      {
+       "nome": "Parate su tiri da dentro l'area",
+       "codice": "ls_saves_made_from_inside_box",
+       "vuota": false
+      },
+      {
+       "nome": "Rigori parati",
+       "codice": "ls_saves_from_penalty",
+       "vuota": false
+      },
+      {
+       "nome": "% di parate",
+       "codice": "ls_totalsaveperc",
+       "vuota": false
+      },
+      {
+       "nome": "Tiri in porta subiti",
+       "codice": "ls_shotsongoalconceded",
+       "vuota": false
+      },
+      {
+       "nome": "Uscite alte",
+       "codice": "ls_highclaim",
+       "vuota": false
+      },
+      {
+       "nome": "Uscite basse",
+       "codice": "ls_lowclaim",
+       "vuota": false
+      },
+      {
+       "nome": "Prese",
+       "codice": "ls_catches",
+       "vuota": false
+      },
+      {
+       "nome": "Porte inviolate",
+       "codice": "ls_clean_sheets",
+       "vuota": false
+      },
+      {
+       "nome": "Parate (portieri)",
+       "codice": "lsgk_saves",
+       "vuota": false
+      },
+      {
+       "nome": "Parate ogni 90 minuti",
+       "codice": "lsgk_goalkeeper_saves_per_90_min",
+       "vuota": true
+      },
+      {
+       "nome": "Parate a partita",
+       "codice": "lsgk_goalkeeper_saves_per_match",
+       "vuota": true
+      },
+      {
+       "nome": "Rigori causati dal portiere",
+       "codice": "lsgk_penalty_conceded",
+       "vuota": true
+      },
+      {
+       "nome": "% di lanci lunghi del portiere",
+       "codice": "lsgk_long_ball_percentage",
+       "vuota": false
+      },
+      {
+       "nome": "Respinte del portiere",
+       "codice": "lsgk_total_cleareance",
+       "vuota": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corsa",
+   "nome": "Corsa e fisico",
+   "semplice": "Chilometri e sprint dei giocatori.",
+   "dati": [
+    {
+     "id": "opta-corsa",
+     "nome": "Dettaglio Opta: corsa",
+     "semplice": "Distanza percorsa, corsa ad alta intensità, sprint.",
+     "fonti": [
+      "lega-snapshot"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [],
+     "nota": "La Lega corregge questi numeri per giorni: appena usciti non sono definitivi.",
+     "stato": "fermo",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [
+      {
+       "per": "Segnali «calendario e fatica»",
+       "quando": "da decidere",
+       "cosa": "Vedere se una squadra che cala nella corsa paga nella partita dopo",
+       "modelli": [],
+       "scritto": null
+      }
+     ],
+     "voci": [
+      {
+       "nome": "Distanza percorsa",
+       "codice": "ls_total_distance_covered",
+       "vuota": false
+      },
+      {
+       "nome": "Distanza media",
+       "codice": "ls_avg_distance_covered",
+       "vuota": false
+      },
+      {
+       "nome": "Distanza camminando",
+       "codice": "ls_total_distance_covered_walking",
+       "vuota": false
+      },
+      {
+       "nome": "Distanza media camminando",
+       "codice": "ls_average_distance_covered_walking",
+       "vuota": false
+      },
+      {
+       "nome": "Distanza in corsa leggera",
+       "codice": "ls_total_distance_covered_jogging",
+       "vuota": false
+      },
+      {
+       "nome": "Distanza media in corsa leggera",
+       "codice": "ls_average_distance_covered_jogging",
+       "vuota": false
+      },
+      {
+       "nome": "Distanza a bassa intensità",
+       "codice": "ls_total_distance_covered_low_intensity_running",
+       "vuota": false
+      },
+      {
+       "nome": "Distanza media a bassa intensità",
+       "codice": "ls_average_distance_covered_low_intensity_running",
+       "vuota": false
+      },
+      {
+       "nome": "Distanza ad alta intensità",
+       "codice": "ls_total_distance_covered_high_intensity_running",
+       "vuota": false
+      },
+      {
+       "nome": "Distanza media ad alta intensità",
+       "codice": "ls_average_distance_covered_high_intensity_running",
+       "vuota": false
+      },
+      {
+       "nome": "Distanza in sprint",
+       "codice": "ls_total_distance_covered_sprinting",
+       "vuota": false
+      },
+      {
+       "nome": "Distanza media in sprint",
+       "codice": "ls_average_distance_covered_sprinting",
+       "vuota": false
+      },
+      {
+       "nome": "Numero di sprint",
+       "codice": "ls_sprints",
+       "vuota": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formazioni",
+   "nome": "Formazioni e allenatore",
+   "semplice": "Chi gioca, come e con chi in panchina.",
+   "dati": [
+    {
+     "id": "allenatore",
+     "nome": "Allenatore in carica",
+     "semplice": "Se è cambiato rispetto all'anno scorso, i modelli non partono più dai numeri della stagione passata.",
+     "fonti": [
+      "lega-formazioni",
+      "lega-2526"
+     ],
+     "grana": "partita",
+     "altri_usi": [],
+     "nota": null,
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-PRIOR-v0.1",
+      "FIR-STYLE-v0.1",
+      "FIR-STYLE-v0.2",
+      "FIR-PK-v0.1",
+      "FIR-PKS-v0.1",
+      "FIR-XG-v0.1",
+      "FIR-GXG-v0.1",
+      "FIR-SOT-v0.1",
+      "FIR-SOTK-v0.1"
+     ],
+     "tramite": [
+      "FIR-HYB-v0.1",
+      "FIR-ENS-v0.1"
+     ],
+     "quanti": "26 allenatori in panchina quest'anno",
+     "arrivo": [
+      {
+       "per": "Contesto: cambi di allenatore",
+       "quando": "da registrare",
+       "cosa": "Fidarsi meno del modello nelle settimane dopo un cambio in panchina",
+       "modelli": [],
+       "scritto": "Registro delle prove, § R-RACCOLTA, riga C6"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "formazione",
+     "nome": "Formazione ufficiale",
+     "semplice": "Modulo, undici titolari, panchina, cambi con il minuto e posizione in campo.",
+     "fonti": [
+      "lega-formazioni"
+     ],
+     "grana": "partita",
+     "altri_usi": [
+      "Confronto con la formazione probabile",
+      "Conto delle squalifiche"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "160 partite, fino alla giornata 16",
+     "arrivo": [
+      {
+       "per": "Modello formazioni (F5)",
+       "quando": "un'ora prima del via; prove dopo la MD23",
+       "cosa": "Modelli che sanno chi gioca. Oggi le formazioni arrivano solo dopo la partita: va automatizzata la lettura prima del via",
+       "modelli": [],
+       "scritto": "Registro delle prove, § R-RACCOLTA, riga C5"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "undici-tipo",
+     "nome": "Formazione tipo e formazione probabile",
+     "semplice": "L'undici abituale di ogni squadra e quello atteso, con i ballottaggi. Diciamo già quanto vale l'undici atteso rispetto al solito, ma nessun modello lo usa.",
+     "fonti": [
+      "probabili",
+      "lega-formazioni"
+     ],
+     "grana": "squadra, prima della giornata",
+     "altri_usi": [
+      "Indice della formazione probabile (G18, solo descrittivo)",
+      "Scheda di contesto"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "3 letture",
+     "arrivo": [
+      {
+       "per": "Modello formazioni (F5)",
+       "quando": "dopo la MD23",
+       "cosa": "Spostare i gol attesi secondo il valore dell'undici atteso; archivio dalla MD15",
+       "modelli": [],
+       "scritto": "Registro delle prove, § G18, «Dopo la MD23»"
+      },
+      {
+       "per": "Minuti attesi per giocatore",
+       "quando": "da pensare dopo la MD23",
+       "cosa": "Contare anche chi entra dalla panchina",
+       "modelli": [],
+       "scritto": "Punto di ripartenza, § 1, idee aperte, punto f"
+      }
+     ],
+     "voci": []
+    }
+   ]
+  },
+  {
+   "id": "presenze",
+   "nome": "Minuti, presenze e voti",
+   "semplice": "Quanto gioca ciascuno, e come.",
+   "dati": [
+    {
+     "id": "voti",
+     "nome": "Media voto dei giocatori",
+     "semplice": "Le pagelle dei giornali o i voti dei siti. Nessuna delle nostre fonti le dà.",
+     "fonti": [],
+     "grana": "partita",
+     "altri_usi": [
+      "Al loro posto c'è una pagella calcolata da noi sui dati Opta, per gioco e mai verificata"
+     ],
+     "nota": null,
+     "stato": "manca",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": null,
+     "arrivo": [
+      {
+       "per": "Nessun modello",
+       "quando": "non previsto",
+       "cosa": "Non li cercherei: per il valore di un giocatore bastano xG, assist e minuti, che abbiamo già",
+       "modelli": [],
+       "scritto": null
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "opta-presenze",
+     "nome": "Dettaglio Opta: minuti e presenze",
+     "semplice": "Minuti giocati, partite da titolare, ingressi e uscite.",
+     "fonti": [
+      "lega-snapshot"
+     ],
+     "grana": "giocatore, somma di stagione",
+     "altri_usi": [
+      "Minuti: indice della formazione probabile (solo descrittivo)",
+      "Regola con cui si calcola chi ha giocato una partita"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "6 letture nel database, l'ultima del 24/12",
+     "arrivo": [
+      {
+       "per": "Modello formazioni (F5)",
+       "quando": "dopo la MD23",
+       "cosa": "Valore per 90 minuti di ogni giocatore",
+       "modelli": [],
+       "scritto": "Piano di sviluppo, § 6, fase F5"
+      }
+     ],
+     "voci": [
+      {
+       "nome": "Partite giocate",
+       "codice": "ls_games_played",
+       "vuota": false
+      },
+      {
+       "nome": "Minuti giocati",
+       "codice": "ls_minutes_played",
+       "vuota": false
+      },
+      {
+       "nome": "Tempo giocato",
+       "codice": "ls_time_played",
+       "vuota": false
+      },
+      {
+       "nome": "Tempo di gioco ufficiale",
+       "codice": "ls_officialplaytime",
+       "vuota": false
+      },
+      {
+       "nome": "Partite da titolare",
+       "codice": "ls_starts",
+       "vuota": false
+      },
+      {
+       "nome": "Ingressi dalla panchina",
+       "codice": "ls_substitute_on",
+       "vuota": false
+      },
+      {
+       "nome": "Sostituzioni subite",
+       "codice": "ls_substitute_off",
+       "vuota": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assenze",
+   "nome": "Assenze",
+   "semplice": "Chi non può giocare.",
+   "dati": [
+    {
+     "id": "squalifiche",
+     "nome": "Squalificati e diffidati",
+     "semplice": "Calcolati dai cartellini e controllati sul comunicato ufficiale.",
+     "fonti": [
+      "lega-formazioni",
+      "giudice"
+     ],
+     "grana": "giocatore, giornata",
+     "altri_usi": [
+      "Scheda di contesto",
+      "Prova R-ROSSO-1"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "25 squalifiche registrate",
+     "arrivo": [
+      {
+       "per": "Assenze dei titolari offensivi",
+       "quando": "dopo la MD23",
+       "cosa": "Togliere forza all'attacco quando manca chi segna",
+       "modelli": [],
+       "scritto": "Registro delle prove, § G4, ipotesi «per squadra»"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "infortuni",
+     "nome": "Infortunati e indisponibili",
+     "semplice": "Il buco più grosso: il programma gira ogni mattina ma il piano gratuito non copre questa stagione.",
+     "fonti": [
+      "api-football"
+     ],
+     "grana": "giocatore, giorno",
+     "altri_usi": [
+      "Oggi li ricaviamo a mano da formazioni probabili e scheda di contesto"
+     ],
+     "nota": null,
+     "stato": "manca",
+     "rotto": true,
+     "modelli": [],
+     "tramite": [],
+     "quanti": null,
+     "arrivo": [
+      {
+       "per": "Modello formazioni (F5)",
+       "quando": "serve prima una fonte: piano a pagamento o un'altra",
+       "cosa": "Togliere forza alla squadra quando manca un titolare",
+       "modelli": [],
+       "scritto": "Punto di ripartenza, § 2b, dati per le idee"
+      }
+     ],
+     "voci": []
+    }
+   ]
+  },
+  {
+   "id": "contesto",
+   "nome": "Calendario e contesto",
+   "semplice": "Quello che succede intorno alla partita.",
+   "dati": [
+    {
+     "id": "orario",
+     "nome": "Data, ora, casa o trasferta, stadio",
+     "semplice": "Quando e dove si gioca. I modelli tengono separati i gol in casa e fuori; data e stadio da soli non li usano.",
+     "fonti": [
+      "lega-calendario"
+     ],
+     "grana": "partita",
+     "altri_usi": [
+      "Decide che cosa una previsione poteva sapere"
+     ],
+     "nota": null,
+     "stato": "usato",
+     "rotto": false,
+     "modelli": [
+      "FIR-BASE-v1.0",
+      "FIR-PRIOR-v0.1",
+      "FIR-XGATT-v0.2",
+      "FIR-OPP-v0.1",
+      "FIR-STYLE-v0.1",
+      "FIR-STYLE-v0.2",
+      "FIR-PK-v0.1",
+      "FIR-PKS-v0.1",
+      "FIR-XG-v0.1",
+      "FIR-GXG-v0.1",
+      "FIR-SOT-v0.1",
+      "FIR-SOTK-v0.1",
+      "FIR-TEAM-v0.1",
+      "FIR-CORNERS-v0.1",
+      "FIR-CARDS-v0.1",
+      "FIR-CORNERS-BASE-v0.1",
+      "FIR-CARDS-BASE-v0.1"
+     ],
+     "tramite": [
+      "FIR-HYB-v0.1",
+      "FIR-ENS-v0.1"
+     ],
+     "quanti": "380 partite della stagione in calendario",
+     "arrivo": [],
+     "voci": []
+    },
+    {
+     "id": "riposo",
+     "nome": "Giorni di riposo, coppe europee, trasferte",
+     "semplice": "Chi ha giocato in settimana e chi no. I giorni fra due partite di campionato si ricavano dal calendario; le coppe non sono raccolte.",
+     "fonti": [],
+     "grana": "partita",
+     "altri_usi": [],
+     "nota": null,
+     "stato": "manca",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": null,
+     "arrivo": [
+      {
+       "per": "Contesto: calendario e fatica",
+       "quando": "da registrare",
+       "cosa": "Correggere la previsione o fidarsi meno quando una squadra è stanca",
+       "modelli": [],
+       "scritto": "Registro delle prove, § R-RACCOLTA, riga C6"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "elo",
+     "nome": "Forza delle squadre secondo una classifica esterna (Elo)",
+     "semplice": "Un voto alla forza di ogni squadra che non dipende dai nostri gol.",
+     "fonti": [],
+     "grana": "partita",
+     "altri_usi": [],
+     "nota": null,
+     "stato": "manca",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": null,
+     "arrivo": [
+      {
+       "per": "Nuovo modello per «chi vince»",
+       "quando": "da registrare",
+       "cosa": "Una forza indipendente da confrontare e mescolare con la nostra",
+       "modelli": [],
+       "scritto": "Registro delle prove, § G4, dati in ordine di valore"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "rose",
+     "nome": "Valore delle rose",
+     "semplice": "Quanto valgono sul mercato i giocatori di ogni squadra.",
+     "fonti": [],
+     "grana": "partita",
+     "altri_usi": [],
+     "nota": null,
+     "stato": "manca",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": null,
+     "arrivo": [
+      {
+       "per": "Idea «rosa più forte»",
+       "quando": "fonte da scegliere dopo la MD23",
+       "cosa": "Vedere se la rosa più ricca vince più di quanto dicano i risultati",
+       "modelli": [],
+       "scritto": "Punto di ripartenza, § 2b, dati per le idee"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "notizie",
+     "nome": "Notizie e umore",
+     "semplice": "Contestazioni, mercato, dichiarazioni: raccolte in una scheda prima della giornata.",
+     "fonti": [
+      "stampa"
+     ],
+     "grana": "partita, prima del via",
+     "altri_usi": [
+      "Scheda di contesto letta da noi, senza effetto sui numeri"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "2 schede (giornate 15, 16)",
+     "arrivo": [
+      {
+       "per": "Strato «Segnali», separato dai modelli",
+       "quando": "da decidere",
+       "cosa": "Un bonus o una penalità sopra le probabilità, senza toccare le previsioni pure",
+       "modelli": [],
+       "scritto": "Idee e decisioni, § Design «Segnali»"
+      }
+     ],
+     "voci": []
+    }
+   ]
+  },
+  {
+   "id": "quote",
+   "nome": "Quote dei bookmaker",
+   "semplice": "Il prezzo del mercato. Per scelta nessun modello di forecast le usa: servono a misurare i modelli e a decidere le giocate.",
+   "dati": [
+    {
+     "id": "q-anticipate",
+     "nome": "Quote qualche giorno prima",
+     "semplice": "Chi vince, più o meno 2,5 gol, handicap.",
+     "fonti": [
+      "fd-anticipate",
+      "fd-stagione",
+      "odds-api"
+     ],
+     "grana": "partita",
+     "altri_usi": [
+      "Metro di tutti i modelli: siamo meglio o peggio di Pinnacle?",
+      "Movimento delle quote"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "24.534 quote da football-data",
+     "arrivo": [
+      {
+       "per": "Prova H-CLV-SOT",
+       "quando": "già registrata, fase F2 del piano",
+       "cosa": "Vedere se la differenza fra modello e prima quota anticipa dove andrà il prezzo",
+       "modelli": [],
+       "scritto": "Piano di sviluppo, § 3, uso U11"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "q-chiusura",
+     "nome": "Quote appena prima del via",
+     "semplice": "Le ultime quote, le più precise.",
+     "fonti": [
+      "odds-api",
+      "fd-stagione"
+     ],
+     "grana": "partita",
+     "altri_usi": [
+      "Metro di tutti i modelli: siamo meglio o peggio di Pinnacle?",
+      "CLV: le giocate avevano una quota migliore di quella finale?",
+      "Saggio, Furbo, Grillo e Geppetto"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "24.467 quote da football-data",
+     "arrivo": [],
+     "voci": []
+    },
+    {
+     "id": "q-lab",
+     "nome": "Quote del laboratorio",
+     "semplice": "Vincente, doppia chance, gol totali, entrambe segnano: le quote a cui giocano i conti.",
+     "fonti": [
+      "odds-api"
+     ],
+     "grana": "partita",
+     "altri_usi": [
+      "Tutti i conti del laboratorio"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": "2.140 quote in 22 letture",
+     "arrivo": [],
+     "voci": []
+    },
+    {
+     "id": "q-ombra",
+     "nome": "Quote del secondo fornitore",
+     "semplice": "Pinnacle e 1xBet da un'altra fonte, più angoli e cartellini. Salvate, non caricate nel database.",
+     "fonti": [
+      "oddspapi"
+     ],
+     "grana": "partita",
+     "altri_usi": [
+      "Chiusura delle giornate 1-15 per i conti del Saggio",
+      "Confronto con la fonte principale"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": null,
+     "arrivo": [
+      {
+       "per": "Metro per CORNERS e CARDS",
+       "quando": "quando si scrive il caricatore",
+       "cosa": "Confrontare i modelli di angoli e cartellini col mercato",
+       "modelli": [
+        "FIR-CORNERS-v0.1",
+        "FIR-CARDS-v0.1"
+       ],
+       "scritto": "Piano di sviluppo, § 6, fase F6"
+      }
+     ],
+     "voci": []
+    },
+    {
+     "id": "q-svizzere",
+     "nome": "Quote di un bookmaker svizzero",
+     "semplice": "Salvate per capire se paga meglio o peggio di Pinnacle alla stessa ora.",
+     "fonti": [
+      "sporttip"
+     ],
+     "grana": "partita",
+     "altri_usi": [
+      "Prova R-CANALE-1, conta dalla MD17"
+     ],
+     "nota": null,
+     "stato": "altro",
+     "rotto": false,
+     "modelli": [],
+     "tramite": [],
+     "quanti": null,
+     "arrivo": [
+      {
+       "per": "Decisione su dove giocare",
+       "quando": "a fine prova R-CANALE-1",
+       "cosa": "Dire se questo canale vale la pena",
+       "modelli": [],
+       "scritto": "Registro delle prove, § R-CANALE-1"
+      }
+     ],
+     "voci": []
+    }
+   ]
+  }
+ ],
+ "modelli": [
+  {
+   "id": "FIR-BASE-v1.0",
+   "nome": "BASE",
+   "semplice": "Solo gol fatti e subiti. È congelato: è il metro degli altri.",
+   "ruolo": "metro",
+   "tramite": []
+  },
+  {
+   "id": "FIR-PRIOR-v0.1",
+   "nome": "PRIOR",
+   "semplice": "BASE che parte dalla stagione scorsa, se l'allenatore è lo stesso.",
+   "ruolo": "prova",
+   "tramite": []
+  },
+  {
+   "id": "FIR-HYB-v0.1",
+   "nome": "HYB",
+   "semplice": "Chi vince da PRIOR, quanti gol da BASE.",
+   "ruolo": "prova",
+   "tramite": [
+    "FIR-BASE-v1.0",
+    "FIR-PRIOR-v0.1"
+   ]
+  },
+  {
+   "id": "FIR-XGATT-v0.2",
+   "nome": "XGATT",
+   "semplice": "Gol più xG in attacco; la difesa resta sui gol subiti.",
+   "ruolo": "prova",
+   "tramite": []
+  },
+  {
+   "id": "FIR-OPP-v0.1",
+   "nome": "OPP",
+   "semplice": "Gol pesati per la forza dell'avversario.",
+   "ruolo": "prova",
+   "tramite": []
+  },
+  {
+   "id": "FIR-STYLE-v0.1",
+   "nome": "STYLE 1",
+   "semplice": "PRIOR più l'incrocio fra 4 stili di gioco, fermi alla stagione scorsa.",
+   "ruolo": "prova",
+   "tramite": []
+  },
+  {
+   "id": "FIR-STYLE-v0.2",
+   "nome": "STYLE 2",
+   "semplice": "Come STYLE 1, ma lo stile si aggiorna con le statistiche di questa stagione.",
+   "ruolo": "prova",
+   "tramite": []
+  },
+  {
+   "id": "FIR-PK-v0.1",
+   "nome": "PK",
+   "semplice": "PRIOR più prudente: si fida meno delle poche partite giocate.",
+   "ruolo": "prova",
+   "tramite": []
+  },
+  {
+   "id": "FIR-PKS-v0.1",
+   "nome": "PKS",
+   "semplice": "PK con gli stili di STYLE 1.",
+   "ruolo": "prova",
+   "tramite": [
+    "FIR-STYLE-v0.1"
+   ]
+  },
+  {
+   "id": "FIR-XG-v0.1",
+   "nome": "XG",
+   "semplice": "La forza di una squadra viene dagli xG fatti e subiti.",
+   "ruolo": "prova",
+   "tramite": []
+  },
+  {
+   "id": "FIR-GXG-v0.1",
+   "nome": "GXG",
+   "semplice": "Metà gol, metà xG.",
+   "ruolo": "prova",
+   "tramite": []
+  },
+  {
+   "id": "FIR-SOT-v0.1",
+   "nome": "SOT",
+   "semplice": "La forza viene dai tiri in porta fatti e subiti.",
+   "ruolo": "prova",
+   "tramite": []
+  },
+  {
+   "id": "FIR-SOTK-v0.1",
+   "nome": "SOTK",
+   "semplice": "SOT più prudente.",
+   "ruolo": "prova",
+   "tramite": []
+  },
+  {
+   "id": "FIR-ENS-v0.1",
+   "nome": "ENS",
+   "semplice": "La media di quattro modelli.",
+   "ruolo": "prova",
+   "tramite": [
+    "FIR-PRIOR-v0.1",
+    "FIR-SOT-v0.1",
+    "FIR-STYLE-v0.1",
+    "FIR-XG-v0.1"
+   ]
+  },
+  {
+   "id": "FIR-TEAM-v0.1",
+   "nome": "TEAM",
+   "semplice": "Gol, tiri e tiri in porta insieme, tarati sulle stagioni passate.",
+   "ruolo": "prova",
+   "tramite": []
+  },
+  {
+   "id": "FIR-CORNERS-v0.1",
+   "nome": "CORNERS",
+   "semplice": "Prevede gli angoli da angoli e tiri.",
+   "ruolo": "prova",
+   "tramite": []
+  },
+  {
+   "id": "FIR-CARDS-v0.1",
+   "nome": "CARDS",
+   "semplice": "Prevede i cartellini gialli da gialli e falli.",
+   "ruolo": "prova",
+   "tramite": []
+  },
+  {
+   "id": "FIR-CORNERS-BASE-v0.1",
+   "nome": "CORNERS-BASE",
+   "semplice": "Solo la media di angoli del campionato: il metro di CORNERS.",
+   "ruolo": "metro",
+   "tramite": []
+  },
+  {
+   "id": "FIR-CARDS-BASE-v0.1",
+   "nome": "CARDS-BASE",
+   "semplice": "Solo la media di gialli del campionato: il metro di CARDS.",
+   "ruolo": "metro",
+   "tramite": []
+  },
+  {
+   "id": "FIR-LEADER-v0.1",
+   "nome": "LEADER",
+   "semplice": "Per ogni tipo di giocata usa il modello primo in classifica. Non ha dati suoi.",
+   "ruolo": "sceglie",
+   "tramite": [
+    "FIR-BASE-v1.0",
+    "FIR-ENS-v0.1",
+    "FIR-GXG-v0.1",
+    "FIR-HYB-v0.1",
+    "FIR-OPP-v0.1",
+    "FIR-PK-v0.1",
+    "FIR-PKS-v0.1",
+    "FIR-PRIOR-v0.1",
+    "FIR-SOT-v0.1",
+    "FIR-SOTK-v0.1",
+    "FIR-STYLE-v0.1",
+    "FIR-STYLE-v0.2",
+    "FIR-TEAM-v0.1",
+    "FIR-XG-v0.1",
+    "FIR-XGATT-v0.2"
+   ]
+  }
+ ]
+}

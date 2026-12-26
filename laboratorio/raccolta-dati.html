@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FIR — Raccolta dati</title>
+<meta name="claude:search" content="Pagina «Raccolta dati» del laboratorio FIR: tutti i dati raccolti sulla Serie A divisi per concetto, con fonte, modo di raccolta, modelli di forecast che li usano e punto di arrivo. Elenchi che si aprono, quattro viste.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="../assets/base.css?v=2457e73b">
+<link rel="stylesheet" href="raccolta-dati.css?v=1cfcd85f">
+</head>
+<body>
+<header class="sito-barra">
+  <nav aria-label="Pagine di FIR"><a class="sito-marchio" href="../index.html">FIR</a><a href="../laboratorio/index.html">Laboratorio giocate</a><a href="../laboratorio/raccolta-dati.html" aria-current="page">Raccolta dati</a><a href="../modelli/index.html">Modelli<span class="sito-lungo">, dati e benchmark</span></a><a href="../saggio/index.html"><span><span class="sito-lungo">Il </span>Saggio, <span class="sito-lungo">lo </span>Stolto, <span class="sito-lungo">il </span>Furbo</span></a></nav>
+</header>
+<main id="dash-root" class="rd">
+  <h1>Raccolta dati</h1>
+  <p class="rd-guida">Che cosa raccogliamo sulle partite, da dove arriva, quali modelli di forecast lo usano oggi e dove vogliamo arrivare. Tocca una riga per aprirla.</p>
+  <div id="rd-riepilogo" class="rd-riepilogo" role="group" aria-label="Filtra per stato"></div>
+  <p id="rd-breve" class="rd-breve"></p>
+  <div class="rd-comandi">
+    <div class="rd-viste" role="tablist" aria-label="Come guardare i dati">
+      <button role="tab" id="t-concetti" data-vista="concetti" aria-controls="rd-vista">Per concetto</button>
+      <button role="tab" id="t-modelli" data-vista="modelli" aria-controls="rd-vista">Per modello</button>
+      <button role="tab" id="t-arrivo" data-vista="arrivo" aria-controls="rd-vista">Punto di arrivo</button>
+      <button role="tab" id="t-fonti" data-vista="fonti" aria-controls="rd-vista">Fonti</button>
+    </div>
+    <div class="rd-filtri">
+      <input type="search" id="rd-cerca" placeholder="Cerca: xG, tiri, possesso…" aria-label="Cerca un dato" autocomplete="off">
+      <button type="button" id="rd-tutto" class="rd-bottone">Apri tutto</button>
+    </div>
+  </div>
+  <div id="rd-vista" role="tabpanel" aria-live="off"><p class="rd-muto">Carico i dati…</p></div>
+</main>
+<footer class="sito-piede">
+  <p>Questa pagina nasce dal registro dei dati di FIR. Un controllo lo confronta con il database, con i parametri dei modelli e con i programmi di raccolta: se non coincidono, la pagina non si aggiorna.</p>
+  <p id="rd-data"></p>
+</footer>
+<script src="raccolta-dati.js?v=53cc8f00"></script>
+</body>
+</html>
