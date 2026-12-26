@@ -154,7 +154,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 @media print { .sito-sotto { display: none; } }
 
-/* 26/12: la versione di FIR in fondo a destra nella barra (sul telefono non c'è posto: sta in Home e in fondo a ogni pagina).
+/* 26/12: la versione di FIR in fondo a destra nella barra (sul telefono non c'è posto: sta nei titoli e in fondo a ogni pagina).
    Il numero lo scrive FIR/tools/fir_release.py, mai a mano. */
 .sito-barra .sito-versione { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) { .sito-barra .sito-versione { display: none; } }
+/* la versione nel titolo, un po' più piccola di «(Forse I Ripiamo)» */
+.sito-titolo-v { font-weight: 400; font-size: max(0.5em, 12px); color: var(--color-fg-muted); white-space: nowrap; text-decoration: none; font-variant-numeric: tabular-nums; }
+.sito-titolo-v:hover { color: var(--color-fg); text-decoration: underline; }
