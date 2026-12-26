@@ -21,48 +21,56 @@ const giorno = t => roma({weekday: 'long'}).format(new Date(t)), quandoE = t => 
 const valore = (p, s, k) => p[k][s] * p.pc[s] - 1;
 let G, P, M;   // la giornata, le partite in ordine di orario, i nomi dei due momenti confrontati
 
-/* ── grafico di una probabilità nella settimana ── */
-function grafico(box, p, s) {
-  const S = p.serie.filter(r => r[1][s] != null).map(r => [+new Date(r[0]), 100 * r[1][s]]), via = +new Date(p.via), chiude = via - 24e5;
-  S.push([chiude, 100 * p.pc[s]]); S.sort((a, b) => a[0] - b[0]);
-  box.innerHTML = `<b>Quanto era probabile: ${esito(p, s)}</b><svg role="img" aria-label="Probabilità di ${esito(p, s)}: ${M.prima} ${perc(p.mer[s])}, quando giochiamo ${perc(p.ven[s])}, chiusura ${perc(p.pc[s])}. I nostri modelli: ${perc(p.mod[s])}."></svg><div class="tip" hidden></div><small>Probabilità giusta secondo Pinnacle, tolto il suo margine.</small>`;
-  const v = $('svg', box), tip = $('.tip', box);
+/* ── grafico a gradini di un valore nella settimana, con una riga di confronto e dei punti segnati ──
+   c: {titolo, aria, nota, S: [[ora, valore]], fine, riga: {y, testo}, punti: [[ora, valore, testo]], passo(ampiezza), asse(v), dire(v), piu} */
+function traccia(box, c) {
+  box.innerHTML = `<b>${c.titolo}</b><svg role="img" aria-label="${c.aria}"></svg><div class="tip" hidden></div><small>${c.nota}</small>`;
+  const v = $('svg', box), tip = $('.tip', box), S = c.S;
   const disegna = () => {
     const W = v.clientWidth, H = 250; if (!W) return;
-    const l = 40, r = 14, t = 26, b = 26, mod = 100 * p.mod[s], ys = S.map(d => d[1]).concat(mod), lo = Math.floor(Math.min(...ys) - 2), hi = Math.ceil(Math.max(...ys) + 3), x0 = S[0][0], x1 = via;
-    const X = m => l + (m - x0) / (x1 - x0) * (W - l - r), Y = q => t + (hi - q) / (hi - lo) * (H - t - b), passo = hi - lo > 40 ? 10 : 5; let o = '';
-    for (let q = Math.ceil(lo / passo) * passo; q <= hi; q += passo) o += `<line x1="${l}" x2="${W - r}" y1="${Y(q)}" y2="${Y(q)}" stroke="#e8e4da"/><text x="${l - 6}" y="${Y(q) + 4}" text-anchor="end" fill="#6b675f">${q}%</text>`;
+    const l = 40, r = 14, t = 26, b = 26, ys = S.map(d => d[1]).concat(c.riga.y), lo = Math.min(...ys) - 2 * c.piu, hi = Math.max(...ys) + 3 * c.piu, x0 = S[0][0], x1 = c.fine;
+    const X = m => l + (m - x0) / (x1 - x0) * (W - l - r), Y = q => t + (hi - q) / (hi - lo) * (H - t - b), passo = c.passo(hi - lo); let o = '';
+    for (let k = Math.ceil(lo / passo); k * passo <= hi; k++) o += `<line x1="${l}" x2="${W - r}" y1="${Y(k * passo)}" y2="${Y(k * passo)}" stroke="#e8e4da"/><text x="${l - 6}" y="${Y(k * passo) + 4}" text-anchor="end" fill="#6b675f">${c.asse(k * passo)}</text>`;
     // mezzanotte italiana di ogni giorno, anche a cavallo dell'ora legale
-    const ore = m => +roma({hour: 'numeric', hourCycle: 'h23'}).format(m);
-    for (let m = Math.ceil(x0 / 36e5) * 36e5; m < x1; m += 36e5) if (ore(m) === 0) {
-      if (X(m) + 36 < W) o += `<text x="${X(m) + 4}" y="${H - 6}" fill="#6b675f">${roma({weekday: 'short'}).format(m)}</text>`;
+    const ore = m => +roma({hour: 'numeric', hourCycle: 'h23'}).format(m), giorni = []; for (let m = Math.ceil(x0 / 36e5) * 36e5; m < x1; m += 36e5) if (ore(m) === 0) giorni.push(m);
+    const largo = (W - l - r) / ((x1 - x0) / 864e5), lunga = (x1 - x0) / 864e5 > 8, ogni = Math.ceil((lunga ? 46 : 36) / largo);
+    giorni.forEach((m, i) => {
+      if (i % ogni === 0 && X(m) + 40 < W) o += `<text x="${X(m) + 4}" y="${H - 6}" fill="#6b675f">${lunga ? roma({day: 'numeric', month: 'numeric'}).format(m).replace(/^0|(?<=\/)0/g, '') : roma({weekday: 'short'}).format(m)}</text>`;
       o += `<line x1="${X(m)}" x2="${X(m)}" y1="${H - b}" y2="${H - b + 5}" stroke="#cfcabd"/>`;
-    }
-    const sm = mod < S[0][1] ? 18 : -7, alone = 'stroke="#fbfaf7" stroke-width="4" paint-order="stroke"';
-    o += `<line x1="${l}" x2="${W - r}" y1="${Y(mod)}" y2="${Y(mod)}" stroke="var(--ara)" stroke-width="2" stroke-dasharray="6 4"/><text x="${l + 4}" y="${Y(mod) + sm}" fill="#1f1e1b" ${alone}>i nostri modelli: ${n(mod, 0)}%</text>`;
+    });
+    const sm = c.riga.y < S[0][1] ? 18 : -7, alone = 'stroke="#fbfaf7" stroke-width="4" paint-order="stroke"';
+    o += `<line x1="${l}" x2="${W - r}" y1="${Y(c.riga.y)}" y2="${Y(c.riga.y)}" stroke="var(--ara)" stroke-width="2" stroke-dasharray="6 4"/><text x="${l + 4}" y="${Y(c.riga.y) + sm}" fill="#1f1e1b" ${alone}>${c.riga.testo}</text>`;
     let linea = 'M' + X(S[0][0]) + ' ' + Y(S[0][1]); for (let i = 1; i < S.length; i++) linea += 'H' + X(S[i][0]) + 'V' + Y(S[i][1]);
-    o += `<path d="${linea}" fill="none" stroke="var(--blu)" stroke-width="2"/>`;
+    o += `<path d="${linea}H${X(c.punti.at(-1)[0])}" fill="none" stroke="var(--blu)" stroke-width="2"/>`;
     const a = m => { let y = S[0][1]; for (const d of S) if (d[0] <= m) y = d[1]; return y; };
-    const punti = [[+new Date(G.momenti.mer), M.prima, p.mer[s]], [+new Date(G.momenti.ven), 'giochiamo', p.ven[s]], [chiude, 'chiusura', p.pc[s]]];
-    // etichette: sopra o sotto il punto, dalla parte dove non toccano la riga dei modelli né le altre
-    const Q = punti.map(([m, tx, q], i) => ({x: X(m) + (i === 2 ? 8 : 0), y: Y(100 * q), t: tx + ' ' + n(100 * q, 0) + '%', a: i === 2 ? 'end' : 'middle'})), usa = [{x: l + 4, w: 150, y: Y(mod) + sm}];
-    for (let m = x0; m < x1; m += (x1 - x0) / 80) usa.push({x: X(m) - 2, w: 4, y: Y(a(m)) + 5, h: 8}); usa.push({x: l, w: W - l - r, y: Y(mod) + 4, h: 6});
+    // etichette: sopra o sotto il punto, dalla parte dove non toccano la linea, la riga di confronto né le altre
+    const Q = c.punti.map(([m, y, testo], i) => ({x: X(m) + (i === 2 ? 8 : 0), y: Y(y), t: testo, a: i === 2 ? 'end' : X(m) < l + 40 ? 'start' : 'middle'})), usa = [{x: l + 4, w: c.riga.testo.length * 7, y: Y(c.riga.y) + sm}];
+    for (let m = x0; m < x1; m += (x1 - x0) / 80) usa.push({x: X(m) - 2, w: 4, y: Y(a(m)) + 5, h: 8}); usa.push({x: l, w: W - l - r, y: Y(c.riga.y) + 4, h: 6});
     for (let i = 1; i < S.length; i++) { const u = Y(S[i - 1][1]), z = Y(S[i][1]); if (Math.abs(u - z) > 12) usa.push({x: X(S[i][0]) - 3, w: 6, y: Math.max(u, z), h: Math.abs(u - z)}); }
     [2, 0, 1].forEach(i => {
-      const q = Q[i], w = q.t.length * 7.3 + 6; q.px = q.a === 'end' ? q.x - 8 : q.x; if (q.a === 'middle' && q.x + w / 2 > W) { q.a = 'end'; q.x = W; }
-      const x = q.a === 'end' ? q.x - w : q.x - w / 2; let me = null;
-      for (const d of [-12, 22, -28, 38, -44, 54]) { const y = q.y + d; if (y < 12 || y > H - b - 2) continue; const c = usa.reduce((k, u) => k + (x < u.x + u.w && u.x < x + w && y > u.y - (u.h || 15) && u.y > y - 15 ? (u.k || (u.w > 4 ? 20 : 1)) : 0), Math.abs(d) / 14); if (!me || c < me[0]) me = [c, y]; }
+      const q = Q[i], w = q.t.length * 7.3 + 6; q.px = i === 2 ? q.x - 8 : q.x; if (q.a === 'middle' && q.x + w / 2 > W) { q.a = 'end'; q.x = W; }
+      const x = q.a === 'end' ? q.x - w : q.a === 'start' ? q.x : q.x - w / 2; let me = null;
+      for (const d of [-12, 22, -28, 38, -44, 54]) { const y = q.y + d; if (y < 12 || y > H - b - 2) continue; const k = usa.reduce((s, u) => s + (x < u.x + u.w && u.x < x + w && y > u.y - (u.h || 15) && u.y > y - 15 ? (u.k || (u.w > 4 ? 20 : 1)) : 0), Math.abs(d) / 14); if (!me || k < me[0]) me = [k, y]; }
       q.ly = me ? me[1] : q.y - 12; usa.push({x, w, y: q.ly, k: 60});
     });
     Q.forEach(q => o += `<circle cx="${q.px}" cy="${q.y}" r="5" fill="var(--blu)" stroke="#fbfaf7" stroke-width="2"/><text x="${q.x}" y="${q.ly}" text-anchor="${q.a}" fill="#1f1e1b" ${alone}>${q.t}</text>`);
     v.innerHTML = o;
     v.onpointermove = e => {
       const q = v.getBoundingClientRect(), x = (e.clientX - q.left) * W / q.width, m = x0 + (x - l) / (W - l - r) * (x1 - x0); if (m < x0 || m > x1) return;
-      tip.hidden = false; tip.textContent = roma({weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'}).format(m) + ': ' + n(a(m)) + '%'; tip.style.left = Math.min(Math.max(0, X(m) - 60), W - 150) + 'px'; tip.style.top = Math.max(0, Y(a(m)) - 14) + 'px';
+      tip.hidden = false; tip.textContent = roma({weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'}).format(m) + ': ' + c.dire(a(m)); tip.style.left = Math.min(Math.max(0, X(m) - 60), W - 150) + 'px'; tip.style.top = Math.max(0, Y(a(m)) - 14) + 'px';
     };
     v.onpointerleave = () => tip.hidden = true;
   };
   new ResizeObserver(disegna).observe(v);
+}
+const chiusura = p => +new Date(p.via) - 24e5;
+
+function grafico(box, p, s) {
+  const S = p.serie.filter(r => r[1][s] != null).map(r => [+new Date(r[0]), 100 * r[1][s]]).concat([[chiusura(p), 100 * p.pc[s]]]).sort((a, b) => a[0] - b[0]);
+  traccia(box, {titolo: 'Quanto era probabile: ' + esito(p, s), S, fine: +new Date(p.via), piu: 1, nota: 'Probabilità giusta secondo Pinnacle, tolto il suo margine.',
+    aria: `Probabilità di ${esito(p, s)}: ${M.prima} ${perc(p.mer[s])}, quando giochiamo ${perc(p.ven[s])}, chiusura ${perc(p.pc[s])}. I nostri modelli: ${perc(p.mod[s])}.`,
+    riga: {y: 100 * p.mod[s], testo: `i nostri modelli: ${perc(p.mod[s], 0)}`}, passo: a => a > 40 ? 10 : 5, asse: v => v + '%', dire: v => n(v) + '%',
+    punti: [[+new Date(G.momenti.mer), 100 * p.mer[s], `${M.prima} ${perc(p.mer[s], 0)}`], [+new Date(G.momenti.ven), 100 * p.ven[s], `giochiamo ${perc(p.ven[s], 0)}`], [chiusura(p), 100 * p.pc[s], `chiusura ${perc(p.pc[s], 0)}`]]});
 }
 
 /* ── le parti della pagina ── */
@@ -86,6 +94,26 @@ function trePartite(T) {
   $$('.graf', id('tre')).forEach((e, i) => grafico(e, P.find(p => p.casa === T.tre[i].partita), T.tre[i].esito));
 }
 
+function esempi() {
+  const REGOLA = {guida: 'La giocata più usata', migliore: 'Il prezzo migliore', peggiore: 'Il prezzo peggiore', movimento: 'La quota che si è mossa di più'}, presa = +new Date(G.momenti.ven);
+  const dati = G.esempi.map(e => ({e, p: G.partite.find(p => p.id === e.f), Q: [e.serie[0][1], e.q, e.serie.at(-1)[1]]})), giorno1 = roma({weekday: 'long', day: 'numeric', month: 'long'});
+  id('quote').innerHTML = `<div class="due"><p>Sono due domande diverse. <b>Abbiamo vinto?</b> Lo decide il risultato, ed è uguale in qualsiasi momento tu giochi. <b>Abbiamo comprato bene?</b> Lo decide la quota presa, confrontata con quella giusta alla chiusura.</p>
+    <p>Nei grafici la linea è la quota di 1xBet. Quando il mercato ci crede di più, la quota scende. Sopra la riga tratteggiata il prezzo era buono, sotto era caro. Se la quota scende dopo la tua giocata, hai fatto bene a non aspettare.</p></div>
+    <div class="quattro">${dati.map(({e, p, Q}) => {
+      const giusta = 1 / e.pc, top = Math.max(...Q), qui = Q.indexOf(top), dove = ['alla prima quota', 'quando abbiamo giocato noi', 'alla chiusura'][qui], uguali = Math.max(...Q) - Math.min(...Q) < .01;
+      const soldi = q => e.w ? euro(100 * (q - 1)) : euro(-100), riga = (t, q, noi) => `<tr class="${noi ? 'noi' : ''}"><td>${t}</td><td class="r">${quota(q)}</td><td class="r ${e.w ? 'ok' : 'bad'}">${soldi(q)}</td><td class="r ${tono(Math.round(1000 * (q * e.pc - 1)))}">${segno(100 * (q * e.pc - 1))}%</td></tr>`;
+      return `<article><small>${REGOLA[e.regola]}</small><h3>${nome(p)} ${fin(p.ris)}: ${esito(p, e.se)}</h3><div class="graf"></div>
+        <table><thead><tr><th>Se giocavi</th><th class="r">Quota</th><th class="r">Con 100 €</th><th class="r">Quanto valeva</th></tr></thead><tbody>${riga('alla prima quota, ' + giorno1.format(new Date(e.serie[0][0])), Q[0])}${riga('con noi, ' + giorno1.format(presa), Q[1], true)}${riga('alla chiusura', Q[2])}</tbody></table>
+        <p><b>Abbiamo vinto?</b> ${e.w ? `<b class="ok">Sì.</b> Si vinceva in ogni momento: cambiava solo l'incasso.` : `<b class="bad">No.</b> Si perdeva in ogni momento: giocare prima o dopo non salvava la giocata.`}</p>
+        <p><b>Abbiamo comprato bene?</b> ${e.clv > .005 ? '<b class="ok">Sì.</b>' : e.clv < -.005 ? '<b class="bad">No.</b>' : '<b>Quasi alla pari.</b>'} La quota giusta era ${n(giusta, 2)}, noi abbiamo preso ${quota(e.q)}. ${uguali ? 'La quota era quasi uguale in tutti e tre i momenti.' : `La quota più alta era ${dove}, ${quota(top)}${top * e.pc < 1 ? ', ma nemmeno quella bastava.' : '.'}`}</p></article>`;
+    }).join('')}</div><small>Gli esempi si scelgono da soli, sempre con la stessa regola, fra le giocate del laboratorio e una sola volta per partita: ${G.esempi[0].regola === 'guida' && /Roma/.test(nome(dati[0].p)) ? 'la giocata più usata nella partita della Roma' : 'la giocata più usata'}, il prezzo migliore, il peggiore, la quota che si è mossa di più. Così si vedono anche gli errori. La chiusura è circa 40 minuti prima del via.</small>`;
+  $$('.graf', id('quote')).forEach((box, i) => { const {e, p, Q} = dati[i], S = e.serie.map(r => [+new Date(r[0]), r[1]]), giusta = 1 / e.pc, amp = Math.max(...S.map(r => r[1]), giusta) - Math.min(...S.map(r => r[1]), giusta);
+    traccia(box, {titolo: 'Quanto pagava 1xBet', S, fine: +new Date(p.via), piu: amp / 12, nota: 'La riga tratteggiata è la quota giusta alla chiusura, secondo Pinnacle senza margine.',
+      aria: `Quota di ${esito(p, e.se)}: prima quota ${quota(Q[0])}, quando giochiamo ${quota(Q[1])}, chiusura ${quota(Q[2])}. Quota giusta ${n(giusta, 2)}.`, riga: {y: giusta, testo: `quota giusta ${n(giusta, 2)}`},
+      passo: a => [.05, .1, .2, .5, 1, 2, 5, 10].find(k => a / k <= 6) || 20, asse: v => n(v, 2), dire: v => quota(v),
+      punti: [[S[0][0], Q[0], `prima ${quota(Q[0])}`], [presa, Q[1], `giochiamo ${quota(Q[1])}`], [chiusura(p), Q[2], `chiusura ${quota(Q[2])}`]]}); });
+}
+
 function tabella(S) {
   const x = v => 100 * Math.min(v, .9) / .9;
   id('tabella').innerHTML = `<p>Per ogni partita, l'esito la cui probabilità è cambiata di più fra ${M.prima} e la chiusura, e la giocata più usata dal laboratorio. Tocca una partita per vedere il grafico.</p>
@@ -104,7 +132,7 @@ function tabella(S) {
 
 function bravi(S) {
   const pp = Object.fromEntries(P.map(p => [p.id, p])), bene = S.buone * 2 >= S.L.length, su = G.netto > 0;
-  const casella = (b, w, come) => { const Q = S.L.filter(l => (l.clv > 0) === b && l.w === w).sort((x, y) => y.n - x.n || y.conti - x.conti), [t, k] = giudizio(b, w); return `<div><span class="n">${Q.length}</span><b class="${k}">${t}</b><small>${come}.${Q[0] ? ` Esempio: ${nome(pp[Q[0].f])}, ${esito(pp[Q[0].f], Q[0].se)} a ${quota(Q[0].q)}` : ''}</small></div>`; };
+  const casella = (b, w, come) => { const Q = S.L.filter(l => (l.clv > 0) === b && l.w === w).sort((x, y) => y.n - x.n || y.conti - x.conti), E = Q.find(l => !G.mai_esempio.includes(l.f)), [t, k] = giudizio(b, w); return `<div><span class="n">${Q.length}</span><b class="${k}">${t}</b><small>${come}.${E ? ` Esempio: ${nome(pp[E.f])}, ${esito(pp[E.f], E.se)} a ${quota(E.q)}` : ''}</small></div>`; };
   id('bravi').innerHTML = `<div class="due"><div><h3>Abbiamo giocato bene?</h3><div class="risp ${bene ? 'ok' : 'bad'}">${bene ? su ? 'Sì, ed è andata bene.' : 'Sì, ma è andata male.' : su ? 'No, ma è andata bene.' : 'No, ed è andata male.'}</div>
     <p>Una giocata è <b>buona</b> se la quota presa è più alta di quella giusta alla chiusura. È <b>vinta</b> se esce il risultato. Sono due cose diverse.</p><p>Su ${S.vinte} scelte vinte, ${S.L.filter(l => l.clv > 0 && l.w).length} erano a un prezzo buono. Le altre costavano troppo e sono entrate lo stesso.</p></div>
     <div class="quad">${casella(true, true, 'Prezzo buono, vinta')}${casella(false, true, 'Prezzo cattivo, vinta')}${casella(true, false, 'Prezzo buono, persa')}${casella(false, false, 'Prezzo cattivo, persa')}</div></div>
@@ -200,7 +228,7 @@ async function mostraGiornata(md) {
   const a = giorno(G.momenti.mer), b = giorno(G.momenti.ven); M = a === b ? {prima: 'prima', dopo: 'dopo'} : {prima: a, dopo: b};
   const T = G.testi, L = G.scelte.filter(l => l.clv != null), S = {L, vinte: G.scelte.filter(l => l.w).length, buone: L.filter(l => l.clv > 0).length, attese: L.reduce((k, l) => k + l.pc, 0)};
   id('tutto').hidden = false; id('attesa').hidden = true; scelta.value = md;
-  testata(T, S); trePartite(T); tabella(S); bravi(S); prezzi(); verso(T); sezioneSe(T); domande(T); dettagli(T);
+  testata(T, S); trePartite(T); esempi(); tabella(S); bravi(S); prezzi(); verso(T); sezioneSe(T); domande(T); dettagli(T);
 }
 const errore = e => { console.error(e); id('attesa').hidden = false; id('attesa').textContent = "Non riesco a caricare l'analisi. Ricarica la pagina."; };
 const daIndirizzo = () => { const m = +location.hash.slice(1); mostraGiornata(indice.some(r => r.giornata === m) ? m : indice.at(-1).giornata).catch(errore); };
