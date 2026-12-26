@@ -1,8 +1,16 @@
 {
- "attuale": "2.4.2",
+ "attuale": "2.4.3",
  "dal": "2026-12-26",
- "ora": "11:39",
+ "ora": "12:12",
  "voci": [
+  {
+   "numero": "2.4.3",
+   "data": "2026-12-26",
+   "livello": "minor",
+   "cosa": "L'analisi della giornata si legge anche da principiante: ogni sezione dice che cosa è successo, mostra i dati e spiega come leggerli; gli esempi delle quote dicono quanto si incassava giocando prima o dopo; in cima, sei parole da sapere",
+   "dedotta": false,
+   "ritirata": false
+  },
   {
    "numero": "2.4.2",
    "data": "2026-12-26",
