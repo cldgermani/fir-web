@@ -198,9 +198,4 @@
 .fc-q-riga { display: grid; grid-template-columns: 10px 1fr auto 3.2em; gap: 6px; align-items: center; font-size: 13px; }
 .fc-q-riga b { text-align: right; }
 .fc-q-qui { margin: var(--cds-gap-md) 0; }
-#quote .fir-aiuto { margin: 0 0 var(--cds-gap-md); font-size: 14px; line-height: 1.5; max-width: 80ch; }
-#quote .fir-aiuto summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); padding: 4px 0; }
-#quote .fir-aiuto dl { margin: 6px 0 0; }
-#quote .fir-aiuto dt { font-weight: var(--cds-font-weight-medium); }
-#quote .fir-aiuto dd { margin: 0 0 8px; }
 .fc-q-sotto { margin-top: var(--cds-gap-sm); }

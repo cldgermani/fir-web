@@ -1,0 +1,17 @@
+/* FIR — aiuti alla lettura: una riga «Come si legge» sotto il titolo di grafici e tabelle, chiusa di partenza.
+   I testi stanno in aiuti.js; lo stesso formato si può scrivere anche a mano in una pagina. */
+#dash-root details.fir-aiuto { margin: 0 0 12px; padding: 0; border: 0; background: none; color: var(--color-fg); font-size: 13px; line-height: 1.5; max-width: 860px; }
+#dash-root details.fir-aiuto > summary { display: inline-flex; align-items: center; gap: 7px; box-sizing: border-box; min-height: 30px; padding: 3px 12px 3px 5px; border: 1px solid var(--color-border-line); border-radius: 999px; background: var(--color-panel); color: var(--color-fg); font-size: 12.5px; font-weight: 400; list-style: none; cursor: pointer; margin: 0; }
+#dash-root details.fir-aiuto > summary::-webkit-details-marker { display: none; }
+#dash-root details.fir-aiuto > summary::before { content: '?'; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--color-fg); color: #fff; font-size: 12px; font-weight: 600; line-height: 1; }
+#dash-root details.fir-aiuto[open] > summary::before { content: '×'; font-size: 15px; }
+#dash-root details.fir-aiuto > summary:hover { border-color: var(--color-fg-muted); }
+#dash-root details.fir-aiuto > dl { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 8px 14px; margin: 8px 0 0; padding: 12px 14px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); max-width: none; }
+#dash-root details.fir-aiuto dt { font-weight: 600; margin: 0; color: var(--color-fg); }
+#dash-root details.fir-aiuto dd { margin: 0; color: var(--color-fg); }
+@media (max-width: 600px) {
+  #dash-root details.fir-aiuto > summary { min-height: 40px; padding-right: 16px; }
+  #dash-root details.fir-aiuto > dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  #dash-root details.fir-aiuto dd + dt { margin-top: 8px; }
+}
+@media print { #dash-root details.fir-aiuto { display: none; } }
