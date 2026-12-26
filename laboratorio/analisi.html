@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FIR — Analisi della giornata</title>
+<meta name="claude:search" content="Pagina «Analisi della giornata» di FIR: per ogni giornata finita, com'è andata e perché. Le tappe, tre partite da capire, bravi o fortunati, giocate a prezzo buono, il mercato, che cosa sarebbe successo con altri risultati, che cosa abbiamo imparato.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="../assets/base.css?v=9fc11cdc">
+<link rel="stylesheet" href="../assets/aiuti.css?v=4b59ae51">
+<link rel="stylesheet" href="analisi.css?v=666c5e6a">
+</head>
+<body>
+<header class="sito-barra">
+  <nav class="sito-passi" aria-label="I cinque passi di FIR"><a class="sito-marchio" href="../index.html">FIR</a><a href="../laboratorio/raccolta-dati.html">Dati</a><a href="../modelli/index.html#modelli">Modelli</a><a href="../modelli/index.html#forecast">Forecast</a><a href="../modelli/index.html#sintesi">Benchmark</a><a href="../laboratorio/index.html" aria-current="page">Giocate</a></nav>
+  <a class="sito-versione" href="../release/index.html">FIR 2.3.4 · Release notes</a>
+</header>
+<nav class="sito-sotto" data-passo="giocate" aria-label="Pagine di Giocate"><a href="../laboratorio/index.html">Laboratorio</a><a href="../saggio/index.html">Saggio, Stolto, Furbo, Geppetto</a><a href="../laboratorio/analisi.html" aria-current="page">Analisi</a></nav>
+<main id="dash-root" class="an">
+  <div class="an-scelta"><label for="an-giornata">Analisi della giornata</label><select id="an-giornata"></select><span class="m" id="an-quando"></span></div>
+  <p id="an-attesa" class="m">Carico l'analisi…</p>
+  <div id="an-tutto" hidden>
+    <section><h1 id="an-titolo"></h1><p id="an-stato" class="m" hidden></p><div class="cifre" id="an-cifre"></div><p id="an-intro"></p></section>
+    <section><h2>Come ci siamo arrivati</h2><ol class="passi" id="an-passi"></ol></section>
+    <section><h2>Tre partite da capire</h2><div class="tre" id="an-tre"></div>
+      <details class="blocco"><summary>Tutte le partite in una tabella</summary><div id="an-tabella"></div></details></section>
+    <section><h2>Leggere le quote: prima, quando giochiamo, alla fine</h2><div id="an-quote"></div></section>
+    <section><h2 id="an-h-bravi">Bravi o fortunati?</h2><div id="an-bravi"></div></section>
+    <section><h2 id="an-h-prezzi">Quante volte compriamo a un prezzo buono</h2><div id="an-prezzi"></div></section>
+    <section><h2 id="an-h-verso">Il mercato ci ha dato ragione?</h2><div id="an-verso"></div></section>
+    <section><h2 id="an-h-se">Che cosa sarebbe successo se…</h2><div id="an-se"></div></section>
+    <section><h2>Le domande per capire</h2><div id="an-domande"></div></section>
+    <section><h2>Che cosa abbiamo imparato</h2><ol class="imp" id="an-imparato"></ol></section>
+    <section><h2>Per chi vuole i dettagli</h2><div id="an-dettagli"></div></section>
+  </div>
+</main>
+<footer class="sito-piede">
+  <p>Le quote giuste sono quelle di Pinnacle alla chiusura, circa 40 minuti prima del via, tolto il suo margine. Sono una stima, non la verità. I soldi sono virtuali.</p>
+  <p id="an-data"></p>
+  <p><a class="sito-versione" href="../release/index.html">FIR 2.3.4 · Release notes</a></p>
+</footer>
+<script src="analisi.js?v=d27464f8"></script>
+<script src="../assets/aiuti.js?v=0bfc67bb"></script>
+</body>
+</html>
