@@ -1,0 +1,42 @@
+/* FIR — pagina «Release notes» */
+.rn h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.rn p { margin: 0; }
+.rn-muto, .rn-data { color: var(--color-fg-muted); }
+.rn .rn-guida { color: var(--color-fg-muted); margin: 6px 0 18px; max-width: 80ch; }
+
+/* la versione in uso */
+.rn-ora { display: flex; flex-wrap: wrap; gap: 6px 28px; align-items: center; padding: 18px 20px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); min-height: 48px; }
+.rn-ora-numero { font-family: var(--font-anthropic-serif); font-size: 2.25rem; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rn-ora-cosa { font-size: 1.05rem; font-weight: var(--cds-font-weight-medium); }
+
+/* come si leggono i numeri */
+.rn-legenda { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 28px; margin: 18px 0; padding: 0; }
+.rn-legenda div { display: grid; gap: 2px; align-content: start; }
+.rn-legenda dt { display: flex; gap: 8px; align-items: baseline; }
+.rn-legenda dd { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.rn-legenda code { font: inherit; font-variant-numeric: tabular-nums; }
+.rn-livello { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); white-space: nowrap; }
+.rn-livello.versione, .rn-livello.major { color: var(--color-ok); font-weight: var(--cds-font-weight-medium); }
+.rn-livello.micro { color: var(--color-warn); }
+
+/* una famiglia per volta: a sinistra il numero, a destra che cosa è cambiato */
+.rn-gruppo { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 28px; padding: 20px 0; border-top: 1px solid var(--color-border-line); }
+.rn-capo { display: grid; gap: 1px; align-content: start; }
+.rn-capo h2 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.75rem; line-height: 1.1 !important; margin: 0; font-variant-numeric: tabular-nums; }
+.rn-data { font-size: var(--cds-font-size-caption); white-space: nowrap; }
+.rn-titolo { font-size: 1.05rem; font-weight: var(--cds-font-weight-medium); line-height: 1.4; max-width: 80ch; padding-top: 4px; }
+.rn-gruppo ol { list-style: none; margin: 10px 0 0; padding: 0; }
+.rn-gruppo li { display: grid; grid-template-columns: 64px minmax(0, 85ch) 76px 142px; gap: 0 16px; padding: 7px 0; border-top: 1px solid var(--color-border-line); align-items: baseline; }
+.rn-numero { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.rn-cosa { max-width: 85ch; }
+.rn-uso, .rn-ritirata { margin-left: 10px; padding: 1px 8px; border: 1px solid var(--color-ok); border-radius: 999px; color: var(--color-ok); font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+.rn-ritirata { border-color: var(--color-bad); color: var(--color-bad); }
+
+@media (max-width: 760px) {
+  .rn-ora { padding: 14px 16px; }
+  .rn-legenda { grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+  .rn-gruppo { grid-template-columns: minmax(0, 1fr); padding: 18px 0; }
+  .rn-capo { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; }
+  .rn-gruppo li { grid-template-columns: 60px auto minmax(0, 1fr); gap: 2px 12px; padding: 9px 0; }
+  .rn-gruppo li .rn-cosa { grid-column: 1 / -1; grid-row: 2; }
+}

@@ -153,3 +153,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .sito-passi a + a + a::before { content: none; }
 }
 @media print { .sito-sotto { display: none; } }
+
+/* 26/12: la versione di FIR in fondo a destra nella barra (sul telefono non c'è posto: sta in Home e in fondo a ogni pagina).
+   Il numero lo scrive FIR/tools/fir_release.py, mai a mano. */
+.sito-barra .sito-versione { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .sito-barra .sito-versione { display: none; } }

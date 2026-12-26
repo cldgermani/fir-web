@@ -1,0 +1,391 @@
+{
+ "attuale": "2.2.2",
+ "dal": "2026-12-26",
+ "ora": "08:50",
+ "voci": [
+  {
+   "numero": "2.2.2",
+   "data": "2026-12-26",
+   "livello": "minor",
+   "cosa": "Andamento dei modelli su 18 superfici, non più 3",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.2.1",
+   "data": "2026-12-26",
+   "livello": "minor",
+   "cosa": "Menu in cinque passi, numeri dei modelli alla MD16",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.2",
+   "data": "2026-12-26",
+   "livello": "major",
+   "cosa": "Vedi quali dati mancano o non sono ancora usati, e a che cosa serviranno",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.16",
+   "data": "2026-12-24",
+   "livello": "minor",
+   "cosa": "Tre modifiche: grafico riassuntivo con una riga per partita; conti nuovi e conti fermi segnati nel Laboratorio; la cifra di ogni partita torna col totale (prima una multipla vinta contava per intero in ogni sua partita)",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.15.1",
+   "data": "2026-12-21",
+   "livello": "micro",
+   "cosa": "Il tabellone non dice più «in corso» a giornata finita",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.15",
+   "data": "2026-12-20",
+   "livello": "minor",
+   "cosa": "Geppetto, e il confronto con lui per ogni conto",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.14",
+   "data": "2026-12-20",
+   "livello": "minor",
+   "cosa": "Tre impaginazioni",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.13",
+   "data": "2026-12-20",
+   "livello": "minor",
+   "cosa": "«Un conto alla volta»",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.12",
+   "data": "2026-12-20",
+   "livello": "minor",
+   "cosa": "Disegni più curati",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.11",
+   "data": "2026-12-20",
+   "livello": "minor",
+   "cosa": "Spirito del progetto e quattro figure in Home",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.10",
+   "data": "2026-12-20",
+   "livello": "minor",
+   "cosa": "Ticket cliccabili dal tabellone",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.9",
+   "data": "2026-12-20",
+   "livello": "minor",
+   "cosa": "Laboratorio più comodo dal telefono",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.8.1",
+   "data": "2026-12-20",
+   "livello": "micro",
+   "cosa": "Ricaricando vedi la pagina nuova, non quella vecchia",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.8",
+   "data": "2026-12-20",
+   "livello": "minor",
+   "cosa": "La prova muove anche il tabellone",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.7",
+   "data": "2026-12-20",
+   "livello": "minor",
+   "cosa": "Significato del nome FIR",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.6",
+   "data": "2026-12-20",
+   "livello": "minor",
+   "cosa": "Tre conti in parallelo",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.5",
+   "data": "2026-12-20",
+   "livello": "minor",
+   "cosa": "Arriva il Furbo; il tabellone si vede anche per ogni conto",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.4",
+   "data": "2026-12-19",
+   "livello": "minor",
+   "cosa": "Poste nuove, e due regole di voto in più per lo Stolto",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.3",
+   "data": "2026-12-19",
+   "livello": "minor",
+   "cosa": "Le loro tabelle nella scheda della partita",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.2",
+   "data": "2026-12-19",
+   "livello": "minor",
+   "cosa": "Saggio e Stolto affiancati",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1.1",
+   "data": "2026-12-19",
+   "livello": "minor",
+   "cosa": "Lo stesso per Saggio-Prezzo e Stolto, sotto ogni partita",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.1",
+   "data": "2026-12-19",
+   "livello": "major",
+   "cosa": "Il Saggio ti dice che cosa gioca e perché",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.0.6",
+   "data": "2026-12-19",
+   "livello": "minor",
+   "cosa": "Tasto Chiudi sempre in vista",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.0.5",
+   "data": "2026-12-19",
+   "livello": "minor",
+   "cosa": "Risultati salvati su ogni dispositivo",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.0.4",
+   "data": "2026-12-19",
+   "livello": "minor",
+   "cosa": "Modelli e conti spiegati in parole semplici",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.0.3",
+   "data": "2026-12-19",
+   "livello": "minor",
+   "cosa": "Andamento dei modelli in un grafico",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.0.2",
+   "data": "2026-12-19",
+   "livello": "minor",
+   "cosa": "Tutte le giornate in vista, sempre chiaro",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.0.1",
+   "data": "2026-12-19",
+   "livello": "minor",
+   "cosa": "Scheda della partita sul posto, casella evidenziata",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "2.0",
+   "data": "2026-12-19",
+   "livello": "versione",
+   "cosa": "Sito pubblico, e lavori dalla chat",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "1.8.1.1",
+   "data": "2026-12-18",
+   "livello": "micro",
+   "cosa": "Le quote di metà settimana si salvano davvero (il 16/12 il giro automatico non aveva salvato niente)",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "1.8.1",
+   "data": "2026-12-15",
+   "livello": "minor",
+   "cosa": "Laboratorio riordinato in cinque schede, col tabellone dei conti",
+   "dedotta": true,
+   "ritirata": false
+  },
+  {
+   "numero": "1.8",
+   "data": "2026-12-12",
+   "livello": "major",
+   "cosa": "Provi un risultato senza salvarlo, col tabellone dei risultati",
+   "dedotta": true,
+   "ritirata": false
+  },
+  {
+   "numero": "1.7",
+   "data": "2026-12-11",
+   "livello": "major",
+   "cosa": "Vedi come si muovono le quote",
+   "dedotta": true,
+   "ritirata": false
+  },
+  {
+   "numero": "1.6.2",
+   "data": "2026-12-11",
+   "livello": "minor",
+   "cosa": "Ticket filtrati per giornata, otto strategie",
+   "dedotta": true,
+   "ritirata": false
+  },
+  {
+   "numero": "1.6.1",
+   "data": "2026-12-10",
+   "livello": "minor",
+   "cosa": "Quote anche a metà settimana",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "1.6",
+   "data": "2026-12-08",
+   "livello": "major",
+   "cosa": "Forecast della giornata accanto al mercato",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "1.5.2",
+   "data": "2026-12-08",
+   "livello": "minor",
+   "cosa": "Quote da 10 bookmaker, non più 5",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "1.5.1",
+   "data": "2026-12-06",
+   "livello": "minor",
+   "cosa": "Dati dei giocatori ogni giorno",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "1.5",
+   "data": "2026-12-06",
+   "livello": "major",
+   "cosa": "Giochi «Tu contro i modelli»",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "1.4",
+   "data": "2026-12-06",
+   "livello": "major",
+   "cosa": "Pagina System e mail di allarme",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "1.3.2",
+   "data": "2026-12-06",
+   "livello": "minor",
+   "cosa": "Laboratorio più grafico",
+   "dedotta": true,
+   "ritirata": false
+  },
+  {
+   "numero": "1.3.1",
+   "data": "2026-12-06",
+   "livello": "minor",
+   "cosa": "Classifica dal vivo di tutti i modelli",
+   "dedotta": true,
+   "ritirata": false
+  },
+  {
+   "numero": "1.3",
+   "data": "2026-12-06",
+   "livello": "major",
+   "cosa": "Le quote si raccolgono da sole",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "1.2.1",
+   "data": "2026-12-05",
+   "livello": "minor",
+   "cosa": "Dettaglio per conto e per tipo di giocata",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "1.2",
+   "data": "2026-12-05",
+   "livello": "major",
+   "cosa": "Vedi i modelli alla prova dal vivo",
+   "dedotta": true,
+   "ritirata": false
+  },
+  {
+   "numero": "1.1",
+   "data": "2026-12-04",
+   "livello": "major",
+   "cosa": "Pagina Modelli e benchmark",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "1.0.1",
+   "data": "2026-12-04",
+   "livello": "minor",
+   "cosa": "Sesto conto, SHRINK",
+   "dedotta": false,
+   "ritirata": false
+  },
+  {
+   "numero": "1.0",
+   "data": "2026-12-04",
+   "livello": "base",
+   "cosa": "Segui i conti simulati nel Laboratorio (primo uso vero)",
+   "dedotta": false,
+   "ritirata": false
+  }
+ ]
+}
