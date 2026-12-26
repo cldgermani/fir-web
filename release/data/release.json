@@ -1,8 +1,16 @@
 {
- "attuale": "2.4.1",
+ "attuale": "2.4.2",
  "dal": "2026-12-26",
- "ora": "11:30",
+ "ora": "11:39",
  "voci": [
+  {
+   "numero": "2.4.2",
+   "data": "2026-12-26",
+   "livello": "minor",
+   "cosa": "Nell'analisi della giornata ogni partita si apre sul risultato migliore per noi e sul peggiore; partite, punteggi e domande li sceglie una regola, uguale per tutte le giornate",
+   "dedotta": false,
+   "ritirata": false
+  },
   {
    "numero": "2.4.1",
    "data": "2026-12-26",
