@@ -103,9 +103,9 @@
   {
    "variante": "CONSENSO",
    "giornata": 16,
-   "netto": 0.0,
+   "netto": -91.0,
    "giocate": 1,
-   "decise": 0,
+   "decise": 1,
    "vinte": 0,
    "poste": 91.0,
    "clv_medio": null
@@ -223,12 +223,12 @@
   {
    "variante": "MATRICE",
    "giornata": 16,
-   "netto": 0.0,
+   "netto": -189.0,
    "giocate": 3,
-   "decise": 0,
+   "decise": 3,
    "vinte": 0,
    "poste": 189.0,
-   "clv_medio": null
+   "clv_medio": 0.067
   },
   {
    "variante": "MERCATO",
@@ -333,12 +333,12 @@
   {
    "variante": "MERCATO",
    "giornata": 16,
-   "netto": -84.0,
+   "netto": -249.0,
    "giocate": 4,
-   "decise": 1,
+   "decise": 4,
    "vinte": 0,
    "poste": 249.0,
-   "clv_medio": null
+   "clv_medio": 0.067
   },
   {
    "variante": "PESI",
@@ -358,7 +358,7 @@
    "decise": 32,
    "vinte": 14,
    "poste": 2440.0,
-   "clv_medio": -0.0066
+   "clv_medio": -0.0065
   },
   {
    "variante": "PESI",
@@ -453,12 +453,12 @@
   {
    "variante": "PESI",
    "giornata": 16,
-   "netto": -80.24,
+   "netto": 147.92,
    "giocate": 24,
-   "decise": 10,
-   "vinte": 5,
+   "decise": 24,
+   "vinte": 11,
    "poste": 1559.0,
-   "clv_medio": -0.0894
+   "clv_medio": -0.0577
   },
   {
    "variante": "PREZZO",
@@ -543,12 +543,12 @@
   {
    "variante": "PREZZO",
    "giornata": 16,
-   "netto": 0.0,
+   "netto": -80.0,
    "giocate": 2,
-   "decise": 0,
+   "decise": 2,
    "vinte": 0,
    "poste": 80.0,
-   "clv_medio": null
+   "clv_medio": 0.067
   },
   {
    "variante": "SAGGIO",
@@ -663,12 +663,12 @@
   {
    "variante": "SAGGIO",
    "giornata": 16,
-   "netto": 19.85,
+   "netto": 71.0,
    "giocate": 19,
-   "decise": 9,
-   "vinte": 4,
+   "decise": 19,
+   "vinte": 9,
    "poste": 1100.0,
-   "clv_medio": -0.0285
+   "clv_medio": -0.0229
   },
   {
    "variante": "TRIO",
@@ -783,12 +783,12 @@
   {
    "variante": "TRIO",
    "giornata": 16,
-   "netto": -11.84,
+   "netto": 156.0,
    "giocate": 25,
-   "decise": 10,
-   "vinte": 5,
+   "decise": 25,
+   "vinte": 11,
    "poste": 1761.0,
-   "clv_medio": -0.0691
+   "clv_medio": -0.0465
   }
  ],
  "meta": [
@@ -814,7 +814,7 @@
   },
   {
    "label": "verdetto",
-   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: +12.3 € ogni 100 contro +21.5 €. Non basta. Colpa probabile: la matrice era migliore sulla carta, il risultato no: con poche partite conta la fortuna, una giornata non basta a giudicare. Correzione che propongo: nessun cambio di regola per una giornata sola; lo segno e lo ricontrollo dopo 3 giornate: se resta sotto, propongo il vincolo sul rosso. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
+   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: +15.1 € ogni 100 contro +10.2 €."
   },
   {
    "label": "dalla_giornata",

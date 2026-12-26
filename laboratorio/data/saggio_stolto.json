@@ -38,7 +38,9 @@
    "book": "1xbet",
    "posta": 80.0,
    "voti": 4.0,
-   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate; nostre: TRIO su O2.5 con quote 1,60-2,20: 38 giocate, resa +16%"
+   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate; nostre: TRIO su O2.5 con quote 1,60-2,20: 38 giocate, resa +16%",
+   "esito": "VINTA",
+   "clv": 0.0996
   },
   {
    "partita": "Fiorentina – Bologna",
@@ -50,7 +52,9 @@
    "book": "1xbet",
    "posta": 50.0,
    "voti": 1.5,
-   "perche": "sorprese: i pareggi che il mercato dà fra il 25% e il 35% escono più spesso del prezzo: +2,1 punti su 8.170 partite (14 stagioni), +3,9 nelle ultime 4, ROI +6% in questa stagione con 1xBet"
+   "perche": "sorprese: i pareggi che il mercato dà fra il 25% e il 35% escono più spesso del prezzo: +2,1 punti su 8.170 partite (14 stagioni), +3,9 nelle ultime 4, ROI +6% in questa stagione con 1xBet",
+   "esito": "PERSA",
+   "clv": -0.0397
   },
   {
    "partita": "Torino – Cagliari",
@@ -62,7 +66,9 @@
    "book": "1xbet",
    "posta": 80.0,
    "voti": 4.0,
-   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate; nostre: TRIO su O2.5 con quote 1,60-2,20: 38 giocate, resa +16%"
+   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate; nostre: TRIO su O2.5 con quote 1,60-2,20: 38 giocate, resa +16%",
+   "esito": "PERSA",
+   "clv": -0.0282
   },
   {
    "partita": "Torino – Cagliari",
@@ -74,7 +80,9 @@
    "book": "1xbet",
    "posta": 65.0,
    "voti": 2.0,
-   "perche": "modello: PK ha vinto +170 € su 1X2 e doppia chance nelle ultime 3 giornate (12 su 26); soldi: «1 su tutte» ha reso +269 € nelle ultime 3 giornate"
+   "perche": "modello: PK ha vinto +170 € su 1X2 e doppia chance nelle ultime 3 giornate (12 su 26); soldi: «1 su tutte» ha reso +269 € nelle ultime 3 giornate",
+   "esito": "VINTA",
+   "clv": -0.0426
   },
   {
    "partita": "Venezia – Monza",
@@ -86,7 +94,9 @@
    "book": "1xbet",
    "posta": 65.0,
    "voti": 2.5,
-   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate"
+   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate",
+   "esito": "VINTA",
+   "clv": -0.0238
   },
   {
    "partita": "Venezia – Monza",
@@ -98,7 +108,9 @@
    "book": "1xbet",
    "posta": 65.0,
    "voti": 2.0,
-   "perche": "soldi: «NG su tutte» ha reso +114 € nelle ultime 3 giornate; squadra: No gol in 3/4 e 3/4"
+   "perche": "soldi: «NG su tutte» ha reso +114 € nelle ultime 3 giornate; squadra: No gol in 3/4 e 3/4",
+   "esito": "PERSA",
+   "clv": -0.1087
   },
   {
    "partita": "Genoa – Udinese",
@@ -110,7 +122,9 @@
    "book": "1xbet",
    "posta": 65.0,
    "voti": 2.5,
-   "perche": "modello: PKS ha vinto +108 € su Gol / No gol nelle ultime 3 giornate (11 su 17); nostre: TRIO su GG con quote 1,60-2,20: 26 giocate, resa +10%"
+   "perche": "modello: PKS ha vinto +108 € su Gol / No gol nelle ultime 3 giornate (11 su 17); nostre: TRIO su GG con quote 1,60-2,20: 26 giocate, resa +10%",
+   "esito": "PERSA",
+   "clv": -0.1272
   },
   {
    "partita": "Genoa – Udinese",
@@ -122,7 +136,9 @@
    "book": "1xbet",
    "posta": 65.0,
    "voti": 2.5,
-   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate"
+   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); serie: O2.5 è uscito 60% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +9 € nelle ultime 3 giornate",
+   "esito": "PERSA",
+   "clv": -0.0832
   },
   {
    "partita": "Atalanta – Napoli",
@@ -134,7 +150,9 @@
    "book": "1xbet",
    "posta": 65.0,
    "voti": 2.5,
-   "perche": "modello: PKS ha vinto +235 € su Over/Under 3,5 nelle ultime 3 giornate (18 su 26); serie: U3.5 è uscito 68% delle volte nelle ultime 4 giornate; soldi: «U3.5 su tutte» ha reso +29 € nelle ultime 3 giornate"
+   "perche": "modello: PKS ha vinto +235 € su Over/Under 3,5 nelle ultime 3 giornate (18 su 26); serie: U3.5 è uscito 68% delle volte nelle ultime 4 giornate; soldi: «U3.5 su tutte» ha reso +29 € nelle ultime 3 giornate",
+   "esito": "PERSA",
+   "clv": null
   },
   {
    "partita": "Atalanta – Napoli",
@@ -146,7 +164,9 @@
    "book": "1xbet",
    "posta": 65.0,
    "voti": 2.5,
-   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); nostre: TRIO su U2.5 con quote 2,20-3,20: 14 giocate, resa +11%"
+   "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); nostre: TRIO su U2.5 con quote 2,20-3,20: 14 giocate, resa +11%",
+   "esito": "PERSA",
+   "clv": null
   }
  ],
  "meta": [
@@ -173,72 +193,72 @@
  ],
  "prima": {
   "STOLTO-MODELLO": {
-   "giocate": 293,
-   "poste": 7325.0,
-   "netto": -269.13,
-   "roi": -0.0367,
-   "clv_medio": -0.0364,
-   "clv_n": 261,
+   "giocate": 312,
+   "poste": 7800.0,
+   "netto": -300.63,
+   "roi": -0.0385,
+   "clv_medio": -0.0357,
+   "clv_n": 273,
    "giornate_in_verde": 5,
    "giornate": 11
   },
   "STOLTO-SERIE": {
-   "giocate": 315,
-   "poste": 7875.0,
-   "netto": -131.3,
-   "roi": -0.0167,
-   "clv_medio": -0.0421,
-   "clv_n": 246,
-   "giornate_in_verde": 3,
+   "giocate": 330,
+   "poste": 8250.0,
+   "netto": -147.05,
+   "roi": -0.0178,
+   "clv_medio": -0.0419,
+   "clv_n": 254,
+   "giornate_in_verde": 2,
    "giornate": 11
   },
   "STOLTO-SOLDI": {
-   "giocate": 411,
-   "poste": 10275.0,
-   "netto": -235.63,
-   "roi": -0.0229,
-   "clv_medio": -0.0401,
-   "clv_n": 351,
+   "giocate": 436,
+   "poste": 10900.0,
+   "netto": -409.38,
+   "roi": -0.0376,
+   "clv_medio": -0.0405,
+   "clv_n": 367,
    "giornate_in_verde": 6,
    "giornate": 11
   },
   "STOLTO-SQUADRA": {
-   "giocate": 88,
-   "poste": 2200.0,
-   "netto": 113.72,
-   "roi": 0.0517,
-   "clv_medio": -0.03,
-   "clv_n": 85,
+   "giocate": 90,
+   "poste": 2250.0,
+   "netto": 146.47,
+   "roi": 0.0651,
+   "clv_medio": -0.0299,
+   "clv_n": 87,
    "giornate_in_verde": 6,
    "giornate": 11
   },
   "STOLTO-SORPRESE": {
-   "giocate": 47,
-   "poste": 1175.0,
-   "netto": 87.72,
-   "roi": 0.0747,
+   "giocate": 51,
+   "poste": 1275.0,
+   "netto": -12.28,
+   "roi": -0.0096,
    "clv_medio": 0.0258,
-   "clv_n": 46,
-   "giornate_in_verde": 7,
+   "clv_n": 50,
+   "giornate_in_verde": 6,
    "giornate": 11
   },
   "LO STOLTO": {
-   "giocate": 208,
-   "poste": 12890.0,
-   "netto": -190.55,
-   "roi": -0.0148,
-   "clv_medio": -0.0262,
-   "clv_n": 193,
+   "giocate": 218,
+   "poste": 13555.0,
+   "netto": -435.4,
+   "roi": -0.0321,
+   "clv_medio": -0.0269,
+   "clv_n": 201,
    "giornate_in_verde": 6,
    "giornate": 11
   },
   "STOLTO-NOSTRE": {
-   "giocate": 43,
-   "poste": 1075.0,
-   "netto": -212.7,
-   "roi": -0.1979,
-   "clv_medio": -0.0359,
-   "clv_n": 35,
+   "giocate": 47,
+   "poste": 1175.0,
+   "netto": -262.45,
+   "roi": -0.2234,
+   "clv_medio": -0.0346,
+   "clv_n": 38,
    "giornate_in_verde": 1,
    "giornate": 7
   }
