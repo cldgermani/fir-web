@@ -276,9 +276,31 @@
         'Per decidere il prossimo passo: usare un dato già raccolto costa meno che cercarne uno nuovo.',
         '«Raccolto e fermo» non è un errore: spesso aspetta il modello che lo userà. Lo trovi in «Punto di arrivo».'],
     },
+    analisi: {
+      '#an-h-bravi': [
+        'A separare le giocate fatte bene da quelle solo fortunate.',
+        'Quattro caselle: prezzo buono o cattivo, vinta o persa. Esempio inventato: una giocata a 2,10 con probabilità giusta del 50% è a un prezzo buono, anche se poi perde.',
+        'Guardiamo la colonna del prezzo buono: è quella che, col tempo, porta guadagno. Le vinte a prezzo cattivo non si ripetono.',
+        'Il prezzo giusto è una stima fatta alla chiusura. Sulla singola giocata può sbagliare, su tante molto meno.'],
+      '#an-h-prezzi': [
+        'A dare un voto al metodo che non dipende dalla fortuna.',
+        'La barra dice quante scelte su cento erano a un prezzo migliore della chiusura. La riga nera è il confronto: quante sarebbero state scegliendo a caso fra le stesse quote.',
+        'Un conto ci interessa quando la sua barra resta oltre la riga nera per molte giornate. È il criterio per un eventuale portafoglio vero.',
+        'Una barra sotto la metà è normale, perché ogni quota ha dentro il margine del bookmaker. Conta il confronto con il caso, e servono molte scelte.'],
+      '#an-h-verso': [
+        'A vedere se il mercato, dopo le nostre previsioni, ci ha seguito.',
+        'Tre gruppi: viene verso di noi, resta fermo, si allontana. In ogni riga: quanto dava il mercato prima, quanto alla chiusura, quanto davamo noi.',
+        'Se il mercato venisse spesso verso di noi, vorrebbe dire che vediamo le cose prima. Allora converrebbe giocare presto.',
+        'Una giornata sola dice poco: guarda la fila di colonne, dalla prima giornata a oggi.'],
+      '#an-h-se': [
+        'A capire quanto il risultato della giornata dipendeva da poche partite.',
+        'Scegli una partita e tocca un punteggio: vedi il totale che avremmo fatto e quali giocate entravano o saltavano. Verde: meglio di com’è andata. Rosso: peggio.',
+        'Per vedere se stiamo mettendo troppo peso su una sola partita, soprattutto con le multiple.',
+        'Le sorprese migliori e peggiori sono casi estremi, non previsioni. Per sapere che cosa era normale, guarda quante volte su cento si perdeva.'],
+    },
   };
 
-  const pagina = /raccolta-dati/.test(location.pathname) ? 'raccolta' : (location.pathname.match(/\/(modelli|laboratorio|saggio)\//) || [])[1];
+  const pagina = /raccolta-dati/.test(location.pathname) ? 'raccolta' : /analisi/.test(location.pathname) ? 'analisi' : (location.pathname.match(/\/(modelli|laboratorio|saggio)\//) || [])[1];
   for (const [punto, testi] of Object.entries(TESTI[pagina] || {})) {
     const dove = document.querySelector(punto);
     if (!dove) { console.warn('fir-aiuti: punto non trovato', punto); continue; }
