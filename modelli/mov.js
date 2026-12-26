@@ -1,4 +1,4 @@
-/* FIR — come si muovono le quote nella settimana (solo descrittivo). Dati da tools/explore/movimento_export.py.
+/* FIR — come si muovono le quote nella settimana (solo descrittivo). Dati da tools/explore/movimento_export.py e, per le partite finite, tools/fir_sito_quote.py.
    Tutto ciò che dipende dai dati è disegnato qui. */
 (() => {
   const FC = window.FC;
@@ -133,54 +133,234 @@
     tbl.replaceChildren(E('thead', {}, head), tb);
   });
 
-  /* ── una partita nel tempo ───────────────────────────────────── */
+  /* ── una partita nel tempo: tutte le superfici ─────────────────
+     Partite finite: quote_storico (lo storico di OddsPapi, tutte le superfici, da tools/fir_sito_quote.py).
+     Partite ancora da giocare: le nostre letture, solo 1X2 e Over/Under 2,5. Stessa forma, stesso disegno. */
+  const SETT = 7 * 1440;
+  const MOMENTI = [SETT, 2880, 1440, 360, 60, 0];
+  const NOME_MOM = ['7 giorni prima', '48 ore prima', '24 ore prima', '6 ore prima', '1 ora prima', 'Chiusura'];
+  const FONTE = { pin: 'Pinnacle', pinalt: 'Pinnacle', '1x': '1xBet', '1xalt': '1xBet', catture: 'Pinnacle' };
+  const GR = [...new Set(FC.MK.map((x) => x[2]))];
+  const lista = (p) => (Array.isArray(p) ? p : [p]);
+  const finestra = () => (FC.p().mov_fin === '48' ? 2880 : SETT);
+  const sup = (R) => (R && R[FC.p().mov_sup] ? FC.p().mov_sup : '1X2');
+  const giorno = (d, conMese) => new Date(d).toLocaleDateString('it-IT', { timeZone: 'Europe/Rome', weekday: 'short', day: 'numeric', ...(conMese ? { month: 'numeric' } : {}) });
+  const quando = (d) => giorno(d, true) + ' alle ' + new Date(d).toLocaleTimeString('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' });
+
+  // l'evento disegnato, coi nomi delle squadre, e il suo contrario
+  const evento = (m, partita) => {
+    const [h, a] = partita.split(' – ');
+    if (m === '1X2') return [`1 · ${h}`, 'X · pareggio', `2 · ${a}`];
+    if (m.startsWith('OU')) { const l = m.slice(2).replace('.', ','); return ['Over ' + l, 'Under ' + l]; }
+    if (m.startsWith('TG-')) return [`${m[3] === 'H' ? h : a} segna ${m.endsWith('1.5') ? 2 : 3} gol o più`, 'Non succede'];
+    return { DC1X: [`${h} vince o pareggia`, `Vince ${a}`], DCX2: [`${a} vince o pareggia`, `Vince ${h}`], DC12: ['Non finisce in pareggio', 'Pareggio'],
+      'AH-H1.5': [`${h} vince di 2 gol o più`, 'Non succede'], 'AH-A1.5': [`${a} vince di 2 gol o più`, 'Non succede'],
+      BTTS: ['Segnano tutte e due', 'Almeno una non segna'], 'CS-H': [`${h} non subisce gol`, `${a} segna`], 'CS-A': [`${a} non subisce gol`, `${h} segna`] }[m];
+  };
+  // le linee della partita scelta: {superficie: riga}
+  const lineePartita = () => {
+    const rs = righe(), d = dash.data('quote_storico');
+    if (!rs || !['ok', 'error'].includes(d.status)) return null;
+    const giornata = md(rs), ps = partite(rs, giornata);
+    const p = ps.find((x) => x.partita === FC.p().mov_partita) || ps[0];
+    if (!p) return null;
+    const R = {};
+    if (d.status === 'ok') d.data.forEach((r) => { if (r.g === giornata && r.partita === p.partita) R[r.m] = r; });
+    const finita = Object.keys(R).length > 0;
+    if (!finita) {
+      const s = serie(rs, giornata);
+      [['1X2', ESITI['1X2']], ['OU2.5', ESITI.OU]].forEach(([m, es]) => {
+        const per = new Map();
+        es.forEach((e, i) => (s.get(p.partita + '|' + e) || []).forEach((r) => { if (!per.has(r.minuti_prima)) per.set(r.minuti_prima, []); per.get(r.minuti_prima)[i] = r; }));
+        const t = [...per.keys()].filter((k) => es.every((_, i) => per.get(k)[i])).sort((x, y) => y - x);
+        if (!t.length) return;
+        const v = t.map((k) => per.get(k));
+        R[m] = { m, fonte: 'catture', modo: 'letta', t, p: v.map((x) => (m === '1X2' ? x.map((r) => r.p_pin) : x[0].p_pin)), q: v.map((x) => x.map((r) => r.quota_pin)) };
+      });
+    }
+    return { R, partita: p.partita, via: +new Date(p.calcio_inizio), finita };
+  };
+  // punti di una riga dentro la finestra: [{t, p: [...], q}]; il valore in vigore all'inizio della finestra fa da primo punto
+  const punti = (r, fin) => {
+    const v = r.t.map((t, i) => ({ t, p: r.p[i] == null ? null : lista(r.p[i]), q: r.q[i] }));
+    const k = v.findLastIndex((x) => x.t >= fin);
+    const w = k >= 0 && r.fonte !== 'catture' ? [{ ...v[k], t: fin }, ...v.slice(k + 1)] : v.filter((x) => x.t <= fin);
+    if (w.length && r.fonte !== 'catture') { const z = w[w.length - 1]; if (z.t > 0 && z.p) w.push({ ...z, t: 0 }); }
+    return w;
+  };
+  const inVigore = (w, t) => { let v = null; w.forEach((x) => { if (x.t >= t) v = x; }); return v && v.p ? v : null; };
+  const estremi = (w) => { const v = w.filter((x) => x.p); return v.length ? [v[0], v[v.length - 1]] : null; };
+  const tratti = (r, X, Y) => d3.line().defined((d) => d.y != null).x((d) => X(d.t)).y((d) => Y(d.y)).curve(r.fonte === 'catture' ? d3.curveLinear : d3.curveStepAfter);
+  // mezzanotti italiane (o ogni 6 ore nelle ultime 48) dentro la finestra: una tacca per giorno, mai la stessa data due volte
+  const tacche = (via, fin, passoOre) => {
+    const out = [];
+    for (let t = Math.ceil((via - fin * 60000) / 3600000) * 3600000; t <= via; t += 3600000) {
+      const o = Number(new Date(t).toLocaleTimeString('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', hourCycle: 'h23' }));
+      if (o % passoOre === 0) out.push({ t, ora: o, min: (via - t) / 60000 });
+    }
+    return out;
+  };
+  const asseGiorni = (svg, X, via, fin, y0, y1, corto, ore) => {
+    const g = svg.append('g').attr('class', 'fc-q-asse');
+    const mezze = tacche(via, fin, 24);
+    mezze.forEach((d) => g.append('line').attr('x1', X(d.min)).attr('x2', X(d.min)).attr('y1', y0).attr('y2', y1 + 4));
+    // il nome del giorno sta al centro del suo giorno
+    const conf = [fin, ...mezze.map((d) => d.min), 0];
+    let ultimo = -Infinity;
+    for (let i = 0; i + 1 < conf.length; i++) {
+      const a = X(conf[i]), b = X(conf[i + 1]), c = (a + b) / 2, nome = giorno(via - ((conf[i] + conf[i + 1]) / 2) * 60000, !corto);
+      const l = nome.length * 6.2;
+      if (c - l / 2 < ultimo + 6 || ((!i || i + 2 === conf.length) && b - a < l * 0.6)) continue;
+      g.append('text').attr('x', c).attr('y', y1 + 16).attr('text-anchor', 'middle').text(nome);
+      ultimo = c + l / 2;
+    }
+    if (ore) tacche(via, fin, corto ? 12 : 6).filter((d) => d.ora).forEach((d) => {
+      g.append('line').attr('x1', X(d.min)).attr('x2', X(d.min)).attr('y1', y1).attr('y2', y1 + 4);
+      g.append('text').attr('x', X(d.min)).attr('y', y1 + 31).attr('text-anchor', 'middle').text(d.ora + ':00');
+    });
+  };
+
+  document.querySelectorAll('#mov-fin').forEach((s) => s.addEventListener('change', () => dash.setParams({ mov_fin: s.value })));
+  dash.onData(() => document.querySelectorAll('#mov-fin').forEach((s) => { if (document.activeElement !== s) s.value = finestra() === 2880 ? '48' : '7'; }));
+  dash.draw('mov-sup', (sel) => {
+    const L = lineePartita(); if (!L) return;
+    sel.replaceChildren(...GR.map((g) => { const o = document.createElement('optgroup'); o.label = g[0].toUpperCase() + g.slice(1); o.append(...FC.MK.filter((x) => x[2] === g && L.R[x[0]]).map(([m, t]) => new Option(t, m))); return o; }).filter((o) => o.children.length));
+    sel.value = sup(L.R);
+    sel.onchange = () => dash.setParams({ mov_sup: sel.value });
+  });
 
   dash.draw('mov-chart', (el) => {
-    const st = FC.state('quote_movimento');
-    if (st !== 'ok') return FC.placeholder(el, st);
+    const L = lineePartita();
+    if (!L) return FC.placeholder(el, FC.state('quote_movimento quote_storico'));
     el.classList.remove('dash-skeleton');
     el.replaceChildren();
-    const rs = righe(), giornata = md(rs), m = mk();
-    const ps = partite(rs, giornata);
-    const p = ps.some((x) => x.partita === FC.p().mov_partita) ? FC.p().mov_partita : (ps[0] || {}).partita;
-    const s = serie(rs, giornata);
-    const lines = ESITI[m].map((es) => [es, (s.get(p + '|' + es) || []).map((r) => ({ ...r, t: new Date(r.cattura) }))]).filter(([, v]) => v.length);
-    if (!lines.length) { el.append(E('p', { cls: 'fc-empty', text: 'Nessuna quota Pinnacle per questa scelta.' })); return; }
-    const color = (i) => dash.colors[i];
-    el.append(E('div', { cls: 'fc-legend' }, lines.map(([es], i) => E('span', { cls: 'fc-key' }, [E('span', { cls: 'fc-sw', style: `background:${color(i)}` }), LAB[es]]))));
-    const all = lines.flatMap(([, v]) => v);
-    const W = Math.max(280, el.clientWidth), H = 240, mt = 12, mr = 70, mb = 28;
-    const ko = new Date(all[0].calcio_inizio);
-    const x0 = d3.min(all, (r) => r.t), x1 = ko;
-    const y = d3.scaleLinear().domain([Math.max(0, d3.min(all, (r) => r.p_pin) - 0.03), Math.min(1, d3.max(all, (r) => r.p_pin) + 0.03)]).nice().range([H - mb, mt]);
+    const m = sup(L.R), r = L.R[m], fin = finestra();
+    const w = r ? punti(r, fin) : [];
+    if (!estremi(w)) { el.append(E('p', { cls: 'fc-empty', text: 'Nessuna quota in questo periodo.' })); return; }
+    const nomi = evento(m, L.partita), n = m === '1X2' ? 3 : 1;
+    el.append(E('div', { cls: 'fc-legend' }, [...d3.range(n).map((i) => E('span', { cls: 'fc-key' }, [E('span', { cls: 'fc-sw', style: `background:${dash.colors[i]}` }), nomi[i]])),
+      E('span', { text: `Fonte: ${FONTE[r.fonte]}${r.modo === 'ricavata' ? (m.startsWith('DC') ? ', ricavata dall’1X2' : ', ricavata dal risultato esatto') : ''}` })]));
+    const all = w.filter((x) => x.p).flatMap((x) => x.p);
+    const W = Math.max(280, el.clientWidth), mt = 18, mr = 58, mb = fin <= 2880 ? 40 : 24, H = 250 + mb;
+    const y = d3.scaleLinear().domain([Math.max(0, d3.min(all) - 0.02), Math.min(1, d3.max(all) + 0.02)]).nice(5).range([H - mb, mt]);
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
-      .attr('aria-label', `${p}: probabilità giusta di Pinnacle per esito, cattura per cattura fino al calcio d'inizio`);
-    const ml = 10 + FC.measure(svg, y.ticks(5).map((v) => FC.pct(v)));
-    const x = d3.scaleUtc().domain([x0, x1]).range([ml, W - mr]);
+      .attr('aria-label', `${L.partita}, ${FC.mkLabel(m)}: probabilità secondo il mercato fino al calcio d'inizio`);
+    const ml = 12 + FC.measure(svg, y.ticks(5).map((v) => FC.pct(v)));
+    const X = d3.scaleLinear().domain([fin, 0]).range([ml, W - mr]);
     svg.append('g').attr('class', 'fc-grid').attr('transform', `translate(${ml},0)`)
       .call(d3.axisLeft(y).ticks(5).tickSize(-(W - ml - mr)).tickFormat('')).call((g) => g.select('.domain').remove());
-    svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => FC.pct(v)));
-    svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - ml - mr) / 90))).tickFormat(d3.utcFormat('%d/%m')));
-    svg.append('line').attr('class', 'fc-ref').attr('x1', x(ko)).attr('x2', x(ko)).attr('y1', mt).attr('y2', H - mb);
-    svg.append('text').attr('x', x(ko) - 4).attr('y', mt + 8).attr('text-anchor', 'end').text('via');
-    lines.forEach(([es, v], i) => {
-      const g = svg.append('g').style('color', color(i));
-      g.append('path').attr('fill', 'none').style('stroke', 'currentColor').attr('stroke-width', 2).attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.p_pin))(v));
-      g.selectAll('circle').data(v).join('circle').attr('r', 4).style('fill', 'currentColor').attr('cx', (r) => x(r.t)).attr('cy', (r) => y(r.p_pin));
-      const z = v[v.length - 1];
-      g.append('text').attr('x', x(z.t) + 8).attr('y', y(z.p_pin)).attr('dy', '0.32em').style('fill', 'currentColor').text(`${LAB[es]} ${FC.pct(z.p_pin)}`);
+    svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(5).tickSize(0).tickPadding(6).tickFormat((v) => FC.pct(v))).call((g) => g.select('.domain').remove());
+    asseGiorni(svg, X, L.via, fin, mt, H - mb, W < 600, fin <= 2880);
+    svg.append('line').attr('class', 'fc-ref').attr('x1', X(0)).attr('x2', X(0)).attr('y1', mt).attr('y2', H - mb);
+    svg.append('text').attr('x', X(0)).attr('y', mt - 6).attr('text-anchor', 'middle').text('via');
+    const fine = [];
+    d3.range(n).forEach((i) => {
+      const s = w.map((x) => ({ t: x.t, y: x.p ? x.p[i] : null }));
+      svg.append('path').attr('fill', 'none').attr('stroke', dash.colors[i]).attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('d', tratti(r, X, y)(s));
+      const dots = r.fonte === 'catture' ? w.filter((x) => x.p) : MOMENTI.filter((t) => t <= fin).map((t) => { const v = inVigore(w, t); return v && { ...v, t }; }).filter(Boolean);
+      svg.append('g').selectAll('circle').data(dots).join('circle').attr('r', 4).attr('fill', dash.colors[i]).attr('stroke', '#fff').attr('stroke-width', 1.5).attr('cx', (d) => X(d.t)).attr('cy', (d) => y(d.p[i]));
+      const z = estremi(w)[1]; fine.push({ i, y: y(z.p[i]), x: X(z.t), v: z.p[i] });
     });
+    fine.sort((a, b) => a.y - b.y).forEach((f, k) => { if (k && f.y - fine[k - 1].y < 15) f.y = fine[k - 1].y + 15; });
+    fine.forEach((f) => svg.append('text').attr('class', 'fc-strong').attr('x', f.x + 9).attr('y', f.y).attr('dy', '0.32em').text(FC.pct(f.v)));
+    // lettura col dito o col mouse: il valore in vigore in quel momento
     const tip = FC.tip(el);
-    const ts = [...new Set(all.map((r) => +r.t))].sort((a, b) => a - b);
+    const cur = svg.append('line').attr('class', 'fc-q-cur').attr('y1', mt).attr('y2', H - mb).style('display', 'none');
     svg.append('rect').attr('x', ml).attr('y', mt).attr('width', Math.max(0, W - mr - ml)).attr('height', H - mt - mb).style('fill', 'transparent')
       .on('mousemove click', (ev) => {
         const [px] = d3.pointer(ev);
-        const t = ts.reduce((b, c) => (Math.abs(x(c) - px) < Math.abs(x(b) - px) ? c : b), ts[0]);
-        const at = all.filter((r) => +r.t === t);
-        tip.show(ev, [`${at[0].tipo} · ${FC.rome(at[0].cattura)} (ora italiana) · ${FC.before(at[0].minuti_prima)}`,
-          ...at.map((r) => `${LAB[r.esito]}: ${FC.pct(r.p_pin)} (Pinnacle ${FC.num(r.quota_pin, 2)}; migliore ${r.quota_migliore ? FC.num(r.quota_migliore, 2) + ' ' + r.bookmaker_migliore : '—'})`)]);
+        let t = Math.max(0, Math.min(fin, X.invert(px)));
+        if (r.fonte === 'catture') t = w.reduce((b, c) => (Math.abs(c.t - t) < Math.abs(b.t - t) ? c : b)).t;
+        cur.style('display', null).attr('x1', X(t)).attr('x2', X(t));
+        const v = inVigore(w, t);
+        const q = (i) => (v.q && v.q[i] ? `, quota ${FC.num(v.q[i], 2)}` : '');
+        tip.show(ev, [quando(L.via - t * 60000), ...(v ? [...d3.range(n).map((i) => `${nomi[i]}: ${FC.pct(v.p[i])}${q(i)}`), ...(n === 1 ? [`${nomi[1]}: ${FC.pct(1 - v.p[0])}${q(1)}`] : [])] : ['in quel momento non era quotata'])]);
       })
-      .on('mouseleave', () => tip.hide());
+      .on('mouseleave', () => { tip.hide(); cur.style('display', 'none'); });
+  });
+
+  // gli stessi numeri del grafico, scritti: quota e probabilità ai momenti fissi
+  dash.draw('mov-momenti', (tbl) => {
+    const L = lineePartita(); if (!L) return;
+    const m = sup(L.R), r = L.R[m];
+    if (!r) { tbl.replaceChildren(); return; }
+    const w = punti(r, SETT), n = m === '1X2' ? 3 : 1, nomi = evento(m, L.partita);
+    const col = r.fonte === 'catture' ? w.filter((x) => x.p).map((x) => [quando(L.via - x.t * 60000), x]) : MOMENTI.map((t, i) => [NOME_MOM[i], inVigore(w, t)]);
+    const riga = (nome, p, q) => {
+      const v = col.map(([, x]) => (x ? p(x) : null)), ok = v.filter((x) => x != null), d = ok.length > 1 ? ok[ok.length - 1] - ok[0] : null;
+      return E('tr', {}, [E('td', {}, E('b', { text: nome })), ...col.map(([, x]) => E('td', { cls: 'fc-r' + (x ? '' : ' fc-muted') }, x ? [FC.pct(p(x)), E('div', { cls: 'fc-rk-d', text: q(x) ? 'quota ' + FC.num(q(x), 2) : 'giusta ' + FC.num(1 / p(x), 2) })] : 'non quotata')),
+        E('td', { cls: 'fc-r ' + (d == null || Math.abs(d) <= 0.02 ? 'fc-muted' : d > 0 ? 'fc-mov-su' : 'fc-mov-giu') }, E('b', { text: pt(d) }))]);
+    };
+    tbl.replaceChildren(E('thead', {}, E('tr', {}, [E('th', { text: 'Esito' }), ...col.map(([t]) => E('th', { cls: 'fc-r', text: t })), E('th', { cls: 'fc-r', text: 'Movimento' })])),
+      E('tbody', {}, n === 3 ? [0, 1, 2].map((i) => riga(nomi[i], (x) => x.p[i], (x) => x.q[i])) : [riga(nomi[0], (x) => x.p[0], (x) => x.q[0]), riga(nomi[1], (x) => 1 - x.p[0], (x) => x.q[1])]));
+  });
+
+  // la lettura della linea scelta, dai numeri: che cosa è successo, senza inventare il perché
+  dash.draw('mov-lettura', (el) => {
+    const L = lineePartita(); if (!L) return;
+    const m = sup(L.R), r = L.R[m]; el.replaceChildren();
+    const w = r ? punti(r, finestra()) : [], e = estremi(w);
+    if (!e || e[0].t === e[1].t) { el.append(E('p', { text: 'Per questa scelta c’è una lettura sola: non si può dire se si è mossa.' })); return; }
+    const nomi = evento(m, L.partita), n = m === '1X2' ? 3 : 1, [a, z] = e;
+    const i = d3.range(n).sort((x, y) => Math.abs(z.p[y] - a.p[y]) - Math.abs(z.p[x] - a.p[x]))[0];
+    const nome = nomi[i].replace(/^[12X] · /, ''), d = (z.p[i] - a.p[i]) * 100, v = w.filter((x) => x.p);
+    const hi = v.reduce((b, c) => (c.p[i] > b.p[i] ? c : b)), lo = v.reduce((b, c) => (c.p[i] < b.p[i] ? c : b));
+    const prob = (x) => FC.pct(x), punto = (x) => FC.num(Math.abs(x), 1) + ' punti';
+    const P = (...k) => el.append(E('p', {}, k));
+    P(E('b', { text: (n === 3 ? 'L’esito che si è mosso di più: ' : '') + nome + '. ' }), `Il mercato gli dava ${prob(a.p[i])} ${quando(L.via - a.t * 60000)}, ${prob(z.p[i])} ${z.t ? 'all’ultima lettura' : 'al via'}: `
+      + (Math.abs(d) < 1 ? `${punto(d)} di differenza, quasi fermo.` : `${punto(d)} ${d > 0 ? 'in più: ci ha creduto di più' : 'in meno: ci ha creduto di meno'}.`));
+    if (hi.p[i] - lo.p[i] > Math.abs(d) / 100 + 0.01) P(`Nel mezzo è andato più lontano: massimo ${prob(hi.p[i])} (${quando(L.via - hi.t * 60000)}), minimo ${prob(lo.p[i])} (${quando(L.via - lo.t * 60000)}).`);
+    if (r.fonte !== 'catture' && a.t < finestra()) P(`Prima di ${quando(L.via - a.t * 60000)} non era quotata.`);
+    const x48 = r.fonte === 'catture' ? null : inVigore(w, 2880);
+    if (x48 && x48.q[i] && z.q[i]) {
+      const q0 = x48.q[i], q1 = z.q[i];
+      P(Math.abs(q0 / q1 - 1) < 0.02 ? `La quota di ${FONTE[r.fonte]} 48 ore prima (${FC.num(q0, 2)}) era quasi uguale a quella di chiusura (${FC.num(q1, 2)}): giocarlo prima o dopo cambiava poco.`
+        : `Chi lo giocava 48 ore prima su ${FONTE[r.fonte]} prendeva ${FC.num(q0, 2)}, alla chiusura ${FC.num(q1, 2)}: ${q0 > q1 ? 'conveniva giocare presto' : 'conveniva aspettare'}.`);
+    }
+  });
+
+  // tutte le superfici della partita, in piccolo e con la stessa scala: si vede subito quale si è mossa
+  dash.draw('mov-tutte', (el) => {
+    const L = lineePartita(); if (!L) return;
+    const fin = finestra(), scelta = sup(L.R);
+    const S = FC.MK.filter(([m]) => L.R[m]).map(([m, t, g]) => { const w = punti(L.R[m], fin), e = estremi(w); return { m, t, g, w, e, r: L.R[m] }; });
+    const mossa = S.filter((s) => s.e).flatMap((s) => s.w.filter((x) => x.p).flatMap((x) => x.p.map((p, i) => p - s.e[0].p[i])));
+    const lim = Math.max(0.03, d3.max(mossa, Math.abs) || 0) * 1.08;
+    const fuoco = document.activeElement && el.contains(document.activeElement) ? document.activeElement.dataset.m : null;
+    el.replaceChildren();
+    GR.forEach((g) => {
+      const l = S.filter((s) => s.g === g); if (!l.length) return;
+      el.append(E('h4', { cls: 'fir-mx-andh' }, [g[0].toUpperCase() + g.slice(1) + ' ', E('span', { cls: 'mu', text: l.length + (l.length === 1 ? ' grafico' : ' grafici') })]));
+      const box = E('div', { cls: 'fir-mx-andg' }); el.append(box);
+      l.forEach((s) => {
+        const c = E('button', { cls: 'fir-mx-andc fc-q-card fc-chartbox', type: 'button', 'data-m': s.m, 'aria-pressed': String(s.m === scelta) });
+        c.append(E('span', { cls: 'fc-q-tit' }, [E('b', { text: s.t }), E('span', { cls: 'fc-rk-d', text: FONTE[s.r.fonte] + (s.r.modo === 'ricavata' ? ', ricavata' : '') })]));
+        const nomi = evento(s.m, L.partita);
+        if (s.e) {
+          const W = 360, H = 118, ml = 30, mr = 8, mt = 6, mb = 20;
+          const X = d3.scaleLinear().domain([fin, 0]).range([ml, W - mr]), Y = d3.scaleLinear().domain([-lim, lim]).range([H - mb, mt]);
+          const svg = d3.select(c).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('aria-hidden', 'true');
+          asseGiorni(svg, X, L.via, fin, mt, H - mb, true, false);
+          const tk = Math.floor(lim * 100 / 1.08) || 1;
+          [-tk, 0, tk].forEach((v) => {
+            svg.append('line').attr('class', v ? 'fc-q-gr' : 'fc-q-zero').attr('x1', ml).attr('x2', W - mr).attr('y1', Y(v / 100)).attr('y2', Y(v / 100));
+            svg.append('text').attr('x', ml - 4).attr('y', Y(v / 100)).attr('dy', '0.32em').attr('text-anchor', 'end').text((v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v));
+          });
+          s.e[0].p.forEach((p0, i) => svg.append('path').attr('fill', 'none').attr('stroke', dash.colors[i]).attr('stroke-width', 2)
+            .attr('d', tratti(s.r, X, Y)(s.w.map((x) => ({ t: x.t, y: x.p ? x.p[i] - p0 : null })))));
+          s.e[0].p.forEach((p0, i) => { const d = s.e[1].p[i] - p0; c.append(E('span', { cls: 'fc-q-riga' }, [E('span', { cls: 'fc-sw', style: `background:${dash.colors[i]}` }), E('span', { text: nomi[i] }), E('span', { cls: 'fc-num', text: `${FC.pct(p0)} → ${FC.pct(s.e[1].p[i])}` }), E('b', { cls: 'fc-num ' + (Math.abs(d) > 0.02 ? (d > 0 ? 'fc-mov-su' : 'fc-mov-giu') : 'fc-muted'), text: pt(d) })])); });
+        } else c.append(E('span', { cls: 'fc-empty', text: 'Non quotata in questo periodo.' }));
+        c.addEventListener('click', () => { dash.setParams({ mov_sup: s.m }); document.getElementById('titolo-mov-grafico').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        box.append(c);
+      });
+    });
+    if (fuoco) { const f = el.querySelector(`[data-m="${fuoco}"]`); if (f) f.focus({ preventScroll: true }); }
+  });
+  dash.draw('mov-copertura', (el) => {
+    const L = lineePartita(); if (!L) return;
+    const n = Object.keys(L.R).length;
+    el.textContent = L.finita ? `${n} superfici, dallo storico di OddsPapi: Pinnacle, o 1xBet dove Pinnacle non quota la linea. La fonte è scritta su ogni grafico.`
+      : 'Partita ancora da giocare, o finita da poco: ci sono solo le nostre letture della settimana (1X2 e Over/Under 2,5). Le altre superfici arrivano a partita finita, quando si scarica lo storico.';
   });
 
   /* ── chi paga sopra il giusto, all'ultima cattura ────────────── */
