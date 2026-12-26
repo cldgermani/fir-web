@@ -1,8 +1,16 @@
 {
- "attuale": "2.3.4",
+ "attuale": "2.4",
  "dal": "2026-12-26",
- "ora": "10:47",
+ "ora": "11:20",
  "voci": [
+  {
+   "numero": "2.4",
+   "data": "2026-12-26",
+   "livello": "major",
+   "cosa": "Leggi l'analisi di ogni giornata finita, dalla 15 in poi: tre partite da capire, esempi di quote, quante giocate sono prese a un prezzo buono, che cosa sarebbe successo se, domande con la calcolatrice",
+   "dedotta": false,
+   "ritirata": false
+  },
   {
    "numero": "2.3.4",
    "data": "2026-12-26",
