@@ -1,8 +1,16 @@
 {
- "attuale": "2.3.2",
+ "attuale": "2.3.3",
  "dal": "2026-12-26",
- "ora": "10:00",
+ "ora": "10:43",
  "voci": [
+  {
+   "numero": "2.3.3",
+   "data": "2026-12-26",
+   "livello": "minor",
+   "cosa": "Il grafico delle quote di ogni partita copre 18 superfici, non più 2, con la spiegazione di come si legge; passando sul grafico i valori restano visibili",
+   "dedotta": false,
+   "ritirata": false
+  },
   {
    "numero": "2.3.2",
    "data": "2026-12-26",
