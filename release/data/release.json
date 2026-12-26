@@ -1,8 +1,16 @@
 {
- "attuale": "2.4",
+ "attuale": "2.4.1",
  "dal": "2026-12-26",
- "ora": "11:20",
+ "ora": "11:30",
  "voci": [
+  {
+   "numero": "2.4.1",
+   "data": "2026-12-26",
+   "livello": "minor",
+   "cosa": "Nell'analisi della giornata, in «Che cosa sarebbe successo se», verde vuol dire giornata in guadagno e rosso giornata in perdita; ogni casella dice anche la differenza da com'è andata",
+   "dedotta": false,
+   "ritirata": false
+  },
   {
    "numero": "2.4",
    "data": "2026-12-26",
