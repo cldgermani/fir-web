@@ -1,8 +1,16 @@
 {
- "attuale": "2.3.1",
+ "attuale": "2.3.2",
  "dal": "2026-12-26",
- "ora": "09:38",
+ "ora": "10:00",
  "voci": [
+  {
+   "numero": "2.3.2",
+   "data": "2026-12-26",
+   "livello": "minor",
+   "cosa": "Tutti i 18 grafici dell'andamento dei modelli in vista insieme, non più uno alla volta da un menu",
+   "dedotta": false,
+   "ritirata": false
+  },
   {
    "numero": "2.3.1",
    "data": "2026-12-26",
