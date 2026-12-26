@@ -128,3 +128,28 @@ button, input, select, textarea { font: inherit; color: inherit; }
   #dash-root, .sito-piede { padding-left: 40px; padding-right: 40px; }
 }
 @media (min-width: 1600px) { .home { max-width: 1100px; } }
+
+/* 26/12: il menu in cinque passi, in ordine (Dati › Modelli › Forecast › Benchmark › Giocate). La prima riga resta in vista,
+   la seconda (le pagine del passo) scorre via: così la barra resta alta come prima e niente ci finisce sotto. */
+.sito-passi { align-items: center; }
+.sito-passi a + a + a::before { content: "›"; margin: 0 12px 0 -18px; opacity: .55; font-weight: 400; }
+.sito-passi a + a + a { margin-left: 14px; }
+.sito-passi a[aria-current="page"]::before { visibility: hidden; }
+.sito-sotto { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; padding: 0 max(16px, env(safe-area-inset-left)); border-bottom: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); }
+.sito-sotto[hidden] { display: none; }
+.sito-sotto::-webkit-scrollbar { display: none; }
+.sito-sotto a { display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; text-decoration: none; color: var(--color-fg-muted); border-bottom: 2px solid transparent; }
+.sito-sotto a:hover { color: var(--color-fg); }
+.sito-sotto a[aria-current="page"] { color: var(--color-fg); border-bottom-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+#passi-titolo { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.4rem; margin: 28px 0 0; }
+.home-passi { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.home-passi li { display: grid; }
+.home-passi .home-carta { align-content: start; }
+@media (max-width: 760px) { .home-passi { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .sito-passi { flex: 1; justify-content: space-between; gap: 0 !important; }
+  .sito-passi a { padding: 0 7px; }
+  .sito-passi a + a + a { margin-left: 0; }
+  .sito-passi a + a + a::before { content: none; }
+}
+@media print { .sito-sotto { display: none; } }

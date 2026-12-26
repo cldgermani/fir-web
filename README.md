@@ -2,8 +2,15 @@
 
 Sito statico di FIR: https://cldgermani.github.io/fir-web/
 
-- `laboratorio/` — Laboratorio giocate
-- `modelli/` — Modelli, dati e benchmark
+Il menu segue cinque passi:
+
+1. **Dati** — `laboratorio/raccolta-dati.html`, `modelli/#dati` (raccolta automatica), `modelli/#quote`
+2. **Modelli** — `modelli/#modelli`
+3. **Forecast** — `modelli/#forecast`
+4. **Benchmark** — `modelli/#sintesi`, `#superfici`, `#benchmark`, `#vivo`
+5. **Giocate** — `laboratorio/`, `saggio/`
+
+I numeri in `modelli/data/` si rigenerano con `FIR/tools/fir_sito_modelli.py` nel repository del progetto.
 
 Le scelte di chi usa il sito (filtri, pronostici, risultati provati) restano nel browser e nel link; `#ricomincia` le cancella.
 Il sito è generato da `FIR/tools/sito/costruisci.py` nel repository del progetto.

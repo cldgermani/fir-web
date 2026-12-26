@@ -1,4 +1,4 @@
-/* FIR — Modelli, dati e benchmark. Tutto ciò che dipende dai dati è disegnato qui. */
+/* FIR — la pagina di Dati (raccolta e quote), Modelli, Forecast e Benchmark. Tutto ciò che dipende dai dati è disegnato qui. */
 
 const FC = window.FC = window.FC || {};
 FC.ORDER = ['FIR-BASE-v1.0', 'FIR-PRIOR-v0.1', 'FIR-HYB-v0.1', 'FIR-XGATT-v0.2', 'FIR-STYLE-v0.1', 'FIR-OPP-v0.1', 'FIR-XG-v0.1', 'FIR-SOT-v0.1', 'FIR-GXG-v0.1', 'FIR-ENS-v0.1', 'FIR-PK-v0.1', 'FIR-PKS-v0.1', 'FIR-SOTK-v0.1', 'FIR-XGATT-v0.1', 'MKT-onexbet', 'MKT-pinnacle', 'FIR-TEAM-v0.1', 'FIR-CORNERS-v0.1', 'FIR-CARDS-v0.1', 'FIR-CORNERS-BASE-v0.1', 'FIR-CARDS-BASE-v0.1'];
@@ -215,15 +215,39 @@ dash.calc('bm_superfici', {
 
 /* ── schede e controlli statici ──────────────────────────────── */
 
+/* il menu del sito ha cinque passi (Dati, Modelli, Forecast, Benchmark, Giocate): questa pagina ne contiene quattro.
+   Per ogni sezione: a che passo appartiene; per ogni passo: titolo e frase in cima. */
+FC.PASSO_DI = { dati: 'dati', quote: 'dati', modelli: 'modelli', forecast: 'forecast', sintesi: 'benchmark', superfici: 'benchmark', benchmark: 'benchmark', vivo: 'benchmark' };
+FC.PASSI = {
+  dati: ['Dati', 'Quando e come raccogliamo i dati, e come si muovono le quote.'],
+  modelli: ['Modelli', 'Quali modelli ci sono, che dati usano e quanto possono crescere. Le quote non entrano nei modelli: servono solo a misurarli.'],
+  forecast: ['Forecast', 'Che cosa prevede ogni modello per la giornata, prima delle partite.'],
+  benchmark: ['Benchmark', 'Chi ha sbagliato meno, fra i modelli e contro il mercato, con previsioni fatte prima delle partite.'],
+};
+FC.passo = (id) => {
+  const k = FC.PASSO_DI[id], qui = (a, si) => { if (si) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); };
+  document.querySelectorAll('.sito-passi a[data-passo]').forEach((a) => qui(a, a.dataset.passo === k));
+  document.querySelectorAll('.sito-sotto').forEach((n) => { n.hidden = n.dataset.passo !== k; });
+  document.querySelectorAll('.sito-sotto a').forEach((a) => qui(a, a.dataset.go === id));
+  // sul telefono la riga scorre: la voce aperta si vede sempre intera
+  const voce = document.querySelector('.sito-sotto:not([hidden]) a[aria-current]');
+  if (voce) voce.parentElement.scrollLeft = voce.offsetLeft - (voce.parentElement.clientWidth - voce.offsetWidth) / 2;
+  document.getElementById('passo-titolo').textContent = FC.PASSI[k][0];
+  document.getElementById('passo-guida').textContent = FC.PASSI[k][1];
+  document.title = 'FIR — ' + FC.PASSI[k][0];
+};
+
 FC.current = 'sintesi';
 FC.open = (id) => {
-  if (!document.getElementById(id) || !document.getElementById(id).classList.contains('fc-section')) id = 'sintesi';
+  // un link a un punto dentro una sezione (per esempio #titolo-decisioni) apre la sua sezione e ci va
+  const punto = document.getElementById(id), sez = punto && punto.closest('.fc-section');
+  id = sez ? sez.id : 'sintesi';
+  if (sez && sez !== punto) requestAnimationFrame(() => punto.scrollIntoView({ block: 'start' }));
   FC.current = id;
   document.querySelectorAll('.fc-section').forEach((s) => { s.hidden = s.id !== id; });
-  document.querySelectorAll('.fc-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
+  FC.passo(id);
   dash.setLink(id);
 };
-document.querySelectorAll('.fc-tab').forEach((b) => b.addEventListener('click', () => FC.open(b.dataset.tab)));
 document.querySelectorAll('[data-go]').forEach((a) => a.addEventListener('click', (ev) => {
   ev.preventDefault();
   FC.open(a.dataset.go);
