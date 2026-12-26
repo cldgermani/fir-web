@@ -1,8 +1,16 @@
 {
- "attuale": "2.3.3",
+ "attuale": "2.3.4",
  "dal": "2026-12-26",
- "ora": "10:43",
+ "ora": "10:47",
  "voci": [
+  {
+   "numero": "2.3.4",
+   "data": "2026-12-26",
+   "livello": "minor",
+   "cosa": "Sotto 52 grafici e tabelle, in tutte le pagine dei dati, dei modelli e delle giocate, si apre «Come si legge»: a cosa serve, come si legge, come lo usiamo, a che cosa fare attenzione",
+   "dedotta": false,
+   "ritirata": false
+  },
   {
    "numero": "2.3.3",
    "data": "2026-12-26",
