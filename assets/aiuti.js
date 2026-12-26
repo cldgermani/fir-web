@@ -294,7 +294,7 @@
         'Una giornata sola dice poco: guarda la fila di colonne, dalla prima giornata a oggi.'],
       '#an-h-se': [
         'A capire quanto il risultato della giornata dipendeva da poche partite.',
-        'Scegli una partita e tocca un punteggio: vedi il totale che avremmo fatto e quali giocate entravano o saltavano. Verde: la giornata chiude in guadagno. Rosso: in perdita. Il numero piccolo dice quanto cambia rispetto a com’è andata.',
+        'Scegli una partita: accanto trovi il risultato migliore e il peggiore per noi, e quali giocate entravano o saltavano. Tocca una casella per provare un altro punteggio. Verde: la giornata chiude in guadagno. Rosso: in perdita. Il numero piccolo dice quanto cambia rispetto a com’è andata.',
         'Per vedere se stiamo mettendo troppo peso su una sola partita, soprattutto con le multiple.',
         'Le sorprese migliori e peggiori sono casi estremi, non previsioni. Per sapere che cosa era normale, guarda quante volte su cento si perdeva.'],
     },
