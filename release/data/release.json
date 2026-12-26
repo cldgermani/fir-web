@@ -1,8 +1,16 @@
 {
- "attuale": "2.3",
+ "attuale": "2.3.1",
  "dal": "2026-12-26",
- "ora": "09:27",
+ "ora": "09:38",
  "voci": [
+  {
+   "numero": "2.3.1",
+   "data": "2026-12-26",
+   "livello": "minor",
+   "cosa": "La versione si legge nel titolo «FIR (Forse I Ripiamo)», e il link alle Release notes è scritto in Home e nella barra",
+   "dedotta": false,
+   "ritirata": false
+  },
   {
    "numero": "2.3",
    "data": "2026-12-26",
