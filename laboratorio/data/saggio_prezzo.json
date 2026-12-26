@@ -11,7 +11,9 @@
    "p": 0.4796,
    "ev": 0.012,
    "posta": 50.0,
-   "stretta": false
+   "stretta": false,
+   "esito": "VINTA",
+   "clv": -0.0426
   },
   {
    "partita": "Venezia – Monza",
@@ -24,7 +26,9 @@
    "p": 0.2847,
    "ev": 0.0305,
    "posta": 60.0,
-   "stretta": true
+   "stretta": true,
+   "esito": "PERSA",
+   "clv": 0.0678
   },
   {
    "partita": "Genoa – Udinese",
@@ -37,7 +41,9 @@
    "p": 0.3168,
    "ev": 0.0485,
    "posta": 105.0,
-   "stretta": true
+   "stretta": true,
+   "esito": "PERSA",
+   "clv": 0.0663
   }
  ],
  "meta": [
@@ -63,11 +69,11 @@
   },
   {
    "label": "clv_n",
-   "value": 0
+   "value": 3
   },
   {
    "label": "clv_medio",
-   "value": null
+   "value": 0.0305
   },
   {
    "label": "giudizio_dopo",

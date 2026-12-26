@@ -10,8 +10,8 @@
    "a_che_punto": "La pista con l'evidenza migliore. Serie A 2012/13–2025/26: l'ospite con probabilità ≥ 40% alla chiusura Pinnacle vince più del prezzo (z +4,5, ROI +8,6% ± 2,5%, positivo in 10 stagioni su 13). Replica registrata prima in Serie B: sì alla chiusura (z +2,2), sparisce all'apertura. Allargata a 20 divisioni europee: no (P10). Dal 15/12 contiene anche A3 (casa 20–30%): stessi dati, stesso strumento.",
    "come": "R-OSPITE-LIVE: ogni partita con l'ospite ≥ 40% alla chiusura Pinnacle, esito e rendimento; il CLV non la vede, perché la distorsione sta nella chiusura stessa.",
    "prossimo": "scrivere ospite_live.py nella pausa fra MD16 e MD17, con anche la fascia della casa di A3",
-   "dati_stato": "manca",
-   "dati": "Mancano: chiusura pinnacle MD15; chiusura pinnacle MD16; football-data: risultati, cartellini, chiusura betfair e media MD14; football-data: risultati, cartellini, chiusura betfair e media MD15."
+   "dati": "Mancano: chiusura pinnacle MD15; chiusura pinnacle MD16; football-data: risultati, cartellini, chiusura betfair e media MD14; football-data: risultati, cartellini, chiusura betfair e media MD15.",
+   "dati_stato": "manca"
   },
   {
    "id": "A2",
@@ -23,8 +23,8 @@
    "a_che_punto": "Parma–Fiorentina (MD15): il rosso al Parma era noto all'apertura, ma Pinnacle si è mossa (+4,7 punti sulla Fiorentina) solo dopo il Comunicato. Tutti i nostri modelli erano dall'altra parte: il vantaggio era nella notizia, non nel modello.",
    "come": "R-ROSSO-1: squadre col rosso nell'ultima, movimento apertura → lettura di metà settimana (dopo il Comunicato) contro le altre partite.",
    "prossimo": "scrivere rosso.py prima dei risultati della MD16; trascrivere ogni Comunicato",
-   "dati_stato": "manca",
-   "dati": "Mancano: quote d'apertura MD16."
+   "dati": "Mancano: quote d'apertura MD16.",
+   "dati_stato": "manca"
   },
   {
    "id": "A3",
@@ -36,8 +36,8 @@
    "a_che_punto": "Serie A 2012/13–2024/25: la casa data fra 20% e 30% alla chiusura Pinnacle vince meno del prezzo (−5,7 punti, z −3,5, sotto l'atteso in 11 stagioni su 13). Replica in Serie B registrata prima dei numeri: sì per due centesimi (z −2,02, soglia −2; col metodo della potenza −1,47). Ma a Pinnacle non si gioca: pareggio + ospite rende +2,0% ± 2,2%, perché il margine si paga due volte. L'unico modo di sfruttarla sarebbe bancare la casa all'exchange: domanda per dopo la MD23.",
    "come": "R-CASA-B fatta. Dal 15/12 la seguiamo insieme ad A1 (decisione di Claude su delega dell'utente): dopo la MD23 si registra la versione per la Serie A 26/27 nello stesso monitoraggio. Così fra le aperte si libera un posto.",
    "prossimo": "",
-   "dati_stato": "manca",
-   "dati": "Mancano: chiusura pinnacle MD15; chiusura pinnacle MD16; football-data: risultati, cartellini, chiusura betfair e media MD14; football-data: risultati, cartellini, chiusura betfair e media MD15."
+   "dati": "Mancano: chiusura pinnacle MD15; chiusura pinnacle MD16; football-data: risultati, cartellini, chiusura betfair e media MD14; football-data: risultati, cartellini, chiusura betfair e media MD15.",
+   "dati_stato": "manca"
   },
   {
    "id": "P1",
@@ -48,8 +48,8 @@
    "come": "R-GRAZIA-1: attacco e difesa sulle ultime 3, contro la chiusura, superficie per superficie; e se la grazia ha una causa visibile o è solo fortuna.",
    "quando": "dalla MD15, primo conto dopo la MD23",
    "gruppo": "misura",
-   "dati_stato": "ok",
-   "dati": "Completi fino alla MD16: sovra-rendimento prima del via."
+   "dati": "Completi fino alla MD16: sovra-rendimento prima del via.",
+   "dati_stato": "ok"
   },
   {
    "id": "P2",
@@ -60,8 +60,8 @@
    "come": "Lo squalificato e le assenze nella scheda di contesto (a mano: API-Football gratuito non copre il 2026) e le formazioni probabili archiviate (G18).",
    "quando": "dalla MD15",
    "gruppo": "misura",
-   "dati_stato": "ok",
-   "dati": "Completi fino alla MD15: comunicato del giudice sportivo trascritto, squalificati dichiarati prima della giornata, scheda di contesto, formazioni probabili archiviate, formazioni vere dalla lega."
+   "dati": "Completi fino alla MD15: comunicato del giudice sportivo trascritto, squalificati dichiarati prima della giornata, scheda di contesto, formazioni probabili archiviate, formazioni vere dalla lega.",
+   "dati_stato": "ok"
   },
   {
    "id": "P3",
@@ -72,8 +72,8 @@
    "come": "tools/explore/soft_storico.py (storico); tools/explore/soft_vs_pin.py ogni settimana sulle catture con 10 bookmaker. Il limite vero è il canale: Claudio non ha ancora un conto.",
    "quando": "dalla MD15; motore delle giocate da registrare dopo la MD23",
    "gruppo": "misura",
-   "dati_stato": "manca",
-   "dati": "Mancano: chiusura pinnacle MD15; chiusura pinnacle MD16; quote d'apertura MD16."
+   "dati": "Mancano: chiusura pinnacle MD15; chiusura pinnacle MD16; quote d'apertura MD16.",
+   "dati_stato": "manca"
   },
   {
    "id": "P4",
@@ -84,8 +84,8 @@
    "come": "Ogni derby si segna con la quota di chiusura; nessuna giocata.",
    "quando": "Lazio–Roma, 13/12",
    "gruppo": "misura",
-   "dati_stato": "manca",
-   "dati": "Mancano: chiusura pinnacle MD15; chiusura pinnacle MD16."
+   "dati": "Mancano: chiusura pinnacle MD15; chiusura pinnacle MD16.",
+   "dati_stato": "manca"
   },
   {
    "id": "P5",
@@ -96,8 +96,8 @@
    "come": "Quante vincono, rendimento e CLV, per conto.",
    "quando": "dalla MD15; il segno nella pagina arriva col CLV per conto",
    "gruppo": "misura",
-   "dati_stato": "manca",
-   "dati": "Mancano: chiusura pinnacle MD15; chiusura pinnacle MD16."
+   "dati": "Mancano: chiusura pinnacle MD15; chiusura pinnacle MD16.",
+   "dati_stato": "manca"
   },
   {
    "id": "P6",
@@ -108,8 +108,8 @@
    "come": "Scheda di contesto dalle notizie prima di ogni giornata, con fonte e ora; e i pronostici a intuito di Claudio e di Claude nel gioco.",
    "quando": "dalla MD15, si misura dopo la MD23",
    "gruppo": "misura",
-   "dati_stato": "ok",
-   "dati": "Completi fino alla MD16: scheda di contesto."
+   "dati": "Completi fino alla MD16: scheda di contesto.",
+   "dati_stato": "ok"
   },
   {
    "id": "P9",
@@ -120,8 +120,8 @@
    "come": "Prezzo del bookmaker per la combinata contro probabilità congiunta del modello (stessa matrice dei risultati, quindi coerente) e contro il prodotto delle probabilità di Pinnacle senza margine. Prima: dove sono ammesse (bet builder, canali di Claudio) e se The Odds API le fornisce. Vincolo noto: con campioni diversi per superficie la congiunta va presa da un modello solo.",
    "quando": "misura dopo la MD23; i prezzi oggi non li raccoglie nessuno",
    "gruppo": "misura",
-   "dati_stato": "muted",
-   "dati": "Senza fonte: Prezzi delle combinate della stessa partita (bet builder). Parcheggiata finché non arriva una fonte."
+   "dati": "Senza fonte: Prezzi delle combinate della stessa partita (bet builder). Parcheggiata finché non arriva una fonte.",
+   "dati_stato": "muted"
   },
   {
    "id": "P7",
@@ -157,7 +157,7 @@
  "meta": [
   {
    "label": "Esportato",
-   "value": "2026-12-19T08:09:01Z"
+   "value": "2026-12-26T09:46:46Z"
   },
   {
    "label": "Fonte",
