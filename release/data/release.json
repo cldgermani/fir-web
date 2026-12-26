@@ -1,8 +1,16 @@
 {
- "attuale": "2.2.2",
+ "attuale": "2.3",
  "dal": "2026-12-26",
- "ora": "08:50",
+ "ora": "09:27",
  "voci": [
+  {
+   "numero": "2.3",
+   "data": "2026-12-26",
+   "livello": "major",
+   "cosa": "Vedi quale versione di FIR stai usando e che cosa è cambiato, nella pagina Release notes",
+   "dedotta": false,
+   "ritirata": false
+  },
   {
    "numero": "2.2.2",
    "data": "2026-12-26",
