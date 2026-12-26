@@ -465,6 +465,9 @@ dash.draw('mov-sopra-n', (el) => {
 (() => {
   const BASE = 'FIR-BASE-v1.0';
   const MK = [['1X2', 'Chi vince (1X2)', '#2f5f9e'], ['OU2.5', 'Over/Under 2,5', '#c07a12'], ['BTTS', 'Entrambe segnano', '#7b4fa0']];
+  // la superficie scelta nel menu «Le altre superfici» (una alla volta, fra le 15 che non sono in MK)
+  const COL_ALTRA = '#138a8a';
+  const scelta = () => { const e = document.getElementById('mx-superficie'); const v = e && e.value; return v ? [v, FC.mkLabel(v), COL_ALTRA] : null; };
   const corto = (m) => String(m || '').replace('FIR-', '').replace(/-v0\.1$|-v1\.0$/, '').replace(/-v(\d)\.(\d)$/, ' v$1.$2');
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const segno = (v) => (v > 0.5 ? '+' : v < -0.5 ? '−' : '') + Math.abs(Math.round(v));
@@ -479,18 +482,29 @@ dash.draw('mov-sopra-n', (el) => {
     } catch (e) { /* niente */ }
     return m;
   };
-  const esito = (m, [h, a]) => (m === '1X2' ? (h > a ? '1' : h === a ? 'X' : '2') : m === 'OU2.5' ? (h + a > 2 ? 'O2.5' : 'U2.5') : (h > 0 && a > 0 ? 'YES' : 'NO'));
+// l'esito di una superficie con le etichette del benchmark (fir_benchmark.outcome_of): sono le chiavi di p in andamento.json
+  const esito = (m, [h, a]) => {
+    if (m === '1X2') return h > a ? '1' : h === a ? 'X' : '2';
+    if (m.startsWith('OU')) return (h + a > +m.slice(2) ? 'O' : 'U') + m.slice(2);
+    if (m.startsWith('TG-')) return (m[3] === 'H' ? h : a) > +m.slice(4) ? 'SI' : 'NO';
+    return { BTTS: h > 0 && a > 0 ? 'YES' : 'NO', DC1X: h >= a ? '1X' : '2', DCX2: a >= h ? 'X2' : '1', DC12: h !== a ? '12' : 'X',
+      'AH-H1.5': h - a >= 2 ? 'H-1.5' : 'A+1.5', 'AH-A1.5': a - h >= 2 ? 'A-1.5' : 'H+1.5', 'CS-H': a === 0 ? 'SI' : 'NO', 'CS-A': h === 0 ? 'SI' : 'NO' }[m];
+  };
   const calcola = () => {
     const d = dash.data('andamento');
     if (!d || d.status !== 'ok' || !Array.isArray(d.data)) return null;
     const T = tuoi();
-    const rows = [];
+    const alt = scelta(), LISTA = alt ? [...MK, alt] : MK;
+    const serve = new Set(LISTA.map(([m]) => m));
+    const rows = new Map(); // superficie|modello|giornata → righe
+    const metti = (r) => { const k = r.m + '|' + r.mod + '|' + r.g; if (!rows.has(k)) rows.set(k, []); rows.get(k).push(r); };
     const inCorso = new Set();
     d.data.forEach((r) => {
-      if (r.ll != null) { rows.push(r); return; }
+      if (!serve.has(r.m)) return;
+      if (r.ll != null) { metti(r); return; }
       inCorso.add(r.g);
       const s = T.get(r.partita); if (!s || !r.p) return;
-      const q = r.p[esito(r.m, s)]; if (q) rows.push({ g: r.g, partita: r.partita, m: r.m, mod: r.mod, ll: -Math.log(q), oggi: true });
+      const q = r.p[esito(r.m, s)]; if (q) metti({ g: r.g, partita: r.partita, m: r.m, mod: r.mod, ll: -Math.log(q), oggi: true });
     });
     const mds = [...new Set(d.data.map((r) => r.g))].sort((a, b) => a - b);
     const oggi = inCorso.size ? Math.max(...inCorso) : null;
@@ -498,13 +512,13 @@ dash.draw('mov-sopra-n', (el) => {
     const tot = oggi == null ? 0 : new Set(d.data.filter((r) => r.g === oggi).map((r) => r.partita)).size;
     const mods = [...new Set(d.data.map((r) => r.mod))].filter((m) => m !== BASE);
     const S = {};
-    MK.forEach(([m]) => {
-      const base = new Map(rows.filter((r) => r.m === m && r.mod === BASE).map((r) => [r.g + '|' + r.partita, r.ll]));
+    LISTA.forEach(([m]) => {
+      const base = new Map(mds.flatMap((g) => rows.get(m + '|' + BASE + '|' + g) || []).map((r) => [r.g + '|' + r.partita, r.ll]));
       S[m] = {};
       mods.forEach((mod) => {
         let c = 0, st = false; const s = [];
         mds.forEach((g) => {
-          const rs = rows.filter((r) => r.g === g && r.m === m && r.mod === mod && base.has(g + '|' + r.partita));
+          const rs = (rows.get(m + '|' + mod + '|' + g) || []).filter((r) => base.has(g + '|' + r.partita));
           if (rs.length) { st = true; c += rs.reduce((a, r) => a + base.get(g + '|' + r.partita) - r.ll, 0) * 10; }
           if (st && (g !== oggi || inseriti)) s.push({ g, v: c });
         });
@@ -532,12 +546,12 @@ dash.draw('mov-sopra-n', (el) => {
   const tacche = (lo, hi, n) => { const st = Math.pow(10, Math.floor(Math.log10((hi - lo) / n || 1))); const k = [1, 2, 5, 10].find((f) => (hi - lo) / (st * f) <= n) * st; const out = []; for (let v = Math.ceil(lo / k) * k; v <= hi + 1e-9; v += k) out.push(Math.round(v * 100) / 100); return out; };
   const linea = (pts, x, y) => pts.map((p) => `${x(p.g).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
 
-  dash.draw('mx-andamento', (el) => {
+  const grafici = (el, quali) => {
     const c = C(); if (!c) { el.textContent = 'Questi dati non si sono caricati.'; return; }
     const { S, mds, oggi, inseriti } = c;
     const fine = inseriti ? oggi : mds[mds.length - 1];
     let html = '';
-    MK.forEach(([m, titolo]) => {
+    quali().forEach(([m, titolo]) => {
       const ks = Object.keys(S[m]).filter((k) => S[m][k].length);
       const ord = ks.slice().sort((a, b) => ultimo(S[m][b]) - ultimo(S[m][a]));
       const top = ord.slice(0, 3), bot = ord.slice(-3), mid = ord.slice(3, -3);
@@ -577,14 +591,18 @@ dash.draw('mov-sopra-n', (el) => {
         + `${midV.length ? `Gli altri ${mid.length} stanno fra ${segno(Math.min(...midV))} e ${segno(Math.max(...midV))}. ` : ''}BASE è ${sopra + 1}° su ${ks.length + 1}: ${sopra} modelli su ${ks.length} sono avanti.</p></figure>`;
     });
     el.innerHTML = html;
-  });
+  };
+  dash.draw('mx-andamento', (el) => grafici(el, () => MK));
+  dash.draw('mx-altra', (el) => grafici(el, () => [scelta()].filter(Boolean)));
 
   dash.draw('mx-schede', (el) => {
     const c = C(); if (!c) { el.textContent = 'Questi dati non si sono caricati.'; return; }
     const { S, mds, oggi, inseriti, mods } = c;
-    const fin = (mod) => MK.map(([m]) => ultimo(S[m][mod] || []));
-    const ord = mods.slice().sort((a, b) => fin(b).reduce((p, q) => p + q, 0) - fin(a).reduce((p, q) => p + q, 0));
-    const all = MK.flatMap(([m]) => Object.values(S[m]).flatMap((s) => s.map((p) => p.v))).concat(0);
+    const alt = scelta(), LISTA = alt ? [...MK, alt] : MK;
+    const fin = (mod) => LISTA.map(([m]) => ultimo(S[m][mod] || []));
+    const somma = (f) => f.slice(0, MK.length).reduce((p, q) => p + q, 0); // il totale resta sui tre tipi in vista
+    const ord = mods.slice().sort((a, b) => somma(fin(b)) - somma(fin(a)));
+    const all = LISTA.flatMap(([m]) => Object.values(S[m]).flatMap((s) => s.map((p) => p.v))).concat(0);
     const y0 = [Math.min(...all), Math.max(...all)];
     const w = 360, h = 150, M = { l: 30, r: 8, t: 8, b: 20 };
     const { x, y } = assi(mds, oggi, w, h, M, y0);
@@ -592,29 +610,31 @@ dash.draw('mov-sopra-n', (el) => {
     const xs = mds.filter((g, i) => i === 0 || i === mds.length - 1 || (g % 4 === 2 && i < mds.length - 2 && i > 1));
     let html = '';
     ord.forEach((mod, i) => {
-      const f = fin(mod), tot = f.reduce((p, q) => p + q, 0);
+      const f = fin(mod), tot = somma(f);
       let g = '';
       if (inseriti) { const xa = (x(oggi) + x(mds[mds.length - 2])) / 2; g += `<rect x="${xa.toFixed(1)}" y="${M.t}" width="${(w - M.r - xa).toFixed(1)}" height="${h - M.t - M.b}" fill="#f3efe6"/>`; }
       tv.forEach((v) => { g += `<text x="${M.l - 4}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end" class="mu">${segno(v)}</text>`; });
       xs.forEach((gg) => { g += `<text x="${x(gg).toFixed(1)}" y="${h - 5}" text-anchor="${gg === mds[0] ? 'start' : gg === mds[mds.length - 1] ? 'end' : 'middle'}" class="mu">MD${gg}</text>`; });
       g += `<line x1="${M.l}" x2="${w - M.r}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" stroke="#1f1e1b"/>`;
-      MK.forEach(([m, , col]) => {
+      LISTA.forEach(([m, , col]) => {
         const s = S[m][mod] || []; const a = s.filter((p) => !inseriti || p.g < oggi), b = inseriti ? s.filter((p) => p.g >= mds[mds.length - 2]) : [];
         if (a.length > 1) g += `<polyline points="${linea(a, x, y)}" fill="none" stroke="${col}" stroke-width="2"/>`;
         else if (a.length === 1) g += `<circle cx="${x(a[0].g).toFixed(1)}" cy="${y(a[0].v).toFixed(1)}" r="2.5" fill="${col}"/>`;
         if (b.length > 1) g += `<polyline points="${linea(b, x, y)}" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="4 3"/>`;
       });
-      const ord3 = MK.map(([, t], j) => [t, f[j]]).sort((a, b) => b[1] - a[1]);
+      const ordT = LISTA.map(([, t], j) => [t, f[j]]).sort((a, b) => b[1] - a[1]);
       html += `<article class="fir-mx-scheda"><header><b>${i + 1}. ${esc(corto(mod))}</b> <span class="mu">totale ${segno(tot)} punti su BASE</span></header>`
         + `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(corto(mod))}: andamento per tipo di scommessa">${g}</svg>`
-        + `<p>${MK.map(([, t, col], j) => `<span class="fir-mx-k"><i style="background:${col}"></i>${esc(t.replace(' (1X2)', ''))} <b class="${f[j] >= 0 ? 'ok' : 'ko'}">${segno(f[j])}</b></span>`).join('')}</p>`
-        + `<p class="mu">meglio su <b>${esc(ord3[0][0])}</b>, peggio su <b>${esc(ord3[2][0])}</b></p></article>`;
+        + `<p>${LISTA.map(([, t, col], j) => `<span class="fir-mx-k"><i style="background:${col}"></i>${esc(t.replace(' (1X2)', ''))} <b class="${f[j] >= 0 ? 'ok' : 'ko'}">${segno(f[j])}</b></span>`).join('')}</p>`
+        + `<p class="mu">meglio su <b>${esc(ordT[0][0])}</b>, peggio su <b>${esc(ordT[ordT.length - 1][0])}</b></p></article>`;
     });
     el.innerHTML = html;
   });
 
+  const sceltaSup = document.getElementById('mx-superficie');
+  if (sceltaSup) sceltaSup.addEventListener('change', () => ['mx-altra', 'mx-schede'].forEach((n) => dash.draw(n)));
   // se i risultati cambiano nel Laboratorio (un'altra scheda), si ridisegna
-  window.addEventListener('storage', (e) => { if (e.key === 'fir:laboratorio:store') ['mx-oggi', 'mx-andamento', 'mx-schede'].forEach((n) => dash.draw(n)); });
+  window.addEventListener('storage', (e) => { if (e.key === 'fir:laboratorio:store') ['mx-oggi', 'mx-andamento', 'mx-altra', 'mx-schede'].forEach((n) => dash.draw(n)); });
 })();
 
 /* ── FIR sito: Benchmark senza menu (contro il mercato, misura per misura, schede) ── */
