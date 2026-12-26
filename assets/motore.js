@@ -259,7 +259,8 @@
   window.FIR_TEMA = { attivo: temaAttivo, cambia() {} };
 
   new MutationObserver((ms) => {
-    if (ms.some((m) => m.attributeName === 'hidden' && !m.target.hidden)) ridisegna();
+    // un riquadro di lettura (fc-tip) che appare non è una scheda che si apre: ridisegnare lo cancellerebbe subito
+    if (ms.some((m) => m.attributeName === 'hidden' && !m.target.hidden && !m.target.classList.contains('fc-tip'))) ridisegna();
   }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
   let larghezza = window.innerWidth;
   window.addEventListener('resize', () => { if (window.innerWidth !== larghezza) { larghezza = window.innerWidth; ridisegna(); } });

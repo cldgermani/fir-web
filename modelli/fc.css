@@ -183,3 +183,24 @@
   .fc-section { break-before: page; }
   .fc-scroll { max-height: none; }
 }
+
+/* le quote nel tempo, tutte le superfici */
+.fc-q-h { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+.fc-q-let p { font-size: 14px; line-height: 1.5; margin: 0 0 8px; max-width: 75ch; }
+.fc-q-asse line, .fc-q-gr { stroke: var(--cds-chart-grid); }
+.fc-q-zero { stroke: var(--cds-chart-axis); }
+.fc-q-cur { stroke: var(--cds-chart-axis); pointer-events: none; }
+.fc-q-card { border: 1px solid var(--color-border-line); font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+.fc-q-card:hover { border-color: #8a8478; }
+.fc-q-card[aria-pressed="true"] { border-color: #1f1e1b; box-shadow: inset 0 0 0 1px #1f1e1b; }
+.fc-q-card:focus-visible { outline: 2px solid #2f5f9e; outline-offset: 2px; }
+.fc-q-tit { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; }
+.fc-q-riga { display: grid; grid-template-columns: 10px 1fr auto 3.2em; gap: 6px; align-items: center; font-size: 13px; }
+.fc-q-riga b { text-align: right; }
+.fc-q-qui { margin: var(--cds-gap-md) 0; }
+#quote .fir-aiuto { margin: 0 0 var(--cds-gap-md); font-size: 14px; line-height: 1.5; max-width: 80ch; }
+#quote .fir-aiuto summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); padding: 4px 0; }
+#quote .fir-aiuto dl { margin: 6px 0 0; }
+#quote .fir-aiuto dt { font-weight: var(--cds-font-weight-medium); }
+#quote .fir-aiuto dd { margin: 0 0 8px; }
+.fc-q-sotto { margin-top: var(--cds-gap-sm); }

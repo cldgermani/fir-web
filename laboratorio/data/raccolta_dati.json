@@ -1,6 +1,6 @@
 {
  "aggiornato": "2026-12-26",
- "esportato": "2026-12-26T06:43:56Z",
+ "esportato": "2026-12-26T09:31:43Z",
  "opta_totali": 300,
  "opta_usate": 9,
  "fonti": [
@@ -262,7 +262,7 @@
      "rotto": false,
      "modelli": [],
      "tramite": [],
-     "quanti": "150 partite di quest'anno (fino al 14/12) e 380 dell'anno scorso",
+     "quanti": "160 partite di quest'anno (fino al 20/12) e 380 dell'anno scorso",
      "arrivo": [
       {
        "per": "Modello per le giocate sul primo tempo",
@@ -434,7 +434,7 @@
      "tramite": [
       "FIR-ENS-v0.1"
      ],
-     "quanti": "150 partite di quest'anno (fino al 14/12); dell'anno scorso non ci sono",
+     "quanti": "160 partite di quest'anno (fino al 20/12); dell'anno scorso non ci sono",
      "arrivo": [
       {
        "per": "Riferimento xG 2025/26 per i modelli XG e GXG",
@@ -610,7 +610,7 @@
       "FIR-CORNERS-v0.1"
      ],
      "tramite": [],
-     "quanti": "150 partite di quest'anno (fino al 14/12) e 380 dell'anno scorso",
+     "quanti": "160 partite di quest'anno (fino al 20/12) e 380 dell'anno scorso",
      "arrivo": [
       {
        "per": "Nuovo modello «ritmo di gioco»",
@@ -644,7 +644,7 @@
      "tramite": [
       "FIR-ENS-v0.1"
      ],
-     "quanti": "150 partite di quest'anno (fino al 14/12) e 380 dell'anno scorso",
+     "quanti": "160 partite di quest'anno (fino al 20/12) e 380 dell'anno scorso",
      "arrivo": [
       {
        "per": "Difesa nei mercati di squadra (porta inviolata, entrambe segnano)",
@@ -1384,7 +1384,7 @@
       "FIR-CORNERS-BASE-v0.1"
      ],
      "tramite": [],
-     "quanti": "150 partite di quest'anno (fino al 14/12) e 380 dell'anno scorso",
+     "quanti": "160 partite di quest'anno (fino al 20/12) e 380 dell'anno scorso",
      "arrivo": [
       {
        "per": "Confronto di CORNERS col mercato",
@@ -2066,7 +2066,7 @@
       "FIR-CARDS-BASE-v0.1"
      ],
      "tramite": [],
-     "quanti": "150 partite di quest'anno (fino al 14/12) e 380 dell'anno scorso",
+     "quanti": "160 partite di quest'anno (fino al 20/12) e 380 dell'anno scorso",
      "arrivo": [
       {
        "per": "Confronto di CARDS col mercato",
@@ -2096,7 +2096,7 @@
       "FIR-CARDS-v0.1"
      ],
      "tramite": [],
-     "quanti": "150 partite di quest'anno (fino al 14/12) e 380 dell'anno scorso",
+     "quanti": "160 partite di quest'anno (fino al 20/12) e 380 dell'anno scorso",
      "arrivo": [],
      "voci": []
     },
@@ -2118,7 +2118,7 @@
      "rotto": false,
      "modelli": [],
      "tramite": [],
-     "quanti": "150 partite di quest'anno (fino al 14/12) e 380 dell'anno scorso",
+     "quanti": "160 partite di quest'anno (fino al 20/12) e 380 dell'anno scorso",
      "arrivo": [
       {
        "per": "Prova R-ROSSO-1",
@@ -2962,7 +2962,7 @@
      "rotto": false,
      "modelli": [],
      "tramite": [],
-     "quanti": "24.534 quote da football-data",
+     "quanti": "24.964 quote da football-data",
      "arrivo": [
       {
        "per": "Prova H-CLV-SOT",
@@ -2993,7 +2993,7 @@
      "rotto": false,
      "modelli": [],
      "tramite": [],
-     "quanti": "24.467 quote da football-data",
+     "quanti": "24.897 quote da football-data",
      "arrivo": [],
      "voci": []
     },
@@ -3027,7 +3027,8 @@
      "grana": "partita",
      "altri_usi": [
       "Chiusura delle giornate 1-15 per i conti del Saggio",
-      "Confronto con la fonte principale"
+      "Confronto con la fonte principale",
+      "Grafico delle quote su 18 superfici, a partita finita"
      ],
      "nota": null,
      "stato": "altro",
