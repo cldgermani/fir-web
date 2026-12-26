@@ -66,10 +66,11 @@
 .fir-mx-p:focus-visible{outline:2px solid #2f5f9e;outline-offset:2px}
 @media (max-width:640px){.fir-mx-pg{min-width:100%}}
 .fir-mx table.fir-mx-heat td.v,.fir-mx table.fir-mx-rank td.m{text-align:center}
-.fir-mx-altre{margin:14px 0 2px}
-.fir-mx-andc{margin:8px 0 12px;background:#fff;border:1px solid var(--fir-mx-line);border-radius:10px;padding:10px 12px}
+.fir-mx-andh{font-size:15px;font-weight:600;margin:16px 0 6px}.fir-mx-andh .mu{font-size:12px;font-weight:400}
+.fir-mx-andg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:10px}
+.fir-mx-andc{margin:0;min-width:0;background:#fff;border:1px solid var(--fir-mx-line);border-radius:10px;padding:10px 12px}
 .fir-mx-andc figcaption{font-size:14px;margin-bottom:4px}
-.fir-mx-andsvg svg{width:100%;height:auto;display:block}
+.fir-mx-andc svg{width:100%;height:auto;display:block}
 .fir-mx-and svg text,.fir-mx-schede svg text{font-size:11px;fill:var(--fir-mx-fg)}.fir-mx-and svg text.mu,.fir-mx-schede svg text.mu{fill:var(--fir-mx-mu)}
 .fir-mx-schede svg text{font-size:9.5px}
 .fir-mx-andsum{font-size:13px;color:var(--fir-mx-mu);margin:4px 0 0}
@@ -78,7 +79,6 @@
 .fir-mx-scheda header{font-size:14px;margin-bottom:2px}.fir-mx-scheda header .mu{font-size:12px}
 .fir-mx-scheda svg{width:100%;height:auto;display:block}.fir-mx-scheda p{margin:4px 0 0;font-size:12.5px}
 .fir-mx-k{margin-right:10px;white-space:nowrap}.fir-mx-k i{display:inline-block;width:10px;height:3px;margin-right:4px;vertical-align:3px}
-@media (max-width:640px){.fir-mx-andsvg{overflow-x:auto}.fir-mx-andsvg svg{min-width:640px}}
 .fir-mx-bm td.v{text-align:center;min-width:84px;padding:5px 4px;border-radius:5px;font-size:13px}.fir-mx-bm td.v .sub{display:block;font-size:10.5px;color:#6b675f}
 .fir-mx-bm td.n{text-align:right;padding:0 8px}
 .fir-bmx-b{margin:4px 0;font-size:13px}.fir-bmx-b>.mu:first-child{display:inline-block;width:70px;font-size:12px}
@@ -136,21 +136,11 @@
     <div class="fir-mx-scroll"><table class="fir-mx-best" data-draw="mx-best" data-source="classifica_dal_vivo superfici"></table></div>
     <p class="fc-note" data-draw="mx-best-nota" data-source="classifica_dal_vivo">—</p>
     <h3 class="fc-h3" id="titolo-mx-andamento">4. Come va ogni modello, giornata per giornata</h3>
-    <p class="fc-note">Ogni linea è come un conto: parte da zero e sale quando il modello prevede meglio di FIR-BASE (la linea nera dello zero), scende quando prevede peggio. Ogni giornata aggiunge la differenza di log-loss partita per partita, in punti (1 punto = 0,01 di log-loss media su una giornata da 10 partite). Qui sotto ci sono chi vince, Over/Under 2,5 ed Entrambe segnano; le altre 15 superfici dei gol, anche loro con tutte le giornate dalla MD2, si aprono dal menu sotto i tre grafici. Angoli e gialli non hanno questa storia: ci sono solo i confronti dal vivo, dalla MD14, nella pagina <a href="#vivo" data-go="vivo">Angoli e gialli</a>. <b>La giornata in corso</b> (tratteggio, fondo chiaro) usa i risultati che inserisci nella pagina Laboratorio, in questo browser: <span data-draw="mx-oggi" data-source="andamento">—</span></p>
+    <p class="fc-note">Ogni linea è come un conto: parte da zero e sale quando il modello prevede meglio di FIR-BASE (la linea nera dello zero), scende quando prevede peggio. Ogni giornata aggiunge la differenza di log-loss partita per partita, in punti (1 punto = 0,01 di log-loss media su una giornata da 10 partite). Qui sotto ci sono tutte le 18 superfici dei gol, dalla MD2, in tre gruppi: chi vince, quanti gol, per squadra. Ogni grafico ha la sua scala: per confrontare due superfici guarda i numeri, non l'altezza delle linee. Angoli e gialli non hanno questa storia: ci sono solo i confronti dal vivo, dalla MD14, nella pagina <a href="#vivo" data-go="vivo">Angoli e gialli</a>. <b>La giornata in corso</b> (tratteggio, fondo chiaro) usa i risultati che inserisci nella pagina Laboratorio, in questo browser: <span data-draw="mx-oggi" data-source="andamento">—</span></p>
     <p class="fc-note">In verde i 3 modelli più avanti, in rosso i 3 più indietro; tutti gli altri nella fascia grigia (dal peggiore al migliore del gruppo; il tratteggio grigio è il loro valore di mezzo).</p>
     <div class="fir-mx-and" data-draw="mx-andamento" data-source="andamento"></div>
-    <div class="fir-mx-altre">
-      <label class="fc-label">Le altre superfici: scegline una
-        <select class="dash-select" id="mx-superficie" aria-label="Le altre superfici">
-        <optgroup label="Chi vince"><option value="DC1X">Doppia chance 1X</option><option value="DCX2">Doppia chance X2</option><option value="DC12">Doppia chance 12 (no pareggio)</option><option value="AH-H1.5">Casa vince di 2+</option><option value="AH-A1.5">Ospite vince di 2+</option></optgroup>
-        <optgroup label="Quanti gol"><option value="OU0.5">Over/Under 0,5</option><option value="OU1.5">Over/Under 1,5</option><option value="OU3.5">Over/Under 3,5</option><option value="OU4.5">Over/Under 4,5</option></optgroup>
-        <optgroup label="Per squadra"><option value="CS-H">Porta inviolata casa</option><option value="CS-A">Porta inviolata ospite</option><option value="TG-H1.5">Casa segna 2+</option><option value="TG-H2.5">Casa segna 3+</option><option value="TG-A1.5">Ospite segna 2+</option><option value="TG-A2.5">Ospite segna 3+</option></optgroup>
-        </select>
-      </label>
-    </div>
-    <div class="fir-mx-and" data-draw="mx-altra" data-source="andamento" aria-live="polite"></div>
     <h3 class="fc-h3" id="titolo-mx-schede">Modello per modello</h3>
-    <p class="fc-note">Una scheda per modello, dal più avanti al più indietro sul totale dei tre tipi di scommessa in vista: una linea per tipo, più la superficie scelta nel menu qui sopra (verde acqua, fuori dal totale); la stessa scala per tutte le schede, così si vede dove ogni modello è forte e dove è debole.</p>
+    <p class="fc-note">Una scheda per modello, dal più avanti al più indietro sul totale di chi vince, Over/Under 2,5 ed Entrambe segnano: una linea per tipo, la stessa scala per tutte le schede. L'ultima riga dice dove il modello è più forte e più debole fra tutte le 18 superfici.</p>
     <div class="fir-mx-schede" data-draw="mx-schede" data-source="andamento"></div>
     </div>
   </section>
@@ -615,7 +605,7 @@
 <script src="crescita.js?v=2a535432"></script>
 <script src="classifica.js?v=81258892"></script>
 <script src="confronto.js?v=c06c38aa"></script>
-<script src="mov.js?v=af8a9e9f"></script>
+<script src="mov.js?v=72835a98"></script>
 
 </div>
 <footer class="sito-piede">
