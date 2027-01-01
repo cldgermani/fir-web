@@ -1,8 +1,16 @@
 {
- "attuale": "2.4.4",
+ "attuale": "2.4.5",
  "dal": "2027-01-01",
- "ora": "10:19",
+ "ora": "11:10",
  "voci": [
+  {
+   "numero": "2.4.5",
+   "data": "2027-01-01",
+   "livello": "minor",
+   "cosa": "Nel tabellone dei risultati ogni casella dice quanto è probabile quel risultato, e le multiple ancora aperte si leggono «in corsa, fino a» con il guadagno massimo, separate dai soldi già decisi; da telefono si legge anche la testata",
+   "dedotta": false,
+   "ritirata": false
+  },
   {
    "numero": "2.4.4",
    "data": "2027-01-01",
