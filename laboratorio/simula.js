@@ -543,11 +543,43 @@
         const per = new Map();
         let tot = 0;
         for (const [s, v] of sc.patr) { const d = Math.round((v - base.patr.get(s)) * 100) / 100; per.set(s, d); tot += d; }
+        const aperti = [];
         let vinti = 0, persi = 0, vivi = 0, potVivi = 0;
-        for (const t of dep) { const s = sc.stato.get(t.ticket); if (s === 'VINTO') vinti++; else if (s === 'PERSO') persi++; else { vivi++; potVivi += t.vincita_potenziale; } }
-        cells.push({ h, a, tot: Math.round(tot * 100) / 100, per, vinti, persi, vivi, potVivi: Math.round(potVivi * 100) / 100 });
+        for (const t of dep) { const s = sc.stato.get(t.ticket); if (s === 'VINTO') vinti++; else if (s === 'PERSO') persi++; else { vivi++; potVivi += t.vincita_potenziale; aperti.push(t); } }
+        cells.push({ h, a, tot: Math.round(tot * 100) / 100, per, vinti, persi, vivi, aperti, potVivi: Math.round(potVivi * 100) / 100 });
       }
       return { dep, cells, gol };
+    };
+
+    // il massimo che le multiple ancora in corsa possono portare (vincita meno posta) se P finisce h–a.
+    // Due multiple possono volere esiti opposti della stessa partita: si cercano i risultati delle altre partite che,
+    // insieme, rendono di più, così il massimo è sempre raggiungibile. `vivi`: i ticket aperti dopo quel risultato.
+    F.massimoInCorsa = (B, P, vivi) => {
+      const sim = F.simAttivi(B), voglio = new Map();
+      const tk = vivi.map((t) => ({
+        netto: Math.round((t.vincita_potenziale - t.posta) * 100) / 100,
+        legs: (B.legs.get(t.ticket) || []).filter((l) => l.partita !== P && !sim.has(l.partita) && (B.legSt.get(l.ticket + '#' + l.gamba) || l.stato) !== 'VINTA')
+      }));
+      tk.forEach((t, i) => t.legs.forEach((l) => { if (!voglio.has(l.partita)) voglio.set(l.partita, []); voglio.get(l.partita).push([i, l.giocata]); }));
+      // per ogni partita, gli insiemi di ticket che un risultato boccia; si tengono solo quelli non peggiori di un altro
+      const scelte = [...voglio.values()].map((ws) => {
+        const visti = new Map();
+        for (let x = 0; x <= 6; x++) for (let y = 0; y <= 6; y++) {
+          const ko = [...new Set(ws.filter(([, g]) => !F.esitoGamba(g, x, y)).map(([i]) => i))].sort((m, n) => m - n);
+          visti.set(ko.join(), ko);
+        }
+        const tutti = [...visti.values()];
+        return tutti.filter((k) => !tutti.some((o) => o !== k && o.length < k.length && o.every((i) => k.includes(i))));
+      });
+      let meglio = 0;
+      const prova = (i, persi) => {
+        const tot = tk.reduce((v, t, j) => v + (persi.has(j) ? 0 : t.netto), 0);
+        if (tot <= meglio) return;
+        if (i === scelte.length) { meglio = tot; return; }
+        scelte[i].forEach((ko) => prova(i + 1, new Set([...persi, ...ko])));
+      };
+      prova(0, new Set());
+      return Math.round(meglio * 100) / 100;
     };
 
     // quanto un risultato di P cambia tutti i conti insieme, rispetto a P non giocata
@@ -736,6 +768,15 @@
       const scelto = scelte.find((o) => o.k === F.tabConto);
       const extraVal = (x, c) => x.gs.reduce((t, g) => t + (F.sgVince(g, c.h, c.a) ? g.posta * (g.quota - 1) : -g.posta), 0);
       const valore = (c) => (scelto.k === 'TUTTI' ? c.tot : scelto.x ? extraVal(scelto.x, c) : c.per.get(scelto.k) || 0);
+      // soldi già decisi da questa partita e multiple che aspettano le altre: due cifre diverse, mai sommate
+      const miei = (ts) => (scelto.x ? [] : scelto.k === 'TUTTI' ? ts : ts.filter((t) => t.strategia === scelto.k));
+      const nDep = miei(G.dep).length, memo = new Map();
+      const corsa = (c) => {
+        const vivi = miei(c.aperti), k = vivi.map((t) => t.ticket).join();
+        if (!memo.has(k)) memo.set(k, { n: vivi.length, decisi: nDep - vivi.length, poste: d3.sum(vivi, (t) => t.posta), max: vivi.length ? F.massimoInCorsa(B, P, vivi) : 0 });
+        return memo.get(k);
+      };
+      const perc = (q) => (q == null ? '' : q < 0.01 ? 'meno dell’1%' : Math.round(q * 100) + '%');
       const bar = F.el(el, 'div', 'fir-tab-chi');
       bar.setAttribute('role', 'group');
       bar.setAttribute('aria-label', 'Di quale conto è il tabellone');
@@ -776,19 +817,25 @@
           b.type = 'button';
           const v = valore(c);
           if (Math.round(v)) b.style.background = `color-mix(in srgb, var(${v > 0 ? '--color-ok' : '--color-bad'}) ${Math.round(10 + 45 * Math.abs(v) / mx)}%, var(--color-panel))`;
-          F.el(b, 'span', '', `${h}–${a}`);
-          F.el(b, 'b', '', F.eurS0(v));
+          const pv = F.sgProb ? F.sgProb(P, h, a) : null, k = corsa(c);
+          const testa = F.el(b, 'span', 'fir-sc-ris', `${h}–${a}`);
+          if (pv != null) F.el(testa, 'i', '', pv < 0.01 ? '<1%' : perc(pv));
+          const soloCorsa = k.n > 0 && !k.decisi;   // niente di deciso: lo 0 farebbe credere «al massimo pari»
+          F.el(b, 'b', '', soloCorsa ? 'in corsa' : F.eurS0(v));
+          if (k.n) {
+            const e = F.el(b, 'span', 'fir-sc-corsa');
+            [...(soloCorsa ? [] : ['in corsa']), 'fino a', F.eurS0(k.max)].forEach((t) => { F.el(e, 'i', '', t); e.append(' '); });
+          }
           if (salv || prova) F.el(b, 'em', 'fir-sc-etic', prova ? 'prova' : 'tuo');
-          b.setAttribute('aria-label', `${casa} ${h}, ${osp} ${a}: ${scelto.nome} ${F.eurS(v)}` + (scelto.x ? '.' : `; ${c.vinti} ticket vinti, ${c.persi} persi, ${c.vivi} restano aperti.`) + `${salv ? ' È il tuo risultato.' : ''}${prova ? ' È la prova in corso.' : ''} Tocca per provarlo.`);
+          b.setAttribute('aria-label', `${casa} ${h}, ${osp} ${a}` + (pv != null ? `, probabilità ${perc(pv)}` : '') + `: ${scelto.nome} ${soloCorsa ? 'ancora in corsa' : F.eurS(v)}` + (k.n ? `, multiple in corsa fino a ${F.eurS(k.max)}` : '') + (scelto.x ? '.' : `; ${c.vinti} ticket vinti, ${c.persi} persi, ${c.vivi} restano aperti.`) + `${salv ? ' È il tuo risultato.' : ''}${prova ? ' È la prova in corso.' : ''} Tocca per provarlo.`);
           if (salv || prova) b.setAttribute('aria-current', 'true');
-          const lines = [[`${casa} ${h}–${a} ${osp}` + (salv ? ' · il tuo risultato' : prova ? ' · in prova' : '')], [`${scelto.nome} ${F.eurS(v)}`]];
+          const lines = [[`${casa} ${h}–${a} ${osp}` + (salv ? ' · il tuo risultato' : prova ? ' · in prova' : '')], [`${scelto.nome} ${soloCorsa ? 'ancora in corsa' : F.eurS(v) + (k.n ? ' già decisi' : '')}`]];
           if (scelto.k === 'TUTTI') strat.forEach((s) => { const d = c.per.get(s); if (d) lines.push([`${F.short(s)} ${F.eurS(d)}`, d > 0 ? 'ok' : 'bad']); });
           if (!scelto.x) {
             lines.push([`${c.vinti} ticket vinti, ${c.persi} persi, ${c.vivi} restano aperti`, 'muted']);
-            if (c.vivi) lines.push([`gli aperti, se vincono anche le altre gambe, incassano ${F.eur(c.potVivi)}`, 'muted']);
+            if (k.n) lines.push([`multiple in corsa: al meglio ${F.eurS(k.max)}, al peggio ${F.eurS(-k.poste)}`, 'muted']);
           }
           extra.filter((x) => x.chiave !== scelto.k).forEach((x) => { const d = extraVal(x, c); lines.push([`${x.corto}${x.ombra ? ' (in ombra)' : ''} ${F.eurS(d)}`, d > 0 ? 'ok' : d < 0 ? 'bad' : 'muted']); });
-          const pv = F.sgProb ? F.sgProb(P, h, a) : null;
           if (pv != null) lines.push([`il Saggio dà a questo risultato il ${Math.round(pv * 1000) / 10}%`.replace('.', ','), 'muted']);
           b.addEventListener('pointermove', (e) => tip.show(e, lines));
           b.addEventListener('pointerleave', () => tip.hide());
@@ -796,6 +843,7 @@
           if (ev && ev.h === h && ev.a === a) daMostrare = b;
         });
       });
+      if (G.cells.some((c) => corsa(c).n)) F.el(el, 'p', 'fir-hint fir-sc-nota', '«In corsa»: multiple che aspettano altre partite. La cifra è il guadagno massimo se va bene anche il resto; se va male si perde la posta.');
       if (daMostrare) {
         const b = daMostrare;
         requestAnimationFrame(() => {

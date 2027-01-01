@@ -153,9 +153,9 @@
         'Una multipla vinta si divide fra le sue partite; una persa pesa solo su quelle che l’hanno bocciata. Per questo la cifra può essere diversa da quella del tabellone dei risultati.'],
       '#sim-tabellone > h3': [
         'A sapere quale risultato ci conviene, e quale ci fa male.',
-        'In verticale i gol della squadra di casa, in orizzontale quelli degli ospiti. Ogni casella è il guadagno o la perdita dei conti con quel risultato: vincita meno posta dei ticket che vincono, meno la posta di quelli che perdono. Passa sopra una casella per il dettaglio conto per conto.',
+        'In verticale i gol della squadra di casa, in orizzontale quelli degli ospiti. La percentuale è la probabilità di quel risultato secondo il Saggio. La cifra grande è il guadagno o la perdita già decisi: vincita meno posta dei ticket che vincono, meno la posta di quelli che perdono. «In corsa, fino a» è il massimo che possono ancora portare le multiple che aspettano altre partite. Passa sopra una casella per il dettaglio conto per conto.',
         'Prima della partita, per vedere quanto siamo esposti. Dopo, la casella del tuo risultato dice che cosa ha fatto ai conti.',
-        'Le multiple ancora aperte su altre partite qui valgono zero. Il confronto è sempre con la partita non ancora giocata, e le altre prove in corso restano ferme.'],
+        'Le caselle non pesano uguale: tante rosse con l’1% contano meno di una verde col 13%. «Fino a» è il caso migliore, non quello atteso: se le altre partite vanno male, la posta si perde. Il confronto è sempre con la partita non ancora giocata, e le altre prove in corso restano ferme.'],
       '#sim-cosa-blocco > h3': [
         'A sapere per che cosa fare il tifo.',
         'Ogni riga è una giocata ancora aperta, con due probabilità: quella che sta dentro la quota presa e quella di FIR.',
