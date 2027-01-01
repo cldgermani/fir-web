@@ -359,6 +359,186 @@
    "netto_su_100_saggio": 31.2,
    "netto_su_100_conto": -50.9,
    "migliorata": false
+  },
+  {
+   "giornata": 17,
+   "conto": "LO STOLTO",
+   "partite": 10,
+   "saggio_meglio": 3,
+   "saggio_peggio": 7,
+   "rosso_medio_saggio": 0.329,
+   "rosso_medio_conto": 0.561,
+   "atteso_su_100_saggio": -0.53,
+   "atteso_su_100_conto": 0.58,
+   "partite_finite": 0,
+   "netto_su_100_saggio": null,
+   "netto_su_100_conto": null,
+   "migliorata": false
+  },
+  {
+   "giornata": 17,
+   "conto": "PORT-BEST",
+   "partite": 9,
+   "saggio_meglio": 5,
+   "saggio_peggio": 4,
+   "rosso_medio_saggio": 0.293,
+   "rosso_medio_conto": 0.479,
+   "atteso_su_100_saggio": -0.53,
+   "atteso_su_100_conto": -0.64,
+   "partite_finite": 0,
+   "netto_su_100_saggio": null,
+   "netto_su_100_conto": null,
+   "migliorata": true
+  },
+  {
+   "giornata": 17,
+   "conto": "PORT-DOPPIE",
+   "partite": 9,
+   "saggio_meglio": 5,
+   "saggio_peggio": 4,
+   "rosso_medio_saggio": 0.293,
+   "rosso_medio_conto": 0.481,
+   "atteso_su_100_saggio": -0.53,
+   "atteso_su_100_conto": 0.42,
+   "partite_finite": 0,
+   "netto_su_100_saggio": null,
+   "netto_su_100_conto": null,
+   "migliorata": true
+  },
+  {
+   "giornata": 17,
+   "conto": "PORT-EV",
+   "partite": 10,
+   "saggio_meglio": 5,
+   "saggio_peggio": 5,
+   "rosso_medio_saggio": 0.329,
+   "rosso_medio_conto": 0.471,
+   "atteso_su_100_saggio": -0.53,
+   "atteso_su_100_conto": -1.1,
+   "partite_finite": 0,
+   "netto_su_100_saggio": null,
+   "netto_su_100_conto": null,
+   "migliorata": false
+  },
+  {
+   "giornata": 17,
+   "conto": "PORT-KELLY",
+   "partite": 5,
+   "saggio_meglio": 2,
+   "saggio_peggio": 3,
+   "rosso_medio_saggio": 0.333,
+   "rosso_medio_conto": 0.507,
+   "atteso_su_100_saggio": -0.36,
+   "atteso_su_100_conto": 2.5,
+   "partite_finite": 0,
+   "netto_su_100_saggio": null,
+   "netto_su_100_conto": null,
+   "migliorata": false
+  },
+  {
+   "giornata": 17,
+   "conto": "PORT-LEADER",
+   "partite": 9,
+   "saggio_meglio": 2,
+   "saggio_peggio": 7,
+   "rosso_medio_saggio": 0.329,
+   "rosso_medio_conto": 0.482,
+   "atteso_su_100_saggio": -0.61,
+   "atteso_su_100_conto": -0.19,
+   "partite_finite": 0,
+   "netto_su_100_saggio": null,
+   "netto_su_100_conto": null,
+   "migliorata": false
+  },
+  {
+   "giornata": 17,
+   "conto": "PORT-MKT",
+   "partite": 9,
+   "saggio_meglio": 5,
+   "saggio_peggio": 4,
+   "rosso_medio_saggio": 0.293,
+   "rosso_medio_conto": 0.463,
+   "atteso_su_100_saggio": -0.53,
+   "atteso_su_100_conto": 0.16,
+   "partite_finite": 0,
+   "netto_su_100_saggio": null,
+   "netto_su_100_conto": null,
+   "migliorata": true
+  },
+  {
+   "giornata": 17,
+   "conto": "PORT-OVER",
+   "partite": 4,
+   "saggio_meglio": 2,
+   "saggio_peggio": 2,
+   "rosso_medio_saggio": 0.28,
+   "rosso_medio_conto": 0.423,
+   "atteso_su_100_saggio": -0.22,
+   "atteso_su_100_conto": 0.44,
+   "partite_finite": 0,
+   "netto_su_100_saggio": null,
+   "netto_su_100_conto": null,
+   "migliorata": false
+  },
+  {
+   "giornata": 17,
+   "conto": "PORT-PREZZO",
+   "partite": 1,
+   "saggio_meglio": 0,
+   "saggio_peggio": 1,
+   "rosso_medio_saggio": 0.167,
+   "rosso_medio_conto": 0.508,
+   "atteso_su_100_saggio": -1.7,
+   "atteso_su_100_conto": 1.84,
+   "partite_finite": 0,
+   "netto_su_100_saggio": null,
+   "netto_su_100_conto": null,
+   "migliorata": false
+  },
+  {
+   "giornata": 17,
+   "conto": "PORT-SHRINK",
+   "partite": 9,
+   "saggio_meglio": 5,
+   "saggio_peggio": 4,
+   "rosso_medio_saggio": 0.293,
+   "rosso_medio_conto": 0.496,
+   "atteso_su_100_saggio": -0.53,
+   "atteso_su_100_conto": 0.4,
+   "partite_finite": 0,
+   "netto_su_100_saggio": null,
+   "netto_su_100_conto": null,
+   "migliorata": true
+  },
+  {
+   "giornata": 17,
+   "conto": "PORT-SINGLE",
+   "partite": 9,
+   "saggio_meglio": 5,
+   "saggio_peggio": 4,
+   "rosso_medio_saggio": 0.293,
+   "rosso_medio_conto": 0.479,
+   "atteso_su_100_saggio": -0.53,
+   "atteso_su_100_conto": -0.66,
+   "partite_finite": 0,
+   "netto_su_100_saggio": null,
+   "netto_su_100_conto": null,
+   "migliorata": true
+  },
+  {
+   "giornata": 17,
+   "conto": "SAGGIO-PREZZO",
+   "partite": 3,
+   "saggio_meglio": 0,
+   "saggio_peggio": 3,
+   "rosso_medio_saggio": 0.285,
+   "rosso_medio_conto": 0.564,
+   "atteso_su_100_saggio": -0.33,
+   "atteso_su_100_conto": 6.25,
+   "partite_finite": 0,
+   "netto_su_100_saggio": null,
+   "netto_su_100_conto": null,
+   "migliorata": false
   }
  ],
  "meta": [
@@ -368,7 +548,7 @@
   },
   {
    "label": "come_ragiona",
-   "value": "Dà i voti a ogni modello e al mercato, superficie per superficie, e crede ai modelli solo dove hanno battuto il prezzo di Pinnacle oltre il rumore (finora in nessuna superficie: crede al mercato). Con quelle probabilità costruisce la griglia dei risultati esatti. Ogni partita ha circa 125 € (l'1,25% del conto, quanto rischia in media un conto del laboratorio su una partita): li mette sulla giocata o sulla coppia di giocate con la probabilità di finire in rosso più bassa, fra quelle pagate al massimo il 2% sotto il prezzo giusto. Niente multiple."
+   "value": "Dà i voti a ogni modello e al mercato, superficie per superficie, e crede ai modelli solo dove hanno battuto il prezzo di Pinnacle oltre il rumore (finora in nessuna superficie: crede al mercato). Con quelle probabilità costruisce la griglia dei risultati esatti. Ogni partita ha circa 125 € (l'1,25% del conto, quanto rischia in media un conto del laboratorio su una partita): li mette sulla giocata o sulla coppia di giocate con la probabilità di finire in rosso più bassa, fra quelle pagate al massimo il 2% sotto il prezzo giusto. Niente multiple. Dalla MD17 mette al massimo 50 € in tutto su una partita: se le giocate ne chiedono di più, riduce le poste."
   },
   {
    "label": "dal",
@@ -384,27 +564,27 @@
   },
   {
    "label": "verdetto",
-   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: +15.1 € ogni 100 contro +10.2 €."
+   "value": "MD17: il Saggio ha migliorato la matrice di 5 conti su 12. Probabilità di rosso media 29% contro 49%; atteso -0.6 € ogni 100 puntati contro +0.8 €. Non basta. Colpa probabile: si è coperto pagando margine: meno rosso, ma ogni 100 € rendono meno in media. Correzione che propongo: stringere il limite da 2% a 1% sotto il prezzo giusto, così compra meno copertura cara. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
   },
   {
    "label": "verdetto_testo",
-   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: +15.1 € ogni 100 contro +10.2 €."
+   "value": "MD17: il Saggio ha migliorato la matrice di 5 conti su 12. Probabilità di rosso media 29% contro 49%; atteso -0.6 € ogni 100 puntati contro +0.8 €. Non basta. Colpa probabile: si è coperto pagando margine: meno rosso, ma ogni 100 € rendono meno in media. Correzione che propongo: stringere il limite da 2% a 1% sotto il prezzo giusto, così compra meno copertura cara. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
   },
   {
    "label": "migliorata",
-   "value": true
+   "value": false
   },
   {
    "label": "finita",
-   "value": true
+   "value": false
   },
   {
    "label": "cosa_cambio",
-   "value": "niente: la regola tiene"
+   "value": "stringere il limite da 2% a 1% sotto il prezzo giusto, così compra meno copertura cara"
   },
   {
    "label": "giornata",
-   "value": 16
+   "value": 17
   }
  ]
 }

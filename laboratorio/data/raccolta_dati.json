@@ -1,6 +1,6 @@
 {
  "aggiornato": "2026-12-26",
- "esportato": "2026-12-26T09:31:43Z",
+ "esportato": "2027-01-01T08:39:46Z",
  "opta_totali": 300,
  "opta_usate": 9,
  "fonti": [
@@ -2924,7 +2924,7 @@
      "rotto": false,
      "modelli": [],
      "tramite": [],
-     "quanti": "2 schede (giornate 15, 16)",
+     "quanti": "3 schede (giornate 15, 16, 17)",
      "arrivo": [
       {
        "per": "Strato «Segnali», separato dai modelli",
@@ -3013,7 +3013,7 @@
      "rotto": false,
      "modelli": [],
      "tramite": [],
-     "quanti": "2.140 quote in 22 letture",
+     "quanti": "3.057 quote in 32 letture",
      "arrivo": [],
      "voci": []
     },

@@ -167,6 +167,246 @@
    "perche": "modello: ENS ha vinto +180 € su Over/Under 2,5 nelle ultime 3 giornate (17 su 24); nostre: TRIO su U2.5 con quote 2,20-3,20: 14 giocate, resa +11%",
    "esito": "PERSA",
    "clv": null
+  },
+  {
+   "partita": "Cagliari – Genoa",
+   "calcio_inizio": "2027-01-02T11:30:00Z",
+   "giornata": 17,
+   "sup": "BTTS",
+   "sel": "NO",
+   "quota": 1.74,
+   "book": "1xbet",
+   "posta": 28.0,
+   "voti": 2.0,
+   "perche": "modello: PRIOR ha vinto +6 € su Gol / No gol nelle ultime 3 giornate (10 su 18); squadra: No gol in 3/4 e 3/4"
+  },
+  {
+   "partita": "Cagliari – Genoa",
+   "calcio_inizio": "2027-01-02T11:30:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O2.5",
+   "quota": 2.56,
+   "book": "1xbet",
+   "posta": 21.0,
+   "voti": 1.5,
+   "perche": "serie: O2.5 è uscito 62% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +60 € nelle ultime 3 giornate"
+  },
+  {
+   "partita": "Fiorentina – Lazio",
+   "calcio_inizio": "2027-01-02T14:00:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O2.5",
+   "quota": 1.66,
+   "book": "1xbet",
+   "posta": 25.0,
+   "voti": 4.0,
+   "perche": "modello: GXG ha vinto +256 € su Over/Under 2,5 nelle ultime 3 giornate (19 su 25); serie: O2.5 è uscito 62% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +60 € nelle ultime 3 giornate; nostre: PORT-EV su O2.5 con quote 1,60-2,20: 10 giocate, resa +43%"
+  },
+  {
+   "partita": "Fiorentina – Lazio",
+   "calcio_inizio": "2027-01-02T14:00:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O3.5",
+   "quota": 2.48,
+   "book": "1xbet",
+   "posta": 25.0,
+   "voti": 3.5,
+   "perche": "modello: PK ha vinto +223 € su Over/Under 3,5 nelle ultime 3 giornate (16 su 23); soldi: «O3.5 su tutte» ha reso +26 € nelle ultime 3 giornate; nostre: MATRICE su O3.5 con quote 2,20-3,20: 10 giocate, resa +31%"
+  },
+  {
+   "partita": "Torino – Venezia",
+   "calcio_inizio": "2027-01-02T14:00:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O2.5",
+   "quota": 2.08,
+   "book": "1xbet",
+   "posta": 28.0,
+   "voti": 2.5,
+   "perche": "modello: GXG ha vinto +256 € su Over/Under 2,5 nelle ultime 3 giornate (19 su 25); serie: O2.5 è uscito 62% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +60 € nelle ultime 3 giornate"
+  },
+  {
+   "partita": "Torino – Venezia",
+   "calcio_inizio": "2027-01-02T14:00:00Z",
+   "giornata": 17,
+   "sup": "1X2",
+   "sel": "X",
+   "quota": 3.38,
+   "book": "1xbet",
+   "posta": 21.0,
+   "voti": 1.5,
+   "perche": "sorprese: i pareggi che il mercato dà fra il 25% e il 35% escono più spesso del prezzo: +2,1 punti su 8.170 partite (14 stagioni), +3,9 nelle ultime 4, ROI +6% in questa stagione con 1xBet"
+  },
+  {
+   "partita": "Roma – Frosinone",
+   "calcio_inizio": "2027-01-02T17:00:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O3.5",
+   "quota": 1.58,
+   "book": "1xbet",
+   "posta": 25.0,
+   "voti": 1.0,
+   "perche": "soldi: «O3.5 su tutte» ha reso +26 € nelle ultime 3 giornate"
+  },
+  {
+   "partita": "Roma – Frosinone",
+   "calcio_inizio": "2027-01-02T17:00:00Z",
+   "giornata": 17,
+   "sup": "DC",
+   "sel": "X2",
+   "quota": 2.83,
+   "book": "1xbet",
+   "posta": 25.0,
+   "voti": 1.0,
+   "perche": "modello: SOTK ha vinto +388 € su 1X2 e doppia chance nelle ultime 3 giornate (13 su 28)"
+  },
+  {
+   "partita": "Monza – Milan",
+   "calcio_inizio": "2027-01-02T19:45:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O2.5",
+   "quota": 1.83,
+   "book": "1xbet",
+   "posta": 25.0,
+   "voti": 4.0,
+   "perche": "modello: GXG ha vinto +256 € su Over/Under 2,5 nelle ultime 3 giornate (19 su 25); serie: O2.5 è uscito 62% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +60 € nelle ultime 3 giornate; nostre: PORT-EV su O2.5 con quote 1,60-2,20: 10 giocate, resa +43%"
+  },
+  {
+   "partita": "Monza – Milan",
+   "calcio_inizio": "2027-01-02T19:45:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O3.5",
+   "quota": 2.91,
+   "book": "1xbet",
+   "posta": 25.0,
+   "voti": 3.5,
+   "perche": "modello: PK ha vinto +223 € su Over/Under 3,5 nelle ultime 3 giornate (16 su 23); soldi: «O3.5 su tutte» ha reso +26 € nelle ultime 3 giornate; nostre: PESI su O3.5 con quote 2,20-3,20: 21 giocate, resa +20%"
+  },
+  {
+   "partita": "Inter – Sassuolo",
+   "calcio_inizio": "2027-01-03T11:30:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O3.5",
+   "quota": 1.92,
+   "book": "1xbet",
+   "posta": 28.0,
+   "voti": 2.0,
+   "perche": "modello: PK ha vinto +223 € su Over/Under 3,5 nelle ultime 3 giornate (16 su 23); soldi: «O3.5 su tutte» ha reso +26 € nelle ultime 3 giornate"
+  },
+  {
+   "partita": "Inter – Sassuolo",
+   "calcio_inizio": "2027-01-03T11:30:00Z",
+   "giornata": 17,
+   "sup": "BTTS",
+   "sel": "YES",
+   "quota": 1.71,
+   "book": "1xbet",
+   "posta": 21.0,
+   "voti": 1.0,
+   "perche": "modello: PRIOR ha vinto +6 € su Gol / No gol nelle ultime 3 giornate (10 su 18)"
+  },
+  {
+   "partita": "Como – Lecce",
+   "calcio_inizio": "2027-01-03T14:00:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O2.5",
+   "quota": 1.49,
+   "book": "1xbet",
+   "posta": 25.0,
+   "voti": 1.5,
+   "perche": "serie: O2.5 è uscito 62% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +60 € nelle ultime 3 giornate"
+  },
+  {
+   "partita": "Como – Lecce",
+   "calcio_inizio": "2027-01-03T14:00:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "U3.5",
+   "quota": 1.72,
+   "book": "1xbet",
+   "posta": 25.0,
+   "voti": 1.5,
+   "perche": "modello: PK ha vinto +223 € su Over/Under 3,5 nelle ultime 3 giornate (16 su 23); serie: U3.5 è uscito 65% delle volte nelle ultime 4 giornate"
+  },
+  {
+   "partita": "Udinese – Atalanta",
+   "calcio_inizio": "2027-01-03T14:00:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O2.5",
+   "quota": 1.7,
+   "book": "1xbet",
+   "posta": 25.0,
+   "voti": 4.0,
+   "perche": "modello: GXG ha vinto +256 € su Over/Under 2,5 nelle ultime 3 giornate (19 su 25); serie: O2.5 è uscito 62% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +60 € nelle ultime 3 giornate; nostre: PORT-EV su O2.5 con quote 1,60-2,20: 10 giocate, resa +43%"
+  },
+  {
+   "partita": "Udinese – Atalanta",
+   "calcio_inizio": "2027-01-03T14:00:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O3.5",
+   "quota": 2.53,
+   "book": "1xbet",
+   "posta": 25.0,
+   "voti": 3.5,
+   "perche": "modello: PK ha vinto +223 € su Over/Under 3,5 nelle ultime 3 giornate (16 su 23); soldi: «O3.5 su tutte» ha reso +26 € nelle ultime 3 giornate; nostre: PESI su O3.5 con quote 2,20-3,20: 21 giocate, resa +20%"
+  },
+  {
+   "partita": "Parma – Napoli",
+   "calcio_inizio": "2027-01-03T17:00:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "U3.5",
+   "quota": 1.53,
+   "book": "1xbet",
+   "posta": 25.0,
+   "voti": 1.5,
+   "perche": "modello: PK ha vinto +223 € su Over/Under 3,5 nelle ultime 3 giornate (16 su 23); serie: U3.5 è uscito 65% delle volte nelle ultime 4 giornate"
+  },
+  {
+   "partita": "Parma – Napoli",
+   "calcio_inizio": "2027-01-03T17:00:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O2.5",
+   "quota": 1.7,
+   "book": "1xbet",
+   "posta": 25.0,
+   "voti": 1.5,
+   "perche": "serie: O2.5 è uscito 62% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +60 € nelle ultime 3 giornate"
+  },
+  {
+   "partita": "Bologna – Juventus",
+   "calcio_inizio": "2027-01-03T19:45:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O2.5",
+   "quota": 2.22,
+   "book": "1xbet",
+   "posta": 25.0,
+   "voti": 1.5,
+   "perche": "serie: O2.5 è uscito 62% delle volte nelle ultime 4 giornate; soldi: «O2.5 su tutte» ha reso +60 € nelle ultime 3 giornate"
+  },
+  {
+   "partita": "Bologna – Juventus",
+   "calcio_inizio": "2027-01-03T19:45:00Z",
+   "giornata": 17,
+   "sup": "1X2",
+   "sel": "X",
+   "quota": 3.48,
+   "book": "1xbet",
+   "posta": 25.0,
+   "voti": 1.5,
+   "perche": "sorprese: i pareggi che il mercato dà fra il 25% e il 35% escono più spesso del prezzo: +2,1 punti su 8.170 partite (14 stagioni), +3,9 nelle ultime 4, ROI +6% in questa stagione con 1xBet"
   }
  ],
  "meta": [
@@ -188,7 +428,7 @@
   },
   {
    "label": "come_ragiona",
-   "value": "Imprudente ma non scemo. Non si fida del mercato: segue l'andamento e le sorprese. Quattro segnali votano: il modello che ha vinto più soldi nelle ultime 3 giornate, la forma delle due squadre nelle ultime 4, la giocata che ha reso di più nelle ultime 3 giornate, la giocata uscita più spesso (mezzo voto), le tasche di sorprese trovate su 14 stagioni (un voto e mezzo) e, prima di tutto, le tasche dove i nostri conti e modelli stanno vincendo (un voto e mezzo, anche se il mercato dice di no). Gioca le selezioni più votate, con quote fra 1,40 e 4,00, al massimo 2 a partita e mai in contraddizione. 50 € con un voto, 65 con due, 80 con tre o più."
+   "value": "Imprudente ma non scemo. Non si fida del mercato: segue l'andamento e le sorprese. Quattro segnali votano: il modello che ha vinto più soldi nelle ultime 3 giornate, la forma delle due squadre nelle ultime 4, la giocata che ha reso di più nelle ultime 3 giornate, la giocata uscita più spesso (mezzo voto), le tasche di sorprese trovate su 14 stagioni (un voto e mezzo) e, prima di tutto, le tasche dove i nostri conti e modelli stanno vincendo (un voto e mezzo, anche se il mercato dice di no). Gioca le selezioni più votate, con quote fra 1,40 e 4,00, al massimo 2 a partita e mai in contraddizione. 50 € con un voto, 65 con due, 80 con tre o più. Dalla MD17 mette al massimo 50 € in tutto su una partita: se le giocate ne chiedono di più, riduce le poste."
   }
  ],
  "prima": {
@@ -197,7 +437,7 @@
    "poste": 7800.0,
    "netto": -300.63,
    "roi": -0.0385,
-   "clv_medio": -0.0357,
+   "clv_medio": -0.0349,
    "clv_n": 273,
    "giornate_in_verde": 5,
    "giornate": 11
@@ -207,8 +447,8 @@
    "poste": 8250.0,
    "netto": -147.05,
    "roi": -0.0178,
-   "clv_medio": -0.0419,
-   "clv_n": 254,
+   "clv_medio": -0.0413,
+   "clv_n": 253,
    "giornate_in_verde": 2,
    "giornate": 11
   },
@@ -217,8 +457,8 @@
    "poste": 10900.0,
    "netto": -409.38,
    "roi": -0.0376,
-   "clv_medio": -0.0405,
-   "clv_n": 367,
+   "clv_medio": -0.039,
+   "clv_n": 366,
    "giornate_in_verde": 6,
    "giornate": 11
   },
@@ -227,7 +467,7 @@
    "poste": 2250.0,
    "netto": 146.47,
    "roi": 0.0651,
-   "clv_medio": -0.0299,
+   "clv_medio": -0.0298,
    "clv_n": 87,
    "giornate_in_verde": 6,
    "giornate": 11
@@ -237,7 +477,7 @@
    "poste": 1275.0,
    "netto": -12.28,
    "roi": -0.0096,
-   "clv_medio": 0.0258,
+   "clv_medio": 0.017,
    "clv_n": 50,
    "giornate_in_verde": 6,
    "giornate": 11
@@ -247,7 +487,7 @@
    "poste": 13555.0,
    "netto": -435.4,
    "roi": -0.0321,
-   "clv_medio": -0.0269,
+   "clv_medio": -0.0274,
    "clv_n": 201,
    "giornate_in_verde": 6,
    "giornate": 11
@@ -257,7 +497,7 @@
    "poste": 1175.0,
    "netto": -262.45,
    "roi": -0.2234,
-   "clv_medio": -0.0346,
+   "clv_medio": -0.0236,
    "clv_n": 38,
    "giornate_in_verde": 1,
    "giornate": 7

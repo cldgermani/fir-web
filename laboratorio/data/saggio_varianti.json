@@ -8,9 +8,9 @@
    "netto": -194.1,
    "roi": -0.1506,
    "vinte": 6,
-   "clv_medio": 0.1,
+   "clv_medio": 0.0827,
    "clv_n": 23,
-   "aperte": 0
+   "aperte": 1
   },
   {
    "variante": "TRIO",
@@ -20,9 +20,9 @@
    "netto": -1019.33,
    "roi": -0.0439,
    "vinte": 152,
-   "clv_medio": -0.0383,
-   "clv_n": 294,
-   "aperte": 0
+   "clv_medio": -0.033,
+   "clv_n": 296,
+   "aperte": 29
   },
   {
    "variante": "PESI",
@@ -32,9 +32,9 @@
    "netto": -1801.5,
    "roi": -0.0808,
    "vinte": 141,
-   "clv_medio": -0.0397,
-   "clv_n": 291,
-   "aperte": 0
+   "clv_medio": -0.0336,
+   "clv_n": 293,
+   "aperte": 24
   },
   {
    "variante": "MERCATO",
@@ -44,9 +44,9 @@
    "netto": -1072.09,
    "roi": -0.3916,
    "vinte": 11,
-   "clv_medio": 0.0918,
+   "clv_medio": 0.0751,
    "clv_n": 25,
-   "aperte": 0
+   "aperte": 3
   },
   {
    "variante": "CONSENSO",
@@ -56,9 +56,9 @@
    "netto": -941.52,
    "roi": -0.6493,
    "vinte": 4,
-   "clv_medio": 0.0662,
+   "clv_medio": 0.0441,
    "clv_n": 9,
-   "aperte": 0
+   "aperte": 3
   },
   {
    "variante": "MATRICE",
@@ -68,9 +68,9 @@
    "netto": 291.42,
    "roi": 0.0813,
    "vinte": 22,
-   "clv_medio": 0.0085,
+   "clv_medio": 0.0074,
    "clv_n": 43,
-   "aperte": 0
+   "aperte": 5
   },
   {
    "variante": "SAGGIO",
@@ -80,9 +80,9 @@
    "netto": -1114.58,
    "roi": -0.0803,
    "vinte": 106,
-   "clv_medio": -0.0038,
-   "clv_n": 211,
-   "aperte": 0
+   "clv_medio": -0.0083,
+   "clv_n": 213,
+   "aperte": 16
   }
  ],
  "meta": [
@@ -92,7 +92,7 @@
   },
   {
    "label": "come_ragiona",
-   "value": "Dà i voti a ogni modello e al mercato, superficie per superficie, e crede ai modelli solo dove hanno battuto il prezzo di Pinnacle oltre il rumore (finora in nessuna superficie: crede al mercato). Con quelle probabilità costruisce la griglia dei risultati esatti. Ogni partita ha circa 125 € (l'1,25% del conto, quanto rischia in media un conto del laboratorio su una partita): li mette sulla giocata o sulla coppia di giocate con la probabilità di finire in rosso più bassa, fra quelle pagate al massimo il 2% sotto il prezzo giusto. Niente multiple."
+   "value": "Dà i voti a ogni modello e al mercato, superficie per superficie, e crede ai modelli solo dove hanno battuto il prezzo di Pinnacle oltre il rumore (finora in nessuna superficie: crede al mercato). Con quelle probabilità costruisce la griglia dei risultati esatti. Ogni partita ha circa 125 € (l'1,25% del conto, quanto rischia in media un conto del laboratorio su una partita): li mette sulla giocata o sulla coppia di giocate con la probabilità di finire in rosso più bassa, fra quelle pagate al massimo il 2% sotto il prezzo giusto. Niente multiple. Dalla MD17 mette al massimo 50 € in tutto su una partita: se le giocate ne chiedono di più, riduce le poste."
   },
   {
    "label": "dal",
@@ -108,7 +108,7 @@
   },
   {
    "label": "verdetto",
-   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: +15.1 € ogni 100 contro +10.2 €."
+   "value": "MD17: il Saggio ha migliorato la matrice di 5 conti su 12. Probabilità di rosso media 29% contro 49%; atteso -0.6 € ogni 100 puntati contro +0.8 €. Non basta. Colpa probabile: si è coperto pagando margine: meno rosso, ma ogni 100 € rendono meno in media. Correzione che propongo: stringere il limite da 2% a 1% sotto il prezzo giusto, così compra meno copertura cara. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
   },
   {
    "label": "dalla_giornata",
@@ -116,7 +116,7 @@
   },
   {
    "label": "alla_giornata",
-   "value": 16
+   "value": 17
   }
  ]
 }

@@ -260,12 +260,102 @@
    "angoli_base": 9.18,
    "gialli": 2.71,
    "gialli_base": 3.35
+  },
+  {
+   "giornata": 17,
+   "fid": "serie-a::Football_Match::a1e34516c07c4f25ba32096be3787c74",
+   "partita": "Cagliari – Genoa",
+   "angoli": 8.67,
+   "angoli_base": 9.19,
+   "gialli": 3.35,
+   "gialli_base": 3.39
+  },
+  {
+   "giornata": 17,
+   "fid": "serie-a::Football_Match::deb7bd8691ca41e79848f51671888b46",
+   "partita": "Fiorentina – Lazio",
+   "angoli": 8.86,
+   "angoli_base": 9.19,
+   "gialli": 4.36,
+   "gialli_base": 3.39
+  },
+  {
+   "giornata": 17,
+   "fid": "serie-a::Football_Match::d1b8bd1530554c3e918fa7f7956dca49",
+   "partita": "Torino – Venezia",
+   "angoli": 8.68,
+   "angoli_base": 9.19,
+   "gialli": 3.09,
+   "gialli_base": 3.39
+  },
+  {
+   "giornata": 17,
+   "fid": "serie-a::Football_Match::133592ea27854f8eb9f45019dadef6ea",
+   "partita": "Roma – Frosinone",
+   "angoli": 11.13,
+   "angoli_base": 9.19,
+   "gialli": 3.93,
+   "gialli_base": 3.39
+  },
+  {
+   "giornata": 17,
+   "fid": "serie-a::Football_Match::0efa56992a8d4da29043a656dfd2c143",
+   "partita": "Monza – Milan",
+   "angoli": 7.5,
+   "angoli_base": 9.19,
+   "gialli": 3.25,
+   "gialli_base": 3.39
+  },
+  {
+   "giornata": 17,
+   "fid": "serie-a::Football_Match::3ae0aef9e1d649689d2c6d6ef1aa542b",
+   "partita": "Inter – Sassuolo",
+   "angoli": 10.18,
+   "angoli_base": 9.19,
+   "gialli": 3.37,
+   "gialli_base": 3.39
+  },
+  {
+   "giornata": 17,
+   "fid": "serie-a::Football_Match::58fe797f1c1e41289320dcc7cd99f990",
+   "partita": "Como – Lecce",
+   "angoli": 9.23,
+   "angoli_base": 9.19,
+   "gialli": 3.15,
+   "gialli_base": 3.39
+  },
+  {
+   "giornata": 17,
+   "fid": "serie-a::Football_Match::cb851a5dd7374a919f61792871e0ecea",
+   "partita": "Udinese – Atalanta",
+   "angoli": 9.49,
+   "angoli_base": 9.19,
+   "gialli": 2.79,
+   "gialli_base": 3.39
+  },
+  {
+   "giornata": 17,
+   "fid": "serie-a::Football_Match::fd2a0763cf834a1ca9a70d72bffbfd07",
+   "partita": "Parma – Napoli",
+   "angoli": 9.64,
+   "angoli_base": 9.19,
+   "gialli": 2.96,
+   "gialli_base": 3.39
+  },
+  {
+   "giornata": 17,
+   "fid": "serie-a::Football_Match::bfeee5e5facf42b496bcd9ce386d869d",
+   "partita": "Bologna – Juventus",
+   "angoli": 9.03,
+   "angoli_base": 9.19,
+   "gialli": 3.61,
+   "gialli_base": 3.39
   }
  ],
  "meta": [
   {
    "label": "Esportato",
-   "value": "2026-12-26T06:59:09Z"
+   "value": "2027-01-01T08:39:02Z"
   },
   {
    "label": "Fonti",

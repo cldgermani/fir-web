@@ -1,5 +1,509 @@
 {
- "rows": [],
+ "rows": [
+  {
+   "partita": "Cagliari – Genoa",
+   "calcio_inizio": "2027-01-02T11:30:00Z",
+   "giornata": 17,
+   "sup": "1X2",
+   "sel": "1",
+   "quota": 2.85,
+   "book": "1xbet",
+   "posta": 30.0,
+   "p": 0.3533,
+   "ev": 0.0068,
+   "da": [
+    "SAGGIO"
+   ],
+   "perche": "la propongono SAGGIO; il Saggio la vede al 35%, alla quota 2.85 vale +0.7%",
+   "esito": null,
+   "prob_rosso": 0.328
+  },
+  {
+   "partita": "Cagliari – Genoa",
+   "calcio_inizio": "2027-01-02T11:30:00Z",
+   "giornata": 17,
+   "sup": "1X2",
+   "sel": "X",
+   "quota": 3.13,
+   "book": "1xbet",
+   "posta": 20.0,
+   "p": 0.3185,
+   "ev": -0.003,
+   "da": [
+    "SAGGIO"
+   ],
+   "perche": "la propongono SAGGIO; il Saggio la vede al 32%, alla quota 3.13 vale -0.3%",
+   "esito": null,
+   "prob_rosso": 0.328
+  },
+  {
+   "partita": "Fiorentina – Lazio",
+   "calcio_inizio": "2027-01-02T14:00:00Z",
+   "giornata": 17,
+   "sup": "1X2",
+   "sel": "2",
+   "quota": 2.07,
+   "book": "1xbet",
+   "posta": 25.0,
+   "p": 0.4919,
+   "ev": 0.0183,
+   "da": [
+    "PESI",
+    "PORT-BEST",
+    "PORT-DOPPIE",
+    "PORT-EV",
+    "PORT-KELLY",
+    "PORT-LEADER",
+    "PORT-MKT",
+    "PORT-PREZZO",
+    "PORT-SHRINK",
+    "PORT-SINGLE",
+    "SAGGIO-PREZZO",
+    "TRIO"
+   ],
+   "perche": "la propongono PESI, BEST, DOPPIE, EV, KELLY, LEADER, MKT, PREZZO, SHRINK, SINGLE, SAGGIO-PREZZO, TRIO; il Saggio la vede al 49%, alla quota 2.07 vale +1.8%",
+   "esito": null,
+   "prob_rosso": 0.334
+  },
+  {
+   "partita": "Fiorentina – Lazio",
+   "calcio_inizio": "2027-01-02T14:00:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O3.5",
+   "quota": 2.48,
+   "book": "1xbet",
+   "posta": 25.0,
+   "p": 0.4234,
+   "ev": 0.05,
+   "da": [
+    "LO STOLTO",
+    "MATRICE",
+    "PESI",
+    "PORT-BEST",
+    "PORT-EV",
+    "PORT-LEADER",
+    "PORT-SINGLE",
+    "TRIO"
+   ],
+   "perche": "la propongono LO STOLTO, MATRICE, PESI, BEST, EV, LEADER, SINGLE, TRIO; il Saggio la vede al 42%, alla quota 2.48 vale +5.0%",
+   "esito": null,
+   "prob_rosso": 0.334
+  },
+  {
+   "partita": "Torino – Venezia",
+   "calcio_inizio": "2027-01-02T14:00:00Z",
+   "giornata": 17,
+   "sup": "1X2",
+   "sel": "1",
+   "quota": 2.37,
+   "book": "1xbet",
+   "posta": 25.0,
+   "p": 0.4167,
+   "ev": -0.0125,
+   "da": [
+    "PESI",
+    "PORT-BEST",
+    "PORT-DOPPIE",
+    "PORT-EV",
+    "PORT-KELLY",
+    "PORT-LEADER",
+    "PORT-MKT",
+    "PORT-SHRINK",
+    "PORT-SINGLE",
+    "SAGGIO",
+    "TRIO"
+   ],
+   "perche": "la propongono PESI, BEST, DOPPIE, EV, KELLY, LEADER, MKT, SHRINK, SINGLE, SAGGIO, TRIO; il Saggio la vede al 42%, alla quota 2.37 vale -1.3%",
+   "esito": null,
+   "prob_rosso": 0.286
+  },
+  {
+   "partita": "Torino – Venezia",
+   "calcio_inizio": "2027-01-02T14:00:00Z",
+   "giornata": 17,
+   "sup": "1X2",
+   "sel": "X",
+   "quota": 3.38,
+   "book": "1xbet",
+   "posta": 25.0,
+   "p": 0.2978,
+   "ev": 0.0066,
+   "da": [
+    "LO STOLTO",
+    "SAGGIO"
+   ],
+   "perche": "la propongono LO STOLTO, SAGGIO; il Saggio la vede al 30%, alla quota 3.38 vale +0.7%",
+   "esito": null,
+   "prob_rosso": 0.286
+  },
+  {
+   "partita": "Roma – Frosinone",
+   "calcio_inizio": "2027-01-02T17:00:00Z",
+   "giornata": 17,
+   "sup": "1X2",
+   "sel": "1",
+   "quota": 1.49,
+   "book": "1xbet",
+   "posta": 35.0,
+   "p": 0.6484,
+   "ev": -0.0339,
+   "da": [
+    "PESI",
+    "PORT-EV",
+    "PORT-LEADER",
+    "TRIO"
+   ],
+   "perche": "la propongono PESI, EV, LEADER, TRIO; il Saggio la vede al 65%, alla quota 1.49 vale -3.4%",
+   "esito": null,
+   "prob_rosso": 0.352
+  },
+  {
+   "partita": "Roma – Frosinone",
+   "calcio_inizio": "2027-01-02T17:00:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O3.5",
+   "quota": 1.58,
+   "book": "1xbet",
+   "posta": 15.0,
+   "p": 0.6351,
+   "ev": 0.0034,
+   "da": [
+    "LO STOLTO",
+    "PORT-EV"
+   ],
+   "perche": "la propongono LO STOLTO, EV; il Saggio la vede al 64%, alla quota 1.58 vale +0.3%",
+   "esito": null,
+   "prob_rosso": 0.352
+  },
+  {
+   "partita": "Monza – Milan",
+   "calcio_inizio": "2027-01-02T19:45:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O3.5",
+   "quota": 2.91,
+   "book": "1xbet",
+   "posta": 20.0,
+   "p": 0.3474,
+   "ev": 0.0111,
+   "da": [
+    "LO STOLTO",
+    "PESI",
+    "TRIO"
+   ],
+   "perche": "la propongono LO STOLTO, PESI, TRIO; il Saggio la vede al 35%, alla quota 2.91 vale +1.1%",
+   "esito": null,
+   "prob_rosso": 0.321
+  },
+  {
+   "partita": "Monza – Milan",
+   "calcio_inizio": "2027-01-02T19:45:00Z",
+   "giornata": 17,
+   "sup": "1X2",
+   "sel": "1",
+   "quota": 4.62,
+   "book": "1xbet",
+   "posta": 15.0,
+   "p": 0.223,
+   "ev": 0.0303,
+   "da": [
+    "CONSENSO",
+    "MATRICE",
+    "MERCATO",
+    "PESI",
+    "PREZZO",
+    "SAGGIO-PREZZO",
+    "TRIO"
+   ],
+   "perche": "la propongono CONSENSO, MATRICE, MERCATO, PESI, PREZZO, SAGGIO-PREZZO, TRIO; il Saggio la vede al 22%, alla quota 4.62 vale +3.0%",
+   "esito": null,
+   "prob_rosso": 0.321
+  },
+  {
+   "partita": "Monza – Milan",
+   "calcio_inizio": "2027-01-02T19:45:00Z",
+   "giornata": 17,
+   "sup": "1X2",
+   "sel": "X",
+   "quota": 3.95,
+   "book": "1xbet",
+   "posta": 15.0,
+   "p": 0.2526,
+   "ev": -0.0021,
+   "da": [
+    "SAGGIO"
+   ],
+   "perche": "la propongono SAGGIO; il Saggio la vede al 25%, alla quota 3.95 vale -0.2%",
+   "esito": null,
+   "prob_rosso": 0.321
+  },
+  {
+   "partita": "Inter – Sassuolo",
+   "calcio_inizio": "2027-01-03T11:30:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O2.5",
+   "quota": 1.34,
+   "book": "1xbet",
+   "posta": 20.0,
+   "p": 0.7303,
+   "ev": -0.0214,
+   "da": [
+    "PESI",
+    "PORT-BEST",
+    "PORT-DOPPIE",
+    "PORT-EV",
+    "PORT-LEADER",
+    "PORT-MKT",
+    "PORT-OVER",
+    "PORT-SHRINK",
+    "PORT-SINGLE",
+    "TRIO"
+   ],
+   "perche": "la propongono PESI, BEST, DOPPIE, EV, LEADER, MKT, OVER, SHRINK, SINGLE, TRIO; il Saggio la vede al 73%, alla quota 1.34 vale -2.1%",
+   "esito": null,
+   "prob_rosso": 0.331
+  },
+  {
+   "partita": "Inter – Sassuolo",
+   "calcio_inizio": "2027-01-03T11:30:00Z",
+   "giornata": 17,
+   "sup": "BTTS",
+   "sel": "YES",
+   "quota": 1.71,
+   "book": "1xbet",
+   "posta": 15.0,
+   "p": 0.5963,
+   "ev": 0.0197,
+   "da": [
+    "LO STOLTO",
+    "PESI",
+    "PORT-BEST",
+    "PORT-DOPPIE",
+    "PORT-EV",
+    "PORT-LEADER",
+    "PORT-MKT",
+    "PORT-SHRINK",
+    "PORT-SINGLE",
+    "SAGGIO",
+    "TRIO"
+   ],
+   "perche": "la propongono LO STOLTO, PESI, BEST, DOPPIE, EV, LEADER, MKT, SHRINK, SINGLE, SAGGIO, TRIO; il Saggio la vede al 60%, alla quota 1.71 vale +2.0%",
+   "esito": null,
+   "prob_rosso": 0.331
+  },
+  {
+   "partita": "Inter – Sassuolo",
+   "calcio_inizio": "2027-01-03T11:30:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O3.5",
+   "quota": 1.92,
+   "book": "1xbet",
+   "posta": 15.0,
+   "p": 0.5932,
+   "ev": 0.139,
+   "da": [
+    "LO STOLTO",
+    "MATRICE",
+    "PESI",
+    "PORT-BEST",
+    "PORT-DOPPIE",
+    "PORT-EV",
+    "PORT-KELLY",
+    "PORT-LEADER",
+    "PORT-MKT",
+    "PORT-OVER",
+    "PORT-SHRINK",
+    "PORT-SINGLE",
+    "SAGGIO-PREZZO",
+    "TRIO"
+   ],
+   "perche": "la propongono LO STOLTO, MATRICE, PESI, BEST, DOPPIE, EV, KELLY, LEADER, MKT, OVER, SHRINK, SINGLE, SAGGIO-PREZZO, TRIO; il Saggio la vede al 59%, alla quota 1.92 vale +13.9%",
+   "esito": null,
+   "prob_rosso": 0.331
+  },
+  {
+   "partita": "Como – Lecce",
+   "calcio_inizio": "2027-01-03T14:00:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "U3.5",
+   "quota": 1.72,
+   "book": "1xbet",
+   "posta": 20.0,
+   "p": 0.6192,
+   "ev": 0.065,
+   "da": [
+    "LO STOLTO",
+    "MATRICE",
+    "PESI",
+    "PORT-BEST",
+    "PORT-DOPPIE",
+    "PORT-EV",
+    "PORT-LEADER",
+    "PORT-MKT",
+    "PORT-SHRINK",
+    "PORT-SINGLE",
+    "TRIO"
+   ],
+   "perche": "la propongono LO STOLTO, MATRICE, PESI, BEST, DOPPIE, EV, LEADER, MKT, SHRINK, SINGLE, TRIO; il Saggio la vede al 62%, alla quota 1.72 vale +6.5%",
+   "esito": null,
+   "prob_rosso": 0.32
+  },
+  {
+   "partita": "Como – Lecce",
+   "calcio_inizio": "2027-01-03T14:00:00Z",
+   "giornata": 17,
+   "sup": "BTTS",
+   "sel": "NO",
+   "quota": 1.85,
+   "book": "1xbet",
+   "posta": 15.0,
+   "p": 0.5454,
+   "ev": 0.009,
+   "da": [
+    "PESI",
+    "PORT-EV",
+    "PORT-LEADER",
+    "TRIO"
+   ],
+   "perche": "la propongono PESI, EV, LEADER, TRIO; il Saggio la vede al 55%, alla quota 1.85 vale +0.9%",
+   "esito": null,
+   "prob_rosso": 0.32
+  },
+  {
+   "partita": "Como – Lecce",
+   "calcio_inizio": "2027-01-03T14:00:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O2.5",
+   "quota": 1.49,
+   "book": "1xbet",
+   "posta": 15.0,
+   "p": 0.6466,
+   "ev": -0.0365,
+   "da": [
+    "LO STOLTO"
+   ],
+   "perche": "la propongono LO STOLTO; il Saggio la vede al 65%, alla quota 1.49 vale -3.7%",
+   "esito": null,
+   "prob_rosso": 0.32
+  },
+  {
+   "partita": "Udinese – Atalanta",
+   "calcio_inizio": "2027-01-03T14:00:00Z",
+   "giornata": 17,
+   "sup": "1X2",
+   "sel": "2",
+   "quota": 2.16,
+   "book": "1xbet",
+   "posta": 25.0,
+   "p": 0.4642,
+   "ev": 0.0028,
+   "da": [
+    "PESI",
+    "PORT-BEST",
+    "PORT-DOPPIE",
+    "PORT-EV",
+    "PORT-LEADER",
+    "PORT-MKT",
+    "PORT-SHRINK",
+    "PORT-SINGLE",
+    "SAGGIO",
+    "TRIO"
+   ],
+   "perche": "la propongono PESI, BEST, DOPPIE, EV, LEADER, MKT, SHRINK, SINGLE, SAGGIO, TRIO; il Saggio la vede al 46%, alla quota 2.16 vale +0.3%",
+   "esito": null,
+   "prob_rosso": 0.264
+  },
+  {
+   "partita": "Udinese – Atalanta",
+   "calcio_inizio": "2027-01-03T14:00:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "U2.5",
+   "quota": 2.35,
+   "book": "1xbet",
+   "posta": 25.0,
+   "p": 0.4253,
+   "ev": -0.0005,
+   "da": [
+    "SAGGIO"
+   ],
+   "perche": "la propongono SAGGIO; il Saggio la vede al 43%, alla quota 2.35 vale -0.1%",
+   "esito": null,
+   "prob_rosso": 0.264
+  },
+  {
+   "partita": "Parma – Napoli",
+   "calcio_inizio": "2027-01-03T17:00:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "U3.5",
+   "quota": 1.53,
+   "book": "1xbet",
+   "posta": 50.0,
+   "p": 0.6858,
+   "ev": 0.0493,
+   "da": [
+    "LO STOLTO",
+    "MATRICE",
+    "PESI",
+    "PORT-BEST",
+    "PORT-DOPPIE",
+    "PORT-EV",
+    "PORT-LEADER",
+    "PORT-MKT",
+    "PORT-SHRINK",
+    "PORT-SINGLE",
+    "TRIO"
+   ],
+   "perche": "la propongono LO STOLTO, MATRICE, PESI, BEST, DOPPIE, EV, LEADER, MKT, SHRINK, SINGLE, TRIO; il Saggio la vede al 69%, alla quota 1.53 vale +4.9%",
+   "esito": null,
+   "prob_rosso": 0.314
+  },
+  {
+   "partita": "Bologna – Juventus",
+   "calcio_inizio": "2027-01-03T19:45:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O2.5",
+   "quota": 2.22,
+   "book": "1xbet",
+   "posta": 35.0,
+   "p": 0.4476,
+   "ev": -0.0064,
+   "da": [
+    "LO STOLTO",
+    "PORT-LEADER",
+    "TRIO"
+   ],
+   "perche": "la propongono LO STOLTO, LEADER, TRIO; il Saggio la vede al 45%, alla quota 2.22 vale -0.6%",
+   "esito": null,
+   "prob_rosso": 0.331
+  },
+  {
+   "partita": "Bologna – Juventus",
+   "calcio_inizio": "2027-01-03T19:45:00Z",
+   "giornata": 17,
+   "sup": "1X2",
+   "sel": "X",
+   "quota": 3.48,
+   "book": "1xbet",
+   "posta": 15.0,
+   "p": 0.2807,
+   "ev": -0.023,
+   "da": [
+    "LO STOLTO"
+   ],
+   "perche": "la propongono LO STOLTO; il Saggio la vede al 28%, alla quota 3.48 vale -2.3%",
+   "esito": null,
+   "prob_rosso": 0.331
+  }
+ ],
  "meta": [
   {
    "label": "conto",
@@ -19,7 +523,7 @@
   },
   {
    "label": "come_ragiona",
-   "value": "Non ha idee sue: pesca dalle giocate di tutti. Prima di ogni partita mette nello stesso cesto quello che giocano i conti del laboratorio, il Saggio con le sue varianti, Saggio-Prezzo e lo Stolto, su tutte le superfici, alla quota di 1xBet. Poi prova ogni combinazione di 1, 2 o 3 di quelle giocate e ogni modo di dividere la posta (circa 125 €, come il Saggio), calcola quanto vince o perde con ogni risultato e la pesa con le probabilità del Saggio. Tiene quella che rende di più con al massimo il 35% di probabilità di chiudere in rosso. Non può avere gratis la casella migliore di ogni conto: per prendere il 2–2 dello Stolto deve pagare la posta dello Stolto, che si perde dove lo Stolto perde. Sceglie la miscela, non il meglio di ogni casella."
+   "value": "Non ha idee sue: pesca dalle giocate di tutti. Prima di ogni partita mette nello stesso cesto quello che giocano i conti del laboratorio, il Saggio con le sue varianti, Saggio-Prezzo e lo Stolto, su tutte le superfici, alla quota di 1xBet. Poi prova ogni combinazione di 1, 2 o 3 di quelle giocate e ogni modo di dividere la posta (circa 125 €, come il Saggio), calcola quanto vince o perde con ogni risultato e la pesa con le probabilità del Saggio. Tiene quella che rende di più con al massimo il 35% di probabilità di chiudere in rosso. Non può avere gratis la casella migliore di ogni conto: per prendere il 2–2 dello Stolto deve pagare la posta dello Stolto, che si perde dove lo Stolto perde. Sceglie la miscela, non il meglio di ogni casella. Dalla MD17 mette al massimo 50 € in tutto su una partita: se le giocate ne chiedono di più, riduce le poste."
   },
   {
    "label": "saldo",
@@ -27,11 +531,11 @@
   },
   {
    "label": "in_gioco",
-   "value": 0
+   "value": 500.0
   },
   {
    "label": "aggiornato",
-   "value": "2026-12-20T12:14:14Z"
+   "value": "2027-01-01T08:33:50Z"
   }
  ]
 }

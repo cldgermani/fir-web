@@ -167,7 +167,7 @@
    "partite_concluse": 0,
    "partite": 10,
    "stato": "da giocare",
-   "forecast": "",
+   "forecast": "FIR-BASE-v1.0, FIR-CARDS-BASE-v0.1 (dal vivo, sviluppo), FIR-CARDS-v0.1 (dal vivo, sviluppo), FIR-CORNERS-BASE-v0.1 (dal vivo, sviluppo), FIR-CORNERS-v0.1 (dal vivo, sviluppo), FIR-ENS-v0.1 (dal vivo, sviluppo), FIR-GXG-v0.1 (dal vivo, sviluppo), FIR-HYB-v0.1, FIR-HYB-v0.1 (dal vivo, sviluppo), FIR-LEADER-v0.1, FIR-OPP-v0.1 (dal vivo, sviluppo), FIR-PK-v0.1 (dal vivo, sviluppo), FIR-PKS-v0.1 (dal vivo, sviluppo), FIR-PRIOR-v0.1, FIR-PRIOR-v0.1 (dal vivo, sviluppo), FIR-SOT-v0.1 (dal vivo, sviluppo), FIR-SOTK-v0.1 (dal vivo, sviluppo), FIR-STYLE-v0.1 (dal vivo, sviluppo), FIR-STYLE-v0.2 (dal vivo, sviluppo), FIR-TEAM-v0.1 (dal vivo, sviluppo), FIR-XG-v0.1 (dal vivo, sviluppo), FIR-XGATT-v0.2",
    "benchmark": 0
   },
   {
@@ -384,7 +384,7 @@
  "meta": [
   {
    "label": "Esportato",
-   "value": "2026-12-26T06:58:57Z"
+   "value": "2027-01-01T08:38:47Z"
   },
   {
    "label": "Fonti",

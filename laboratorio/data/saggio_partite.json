@@ -1,6 +1,736 @@
 {
  "rows": [
   {
+   "partita": "Cagliari – Genoa",
+   "calcio_inizio": "2027-01-02T11:30:00Z",
+   "frase": "I modelli danno Cagliari al 34%, il mercato al 35%: il Saggio usa il mercato. Over 2,5: modelli 37%, mercato 39%. Gioca 1X2 1 @2.85 per 30 € e 1X2 X @3.13 per 20 €: finisce in rosso circa 33% delle volte.",
+   "forecast": [
+    {
+     "superficie": "1X2 e doppia chance",
+     "codice": "1X2",
+     "usato": "Mercato: Pinnacle senza margine (Cagliari 35% · pari 32% · Genoa 33%)",
+     "scartati": [
+      "PRIOR (1° in classifica): Cagliari 35% · pari 31% · Genoa 34%",
+      "HYB (2° in classifica): Cagliari 35% · pari 31% · Genoa 34%",
+      "STYLE (3° in classifica): Cagliari 27% · pari 29% · Genoa 44%",
+      "Media pesata di tutti i modelli: Cagliari 34% · pari 30% · Genoa 36%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno PRIOR (errore 0.930 contro 0.937). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PRIOR, dice Cagliari 35% · pari 31% · Genoa 34%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 1,5",
+     "codice": "OU1.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 1,5 gol 66%)",
+     "scartati": [
+      "PKS (1° in classifica): più di 1,5 gol 69%",
+      "PK (2° in classifica): più di 1,5 gol 64%",
+      "STYLE (3° in classifica): più di 1,5 gol 63%",
+      "Media pesata di tutti i modelli: più di 1,5 gol 64%"
+     ],
+     "perche": "Sulle stesse 85 partite già giocate ha sbagliato meno PKS (errore 0.497 contro 0.499). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PKS, dice più di 1,5 gol 69%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 2,5",
+     "codice": "OU2.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 2,5 gol 39%)",
+     "scartati": [
+      "PKS (1° in classifica): più di 2,5 gol 43%",
+      "PK (2° in classifica): più di 2,5 gol 37%",
+      "STYLE (3° in classifica): più di 2,5 gol 36%",
+      "Media pesata di tutti i modelli: più di 2,5 gol 37%"
+     ],
+     "perche": "Sulle stesse 148 partite già giocate ha sbagliato meno PKS (errore 0.661 contro 0.673). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PKS, dice più di 2,5 gol 43%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 3,5",
+     "codice": "OU3.5",
+     "usato": "Media pesata dei modelli (manca il prezzo Pinnacle)",
+     "scartati": [
+      "PK (1° in classifica): più di 3,5 gol 17%",
+      "GXG (2° in classifica): più di 3,5 gol 17%",
+      "ENS (3° in classifica): più di 3,5 gol 19%",
+      "Media pesata di tutti i modelli: più di 3,5 gol 18%"
+     ],
+     "perche": "Sulle stesse 128 partite già giocate ha sbagliato meno PK (errore 0.633 contro 0.636). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui Pinnacle non quota questa linea, quindi il Saggio usa la media pesata dei modelli; su questa superficie non gioca soldi senza un prezzo di riferimento.",
+     "breve": "il primo modello, PK, dice più di 3,5 gol 17%"
+    },
+    {
+     "superficie": "Gol / No gol",
+     "codice": "BTTS",
+     "usato": "Mercato: Pinnacle senza margine (segnano entrambe 49%)",
+     "scartati": [
+      "PK (1° in classifica): segnano entrambe 44%",
+      "PKS (2° in classifica): segnano entrambe 47%",
+      "OPP (3° in classifica): segnano entrambe 37%",
+      "Media pesata di tutti i modelli: segnano entrambe 44%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno il mercato (errore 0.675 contro 0.678). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice segnano entrambe 44%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    }
+   ],
+   "scheda": "## Come la vedo\n- Cagliari leggermente avanti: Cagliari 35%, pari 32%, Genoa 33%.\n- Gol attesi in tutto: 2.2. Più di 2,5 gol: 39%. Segnano entrambe: 49%.\n- Risultati più probabili: 1-1 (14%), 0-0 (13%), 1-0 (12%), 0-1 (11%).\n- Nessun risultato supera il 15%: chi dice di «sapere» come finisce, mente.\n\n## Modelli e mercato\n- Il perché di ogni scelta, con i numeri, è nella tabella dei forecast qui sopra.\n- **1X2 e doppia chance**: uso mercato: Pinnacle senza margine (Cagliari 35% · pari 32% · Genoa 33%); il primo modello, PRIOR, dice Cagliari 35% · pari 31% · Genoa 34%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 1,5**: uso mercato: Pinnacle senza margine (più di 1,5 gol 66%); il primo modello, PKS, dice più di 1,5 gol 69%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 2,5**: uso mercato: Pinnacle senza margine (più di 2,5 gol 39%); il primo modello, PKS, dice più di 2,5 gol 43%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 3,5**: uso media pesata dei modelli (manca il prezzo Pinnacle); il primo modello, PK, dice più di 3,5 gol 17%.\n- **Gol / No gol**: uso mercato: Pinnacle senza margine (segnano entrambe 49%); il primo modello, PK, dice segnano entrambe 44%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n\n## Cosa gioco e perché\n- 1X2 1 a 2.85 su 1xBet, 30 €: la vedo al 35% (mercato 35%), vale +0.7%.\n- 1X2 X a 3.13 su 1xBet, 20 €: la vedo al 32% (mercato 32%), vale -0.3%.\n- In tutto 50 €. Finisco in rosso circa 33% delle volte (risultati rossi fino a 4 gol: 0-1, 0-2, 0-3, 0-4, 1-2, 1-3); il peggio è -50 €, la media attesa +0.1 €.\n- Perché proprio queste: fra tutte le giocate pagate non oltre il 2% sotto il prezzo giusto, sono la coppia che lascia meno risultati in rosso. Non cerco il colpo grosso: cerco la matrice meno rossa.\n\n## Contro gli altri conti\n- LO STOLTO: rosso 61% contro il mio 33%, atteso -3.5 € ogni 100 contro +0.3: meglio su 2 misure su 3.\n- PORT-BEST: rosso 39% contro il mio 33%, atteso -2.3 € ogni 100 contro +0.3: meglio su 2 misure su 3.\n- PORT-DOPPIE: rosso 39% contro il mio 33%, atteso -2.3 € ogni 100 contro +0.3: meglio su 2 misure su 3.\n- PORT-EV: rosso 39% contro il mio 33%, atteso -3.2 € ogni 100 contro +0.3: meglio su 2 misure su 3.\n- PORT-MKT: rosso 39% contro il mio 33%, atteso -2.3 € ogni 100 contro +0.3: meglio su 2 misure su 3.\n- PORT-SHRINK: rosso 39% contro il mio 33%, atteso -2.4 € ogni 100 contro +0.3: meglio su 2 misure su 3.\n- PORT-SINGLE: rosso 39% contro il mio 33%, atteso -2.3 € ogni 100 contro +0.3: meglio su 2 misure su 3.\n\n## Cosa mi farebbe cambiare idea\n- Se il prezzo giusto di Pinnacle su 1 scende sotto il 35% prima del via, la mia quota 2.85 non vale più: lo segno come errore mio (si chiama CLV negativo), anche se la giocata è già fatta.\n- Se il prezzo giusto di Pinnacle su X scende sotto il 32% prima del via, la mia quota 3.13 non vale più: lo segno come errore mio (si chiama CLV negativo), anche se la giocata è già fatta.\n- Una formazione con assenze pesanti che il mercato non ha ancora nel prezzo.\n- Un modello che batte il mercato oltre il rumore su una superficie: solo allora gli darei peso.\n\n## Autocritica\n- Con questa stessa regola, sulle giornate passate il Saggio avrebbe fatto 231 giocate, ROI -8.0%, CLV medio -0.8%. Non è una macchina da soldi: è una macchina per perdere meno e per capire.\n- Finora nessun modello di FIR ha battuto il mercato in modo netto, su nessuna superficie. Il vantaggio si cerca nei prezzi: quote di 1xBet sopra il prezzo giusto di Pinnacle. Lo sto provando su 14 stagioni."
+  },
+  {
+   "partita": "Fiorentina – Lazio",
+   "calcio_inizio": "2027-01-02T14:00:00Z",
+   "frase": "I modelli danno Fiorentina al 21%, il mercato al 27%: il Saggio usa il mercato. Over 2,5: modelli 70%, mercato 60%. Gioca Over/Under O1.5 @1.18 per 40 €: finisce in rosso circa 17% delle volte.",
+   "forecast": [
+    {
+     "superficie": "1X2 e doppia chance",
+     "codice": "1X2",
+     "usato": "Mercato: Pinnacle senza margine (Fiorentina 27% · pari 24% · Lazio 49%)",
+     "scartati": [
+      "PRIOR (1° in classifica): Fiorentina 12% · pari 15% · Lazio 73%",
+      "HYB (2° in classifica): Fiorentina 12% · pari 15% · Lazio 73%",
+      "STYLE (3° in classifica): Fiorentina 9% · pari 12% · Lazio 79%",
+      "Media pesata di tutti i modelli: Fiorentina 21% · pari 18% · Lazio 62%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno PRIOR (errore 0.930 contro 0.937). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui PRIOR si stacca dal mercato di 15 punti. Nelle 58 partite passate in cui è successo, ha sbagliato meno PRIOR (errore 0.968 mercato, 0.953 PRIOR), ma di un soffio, dentro il rumore: non basta per fidarsi. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PRIOR, dice Fiorentina 12% · pari 15% · Lazio 73%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 1,5",
+     "codice": "OU1.5",
+     "usato": "Media pesata dei modelli (manca il prezzo Pinnacle)",
+     "scartati": [
+      "PKS (1° in classifica): più di 1,5 gol 92%",
+      "PK (2° in classifica): più di 1,5 gol 87%",
+      "STYLE (3° in classifica): più di 1,5 gol 93%",
+      "Media pesata di tutti i modelli: più di 1,5 gol 87%"
+     ],
+     "perche": "Sulle stesse 85 partite già giocate ha sbagliato meno PKS (errore 0.497 contro 0.499). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui Pinnacle non quota questa linea, quindi il Saggio usa la media pesata dei modelli; su questa superficie non gioca soldi senza un prezzo di riferimento.",
+     "breve": "il primo modello, PKS, dice più di 1,5 gol 92%"
+    },
+    {
+     "superficie": "Over/Under 2,5",
+     "codice": "OU2.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 2,5 gol 60%)",
+     "scartati": [
+      "PKS (1° in classifica): più di 2,5 gol 79%",
+      "PK (2° in classifica): più di 2,5 gol 69%",
+      "STYLE (3° in classifica): più di 2,5 gol 82%",
+      "Media pesata di tutti i modelli: più di 2,5 gol 70%"
+     ],
+     "perche": "Sulle stesse 148 partite già giocate ha sbagliato meno PKS (errore 0.661 contro 0.673). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui PKS si stacca dal mercato di 19 punti. Nelle 60 partite passate in cui è successo, ha sbagliato meno PKS (errore 0.638 mercato, 0.609 PKS), ma di un soffio, dentro il rumore: non basta per fidarsi. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PKS, dice più di 2,5 gol 79%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 3,5",
+     "codice": "OU3.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 3,5 gol 39%)",
+     "scartati": [
+      "PK (1° in classifica): più di 3,5 gol 48%",
+      "GXG (2° in classifica): più di 3,5 gol 42%",
+      "ENS (3° in classifica): più di 3,5 gol 48%",
+      "Media pesata di tutti i modelli: più di 3,5 gol 47%"
+     ],
+     "perche": "Sulle stesse 128 partite già giocate ha sbagliato meno PK (errore 0.633 contro 0.636). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui PK si stacca dal mercato di 9 punti. Nelle 41 partite passate in cui è successo, ha sbagliato meno PK (errore 0.673 mercato, 0.642 PK), ma di un soffio, dentro il rumore: non basta per fidarsi. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice più di 3,5 gol 48%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Gol / No gol",
+     "codice": "BTTS",
+     "usato": "Mercato: Pinnacle senza margine (segnano entrambe 62%)",
+     "scartati": [
+      "PK (1° in classifica): segnano entrambe 64%",
+      "PKS (2° in classifica): segnano entrambe 70%",
+      "OPP (3° in classifica): segnano entrambe 61%",
+      "Media pesata di tutti i modelli: segnano entrambe 62%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno il mercato (errore 0.675 contro 0.678). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice segnano entrambe 64%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    }
+   ],
+   "scheda": "## Come la vedo\n- Lazio avanti: Fiorentina 27%, pari 24%, Lazio 49%.\n- Gol attesi in tutto: 3.3. Più di 2,5 gol: 60%. Segnano entrambe: 62%.\n- Risultati più probabili: 1-1 (12%), 0-2 (7%), 1-2 (6%), 0-1 (6%).\n- Nessun risultato supera il 15%: chi dice di «sapere» come finisce, mente.\n\n## Modelli e mercato\n- Il perché di ogni scelta, con i numeri, è nella tabella dei forecast qui sopra.\n- **1X2 e doppia chance**: uso mercato: Pinnacle senza margine (Fiorentina 27% · pari 24% · Lazio 49%); il primo modello, PRIOR, dice Fiorentina 12% · pari 15% · Lazio 73%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 1,5**: uso media pesata dei modelli (manca il prezzo Pinnacle); il primo modello, PKS, dice più di 1,5 gol 92%.\n- **Over/Under 2,5**: uso mercato: Pinnacle senza margine (più di 2,5 gol 60%); il primo modello, PKS, dice più di 2,5 gol 79%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 3,5**: uso mercato: Pinnacle senza margine (più di 3,5 gol 39%); il primo modello, PK, dice più di 3,5 gol 48%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Gol / No gol**: uso mercato: Pinnacle senza margine (segnano entrambe 62%); il primo modello, PK, dice segnano entrambe 64%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n\n## Cosa gioco e perché\n- Over/Under O1.5 a 1.18 su 1xBet, 40 €: la vedo al 83%, vale -1.7%.\n- In tutto 40 €. Finisco in rosso circa 17% delle volte (risultati rossi fino a 4 gol: 0-0, 0-1, 1-0); il peggio è -40 €, la media attesa -0.7 €.\n- Perché proprio queste: fra tutte le giocate pagate non oltre il 2% sotto il prezzo giusto, sono la coppia che lascia meno risultati in rosso. Non cerco il colpo grosso: cerco la matrice meno rossa.\n\n## Contro gli altri conti\n- LO STOLTO: rosso 58% contro il mio 17%, atteso +2.5 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-BEST: rosso 47% contro il mio 17%, atteso +1.3 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-DOPPIE: rosso 51% contro il mio 17%, atteso +0.2 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-EV: rosso 40% contro il mio 17%, atteso +1.9 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-KELLY: rosso 51% contro il mio 17%, atteso +1.8 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-LEADER: rosso 47% contro il mio 17%, atteso +1.3 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-MKT: rosso 43% contro il mio 17%, atteso +0.0 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-OVER: rosso 40% contro il mio 17%, atteso +0.1 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-PREZZO: rosso 51% contro il mio 17%, atteso +1.8 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-SHRINK: rosso 64% contro il mio 17%, atteso +0.6 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-SINGLE: rosso 47% contro il mio 17%, atteso +1.3 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- SAGGIO-PREZZO: rosso 51% contro il mio 17%, atteso +1.8 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n\n## Cosa mi farebbe cambiare idea\n- Se il prezzo giusto di Pinnacle su O1.5 scende sotto il 85% prima del via, la mia quota 1.18 non vale più: lo segno come errore mio (si chiama CLV negativo), anche se la giocata è già fatta.\n- Una formazione con assenze pesanti che il mercato non ha ancora nel prezzo.\n- Un modello che batte il mercato oltre il rumore su una superficie: solo allora gli darei peso.\n\n## Autocritica\n- Con questa stessa regola, sulle giornate passate il Saggio avrebbe fatto 231 giocate, ROI -8.0%, CLV medio -0.8%. Non è una macchina da soldi: è una macchina per perdere meno e per capire.\n- Finora nessun modello di FIR ha battuto il mercato in modo netto, su nessuna superficie. Il vantaggio si cerca nei prezzi: quote di 1xBet sopra il prezzo giusto di Pinnacle. Lo sto provando su 14 stagioni."
+  },
+  {
+   "partita": "Torino – Venezia",
+   "calcio_inizio": "2027-01-02T14:00:00Z",
+   "frase": "I modelli danno Torino al 53%, il mercato al 42%: il Saggio usa il mercato. Over 2,5: modelli 48%, mercato 47%. Gioca 1X2 1 @2.37 per 25 € e 1X2 X @3.38 per 25 €: finisce in rosso circa 29% delle volte.",
+   "forecast": [
+    {
+     "superficie": "1X2 e doppia chance",
+     "codice": "1X2",
+     "usato": "Mercato: Pinnacle senza margine (Torino 42% · pari 30% · Venezia 29%)",
+     "scartati": [
+      "PRIOR (1° in classifica): Torino 57% · pari 24% · Venezia 19%",
+      "HYB (2° in classifica): Torino 57% · pari 24% · Venezia 19%",
+      "STYLE (3° in classifica): Torino 57% · pari 24% · Venezia 19%",
+      "Media pesata di tutti i modelli: Torino 53% · pari 25% · Venezia 23%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno PRIOR (errore 0.930 contro 0.937). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui PRIOR si stacca dal mercato di 15 punti. Nelle 58 partite passate in cui è successo, ha sbagliato meno PRIOR (errore 0.968 mercato, 0.953 PRIOR), ma di un soffio, dentro il rumore: non basta per fidarsi. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PRIOR, dice Torino 57% · pari 24% · Venezia 19%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 1,5",
+     "codice": "OU1.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 1,5 gol 73%)",
+     "scartati": [
+      "PKS (1° in classifica): più di 1,5 gol 72%",
+      "PK (2° in classifica): più di 1,5 gol 72%",
+      "STYLE (3° in classifica): più di 1,5 gol 71%",
+      "Media pesata di tutti i modelli: più di 1,5 gol 73%"
+     ],
+     "perche": "Sulle stesse 85 partite già giocate ha sbagliato meno PKS (errore 0.497 contro 0.499). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PKS, dice più di 1,5 gol 72%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 2,5",
+     "codice": "OU2.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 2,5 gol 47%)",
+     "scartati": [
+      "PKS (1° in classifica): più di 2,5 gol 47%",
+      "PK (2° in classifica): più di 2,5 gol 47%",
+      "STYLE (3° in classifica): più di 2,5 gol 45%",
+      "Media pesata di tutti i modelli: più di 2,5 gol 48%"
+     ],
+     "perche": "Sulle stesse 148 partite già giocate ha sbagliato meno PKS (errore 0.661 contro 0.673). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PKS, dice più di 2,5 gol 47%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 3,5",
+     "codice": "OU3.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 3,5 gol 27%)",
+     "scartati": [
+      "PK (1° in classifica): più di 3,5 gol 25%",
+      "GXG (2° in classifica): più di 3,5 gol 28%",
+      "ENS (3° in classifica): più di 3,5 gol 27%",
+      "Media pesata di tutti i modelli: più di 3,5 gol 26%"
+     ],
+     "perche": "Sulle stesse 128 partite già giocate ha sbagliato meno PK (errore 0.633 contro 0.636). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice più di 3,5 gol 25%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Gol / No gol",
+     "codice": "BTTS",
+     "usato": "Mercato: Pinnacle senza margine (segnano entrambe 54%)",
+     "scartati": [
+      "PK (1° in classifica): segnano entrambe 48%",
+      "PKS (2° in classifica): segnano entrambe 48%",
+      "OPP (3° in classifica): segnano entrambe 45%",
+      "Media pesata di tutti i modelli: segnano entrambe 50%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno il mercato (errore 0.675 contro 0.678). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice segnano entrambe 48%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    }
+   ],
+   "scheda": "## Come la vedo\n- Torino leggermente avanti: Torino 42%, pari 30%, Venezia 29%.\n- Gol attesi in tutto: 2.5. Più di 2,5 gol: 47%. Segnano entrambe: 54%.\n- Risultati più probabili: 1-1 (14%), 1-0 (9%), 0-0 (9%), 0-1 (9%).\n- Nessun risultato supera il 15%: chi dice di «sapere» come finisce, mente.\n\n## Modelli e mercato\n- Il perché di ogni scelta, con i numeri, è nella tabella dei forecast qui sopra.\n- **1X2 e doppia chance**: uso mercato: Pinnacle senza margine (Torino 42% · pari 30% · Venezia 29%); il primo modello, PRIOR, dice Torino 57% · pari 24% · Venezia 19%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 1,5**: uso mercato: Pinnacle senza margine (più di 1,5 gol 73%); il primo modello, PKS, dice più di 1,5 gol 72%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 2,5**: uso mercato: Pinnacle senza margine (più di 2,5 gol 47%); il primo modello, PKS, dice più di 2,5 gol 47%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 3,5**: uso mercato: Pinnacle senza margine (più di 3,5 gol 27%); il primo modello, PK, dice più di 3,5 gol 25%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Gol / No gol**: uso mercato: Pinnacle senza margine (segnano entrambe 54%); il primo modello, PK, dice segnano entrambe 48%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n\n## Cosa gioco e perché\n- 1X2 1 a 2.37 su 1xBet, 25 €: la vedo al 42% (mercato 42%), vale -1.2%.\n- 1X2 X a 3.38 su 1xBet, 25 €: la vedo al 30% (mercato 30%), vale +0.7%.\n- In tutto 50 €. Finisco in rosso circa 29% delle volte (risultati rossi fino a 4 gol: 0-1, 0-2, 0-3, 0-4, 1-2, 1-3); il peggio è -50 €, la media attesa -0.1 €.\n- Perché proprio queste: fra tutte le giocate pagate non oltre il 2% sotto il prezzo giusto, sono la coppia che lascia meno risultati in rosso. Non cerco il colpo grosso: cerco la matrice meno rossa.\n\n## Contro gli altri conti\n- LO STOLTO: rosso 30% contro il mio 29%, atteso -1.1 € ogni 100 contro -0.3: meglio su 2 misure su 3.\n- PORT-BEST: rosso 58% contro il mio 29%, atteso -1.7 € ogni 100 contro -0.3: meglio su 2 misure su 3.\n- PORT-DOPPIE: rosso 58% contro il mio 29%, atteso -1.6 € ogni 100 contro -0.3: meglio su 2 misure su 3.\n- PORT-EV: rosso 58% contro il mio 29%, atteso -1.7 € ogni 100 contro -0.3: meglio su 2 misure su 3.\n- PORT-KELLY: rosso 58% contro il mio 29%, atteso -1.3 € ogni 100 contro -0.3: meglio su 2 misure su 3.\n- PORT-LEADER: rosso 58% contro il mio 29%, atteso -1.7 € ogni 100 contro -0.3: meglio su 2 misure su 3.\n- PORT-MKT: rosso 58% contro il mio 29%, atteso -1.7 € ogni 100 contro -0.3: meglio su 2 misure su 3.\n- PORT-SHRINK: rosso 58% contro il mio 29%, atteso -1.5 € ogni 100 contro -0.3: meglio su 2 misure su 3.\n- PORT-SINGLE: rosso 58% contro il mio 29%, atteso -1.7 € ogni 100 contro -0.3: meglio su 2 misure su 3.\n\n## Cosa mi farebbe cambiare idea\n- Se il prezzo giusto di Pinnacle su 1 scende sotto il 42% prima del via, la mia quota 2.37 non vale più: lo segno come errore mio (si chiama CLV negativo), anche se la giocata è già fatta.\n- Se il prezzo giusto di Pinnacle su X scende sotto il 30% prima del via, la mia quota 3.38 non vale più: lo segno come errore mio (si chiama CLV negativo), anche se la giocata è già fatta.\n- Una formazione con assenze pesanti che il mercato non ha ancora nel prezzo.\n- Un modello che batte il mercato oltre il rumore su una superficie: solo allora gli darei peso.\n\n## Autocritica\n- Con questa stessa regola, sulle giornate passate il Saggio avrebbe fatto 231 giocate, ROI -8.0%, CLV medio -0.8%. Non è una macchina da soldi: è una macchina per perdere meno e per capire.\n- Finora nessun modello di FIR ha battuto il mercato in modo netto, su nessuna superficie. Il vantaggio si cerca nei prezzi: quote di 1xBet sopra il prezzo giusto di Pinnacle. Lo sto provando su 14 stagioni."
+  },
+  {
+   "partita": "Roma – Frosinone",
+   "calcio_inizio": "2027-01-02T17:00:00Z",
+   "frase": "I modelli danno Roma al 69%, il mercato al 65%: il Saggio usa il mercato. Gioca Doppia chance X2 @2.83 per 45 €: finisce in rosso circa 65% delle volte.",
+   "forecast": [
+    {
+     "superficie": "1X2 e doppia chance",
+     "codice": "1X2",
+     "usato": "Mercato: Pinnacle senza margine (Roma 65% · pari 18% · Frosinone 18%)",
+     "scartati": [
+      "PRIOR (1° in classifica): Roma 73% · pari 14% · Frosinone 13%",
+      "HYB (2° in classifica): Roma 73% · pari 14% · Frosinone 13%",
+      "STYLE (3° in classifica): Roma 73% · pari 14% · Frosinone 13%",
+      "Media pesata di tutti i modelli: Roma 69% · pari 15% · Frosinone 15%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno PRIOR (errore 0.930 contro 0.937). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui PRIOR si stacca dal mercato di 8 punti. Nelle 58 partite passate in cui è successo, ha sbagliato meno PRIOR (errore 0.968 mercato, 0.953 PRIOR), ma di un soffio, dentro il rumore: non basta per fidarsi. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PRIOR, dice Roma 73% · pari 14% · Frosinone 13%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 1,5",
+     "codice": "OU1.5",
+     "usato": "Media pesata dei modelli (manca il prezzo Pinnacle)",
+     "scartati": [
+      "PKS (1° in classifica): più di 1,5 gol 92%",
+      "PK (2° in classifica): più di 1,5 gol 92%",
+      "STYLE (3° in classifica): più di 1,5 gol 94%",
+      "Media pesata di tutti i modelli: più di 1,5 gol 93%"
+     ],
+     "perche": "Sulle stesse 85 partite già giocate ha sbagliato meno PKS (errore 0.497 contro 0.499). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui Pinnacle non quota questa linea, quindi il Saggio usa la media pesata dei modelli; su questa superficie non gioca soldi senza un prezzo di riferimento.",
+     "breve": "il primo modello, PKS, dice più di 1,5 gol 92%"
+    },
+    {
+     "superficie": "Over/Under 2,5",
+     "codice": "OU2.5",
+     "usato": "Media pesata dei modelli (manca il prezzo Pinnacle)",
+     "scartati": [
+      "PKS (1° in classifica): più di 2,5 gol 78%",
+      "PK (2° in classifica): più di 2,5 gol 78%",
+      "STYLE (3° in classifica): più di 2,5 gol 83%",
+      "Media pesata di tutti i modelli: più di 2,5 gol 81%"
+     ],
+     "perche": "Sulle stesse 148 partite già giocate ha sbagliato meno PKS (errore 0.661 contro 0.673). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui Pinnacle non quota questa linea, quindi il Saggio usa la media pesata dei modelli; su questa superficie non gioca soldi senza un prezzo di riferimento.",
+     "breve": "il primo modello, PKS, dice più di 2,5 gol 78%"
+    },
+    {
+     "superficie": "Over/Under 3,5",
+     "codice": "OU3.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 3,5 gol 61%)",
+     "scartati": [
+      "PK (1° in classifica): più di 3,5 gol 59%",
+      "GXG (2° in classifica): più di 3,5 gol 66%",
+      "ENS (3° in classifica): più di 3,5 gol 64%",
+      "Media pesata di tutti i modelli: più di 3,5 gol 63%"
+     ],
+     "perche": "Sulle stesse 128 partite già giocate ha sbagliato meno PK (errore 0.633 contro 0.636). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice più di 3,5 gol 59%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Gol / No gol",
+     "codice": "BTTS",
+     "usato": "Mercato: Pinnacle senza margine (segnano entrambe 72%)",
+     "scartati": [
+      "PK (1° in classifica): segnano entrambe 68%",
+      "PKS (2° in classifica): segnano entrambe 68%",
+      "OPP (3° in classifica): segnano entrambe 76%",
+      "Media pesata di tutti i modelli: segnano entrambe 71%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno il mercato (errore 0.675 contro 0.678). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice segnano entrambe 68%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    }
+   ],
+   "scheda": "## Come la vedo\n- Roma favorita: Roma 65%, pari 18%, Frosinone 18%.\n- Gol attesi in tutto: 4.4. Più di 2,5 gol: 81%. Segnano entrambe: 72%.\n- Risultati più probabili: 2-1 (7%), 3-1 (7%), 2-2 (6%), 1-1 (6%).\n- Nessun risultato supera il 15%: chi dice di «sapere» come finisce, mente.\n\n## Modelli e mercato\n- Il perché di ogni scelta, con i numeri, è nella tabella dei forecast qui sopra.\n- **1X2 e doppia chance**: uso mercato: Pinnacle senza margine (Roma 65% · pari 18% · Frosinone 18%); il primo modello, PRIOR, dice Roma 73% · pari 14% · Frosinone 13%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 1,5**: uso media pesata dei modelli (manca il prezzo Pinnacle); il primo modello, PKS, dice più di 1,5 gol 92%.\n- **Over/Under 2,5**: uso media pesata dei modelli (manca il prezzo Pinnacle); il primo modello, PKS, dice più di 2,5 gol 78%.\n- **Over/Under 3,5**: uso mercato: Pinnacle senza margine (più di 3,5 gol 61%); il primo modello, PK, dice più di 3,5 gol 59%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Gol / No gol**: uso mercato: Pinnacle senza margine (segnano entrambe 72%); il primo modello, PK, dice segnano entrambe 68%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n\n## Cosa gioco e perché\n- Doppia chance X2 a 2.83 su 1xBet, 45 €: la vedo al 35% (mercato 35%), vale -0.5%.\n- In tutto 45 €. Finisco in rosso circa 65% delle volte (risultati rossi fino a 4 gol: 1-0, 2-0, 2-1, 3-0, 3-1, 4-0); il peggio è -45 €, la media attesa -0.2 €.\n- Perché proprio queste: fra tutte le giocate pagate non oltre il 2% sotto il prezzo giusto, sono la coppia che lascia meno risultati in rosso. Non cerco il colpo grosso: cerco la matrice meno rossa.\n\n## Contro gli altri conti\n- LO STOLTO: rosso 65% contro il mio 65%, atteso -0.1 € ogni 100 contro -0.5: peggio su tutto.\n- PORT-EV: rosso 56% contro il mio 65%, atteso -1.6 € ogni 100 contro -0.5: peggio su 2 misure su 3.\n- PORT-LEADER: rosso 35% contro il mio 65%, atteso -3.4 € ogni 100 contro -0.5: peggio su 2 misure su 3.\n\n## Cosa mi farebbe cambiare idea\n- Se il prezzo giusto di Pinnacle su X2 scende sotto il 35% prima del via, la mia quota 2.83 non vale più: lo segno come errore mio (si chiama CLV negativo), anche se la giocata è già fatta.\n- Una formazione con assenze pesanti che il mercato non ha ancora nel prezzo.\n- Un modello che batte il mercato oltre il rumore su una superficie: solo allora gli darei peso.\n\n## Autocritica\n- Con questa stessa regola, sulle giornate passate il Saggio avrebbe fatto 231 giocate, ROI -8.0%, CLV medio -0.8%. Non è una macchina da soldi: è una macchina per perdere meno e per capire.\n- Finora nessun modello di FIR ha battuto il mercato in modo netto, su nessuna superficie. Il vantaggio si cerca nei prezzi: quote di 1xBet sopra il prezzo giusto di Pinnacle. Lo sto provando su 14 stagioni."
+  },
+  {
+   "partita": "Monza – Milan",
+   "calcio_inizio": "2027-01-02T19:45:00Z",
+   "frase": "I modelli danno Monza al 27%, il mercato al 22%: il Saggio usa il mercato. Over 2,5: modelli 62%, mercato 54%. Gioca Over/Under O2.5 @1.83 per 25 € e 1X2 X @3.95 per 15 €: finisce in rosso circa 28% delle volte.",
+   "forecast": [
+    {
+     "superficie": "1X2 e doppia chance",
+     "codice": "1X2",
+     "usato": "Mercato: Pinnacle senza margine (Monza 22% · pari 25% · Milan 52%)",
+     "scartati": [
+      "PRIOR (1° in classifica): Monza 22% · pari 21% · Milan 57%",
+      "HYB (2° in classifica): Monza 22% · pari 21% · Milan 57%",
+      "STYLE (3° in classifica): Monza 22% · pari 21% · Milan 57%",
+      "Media pesata di tutti i modelli: Monza 27% · pari 22% · Milan 51%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno PRIOR (errore 0.930 contro 0.937). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PRIOR, dice Monza 22% · pari 21% · Milan 57%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 1,5",
+     "codice": "OU1.5",
+     "usato": "Media pesata dei modelli (manca il prezzo Pinnacle)",
+     "scartati": [
+      "PKS (1° in classifica): più di 1,5 gol 85%",
+      "PK (2° in classifica): più di 1,5 gol 85%",
+      "STYLE (3° in classifica): più di 1,5 gol 85%",
+      "Media pesata di tutti i modelli: più di 1,5 gol 83%"
+     ],
+     "perche": "Sulle stesse 85 partite già giocate ha sbagliato meno PKS (errore 0.497 contro 0.499). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui Pinnacle non quota questa linea, quindi il Saggio usa la media pesata dei modelli; su questa superficie non gioca soldi senza un prezzo di riferimento.",
+     "breve": "il primo modello, PKS, dice più di 1,5 gol 85%"
+    },
+    {
+     "superficie": "Over/Under 2,5",
+     "codice": "OU2.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 2,5 gol 54%)",
+     "scartati": [
+      "PKS (1° in classifica): più di 2,5 gol 65%",
+      "PK (2° in classifica): più di 2,5 gol 65%",
+      "STYLE (3° in classifica): più di 2,5 gol 65%",
+      "Media pesata di tutti i modelli: più di 2,5 gol 62%"
+     ],
+     "perche": "Sulle stesse 148 partite già giocate ha sbagliato meno PKS (errore 0.661 contro 0.673). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui PKS si stacca dal mercato di 11 punti. Nelle 60 partite passate in cui è successo, ha sbagliato meno PKS (errore 0.638 mercato, 0.609 PKS), ma di un soffio, dentro il rumore: non basta per fidarsi. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PKS, dice più di 2,5 gol 65%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 3,5",
+     "codice": "OU3.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 3,5 gol 32%)",
+     "scartati": [
+      "PK (1° in classifica): più di 3,5 gol 43%",
+      "GXG (2° in classifica): più di 3,5 gol 37%",
+      "ENS (3° in classifica): più di 3,5 gol 38%",
+      "Media pesata di tutti i modelli: più di 3,5 gol 39%"
+     ],
+     "perche": "Sulle stesse 128 partite già giocate ha sbagliato meno PK (errore 0.633 contro 0.636). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui PK si stacca dal mercato di 11 punti. Nelle 41 partite passate in cui è successo, ha sbagliato meno PK (errore 0.673 mercato, 0.642 PK), ma di un soffio, dentro il rumore: non basta per fidarsi. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice più di 3,5 gol 43%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Gol / No gol",
+     "codice": "BTTS",
+     "usato": "Mercato: Pinnacle senza margine (segnano entrambe 56%)",
+     "scartati": [
+      "PK (1° in classifica): segnano entrambe 65%",
+      "PKS (2° in classifica): segnano entrambe 65%",
+      "OPP (3° in classifica): segnano entrambe 64%",
+      "Media pesata di tutti i modelli: segnano entrambe 61%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno il mercato (errore 0.675 contro 0.678). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui PK si stacca dal mercato di 9 punti. Nelle 29 partite passate in cui è successo, ha sbagliato meno il mercato (errore 0.648 mercato, 0.648 PK), ma di un soffio, dentro il rumore: non basta per fidarsi. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice segnano entrambe 65%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    }
+   ],
+   "scheda": "## Come la vedo\n- Milan avanti: Monza 22%, pari 25%, Milan 52%.\n- Gol attesi in tutto: 3.0. Più di 2,5 gol: 54%. Segnano entrambe: 56%.\n- Risultati più probabili: 1-1 (13%), 0-1 (10%), 0-2 (9%), 1-2 (9%).\n- Nessun risultato supera il 15%: chi dice di «sapere» come finisce, mente.\n\n## Modelli e mercato\n- Il perché di ogni scelta, con i numeri, è nella tabella dei forecast qui sopra.\n- **1X2 e doppia chance**: uso mercato: Pinnacle senza margine (Monza 22% · pari 25% · Milan 52%); il primo modello, PRIOR, dice Monza 22% · pari 21% · Milan 57%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 1,5**: uso media pesata dei modelli (manca il prezzo Pinnacle); il primo modello, PKS, dice più di 1,5 gol 85%.\n- **Over/Under 2,5**: uso mercato: Pinnacle senza margine (più di 2,5 gol 54%); il primo modello, PKS, dice più di 2,5 gol 65%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 3,5**: uso mercato: Pinnacle senza margine (più di 3,5 gol 32%); il primo modello, PK, dice più di 3,5 gol 43%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Gol / No gol**: uso mercato: Pinnacle senza margine (segnano entrambe 56%); il primo modello, PK, dice segnano entrambe 65%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n\n## Cosa gioco e perché\n- Over/Under O2.5 a 1.83 su 1xBet, 25 €: la vedo al 54% (mercato 54%), vale -1.9%.\n- 1X2 X a 3.95 su 1xBet, 15 €: la vedo al 25% (mercato 25%), vale -0.2%.\n- In tutto 40 €. Finisco in rosso circa 28% delle volte (risultati rossi fino a 4 gol: 0-1, 0-2, 1-0, 2-0); il peggio è -40 €, la media attesa -0.5 €.\n- Perché proprio queste: fra tutte le giocate pagate non oltre il 2% sotto il prezzo giusto, sono la coppia che lascia meno risultati in rosso. Non cerco il colpo grosso: cerco la matrice meno rossa.\n\n## Contro gli altri conti\n- LO STOLTO: rosso 65% contro il mio 28%, atteso -0.4 € ogni 100 contro -1.3: peggio su 2 misure su 3.\n- PORT-BEST: rosso 46% contro il mio 28%, atteso -1.9 € ogni 100 contro -1.3: meglio su 2 misure su 3.\n- PORT-DOPPIE: rosso 46% contro il mio 28%, atteso -1.9 € ogni 100 contro -1.3: meglio su 2 misure su 3.\n- PORT-EV: rosso 43% contro il mio 28%, atteso -3.3 € ogni 100 contro -1.3: meglio su 2 misure su 3.\n- PORT-KELLY: rosso 46% contro il mio 28%, atteso -1.9 € ogni 100 contro -1.3: meglio su 2 misure su 3.\n- PORT-LEADER: rosso 56% contro il mio 28%, atteso -2.9 € ogni 100 contro -1.3: meglio su 2 misure su 3.\n- PORT-MKT: rosso 46% contro il mio 28%, atteso -1.9 € ogni 100 contro -1.3: meglio su 2 misure su 3.\n- PORT-OVER: rosso 46% contro il mio 28%, atteso -1.9 € ogni 100 contro -1.3: meglio su 2 misure su 3.\n- PORT-SHRINK: rosso 46% contro il mio 28%, atteso -2.4 € ogni 100 contro -1.3: meglio su 2 misure su 3.\n- PORT-SINGLE: rosso 46% contro il mio 28%, atteso -1.9 € ogni 100 contro -1.3: meglio su 2 misure su 3.\n- SAGGIO-PREZZO: rosso 78% contro il mio 28%, atteso +3.0 € ogni 100 contro -1.3: peggio su 2 misure su 3.\n\n## Cosa mi farebbe cambiare idea\n- Se il prezzo giusto di Pinnacle su O2.5 scende sotto il 55% prima del via, la mia quota 1.83 non vale più: lo segno come errore mio (si chiama CLV negativo), anche se la giocata è già fatta.\n- Se il prezzo giusto di Pinnacle su X scende sotto il 25% prima del via, la mia quota 3.95 non vale più: lo segno come errore mio (si chiama CLV negativo), anche se la giocata è già fatta.\n- Una formazione con assenze pesanti che il mercato non ha ancora nel prezzo.\n- Un modello che batte il mercato oltre il rumore su una superficie: solo allora gli darei peso.\n\n## Autocritica\n- Con questa stessa regola, sulle giornate passate il Saggio avrebbe fatto 231 giocate, ROI -8.0%, CLV medio -0.8%. Non è una macchina da soldi: è una macchina per perdere meno e per capire.\n- Finora nessun modello di FIR ha battuto il mercato in modo netto, su nessuna superficie. Il vantaggio si cerca nei prezzi: quote di 1xBet sopra il prezzo giusto di Pinnacle. Lo sto provando su 14 stagioni."
+  },
+  {
+   "partita": "Inter – Sassuolo",
+   "calcio_inizio": "2027-01-03T11:30:00Z",
+   "frase": "I modelli danno Inter al 82%, il mercato al 78%: il Saggio usa il mercato. Over 2,5: modelli 84%, mercato 73%. Gioca Entrambe segnano GG @1.71 per 50 €: finisce in rosso circa 40% delle volte.",
+   "forecast": [
+    {
+     "superficie": "1X2 e doppia chance",
+     "codice": "1X2",
+     "usato": "Mercato: Pinnacle senza margine (Inter 78% · pari 13% · Sassuolo 9%)",
+     "scartati": [
+      "PRIOR (1° in classifica): Inter 85% · pari 9% · Sassuolo 6%",
+      "HYB (2° in classifica): Inter 84% · pari 9% · Sassuolo 7%",
+      "STYLE (3° in classifica): Inter 86% · pari 9% · Sassuolo 5%",
+      "Media pesata di tutti i modelli: Inter 82% · pari 10% · Sassuolo 8%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno PRIOR (errore 0.930 contro 0.937). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PRIOR, dice Inter 85% · pari 9% · Sassuolo 6%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 1,5",
+     "codice": "OU1.5",
+     "usato": "Media pesata dei modelli (manca il prezzo Pinnacle)",
+     "scartati": [
+      "PKS (1° in classifica): più di 1,5 gol 93%",
+      "PK (2° in classifica): più di 1,5 gol 95%",
+      "STYLE (3° in classifica): più di 1,5 gol 95%",
+      "Media pesata di tutti i modelli: più di 1,5 gol 94%"
+     ],
+     "perche": "Sulle stesse 85 partite già giocate ha sbagliato meno PKS (errore 0.497 contro 0.499). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui Pinnacle non quota questa linea, quindi il Saggio usa la media pesata dei modelli; su questa superficie non gioca soldi senza un prezzo di riferimento.",
+     "breve": "il primo modello, PKS, dice più di 1,5 gol 93%"
+    },
+    {
+     "superficie": "Over/Under 2,5",
+     "codice": "OU2.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 2,5 gol 73%)",
+     "scartati": [
+      "PKS (1° in classifica): più di 2,5 gol 80%",
+      "PK (2° in classifica): più di 2,5 gol 86%",
+      "STYLE (3° in classifica): più di 2,5 gol 85%",
+      "Media pesata di tutti i modelli: più di 2,5 gol 84%"
+     ],
+     "perche": "Sulle stesse 148 partite già giocate ha sbagliato meno PKS (errore 0.661 contro 0.673). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PKS, dice più di 2,5 gol 80%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 3,5",
+     "codice": "OU3.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 3,5 gol 53%)",
+     "scartati": [
+      "PK (1° in classifica): più di 3,5 gol 72%",
+      "GXG (2° in classifica): più di 3,5 gol 72%",
+      "ENS (3° in classifica): più di 3,5 gol 68%",
+      "Media pesata di tutti i modelli: più di 3,5 gol 68%"
+     ],
+     "perche": "Sulle stesse 128 partite già giocate ha sbagliato meno PK (errore 0.633 contro 0.636). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui PK si stacca dal mercato di 19 punti. Nelle 41 partite passate in cui è successo, ha sbagliato meno PK (errore 0.673 mercato, 0.642 PK), ma di un soffio, dentro il rumore: non basta per fidarsi. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice più di 3,5 gol 72%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Gol / No gol",
+     "codice": "BTTS",
+     "usato": "Mercato: Pinnacle senza margine (segnano entrambe 55%)",
+     "scartati": [
+      "PK (1° in classifica): segnano entrambe 67%",
+      "PKS (2° in classifica): segnano entrambe 57%",
+      "OPP (3° in classifica): segnano entrambe 74%",
+      "Media pesata di tutti i modelli: segnano entrambe 65%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno il mercato (errore 0.675 contro 0.678). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui PK si stacca dal mercato di 12 punti. Nelle 29 partite passate in cui è successo, ha sbagliato meno il mercato (errore 0.648 mercato, 0.648 PK), ma di un soffio, dentro il rumore: non basta per fidarsi. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice segnano entrambe 67%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    }
+   ],
+   "scheda": "## Come la vedo\n- Inter favorita: Inter 78%, pari 13%, Sassuolo 9%.\n- Gol attesi in tutto: 4.3. Più di 2,5 gol: 73%. Segnano entrambe: 55%.\n- Risultati più probabili: 2-0 (10%), 3-1 (7%), 1-1 (6%), 3-0 (6%).\n- Nessun risultato supera il 15%: chi dice di «sapere» come finisce, mente.\n\n## Modelli e mercato\n- Il perché di ogni scelta, con i numeri, è nella tabella dei forecast qui sopra.\n- **1X2 e doppia chance**: uso mercato: Pinnacle senza margine (Inter 78% · pari 13% · Sassuolo 9%); il primo modello, PRIOR, dice Inter 85% · pari 9% · Sassuolo 6%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 1,5**: uso media pesata dei modelli (manca il prezzo Pinnacle); il primo modello, PKS, dice più di 1,5 gol 93%.\n- **Over/Under 2,5**: uso mercato: Pinnacle senza margine (più di 2,5 gol 73%); il primo modello, PKS, dice più di 2,5 gol 80%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 3,5**: uso mercato: Pinnacle senza margine (più di 3,5 gol 53%); il primo modello, PK, dice più di 3,5 gol 72%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Gol / No gol**: uso mercato: Pinnacle senza margine (segnano entrambe 55%); il primo modello, PK, dice segnano entrambe 67%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n\n## Cosa gioco e perché\n- Entrambe segnano GG a 1.71 su 1xBet, 50 €: la vedo al 60% (mercato 55%), vale +2.0%.\n- In tutto 50 €. Finisco in rosso circa 40% delle volte (risultati rossi fino a 4 gol: 0-0, 0-1, 0-2, 0-3, 0-4, 1-0, 2-0, 3-0, 4-0); il peggio è -50 €, la media attesa +1.0 €.\n- Perché proprio queste: fra tutte le giocate pagate non oltre il 2% sotto il prezzo giusto, sono la coppia che lascia meno risultati in rosso. Non cerco il colpo grosso: cerco la matrice meno rossa.\n\n## Contro gli altri conti\n- LO STOLTO: rosso 41% contro il mio 40%, atteso +8.8 € ogni 100 contro +2.0: peggio su tutto.\n- PORT-BEST: rosso 33% contro il mio 40%, atteso +4.6 € ogni 100 contro +2.0: peggio su tutto.\n- PORT-DOPPIE: rosso 41% contro il mio 40%, atteso +6.9 € ogni 100 contro +2.0: peggio su tutto.\n- PORT-EV: rosso 41% contro il mio 40%, atteso +6.1 € ogni 100 contro +2.0: peggio su tutto.\n- PORT-KELLY: rosso 41% contro il mio 40%, atteso +13.9 € ogni 100 contro +2.0: peggio su tutto.\n- PORT-LEADER: rosso 33% contro il mio 40%, atteso +4.6 € ogni 100 contro +2.0: peggio su tutto.\n- PORT-MKT: rosso 33% contro il mio 40%, atteso +4.6 € ogni 100 contro +2.0: peggio su tutto.\n- PORT-OVER: rosso 41% contro il mio 40%, atteso +5.9 € ogni 100 contro +2.0: peggio su tutto.\n- PORT-SHRINK: rosso 41% contro il mio 40%, atteso +6.4 € ogni 100 contro +2.0: peggio su tutto.\n- PORT-SINGLE: rosso 33% contro il mio 40%, atteso +4.6 € ogni 100 contro +2.0: peggio su tutto.\n- SAGGIO-PREZZO: rosso 41% contro il mio 40%, atteso +13.9 € ogni 100 contro +2.0: peggio su tutto.\n\n## Cosa mi farebbe cambiare idea\n- Se il prezzo giusto di Pinnacle su GG scende sotto il 58% prima del via, la mia quota 1.71 non vale più: lo segno come errore mio (si chiama CLV negativo), anche se la giocata è già fatta.\n- Una formazione con assenze pesanti che il mercato non ha ancora nel prezzo.\n- Un modello che batte il mercato oltre il rumore su una superficie: solo allora gli darei peso.\n\n## Autocritica\n- Con questa stessa regola, sulle giornate passate il Saggio avrebbe fatto 231 giocate, ROI -8.0%, CLV medio -0.8%. Non è una macchina da soldi: è una macchina per perdere meno e per capire.\n- Finora nessun modello di FIR ha battuto il mercato in modo netto, su nessuna superficie. Il vantaggio si cerca nei prezzi: quote di 1xBet sopra il prezzo giusto di Pinnacle. Lo sto provando su 14 stagioni."
+  },
+  {
+   "partita": "Como – Lecce",
+   "calcio_inizio": "2027-01-03T14:00:00Z",
+   "frase": "I modelli danno Como al 75%, il mercato al 76%: il Saggio usa il mercato. Over 2,5: modelli 54%, mercato 65%. Gioca Doppia chance 12 @1.15 per 40 €: finisce in rosso circa 14% delle volte.",
+   "forecast": [
+    {
+     "superficie": "1X2 e doppia chance",
+     "codice": "1X2",
+     "usato": "Mercato: Pinnacle senza margine (Como 76% · pari 15% · Lecce 9%)",
+     "scartati": [
+      "PRIOR (1° in classifica): Como 79% · pari 15% · Lecce 6%",
+      "HYB (2° in classifica): Como 79% · pari 15% · Lecce 6%",
+      "STYLE (3° in classifica): Como 78% · pari 15% · Lecce 6%",
+      "Media pesata di tutti i modelli: Como 75% · pari 17% · Lecce 9%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno PRIOR (errore 0.930 contro 0.937). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PRIOR, dice Como 79% · pari 15% · Lecce 6%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 1,5",
+     "codice": "OU1.5",
+     "usato": "Media pesata dei modelli (manca il prezzo Pinnacle)",
+     "scartati": [
+      "PKS (1° in classifica): più di 1,5 gol 77%",
+      "PK (2° in classifica): più di 1,5 gol 78%",
+      "STYLE (3° in classifica): più di 1,5 gol 78%",
+      "Media pesata di tutti i modelli: più di 1,5 gol 78%"
+     ],
+     "perche": "Sulle stesse 85 partite già giocate ha sbagliato meno PKS (errore 0.497 contro 0.499). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui Pinnacle non quota questa linea, quindi il Saggio usa la media pesata dei modelli; su questa superficie non gioca soldi senza un prezzo di riferimento.",
+     "breve": "il primo modello, PKS, dice più di 1,5 gol 77%"
+    },
+    {
+     "superficie": "Over/Under 2,5",
+     "codice": "OU2.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 2,5 gol 65%)",
+     "scartati": [
+      "PKS (1° in classifica): più di 2,5 gol 53%",
+      "PK (2° in classifica): più di 2,5 gol 54%",
+      "STYLE (3° in classifica): più di 2,5 gol 54%",
+      "Media pesata di tutti i modelli: più di 2,5 gol 54%"
+     ],
+     "perche": "Sulle stesse 148 partite già giocate ha sbagliato meno PKS (errore 0.661 contro 0.673). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui PKS si stacca dal mercato di 11 punti. Nelle 60 partite passate in cui è successo, ha sbagliato meno PKS (errore 0.638 mercato, 0.609 PKS), ma di un soffio, dentro il rumore: non basta per fidarsi. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PKS, dice più di 2,5 gol 53%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 3,5",
+     "codice": "OU3.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 3,5 gol 43%)",
+     "scartati": [
+      "PK (1° in classifica): più di 3,5 gol 32%",
+      "GXG (2° in classifica): più di 3,5 gol 34%",
+      "ENS (3° in classifica): più di 3,5 gol 33%",
+      "Media pesata di tutti i modelli: più di 3,5 gol 32%"
+     ],
+     "perche": "Sulle stesse 128 partite già giocate ha sbagliato meno PK (errore 0.633 contro 0.636). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui PK si stacca dal mercato di 11 punti. Nelle 41 partite passate in cui è successo, ha sbagliato meno PK (errore 0.673 mercato, 0.642 PK), ma di un soffio, dentro il rumore: non basta per fidarsi. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice più di 3,5 gol 32%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Gol / No gol",
+     "codice": "BTTS",
+     "usato": "Mercato: Pinnacle senza margine (segnano entrambe 48%)",
+     "scartati": [
+      "PK (1° in classifica): segnano entrambe 37%",
+      "PKS (2° in classifica): segnano entrambe 37%",
+      "OPP (3° in classifica): segnano entrambe 44%",
+      "Media pesata di tutti i modelli: segnano entrambe 42%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno il mercato (errore 0.675 contro 0.678). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui PK si stacca dal mercato di 12 punti. Nelle 29 partite passate in cui è successo, ha sbagliato meno il mercato (errore 0.648 mercato, 0.648 PK), ma di un soffio, dentro il rumore: non basta per fidarsi. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice segnano entrambe 37%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    }
+   ],
+   "scheda": "## Come la vedo\n- Como favorita: Como 76%, pari 15%, Lecce 9%.\n- Gol attesi in tutto: 3.1. Più di 2,5 gol: 65%. Segnano entrambe: 48%.\n- Risultati più probabili: 3-0 (13%), 2-0 (11%), 2-1 (10%), 1-0 (10%).\n- Nessun risultato supera il 15%: chi dice di «sapere» come finisce, mente.\n\n## Modelli e mercato\n- Il perché di ogni scelta, con i numeri, è nella tabella dei forecast qui sopra.\n- **1X2 e doppia chance**: uso mercato: Pinnacle senza margine (Como 76% · pari 15% · Lecce 9%); il primo modello, PRIOR, dice Como 79% · pari 15% · Lecce 6%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 1,5**: uso media pesata dei modelli (manca il prezzo Pinnacle); il primo modello, PKS, dice più di 1,5 gol 77%.\n- **Over/Under 2,5**: uso mercato: Pinnacle senza margine (più di 2,5 gol 65%); il primo modello, PKS, dice più di 2,5 gol 53%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 3,5**: uso mercato: Pinnacle senza margine (più di 3,5 gol 43%); il primo modello, PK, dice più di 3,5 gol 32%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Gol / No gol**: uso mercato: Pinnacle senza margine (segnano entrambe 48%); il primo modello, PK, dice segnano entrambe 37%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n\n## Cosa gioco e perché\n- Doppia chance 12 a 1.15 su 1xBet, 40 €: la vedo al 85% (mercato 85%), vale -1.7%.\n- In tutto 40 €. Finisco in rosso circa 14% delle volte (risultati rossi fino a 4 gol: 0-0, 1-1, 2-2); il peggio è -40 €, la media attesa -0.7 €.\n- Perché proprio queste: fra tutte le giocate pagate non oltre il 2% sotto il prezzo giusto, sono la coppia che lascia meno risultati in rosso. Non cerco il colpo grosso: cerco la matrice meno rossa.\n\n## Contro gli altri conti\n- LO STOLTO: rosso 73% contro il mio 14%, atteso +1.4 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-BEST: rosso 65% contro il mio 14%, atteso -0.5 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-DOPPIE: rosso 38% contro il mio 14%, atteso +6.5 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-EV: rosso 52% contro il mio 14%, atteso -1.6 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-LEADER: rosso 52% contro il mio 14%, atteso -0.1 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-MKT: rosso 38% contro il mio 14%, atteso +6.5 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-SHRINK: rosso 38% contro il mio 14%, atteso +6.5 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n- PORT-SINGLE: rosso 65% contro il mio 14%, atteso -0.6 € ogni 100 contro -1.7: peggio su 2 misure su 3.\n\n## Cosa mi farebbe cambiare idea\n- Se il prezzo giusto di Pinnacle su 12 scende sotto il 87% prima del via, la mia quota 1.15 non vale più: lo segno come errore mio (si chiama CLV negativo), anche se la giocata è già fatta.\n- Una formazione con assenze pesanti che il mercato non ha ancora nel prezzo.\n- Un modello che batte il mercato oltre il rumore su una superficie: solo allora gli darei peso.\n\n## Autocritica\n- Con questa stessa regola, sulle giornate passate il Saggio avrebbe fatto 231 giocate, ROI -8.0%, CLV medio -0.8%. Non è una macchina da soldi: è una macchina per perdere meno e per capire.\n- Finora nessun modello di FIR ha battuto il mercato in modo netto, su nessuna superficie. Il vantaggio si cerca nei prezzi: quote di 1xBet sopra il prezzo giusto di Pinnacle. Lo sto provando su 14 stagioni."
+  },
+  {
+   "partita": "Udinese – Atalanta",
+   "calcio_inizio": "2027-01-03T14:00:00Z",
+   "frase": "I modelli danno Udinese al 30%, il mercato al 28%: il Saggio usa il mercato. Over 2,5: modelli 67%, mercato 57%. Gioca Over/Under U2.5 @2.35 per 25 € e 1X2 2 @2.16 per 25 €: finisce in rosso circa 26% delle volte.",
+   "forecast": [
+    {
+     "superficie": "1X2 e doppia chance",
+     "codice": "1X2",
+     "usato": "Mercato: Pinnacle senza margine (Udinese 28% · pari 26% · Atalanta 46%)",
+     "scartati": [
+      "PRIOR (1° in classifica): Udinese 27% · pari 21% · Atalanta 52%",
+      "HYB (2° in classifica): Udinese 27% · pari 21% · Atalanta 52%",
+      "STYLE (3° in classifica): Udinese 27% · pari 22% · Atalanta 51%",
+      "Media pesata di tutti i modelli: Udinese 30% · pari 22% · Atalanta 48%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno PRIOR (errore 0.930 contro 0.937). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PRIOR, dice Udinese 27% · pari 21% · Atalanta 52%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 1,5",
+     "codice": "OU1.5",
+     "usato": "Media pesata dei modelli (manca il prezzo Pinnacle)",
+     "scartati": [
+      "PKS (1° in classifica): più di 1,5 gol 83%",
+      "PK (2° in classifica): più di 1,5 gol 85%",
+      "STYLE (3° in classifica): più di 1,5 gol 86%",
+      "Media pesata di tutti i modelli: più di 1,5 gol 86%"
+     ],
+     "perche": "Sulle stesse 85 partite già giocate ha sbagliato meno PKS (errore 0.497 contro 0.499). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui Pinnacle non quota questa linea, quindi il Saggio usa la media pesata dei modelli; su questa superficie non gioca soldi senza un prezzo di riferimento.",
+     "breve": "il primo modello, PKS, dice più di 1,5 gol 83%"
+    },
+    {
+     "superficie": "Over/Under 2,5",
+     "codice": "OU2.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 2,5 gol 57%)",
+     "scartati": [
+      "PKS (1° in classifica): più di 2,5 gol 62%",
+      "PK (2° in classifica): più di 2,5 gol 65%",
+      "STYLE (3° in classifica): più di 2,5 gol 66%",
+      "Media pesata di tutti i modelli: più di 2,5 gol 67%"
+     ],
+     "perche": "Sulle stesse 148 partite già giocate ha sbagliato meno PKS (errore 0.661 contro 0.673). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PKS, dice più di 2,5 gol 62%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 3,5",
+     "codice": "OU3.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 3,5 gol 36%)",
+     "scartati": [
+      "PK (1° in classifica): più di 3,5 gol 43%",
+      "GXG (2° in classifica): più di 3,5 gol 46%",
+      "ENS (3° in classifica): più di 3,5 gol 46%",
+      "Media pesata di tutti i modelli: più di 3,5 gol 45%"
+     ],
+     "perche": "Sulle stesse 128 partite già giocate ha sbagliato meno PK (errore 0.633 contro 0.636). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice più di 3,5 gol 43%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Gol / No gol",
+     "codice": "BTTS",
+     "usato": "Mercato: Pinnacle senza margine (segnano entrambe 61%)",
+     "scartati": [
+      "PK (1° in classifica): segnano entrambe 65%",
+      "PKS (2° in classifica): segnano entrambe 63%",
+      "OPP (3° in classifica): segnano entrambe 68%",
+      "Media pesata di tutti i modelli: segnano entrambe 66%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno il mercato (errore 0.675 contro 0.678). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice segnano entrambe 65%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    }
+   ],
+   "scheda": "## Come la vedo\n- Atalanta avanti: Udinese 28%, pari 26%, Atalanta 46%.\n- Gol attesi in tutto: 3.2. Più di 2,5 gol: 57%. Segnano entrambe: 61%.\n- Risultati più probabili: 1-1 (13%), 0-1 (8%), 1-2 (8%), 0-2 (8%).\n- Nessun risultato supera il 15%: chi dice di «sapere» come finisce, mente.\n\n## Modelli e mercato\n- Il perché di ogni scelta, con i numeri, è nella tabella dei forecast qui sopra.\n- **1X2 e doppia chance**: uso mercato: Pinnacle senza margine (Udinese 28% · pari 26% · Atalanta 46%); il primo modello, PRIOR, dice Udinese 27% · pari 21% · Atalanta 52%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 1,5**: uso media pesata dei modelli (manca il prezzo Pinnacle); il primo modello, PKS, dice più di 1,5 gol 83%.\n- **Over/Under 2,5**: uso mercato: Pinnacle senza margine (più di 2,5 gol 57%); il primo modello, PKS, dice più di 2,5 gol 62%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 3,5**: uso mercato: Pinnacle senza margine (più di 3,5 gol 36%); il primo modello, PK, dice più di 3,5 gol 43%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Gol / No gol**: uso mercato: Pinnacle senza margine (segnano entrambe 61%); il primo modello, PK, dice segnano entrambe 65%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n\n## Cosa gioco e perché\n- Over/Under U2.5 a 2.35 su 1xBet, 25 €: la vedo al 43% (mercato 43%), vale -0.1%.\n- 1X2 2 a 2.16 su 1xBet, 25 €: la vedo al 46% (mercato 46%), vale +0.3%.\n- In tutto 50 €. Finisco in rosso circa 26% delle volte (risultati rossi fino a 4 gol: 2-1, 2-2, 3-0, 3-1, 4-0); il peggio è -50 €, la media attesa +0.1 €.\n- Perché proprio queste: fra tutte le giocate pagate non oltre il 2% sotto il prezzo giusto, sono la coppia che lascia meno risultati in rosso. Non cerco il colpo grosso: cerco la matrice meno rossa.\n\n## Contro gli altri conti\n- LO STOLTO: rosso 61% contro il mio 26%, atteso -1.7 € ogni 100 contro +0.1: meglio su 2 misure su 3.\n- PORT-BEST: rosso 50% contro il mio 26%, atteso -1.0 € ogni 100 contro +0.1: meglio su 2 misure su 3.\n- PORT-DOPPIE: rosso 54% contro il mio 26%, atteso -0.5 € ogni 100 contro +0.1: meglio su 2 misure su 3.\n- PORT-EV: rosso 53% contro il mio 26%, atteso -2.4 € ogni 100 contro +0.1: meglio su 2 misure su 3.\n- PORT-LEADER: rosso 54% contro il mio 26%, atteso +0.3 € ogni 100 contro +0.1: peggio su 2 misure su 3.\n- PORT-MKT: rosso 54% contro il mio 26%, atteso -1.0 € ogni 100 contro +0.1: meglio su 2 misure su 3.\n- PORT-OVER: rosso 42% contro il mio 26%, atteso -2.3 € ogni 100 contro +0.1: meglio su 2 misure su 3.\n- PORT-SHRINK: rosso 54% contro il mio 26%, atteso -1.0 € ogni 100 contro +0.1: meglio su 2 misure su 3.\n- PORT-SINGLE: rosso 50% contro il mio 26%, atteso -1.0 € ogni 100 contro +0.1: meglio su 2 misure su 3.\n\n## Cosa mi farebbe cambiare idea\n- Se il prezzo giusto di Pinnacle su U2.5 scende sotto il 43% prima del via, la mia quota 2.35 non vale più: lo segno come errore mio (si chiama CLV negativo), anche se la giocata è già fatta.\n- Se il prezzo giusto di Pinnacle su 2 scende sotto il 46% prima del via, la mia quota 2.16 non vale più: lo segno come errore mio (si chiama CLV negativo), anche se la giocata è già fatta.\n- Una formazione con assenze pesanti che il mercato non ha ancora nel prezzo.\n- Un modello che batte il mercato oltre il rumore su una superficie: solo allora gli darei peso.\n\n## Autocritica\n- Con questa stessa regola, sulle giornate passate il Saggio avrebbe fatto 231 giocate, ROI -8.0%, CLV medio -0.8%. Non è una macchina da soldi: è una macchina per perdere meno e per capire.\n- Finora nessun modello di FIR ha battuto il mercato in modo netto, su nessuna superficie. Il vantaggio si cerca nei prezzi: quote di 1xBet sopra il prezzo giusto di Pinnacle. Lo sto provando su 14 stagioni."
+  },
+  {
+   "partita": "Parma – Napoli",
+   "calcio_inizio": "2027-01-03T17:00:00Z",
+   "frase": "I modelli danno Parma al 19%, il mercato al 13%: il Saggio usa il mercato. Over 2,5: modelli 47%, mercato 57%. Gioca Over/Under U2.5 @2.35 per 35 € e 1X2 X @5.04 per 15 €: finisce in rosso circa 52% delle volte.",
+   "forecast": [
+    {
+     "superficie": "1X2 e doppia chance",
+     "codice": "1X2",
+     "usato": "Mercato: Pinnacle senza margine (Parma 13% · pari 20% · Napoli 68%)",
+     "scartati": [
+      "PRIOR (1° in classifica): Parma 19% · pari 26% · Napoli 55%",
+      "HYB (2° in classifica): Parma 19% · pari 26% · Napoli 55%",
+      "STYLE (3° in classifica): Parma 17% · pari 24% · Napoli 59%",
+      "Media pesata di tutti i modelli: Parma 19% · pari 24% · Napoli 56%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno PRIOR (errore 0.930 contro 0.937). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PRIOR, dice Parma 19% · pari 26% · Napoli 55%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 1,5",
+     "codice": "OU1.5",
+     "usato": "Media pesata dei modelli (manca il prezzo Pinnacle)",
+     "scartati": [
+      "PKS (1° in classifica): più di 1,5 gol 74%",
+      "PK (2° in classifica): più di 1,5 gol 70%",
+      "STYLE (3° in classifica): più di 1,5 gol 72%",
+      "Media pesata di tutti i modelli: più di 1,5 gol 72%"
+     ],
+     "perche": "Sulle stesse 85 partite già giocate ha sbagliato meno PKS (errore 0.497 contro 0.499). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui Pinnacle non quota questa linea, quindi il Saggio usa la media pesata dei modelli; su questa superficie non gioca soldi senza un prezzo di riferimento.",
+     "breve": "il primo modello, PKS, dice più di 1,5 gol 74%"
+    },
+    {
+     "superficie": "Over/Under 2,5",
+     "codice": "OU2.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 2,5 gol 57%)",
+     "scartati": [
+      "PKS (1° in classifica): più di 2,5 gol 49%",
+      "PK (2° in classifica): più di 2,5 gol 44%",
+      "STYLE (3° in classifica): più di 2,5 gol 47%",
+      "Media pesata di tutti i modelli: più di 2,5 gol 47%"
+     ],
+     "perche": "Sulle stesse 148 partite già giocate ha sbagliato meno PKS (errore 0.661 contro 0.673). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui PKS si stacca dal mercato di 8 punti. Nelle 60 partite passate in cui è successo, ha sbagliato meno PKS (errore 0.638 mercato, 0.609 PKS), ma di un soffio, dentro il rumore: non basta per fidarsi. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PKS, dice più di 2,5 gol 49%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 3,5",
+     "codice": "OU3.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 3,5 gol 36%)",
+     "scartati": [
+      "PK (1° in classifica): più di 3,5 gol 23%",
+      "GXG (2° in classifica): più di 3,5 gol 28%",
+      "ENS (3° in classifica): più di 3,5 gol 29%",
+      "Media pesata di tutti i modelli: più di 3,5 gol 27%"
+     ],
+     "perche": "Sulle stesse 128 partite già giocate ha sbagliato meno PK (errore 0.633 contro 0.636). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui PK si stacca dal mercato di 13 punti. Nelle 41 partite passate in cui è successo, ha sbagliato meno PK (errore 0.673 mercato, 0.642 PK), ma di un soffio, dentro il rumore: non basta per fidarsi. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice più di 3,5 gol 23%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Gol / No gol",
+     "codice": "BTTS",
+     "usato": "Mercato: Pinnacle senza margine (segnano entrambe 50%)",
+     "scartati": [
+      "PK (1° in classifica): segnano entrambe 47%",
+      "PKS (2° in classifica): segnano entrambe 51%",
+      "OPP (3° in classifica): segnano entrambe 41%",
+      "Media pesata di tutti i modelli: segnano entrambe 47%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno il mercato (errore 0.675 contro 0.678). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice segnano entrambe 47%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    }
+   ],
+   "scheda": "## Come la vedo\n- Napoli avanti: Parma 13%, pari 20%, Napoli 68%.\n- Gol attesi in tutto: 2.8. Più di 2,5 gol: 57%. Segnano entrambe: 50%.\n- Risultati più probabili: 1-2 (13%), 0-1 (13%), 0-2 (10%), 0-3 (8%).\n- Nessun risultato supera il 15%: chi dice di «sapere» come finisce, mente.\n\n## Modelli e mercato\n- Il perché di ogni scelta, con i numeri, è nella tabella dei forecast qui sopra.\n- **1X2 e doppia chance**: uso mercato: Pinnacle senza margine (Parma 13% · pari 20% · Napoli 68%); il primo modello, PRIOR, dice Parma 19% · pari 26% · Napoli 55%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 1,5**: uso media pesata dei modelli (manca il prezzo Pinnacle); il primo modello, PKS, dice più di 1,5 gol 74%.\n- **Over/Under 2,5**: uso mercato: Pinnacle senza margine (più di 2,5 gol 57%); il primo modello, PKS, dice più di 2,5 gol 49%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 3,5**: uso mercato: Pinnacle senza margine (più di 3,5 gol 36%); il primo modello, PK, dice più di 3,5 gol 23%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Gol / No gol**: uso mercato: Pinnacle senza margine (segnano entrambe 50%); il primo modello, PK, dice segnano entrambe 47%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n\n## Cosa gioco e perché\n- Over/Under U2.5 a 2.35 su 1xBet, 35 €: la vedo al 43% (mercato 43%), vale -0.1%.\n- 1X2 X a 5.04 su 1xBet, 15 €: la vedo al 20% (mercato 20%), vale -1.6%.\n- In tutto 50 €. Finisco in rosso circa 52% delle volte (risultati rossi fino a 4 gol: 0-3, 0-4, 1-2, 1-3, 2-1, 3-0, 3-1, 4-0); il peggio è -50 €, la media attesa -0.3 €.\n- Perché proprio queste: fra tutte le giocate pagate non oltre il 2% sotto il prezzo giusto, sono la coppia che lascia meno risultati in rosso. Non cerco il colpo grosso: cerco la matrice meno rossa.\n\n## Contro gli altri conti\n- LO STOLTO: rosso 74% contro il mio 52%, atteso +1.3 € ogni 100 contro -0.5: peggio su 2 misure su 3.\n- PORT-BEST: rosso 45% contro il mio 52%, atteso +1.0 € ogni 100 contro -0.5: peggio su tutto.\n- PORT-DOPPIE: rosso 57% contro il mio 52%, atteso +1.6 € ogni 100 contro -0.5: peggio su 2 misure su 3.\n- PORT-EV: rosso 45% contro il mio 52%, atteso -2.3 € ogni 100 contro -0.5: peggio su 2 misure su 3.\n- PORT-KELLY: rosso 57% contro il mio 52%, atteso -0.1 € ogni 100 contro -0.5: peggio su 2 misure su 3.\n- PORT-LEADER: rosso 45% contro il mio 52%, atteso +1.0 € ogni 100 contro -0.5: peggio su tutto.\n- PORT-MKT: rosso 57% contro il mio 52%, atteso +2.4 € ogni 100 contro -0.5: peggio su 2 misure su 3.\n- PORT-SHRINK: rosso 57% contro il mio 52%, atteso +2.4 € ogni 100 contro -0.5: peggio su 2 misure su 3.\n- PORT-SINGLE: rosso 45% contro il mio 52%, atteso +1.0 € ogni 100 contro -0.5: peggio su tutto.\n\n## Cosa mi farebbe cambiare idea\n- Se il prezzo giusto di Pinnacle su U2.5 scende sotto il 43% prima del via, la mia quota 2.35 non vale più: lo segno come errore mio (si chiama CLV negativo), anche se la giocata è già fatta.\n- Se il prezzo giusto di Pinnacle su X scende sotto il 20% prima del via, la mia quota 5.04 non vale più: lo segno come errore mio (si chiama CLV negativo), anche se la giocata è già fatta.\n- Una formazione con assenze pesanti che il mercato non ha ancora nel prezzo.\n- Un modello che batte il mercato oltre il rumore su una superficie: solo allora gli darei peso.\n\n## Autocritica\n- Con questa stessa regola, sulle giornate passate il Saggio avrebbe fatto 231 giocate, ROI -8.0%, CLV medio -0.8%. Non è una macchina da soldi: è una macchina per perdere meno e per capire.\n- Finora nessun modello di FIR ha battuto il mercato in modo netto, su nessuna superficie. Il vantaggio si cerca nei prezzi: quote di 1xBet sopra il prezzo giusto di Pinnacle. Lo sto provando su 14 stagioni."
+  },
+  {
+   "partita": "Bologna – Juventus",
+   "calcio_inizio": "2027-01-03T19:45:00Z",
+   "frase": "I modelli danno Bologna al 29%, il mercato al 24%: il Saggio usa il mercato. Over 2,5: modelli 45%, mercato 45%. Gioca Doppia chance X2 @1.29 per 40 €: finisce in rosso circa 24% delle volte.",
+   "forecast": [
+    {
+     "superficie": "1X2 e doppia chance",
+     "codice": "1X2",
+     "usato": "Mercato: Pinnacle senza margine (Bologna 24% · pari 28% · Juventus 48%)",
+     "scartati": [
+      "PRIOR (1° in classifica): Bologna 29% · pari 28% · Juventus 43%",
+      "HYB (2° in classifica): Bologna 29% · pari 28% · Juventus 43%",
+      "STYLE (3° in classifica): Bologna 30% · pari 26% · Juventus 44%",
+      "Media pesata di tutti i modelli: Bologna 29% · pari 27% · Juventus 44%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno PRIOR (errore 0.930 contro 0.937). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PRIOR, dice Bologna 29% · pari 28% · Juventus 43%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 1,5",
+     "codice": "OU1.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 1,5 gol 70%)",
+     "scartati": [
+      "PKS (1° in classifica): più di 1,5 gol 78%",
+      "PK (2° in classifica): più di 1,5 gol 73%",
+      "STYLE (3° in classifica): più di 1,5 gol 73%",
+      "Media pesata di tutti i modelli: più di 1,5 gol 71%"
+     ],
+     "perche": "Sulle stesse 85 partite già giocate ha sbagliato meno PKS (errore 0.497 contro 0.499). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PKS, dice più di 1,5 gol 78%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 2,5",
+     "codice": "OU2.5",
+     "usato": "Mercato: Pinnacle senza margine (più di 2,5 gol 45%)",
+     "scartati": [
+      "PKS (1° in classifica): più di 2,5 gol 54%",
+      "PK (2° in classifica): più di 2,5 gol 48%",
+      "STYLE (3° in classifica): più di 2,5 gol 48%",
+      "Media pesata di tutti i modelli: più di 2,5 gol 45%"
+     ],
+     "perche": "Sulle stesse 148 partite già giocate ha sbagliato meno PKS (errore 0.661 contro 0.673). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui PKS si stacca dal mercato di 9 punti. Nelle 60 partite passate in cui è successo, ha sbagliato meno PKS (errore 0.638 mercato, 0.609 PKS), ma di un soffio, dentro il rumore: non basta per fidarsi. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PKS, dice più di 2,5 gol 54%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    },
+    {
+     "superficie": "Over/Under 3,5",
+     "codice": "OU3.5",
+     "usato": "Media pesata dei modelli (manca il prezzo Pinnacle)",
+     "scartati": [
+      "PK (1° in classifica): più di 3,5 gol 26%",
+      "GXG (2° in classifica): più di 3,5 gol 22%",
+      "ENS (3° in classifica): più di 3,5 gol 23%",
+      "Media pesata di tutti i modelli: più di 3,5 gol 24%"
+     ],
+     "perche": "Sulle stesse 128 partite già giocate ha sbagliato meno PK (errore 0.633 contro 0.636). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Qui Pinnacle non quota questa linea, quindi il Saggio usa la media pesata dei modelli; su questa superficie non gioca soldi senza un prezzo di riferimento.",
+     "breve": "il primo modello, PK, dice più di 3,5 gol 26%"
+    },
+    {
+     "superficie": "Gol / No gol",
+     "codice": "BTTS",
+     "usato": "Mercato: Pinnacle senza margine (segnano entrambe 51%)",
+     "scartati": [
+      "PK (1° in classifica): segnano entrambe 51%",
+      "PKS (2° in classifica): segnano entrambe 56%",
+      "OPP (3° in classifica): segnano entrambe 48%",
+      "Media pesata di tutti i modelli: segnano entrambe 49%"
+     ],
+     "perche": "Sulle stesse 149 partite già giocate ha sbagliato meno il mercato (errore 0.675 contro 0.678). La differenza è piccola, dentro il rumore: nessun modello ha dimostrato di saperne più del mercato. Per questo usa il prezzo del mercato e tiene i modelli come termometro.",
+     "breve": "il primo modello, PK, dice segnano entrambe 51%; scartato perché in passato non ha battuto il mercato oltre il rumore"
+    }
+   ],
+   "scheda": "## Come la vedo\n- Juventus avanti: Bologna 24%, pari 28%, Juventus 48%.\n- Gol attesi in tutto: 2.5. Più di 2,5 gol: 45%. Segnano entrambe: 51%.\n- Risultati più probabili: 1-1 (13%), 0-1 (13%), 1-2 (10%), 0-0 (9%).\n- Nessun risultato supera il 15%: chi dice di «sapere» come finisce, mente.\n\n## Modelli e mercato\n- Il perché di ogni scelta, con i numeri, è nella tabella dei forecast qui sopra.\n- **1X2 e doppia chance**: uso mercato: Pinnacle senza margine (Bologna 24% · pari 28% · Juventus 48%); il primo modello, PRIOR, dice Bologna 29% · pari 28% · Juventus 43%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 1,5**: uso mercato: Pinnacle senza margine (più di 1,5 gol 70%); il primo modello, PKS, dice più di 1,5 gol 78%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 2,5**: uso mercato: Pinnacle senza margine (più di 2,5 gol 45%); il primo modello, PKS, dice più di 2,5 gol 54%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n- **Over/Under 3,5**: uso media pesata dei modelli (manca il prezzo Pinnacle); il primo modello, PK, dice più di 3,5 gol 26%.\n- **Gol / No gol**: uso mercato: Pinnacle senza margine (segnano entrambe 51%); il primo modello, PK, dice segnano entrambe 51%; scartato perché in passato non ha battuto il mercato oltre il rumore.\n\n## Cosa gioco e perché\n- Doppia chance X2 a 1.29 su 1xBet, 40 €: la vedo al 76% (mercato 76%), vale -1.6%.\n- In tutto 40 €. Finisco in rosso circa 24% delle volte (risultati rossi fino a 4 gol: 1-0, 2-0, 2-1, 3-0, 3-1, 4-0); il peggio è -40 €, la media attesa -0.7 €.\n- Perché proprio queste: fra tutte le giocate pagate non oltre il 2% sotto il prezzo giusto, sono la coppia che lascia meno risultati in rosso. Non cerco il colpo grosso: cerco la matrice meno rossa.\n\n## Contro gli altri conti\n- LO STOLTO: rosso 33% contro il mio 24%, atteso -1.5 € ogni 100 contro -1.6: peggio su 2 misure su 3.\n- PORT-BEST: rosso 48% contro il mio 24%, atteso -5.2 € ogni 100 contro -1.6: meglio su 2 misure su 3.\n- PORT-DOPPIE: rosso 48% contro il mio 24%, atteso -5.2 € ogni 100 contro -1.6: meglio su 2 misure su 3.\n- PORT-EV: rosso 45% contro il mio 24%, atteso -2.9 € ogni 100 contro -1.6: meglio su 2 misure su 3.\n- PORT-LEADER: rosso 55% contro il mio 24%, atteso -0.6 € ogni 100 contro -1.6: peggio su 2 misure su 3.\n- PORT-MKT: rosso 48% contro il mio 24%, atteso -5.2 € ogni 100 contro -1.6: meglio su 2 misure su 3.\n- PORT-SHRINK: rosso 48% contro il mio 24%, atteso -5.1 € ogni 100 contro -1.6: meglio su 2 misure su 3.\n- PORT-SINGLE: rosso 48% contro il mio 24%, atteso -5.2 € ogni 100 contro -1.6: meglio su 2 misure su 3.\n\n## Cosa mi farebbe cambiare idea\n- Se il prezzo giusto di Pinnacle su X2 scende sotto il 78% prima del via, la mia quota 1.29 non vale più: lo segno come errore mio (si chiama CLV negativo), anche se la giocata è già fatta.\n- Una formazione con assenze pesanti che il mercato non ha ancora nel prezzo.\n- Un modello che batte il mercato oltre il rumore su una superficie: solo allora gli darei peso.\n\n## Autocritica\n- Con questa stessa regola, sulle giornate passate il Saggio avrebbe fatto 231 giocate, ROI -8.0%, CLV medio -0.8%. Non è una macchina da soldi: è una macchina per perdere meno e per capire.\n- Finora nessun modello di FIR ha battuto il mercato in modo netto, su nessuna superficie. Il vantaggio si cerca nei prezzi: quote di 1xBet sopra il prezzo giusto di Pinnacle. Lo sto provando su 14 stagioni."
+  },
+  {
    "partita": "Fiorentina – Bologna",
    "calcio_inizio": "2026-12-20T11:30:00Z",
    "frase": "I modelli danno Fiorentina al 35%, il mercato al 42%: il Saggio usa il mercato. Over 2,5: modelli 54%, mercato 49%.",
@@ -446,7 +1176,7 @@
   },
   {
    "label": "come_ragiona",
-   "value": "Dà i voti a ogni modello e al mercato, superficie per superficie, e crede ai modelli solo dove hanno battuto il prezzo di Pinnacle oltre il rumore (finora in nessuna superficie: crede al mercato). Con quelle probabilità costruisce la griglia dei risultati esatti. Ogni partita ha circa 125 € (l'1,25% del conto, quanto rischia in media un conto del laboratorio su una partita): li mette sulla giocata o sulla coppia di giocate con la probabilità di finire in rosso più bassa, fra quelle pagate al massimo il 2% sotto il prezzo giusto. Niente multiple."
+   "value": "Dà i voti a ogni modello e al mercato, superficie per superficie, e crede ai modelli solo dove hanno battuto il prezzo di Pinnacle oltre il rumore (finora in nessuna superficie: crede al mercato). Con quelle probabilità costruisce la griglia dei risultati esatti. Ogni partita ha circa 125 € (l'1,25% del conto, quanto rischia in media un conto del laboratorio su una partita): li mette sulla giocata o sulla coppia di giocate con la probabilità di finire in rosso più bassa, fra quelle pagate al massimo il 2% sotto il prezzo giusto. Niente multiple. Dalla MD17 mette al massimo 50 € in tutto su una partita: se le giocate ne chiedono di più, riduce le poste."
   },
   {
    "label": "dal",
@@ -462,7 +1192,7 @@
   },
   {
    "label": "verdetto",
-   "value": "MD16: il Saggio ha migliorato la matrice di 9 conti su 10. Probabilità di rosso media 27% contro 52%; atteso -0.2 € ogni 100 puntati contro -1.1 €. A risultati noti: +15.1 € ogni 100 contro +10.2 €."
+   "value": "MD17: il Saggio ha migliorato la matrice di 5 conti su 12. Probabilità di rosso media 29% contro 49%; atteso -0.6 € ogni 100 puntati contro +0.8 €. Non basta. Colpa probabile: si è coperto pagando margine: meno rosso, ma ogni 100 € rendono meno in media. Correzione che propongo: stringere il limite da 2% a 1% sotto il prezzo giusto, così compra meno copertura cara. Giornata ancora in corso: il verdetto vero arriva dopo l'ultima partita."
   }
  ]
 }
