@@ -3225,6 +3225,1206 @@
    "prob": 0.6795
   },
   {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "FIR-BASE",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": 0.3684
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "FIR-BASE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.5769
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "FIR-BASE",
+   "superficie": "OU2.5",
+   "scelta": "U2.5",
+   "prob": 0.6935
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "FIR-BASE",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.8682
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "FIR-BASE",
+   "superficie": "BTTS",
+   "scelta": "NO",
+   "prob": 0.6158
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "FIR-BASE",
+   "superficie": "ESATTO",
+   "scelta": "1-0",
+   "prob": 0.1464
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "FIR-BASE",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": 0.7293
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "FIR-BASE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.8861
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "FIR-BASE",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.7192
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "FIR-BASE",
+   "superficie": "OU3.5",
+   "scelta": "O3.5",
+   "prob": 0.5117
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "FIR-BASE",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.5967
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "FIR-BASE",
+   "superficie": "ESATTO",
+   "scelta": "1-2",
+   "prob": 0.0899
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "FIR-BASE",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": 0.5689
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "FIR-BASE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.7116
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "FIR-BASE",
+   "superficie": "OU2.5",
+   "scelta": "U2.5",
+   "prob": 0.5452
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "FIR-BASE",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.7588
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "FIR-BASE",
+   "superficie": "BTTS",
+   "scelta": "NO",
+   "prob": 0.5414
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "FIR-BASE",
+   "superficie": "ESATTO",
+   "scelta": "1-0",
+   "prob": 0.1369
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "FIR-BASE",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": 0.6799
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "FIR-BASE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.9391
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "FIR-BASE",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.8283
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "FIR-BASE",
+   "superficie": "OU3.5",
+   "scelta": "O3.5",
+   "prob": 0.6611
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "FIR-BASE",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.7395
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "FIR-BASE",
+   "superficie": "ESATTO",
+   "scelta": "3-1",
+   "prob": 0.0748
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "FIR-BASE",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": 0.5677
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "FIR-BASE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.8467
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "FIR-BASE",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.6494
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "FIR-BASE",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.5705
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "FIR-BASE",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.6257
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "FIR-BASE",
+   "superficie": "ESATTO",
+   "scelta": "1-2",
+   "prob": 0.0967
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "FIR-BASE",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": 0.7895
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "FIR-BASE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.9537
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "FIR-BASE",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.8671
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "FIR-BASE",
+   "superficie": "OU3.5",
+   "scelta": "O3.5",
+   "prob": 0.7241
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "FIR-BASE",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.7117
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "FIR-BASE",
+   "superficie": "ESATTO",
+   "scelta": "3-1",
+   "prob": 0.0745
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "FIR-BASE",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": 0.7136
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "FIR-BASE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.7719
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "FIR-BASE",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.5347
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "FIR-BASE",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.688
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "FIR-BASE",
+   "superficie": "BTTS",
+   "scelta": "NO",
+   "prob": 0.5672
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "FIR-BASE",
+   "superficie": "ESATTO",
+   "scelta": "2-0",
+   "prob": 0.1373
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "FIR-BASE",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": 0.5181
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "FIR-BASE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.871
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "FIR-BASE",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.6914
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "FIR-BASE",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.5222
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "FIR-BASE",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.6761
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "FIR-BASE",
+   "superficie": "ESATTO",
+   "scelta": "1-2",
+   "prob": 0.0911
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "FIR-BASE",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": 0.5469
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "FIR-BASE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.674
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "FIR-BASE",
+   "superficie": "OU2.5",
+   "scelta": "U2.5",
+   "prob": 0.5904
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "FIR-BASE",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.795
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "FIR-BASE",
+   "superficie": "BTTS",
+   "scelta": "NO",
+   "prob": 0.571
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "FIR-BASE",
+   "superficie": "ESATTO",
+   "scelta": "0-1",
+   "prob": 0.1499
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "FIR-BASE",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": 0.3774
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "FIR-BASE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.6841
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "FIR-BASE",
+   "superficie": "OU2.5",
+   "scelta": "U2.5",
+   "prob": 0.5786
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "FIR-BASE",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.7858
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "FIR-BASE",
+   "superficie": "BTTS",
+   "scelta": "NO",
+   "prob": 0.5192
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "FIR-BASE",
+   "superficie": "ESATTO",
+   "scelta": "1-1",
+   "prob": 0.1312
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "PRIMO",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": 0.347
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "PRIMO",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.6878
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "PRIMO",
+   "superficie": "OU2.5",
+   "scelta": "U2.5",
+   "prob": 0.5741
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "PRIMO",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.8267
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "PRIMO",
+   "superficie": "BTTS",
+   "scelta": "NO",
+   "prob": 0.5637
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "PRIMO",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": 0.7293
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "PRIMO",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.9219
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "PRIMO",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.7904
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "PRIMO",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.5185
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "PRIMO",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.6411
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "PRIMO",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": 0.5689
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "PRIMO",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.7205
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "PRIMO",
+   "superficie": "OU2.5",
+   "scelta": "U2.5",
+   "prob": 0.534
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "PRIMO",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.7493
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "PRIMO",
+   "superficie": "BTTS",
+   "scelta": "NO",
+   "prob": 0.5178
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "PRIMO",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": 0.7284
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "PRIMO",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.9173
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "PRIMO",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.7806
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "PRIMO",
+   "superficie": "OU3.5",
+   "scelta": "O3.5",
+   "prob": 0.5922
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "PRIMO",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.6832
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "PRIMO",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": 0.5677
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "PRIMO",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.8473
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "PRIMO",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.6504
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "PRIMO",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.5694
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "PRIMO",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.6504
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "PRIMO",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": 0.8417
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "PRIMO",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.9249
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "PRIMO",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.7989
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "PRIMO",
+   "superficie": "OU3.5",
+   "scelta": "O3.5",
+   "prob": 0.7123
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "PRIMO",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.6663
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "PRIMO",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": 0.793
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "PRIMO",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.7701
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "PRIMO",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.5322
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "PRIMO",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.6835
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "PRIMO",
+   "superficie": "BTTS",
+   "scelta": "NO",
+   "prob": 0.6316
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "PRIMO",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": 0.5181
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "PRIMO",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.8282
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "PRIMO",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.6192
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "PRIMO",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.5724
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "PRIMO",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.6499
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "PRIMO",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": 0.5469
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "PRIMO",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.7398
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "PRIMO",
+   "superficie": "OU2.5",
+   "scelta": "U2.5",
+   "prob": 0.509
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "PRIMO",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.774
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "PRIMO",
+   "superficie": "BTTS",
+   "scelta": "NO",
+   "prob": 0.5252
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "PRIMO",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": 0.4304
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "PRIMO",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.7767
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "PRIMO",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.5416
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "PRIMO",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.7383
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "PRIMO",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.5135
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "MERCATO",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": 0.3533
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "MERCATO",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.6573
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "MERCATO",
+   "superficie": "OU2.5",
+   "scelta": "U2.5",
+   "prob": 0.6104
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "MERCATO",
+   "superficie": "BTTS",
+   "scelta": "NO",
+   "prob": 0.5091
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "MERCATO",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": 0.4919
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "MERCATO",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.603
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "MERCATO",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.6133
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "MERCATO",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.6244
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "MERCATO",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": 0.4167
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "MERCATO",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.7261
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "MERCATO",
+   "superficie": "OU2.5",
+   "scelta": "U2.5",
+   "prob": 0.5308
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "MERCATO",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.7278
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "MERCATO",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.5401
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "MERCATO",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": 0.6484
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "MERCATO",
+   "superficie": "OU3.5",
+   "scelta": "O3.5",
+   "prob": 0.6148
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "MERCATO",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.7197
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "MERCATO",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": 0.5244
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "MERCATO",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.5361
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "MERCATO",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.6758
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "MERCATO",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.5564
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "MERCATO",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": 0.7835
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "MERCATO",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.7303
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "MERCATO",
+   "superficie": "OU3.5",
+   "scelta": "O3.5",
+   "prob": 0.5284
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "MERCATO",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.5478
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "MERCATO",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": 0.7638
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "MERCATO",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.6466
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "MERCATO",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.5692
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "MERCATO",
+   "superficie": "BTTS",
+   "scelta": "NO",
+   "prob": 0.5156
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "MERCATO",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": 0.4642
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "MERCATO",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.5747
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "MERCATO",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.6353
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "MERCATO",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.6099
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "MERCATO",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": 0.6755
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "MERCATO",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": 0.5747
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "MERCATO",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": 0.642
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "MERCATO",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.5013
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "MERCATO",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": 0.4819
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "MERCATO",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": 0.7009
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "MERCATO",
+   "superficie": "OU2.5",
+   "scelta": "U2.5",
+   "prob": 0.5524
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "MERCATO",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": 0.5117
+  },
+  {
    "giornata": 14,
    "partita": "Juventus – Udinese",
    "fonte": "CLAUDE",
@@ -4375,12 +5575,492 @@
    "superficie": "ESATTO",
    "scelta": "2-1",
    "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "CLAUDE",
+   "superficie": "1X2",
+   "scelta": "X",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "CLAUDE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "CLAUDE",
+   "superficie": "OU2.5",
+   "scelta": "U2.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "CLAUDE",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "CLAUDE",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Cagliari – Genoa",
+   "fonte": "CLAUDE",
+   "superficie": "ESATTO",
+   "scelta": "1-1",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "CLAUDE",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "CLAUDE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "CLAUDE",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "CLAUDE",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "CLAUDE",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Fiorentina – Lazio",
+   "fonte": "CLAUDE",
+   "superficie": "ESATTO",
+   "scelta": "1-2",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "CLAUDE",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "CLAUDE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "CLAUDE",
+   "superficie": "OU2.5",
+   "scelta": "U2.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "CLAUDE",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "CLAUDE",
+   "superficie": "BTTS",
+   "scelta": "NO",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Torino – Venezia",
+   "fonte": "CLAUDE",
+   "superficie": "ESATTO",
+   "scelta": "2-0",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "CLAUDE",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "CLAUDE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "CLAUDE",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "CLAUDE",
+   "superficie": "OU3.5",
+   "scelta": "O3.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "CLAUDE",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Roma – Frosinone",
+   "fonte": "CLAUDE",
+   "superficie": "ESATTO",
+   "scelta": "3-1",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "CLAUDE",
+   "superficie": "1X2",
+   "scelta": "X",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "CLAUDE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "CLAUDE",
+   "superficie": "OU2.5",
+   "scelta": "U2.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "CLAUDE",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "CLAUDE",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Monza – Milan",
+   "fonte": "CLAUDE",
+   "superficie": "ESATTO",
+   "scelta": "1-1",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "CLAUDE",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "CLAUDE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "CLAUDE",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "CLAUDE",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "CLAUDE",
+   "superficie": "BTTS",
+   "scelta": "NO",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Inter – Sassuolo",
+   "fonte": "CLAUDE",
+   "superficie": "ESATTO",
+   "scelta": "3-0",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "CLAUDE",
+   "superficie": "1X2",
+   "scelta": "1",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "CLAUDE",
+   "superficie": "OU1.5",
+   "scelta": "U1.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "CLAUDE",
+   "superficie": "OU2.5",
+   "scelta": "U2.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "CLAUDE",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "CLAUDE",
+   "superficie": "BTTS",
+   "scelta": "NO",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Como – Lecce",
+   "fonte": "CLAUDE",
+   "superficie": "ESATTO",
+   "scelta": "1-0",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "CLAUDE",
+   "superficie": "1X2",
+   "scelta": "X",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "CLAUDE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "CLAUDE",
+   "superficie": "OU2.5",
+   "scelta": "U2.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "CLAUDE",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "CLAUDE",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Udinese – Atalanta",
+   "fonte": "CLAUDE",
+   "superficie": "ESATTO",
+   "scelta": "1-1",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "CLAUDE",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "CLAUDE",
+   "superficie": "OU1.5",
+   "scelta": "U1.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "CLAUDE",
+   "superficie": "OU2.5",
+   "scelta": "U2.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "CLAUDE",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "CLAUDE",
+   "superficie": "BTTS",
+   "scelta": "NO",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Parma – Napoli",
+   "fonte": "CLAUDE",
+   "superficie": "ESATTO",
+   "scelta": "0-1",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "CLAUDE",
+   "superficie": "1X2",
+   "scelta": "2",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "CLAUDE",
+   "superficie": "OU1.5",
+   "scelta": "O1.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "CLAUDE",
+   "superficie": "OU2.5",
+   "scelta": "O2.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "CLAUDE",
+   "superficie": "OU3.5",
+   "scelta": "U3.5",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "CLAUDE",
+   "superficie": "BTTS",
+   "scelta": "YES",
+   "prob": null
+  },
+  {
+   "giornata": 17,
+   "partita": "Bologna – Juventus",
+   "fonte": "CLAUDE",
+   "superficie": "ESATTO",
+   "scelta": "1-2",
+   "prob": null
   }
  ],
  "meta": [
   {
    "label": "Esportato",
-   "value": "2026-12-26T09:46:46Z"
+   "value": "2027-01-01T08:38:44Z"
   },
   {
    "label": "Fonte",

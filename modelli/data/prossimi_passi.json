@@ -13,7 +13,7 @@
    "passo": 2,
    "cosa": "Regolazione dei ticket MD17",
    "quando": "subito dopo i risultati",
-   "situazione": "ticket non ancora giocati",
+   "situazione": "144 ticket ancora aperti",
    "acquisisce": "Esito di ogni giocata, PAYOUT nel ledger, saldo dei conti LAB-*",
    "comando": "fir_settle.py, poi --report",
    "stato": "da fare"
@@ -85,7 +85,7 @@
    "passo": 10,
    "cosa": "Grezzi della raccolta automatica nel ramo di lavoro",
    "quando": "dopo i risultati MD17, prima di MD18",
-   "situazione": "114 catture solo nel ramo dati · 0 file della stagione dopo MD17 nel ramo di lavoro",
+   "situazione": "143 catture solo nel ramo dati · 0 file della stagione dopo MD17 nel ramo di lavoro",
    "acquisisce": "Quote prima del via (C3), file della stagione (C2), quote anticipate (C1)",
    "comando": "git fetch origin fir/raccolta-auto; git checkout origin/fir/raccolta-auto -- FIR/raw/odds-auto FIR/raw/football-data-auto FIR/raw/football-data-fixtures",
    "stato": "da fare"
@@ -148,7 +148,7 @@
  "meta": [
   {
    "label": "Esportato",
-   "value": "2026-12-26T06:58:57Z"
+   "value": "2027-01-01T08:38:47Z"
   },
   {
    "label": "Fonti",

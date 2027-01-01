@@ -414,9 +414,10 @@
       const leggi = () => {
         const righe = [...document.querySelectorAll('#tabellone-righe tbody tr:not(.fir-tcx-nuovo)')];
         if (!righe.length) return;
-        const cella = (tr) => { const c = tr.querySelector('td.fir-tcx-c:not(.fir-tcx-vecchia)') || [...tr.querySelectorAll('td.fir-tcx-c')].pop(); return c ? c.querySelector('b').textContent : '—'; };
+        const cella = (tr) => { const c = tr.querySelector('td.fir-tcx-c:not(.fir-tcx-vecchia)') || [...tr.querySelectorAll('td.fir-tcx-c')].pop(); const b = c && c.querySelector('b'); return b ? b.textContent : '—'; };
         const tot = righe.find((tr) => tr.classList.contains('fir-tcx-tot'));
-        const conti = righe.filter((tr) => !tr.classList.contains('fir-tcx-tot')).map((tr) => ({ n: tr.querySelector('.fir-tcx-n b').textContent, v: cella(tr) }));
+        const conti = righe.filter((tr) => !tr.classList.contains('fir-tcx-tot')).map((tr) => ({ n: tr.querySelector('.fir-tcx-n b').textContent, v: cella(tr) })).filter((x) => x.v !== '—');
+        if (!conti.length) return;
         const num = (t) => Number(t.replace(/[^0-9,−-]/g, '').replace('−', '-').replace(',', '.')) || 0;
         conti.sort((a, b) => num(b.v) - num(a.v));
         const prova = !!document.querySelector('#tabellone-righe .fir-tcx-prova');

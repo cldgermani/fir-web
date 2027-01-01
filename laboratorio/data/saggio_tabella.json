@@ -68,6 +68,13 @@
      "netto": -247.45,
      "netto_su_100": -30.5,
      "clv_medio": -0.0424
+    },
+    "17": {
+     "giocate": 0,
+     "poste": 0,
+     "netto": 0,
+     "netto_su_100": null,
+     "clv_medio": null
     }
    },
    "contro_il_migliore": {
@@ -171,6 +178,13 @@
      "netto": -436.3,
      "netto_su_100": -34.0,
      "clv_medio": -0.0308
+    },
+    "17": {
+     "giocate": 0,
+     "poste": 0,
+     "netto": 0,
+     "netto_su_100": null,
+     "clv_medio": null
     }
    },
    "contro_il_migliore": {
@@ -280,6 +294,13 @@
      "netto": 146.75,
      "netto_su_100": 29.4,
      "clv_medio": -0.0617
+    },
+    "17": {
+     "giocate": 0,
+     "poste": 0,
+     "netto": 0,
+     "netto_su_100": null,
+     "clv_medio": null
     }
    },
    "contro_il_migliore": {
@@ -329,7 +350,7 @@
     "poste": 1450.0,
     "netto": 236.96,
     "netto_su_100": 16.3,
-    "clv_medio": -0.0446
+    "clv_medio": -0.0449
    },
    "superfici": {
     "1X2": {
@@ -337,7 +358,7 @@
      "poste": 618.8,
      "netto": 105.56,
      "netto_su_100": 17.1,
-     "clv_medio": -0.0366
+     "clv_medio": -0.0377
     },
     "OU1.5": {
      "giocate": 10,
@@ -374,7 +395,7 @@
      "poste": 450.0,
      "netto": -16.47,
      "netto_su_100": -3.7,
-     "clv_medio": -0.0304
+     "clv_medio": -0.034
     },
     "15": {
      "giocate": 55,
@@ -389,6 +410,13 @@
      "netto": 160.19,
      "netto_su_100": 30.8,
      "clv_medio": -0.0487
+    },
+    "17": {
+     "giocate": 0,
+     "poste": 0,
+     "netto": 0,
+     "netto_su_100": null,
+     "clv_medio": null
     }
    },
    "contro_il_migliore": {
@@ -438,7 +466,7 @@
     "poste": 1299.0,
     "netto": 44.88,
     "netto_su_100": 3.5,
-    "clv_medio": -0.0441
+    "clv_medio": -0.0444
    },
    "superfici": {
     "1X2": {
@@ -446,7 +474,7 @@
      "poste": 608.4,
      "netto": -48.74,
      "netto_su_100": -8.0,
-     "clv_medio": -0.0307
+     "clv_medio": -0.0318
     },
     "OU1.5": {
      "giocate": 3,
@@ -483,7 +511,7 @@
      "poste": 418.0,
      "netto": -130.26,
      "netto_su_100": -31.2,
-     "clv_medio": -0.0494
+     "clv_medio": -0.0501
     },
     "15": {
      "giocate": 22,
@@ -498,6 +526,13 @@
      "netto": 44.42,
      "netto_su_100": 10.1,
      "clv_medio": -0.0463
+    },
+    "17": {
+     "giocate": 0,
+     "poste": 0,
+     "netto": 0,
+     "netto_su_100": null,
+     "clv_medio": null
     }
    },
    "contro_il_migliore": {
@@ -607,6 +642,13 @@
      "netto": 61.0,
      "netto_su_100": 12.2,
      "clv_medio": -0.0437
+    },
+    "17": {
+     "giocate": 0,
+     "poste": 0,
+     "netto": 0,
+     "netto_su_100": null,
+     "clv_medio": null
     }
    },
    "contro_il_migliore": {
@@ -656,7 +698,7 @@
     "poste": 1331.0,
     "netto": 332.85,
     "netto_su_100": 25.0,
-    "clv_medio": -0.0357
+    "clv_medio": -0.0364
    },
    "superfici": {
     "1X2": {
@@ -664,7 +706,7 @@
      "poste": 573.5,
      "netto": 91.24,
      "netto_su_100": 15.9,
-     "clv_medio": -0.0229
+     "clv_medio": -0.0255
     },
     "OU1.5": {
      "giocate": 1,
@@ -701,7 +743,7 @@
      "poste": 425.0,
      "netto": -115.38,
      "netto_su_100": -27.1,
-     "clv_medio": 0.0203
+     "clv_medio": 0.0048
     },
     "15": {
      "giocate": 41,
@@ -716,6 +758,13 @@
      "netto": 173.67,
      "netto_su_100": 38.6,
      "clv_medio": -0.0449
+    },
+    "17": {
+     "giocate": 0,
+     "poste": 0,
+     "netto": 0,
+     "netto_su_100": null,
+     "clv_medio": null
     }
    },
    "contro_il_migliore": {
@@ -765,7 +814,7 @@
     "poste": 1455.0,
     "netto": 265.96,
     "netto_su_100": 18.3,
-    "clv_medio": -0.0435
+    "clv_medio": -0.0438
    },
    "superfici": {
     "1X2": {
@@ -773,7 +822,7 @@
      "poste": 641.0,
      "netto": 145.87,
      "netto_su_100": 22.8,
-     "clv_medio": -0.0284
+     "clv_medio": -0.0297
     },
     "OU1.5": {
      "giocate": 2,
@@ -810,7 +859,7 @@
      "poste": 475.0,
      "netto": -25.25,
      "netto_su_100": -5.3,
-     "clv_medio": 0.015
+     "clv_medio": 0.006
     },
     "15": {
      "giocate": 20,
@@ -825,6 +874,13 @@
      "netto": 146.25,
      "netto_su_100": 29.2,
      "clv_medio": -0.0632
+    },
+    "17": {
+     "giocate": 0,
+     "poste": 0,
+     "netto": 0,
+     "netto_su_100": null,
+     "clv_medio": null
     }
    },
    "contro_il_migliore": {
@@ -874,7 +930,7 @@
     "poste": 1460.0,
     "netto": -43.49,
     "netto_su_100": -3.0,
-    "clv_medio": -0.0477
+    "clv_medio": -0.047
    },
    "superfici": {
     "1X2": {
@@ -882,7 +938,7 @@
      "poste": 342.93,
      "netto": -87.97,
      "netto_su_100": -25.7,
-     "clv_medio": -0.0437
+     "clv_medio": -0.0425
     },
     "OU1.5": {
      "giocate": 34,
@@ -919,7 +975,7 @@
      "poste": 500.0,
      "netto": -107.77,
      "netto_su_100": -21.6,
-     "clv_medio": -0.0463
+     "clv_medio": -0.0441
     },
     "15": {
      "giocate": 56,
@@ -934,6 +990,13 @@
      "netto": 71.09,
      "netto_su_100": 14.8,
      "clv_medio": -0.0505
+    },
+    "17": {
+     "giocate": 0,
+     "poste": 0,
+     "netto": 0,
+     "netto_su_100": null,
+     "clv_medio": null
     }
    },
    "contro_il_migliore": {
@@ -983,7 +1046,7 @@
     "poste": 1455.0,
     "netto": 160.51,
     "netto_su_100": 11.0,
-    "clv_medio": -0.0431
+    "clv_medio": -0.0434
    },
    "superfici": {
     "1X2": {
@@ -991,7 +1054,7 @@
      "poste": 628.83,
      "netto": 152.96,
      "netto_su_100": 24.3,
-     "clv_medio": -0.0365
+     "clv_medio": -0.0374
     },
     "OU1.5": {
      "giocate": 3,
@@ -1028,7 +1091,7 @@
      "poste": 475.0,
      "netto": 9.79,
      "netto_su_100": 2.1,
-     "clv_medio": -0.0045
+     "clv_medio": -0.01
     },
     "15": {
      "giocate": 44,
@@ -1043,6 +1106,13 @@
      "netto": 92.0,
      "netto_su_100": 18.4,
      "clv_medio": -0.0466
+    },
+    "17": {
+     "giocate": 0,
+     "poste": 0,
+     "netto": 0,
+     "netto_su_100": null,
+     "clv_medio": null
     }
    },
    "contro_il_migliore": {
@@ -1152,6 +1222,13 @@
      "netto": 133.25,
      "netto_su_100": 16.2,
      "clv_medio": -0.0114
+    },
+    "17": {
+     "giocate": 0,
+     "poste": 0,
+     "netto": 0,
+     "netto_su_100": null,
+     "clv_medio": null
     }
    },
    "contro_il_migliore": {
@@ -1189,7 +1266,7 @@
     "poste": 8200.0,
     "netto": -374.75,
     "netto_su_100": -4.6,
-    "clv_medio": -0.012
+    "clv_medio": -0.014
    },
    "superfici": {
     "1X2": {
@@ -1197,7 +1274,7 @@
      "poste": 3662.5,
      "netto": -1068.38,
      "netto_su_100": -29.2,
-     "clv_medio": -0.0134
+     "clv_medio": -0.0171
     },
     "OU1.5": {
      "giocate": 2,
@@ -1234,7 +1311,7 @@
      "poste": 2800.0,
      "netto": -1361.12,
      "netto_su_100": -48.6,
-     "clv_medio": 0.0218
+     "clv_medio": 0.0107
     },
     "15": {
      "giocate": 18,
@@ -1249,6 +1326,13 @@
      "netto": 177.5,
      "netto_su_100": 6.5,
      "clv_medio": -0.0229
+    },
+    "17": {
+     "giocate": 0,
+     "poste": 0,
+     "netto": 0,
+     "netto_su_100": null,
+     "clv_medio": null
     }
    },
    "contro_il_migliore": {
@@ -1358,6 +1442,13 @@
      "netto": -109.5,
      "netto_su_100": -50.9,
      "clv_medio": 0.0305
+    },
+    "17": {
+     "giocate": 0,
+     "poste": 0,
+     "netto": 0,
+     "netto_su_100": null,
+     "clv_medio": null
     }
    },
    "contro_il_migliore": {
@@ -1443,6 +1534,13 @@
      "netto": -160.0,
      "netto_su_100": -100.0,
      "clv_medio": 0.067
+    },
+    "17": {
+     "giocate": 0,
+     "poste": 0,
+     "netto": 0,
+     "netto_su_100": null,
+     "clv_medio": null
     }
    },
    "contro_il_migliore": {
@@ -1473,7 +1571,8 @@
    "value": [
     14,
     15,
-    16
+    16,
+    17
    ]
   },
   {

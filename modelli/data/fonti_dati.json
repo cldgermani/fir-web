@@ -117,7 +117,7 @@
    "conosciuto_al": "2026-12-24T14:38:46Z",
    "stato": "congelato",
    "dove": "fir.db",
-   "usato_da": "—",
+   "usato_da": "FIR-BASE-v1.0, FIR-HYB-v0.1, FIR-LEADER-v0.1, FIR-PRIOR-v0.1, FIR-XGATT-v0.2",
    "note": ""
   },
   {
@@ -177,7 +177,7 @@
    "conosciuto_al": "2026-12-24T14:38:46Z",
    "stato": "registrato (sha256)",
    "dove": "raw/snapshots (CSV), 160 partite concluse",
-   "usato_da": "—",
+   "usato_da": "FIR-BASE-v1.0, FIR-LEADER-v0.1, FIR-XGATT-v0.2",
    "note": "ultima partita 2026-12-20"
   },
   {
@@ -401,6 +401,106 @@
    "note": "williamhill"
   },
   {
+   "fonte": "Quote di mercato",
+   "id": "MS-MD17-betfair_ex_eu-20270101T083156Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2027-01-01T08:31:56Z",
+   "stato": "registrato",
+   "dove": "fir.db, 10 partite, grezzo in raw/odds",
+   "usato_da": "laboratorio giocate, benchmark (metro)",
+   "note": "betfair_ex_eu"
+  },
+  {
+   "fonte": "Quote di mercato",
+   "id": "MS-MD17-betsson-20270101T083156Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2027-01-01T08:31:56Z",
+   "stato": "registrato",
+   "dove": "fir.db, 10 partite, grezzo in raw/odds",
+   "usato_da": "laboratorio giocate, benchmark (metro)",
+   "note": "betsson"
+  },
+  {
+   "fonte": "Quote di mercato",
+   "id": "MS-MD17-codere_it-20270101T083156Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2027-01-01T08:31:56Z",
+   "stato": "registrato",
+   "dove": "fir.db, 10 partite, grezzo in raw/odds",
+   "usato_da": "laboratorio giocate, benchmark (metro)",
+   "note": "codere_it"
+  },
+  {
+   "fonte": "Quote di mercato",
+   "id": "MS-MD17-marathonbet-20270101T083156Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2027-01-01T08:31:56Z",
+   "stato": "registrato",
+   "dove": "fir.db, 10 partite, grezzo in raw/odds",
+   "usato_da": "laboratorio giocate, benchmark (metro)",
+   "note": "marathonbet"
+  },
+  {
+   "fonte": "Quote di mercato",
+   "id": "MS-MD17-nordicbet-20270101T083156Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2027-01-01T08:31:56Z",
+   "stato": "registrato",
+   "dove": "fir.db, 10 partite, grezzo in raw/odds",
+   "usato_da": "laboratorio giocate, benchmark (metro)",
+   "note": "nordicbet"
+  },
+  {
+   "fonte": "Quote di mercato",
+   "id": "MS-MD17-onexbet-20270101T083156Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2027-01-01T08:31:56Z",
+   "stato": "registrato",
+   "dove": "fir.db, 10 partite, grezzo in raw/odds",
+   "usato_da": "laboratorio giocate, benchmark (metro)",
+   "note": "onexbet"
+  },
+  {
+   "fonte": "Quote di mercato",
+   "id": "MS-MD17-pinnacle-20270101T083156Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2027-01-01T08:31:56Z",
+   "stato": "registrato",
+   "dove": "fir.db, 10 partite, grezzo in raw/odds",
+   "usato_da": "laboratorio giocate, benchmark (metro)",
+   "note": "pinnacle"
+  },
+  {
+   "fonte": "Quote di mercato",
+   "id": "MS-MD17-sport888-20270101T083156Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2027-01-01T08:31:56Z",
+   "stato": "registrato",
+   "dove": "fir.db, 10 partite, grezzo in raw/odds",
+   "usato_da": "laboratorio giocate, benchmark (metro)",
+   "note": "sport888"
+  },
+  {
+   "fonte": "Quote di mercato",
+   "id": "MS-MD17-unibet_nl-20270101T083156Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2027-01-01T08:31:56Z",
+   "stato": "registrato",
+   "dove": "fir.db, 10 partite, grezzo in raw/odds",
+   "usato_da": "laboratorio giocate, benchmark (metro)",
+   "note": "unibet_nl"
+  },
+  {
+   "fonte": "Quote di mercato",
+   "id": "MS-MD17-williamhill-20270101T083156Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2027-01-01T08:31:56Z",
+   "stato": "registrato",
+   "dove": "fir.db, 10 partite, grezzo in raw/odds",
+   "usato_da": "laboratorio giocate, benchmark (metro)",
+   "note": "williamhill"
+  },
+  {
    "fonte": "Risultati acquisiti",
    "id": "fixture_observation",
    "stagione": "2026/2027",
@@ -424,9 +524,9 @@
    "fonte": "Statistiche di partita (football-data)",
    "id": "ext_match 2026/2027",
    "stagione": "2026/2027",
-   "conosciuto_al": "2026-12-14T21:45:00Z",
+   "conosciuto_al": "2026-12-20T21:45:00Z",
    "stato": "registrato (sha256)",
-   "dove": "fir_shadow.db, 150 partite; grezzo in raw/football-data",
+   "dove": "fir_shadow.db, 160 partite; grezzo in raw/football-data",
    "usato_da": "FIR-CARDS-BASE-v0.1, FIR-CARDS-v0.1, FIR-CORNERS-BASE-v0.1, FIR-CORNERS-v0.1, FIR-TEAM-v0.1",
    "note": "tiri, tiri in porta, angoli, falli, gialli, rossi; xG per partita solo nel 26/27"
   },
@@ -1741,20 +1841,310 @@
    "note": "automatica (GitHub Actions)"
   },
   {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-26T11-55-26Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-26T11:55:26Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-26T13-04-18Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-26T13:04:18Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-27T06-18-41Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-27T06:18:41Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/odds-open/2026-12-27T08-07-30Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-27T08:07:30Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 5 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-27T12-03-12Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-27T12:03:12Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-27T13-17-41Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-27T13:17:41Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-28T05-38-35Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-28T05:38:35Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-28T06-18-27Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-28T06:18:27Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/odds-open/2026-12-28T08-07-31Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-28T08:07:31Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 5 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-28T14-38-48Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-28T14:38:48Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-28T14-48-49Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-28T14:48:49Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-28T16-41-22Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-28T16:41:22Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-29T05-38-34Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-29T05:38:34Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-29T06-18-56Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-29T06:18:56Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "Quote anticipate (football-data)",
+   "id": "raw/football-data-fixtures/2026-12-29T13-47-27Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-29T13:47:27Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 58 righe",
+   "usato_da": "ancora nessuno: movimento delle quote e confronto equo (C1)",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-29T13-56-36Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-29T13:56:36Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-29T15-01-38Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-29T15:01:38Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-30T05-38-36Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-30T05:38:36Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-30T06-18-41Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-30T06:18:41Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/odds-open/2026-12-30T08-07-29Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-30T08:07:29Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 3 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-30T13-08-25Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-30T13:08:25Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-30T14-20-40Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-30T14:20:40Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-30T14-38-31Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-30T14:38:31Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-31T06-18-33Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-31T06:18:33Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-31T13-28-18Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-31T13:28:18Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-31T14-33-03Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-31T14:33:03Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2026-12-31T14-38-44Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2026-12-31T14:38:44Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/snapshots-auto/2027-01-01T05-38-21Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2027-01-01T05:38:21Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 514 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
+   "fonte": "File della stagione (football-data)",
+   "id": "raw/odds-open/2027-01-01T08-07-23Z",
+   "stagione": "2026/2027",
+   "conosciuto_al": "2027-01-01T08:07:23Z",
+   "stato": "grezzo (sha256), non nel DB",
+   "dove": "ramo dati, 7 righe",
+   "usato_da": "da importare nel DB di sviluppo (C2): ingressi G8 ed esiti",
+   "note": "automatica (GitHub Actions)"
+  },
+  {
    "fonte": "Raccolta automatica (G8)",
    "id": "fir/raccolta-auto",
    "stagione": "2026/2027",
-   "conosciuto_al": "2026-12-26T06:18:44Z",
-   "stato": "125 catture automatiche",
+   "conosciuto_al": "2027-01-01T08:31:59Z",
+   "stato": "154 catture automatiche",
    "dove": "GitHub, ramo dati scritto solo da GitHub Actions",
    "usato_da": "prova dal vivo G8, quote di chiusura per la valutazione",
-   "note": "ultimo commit 38ed4c9"
+   "note": "ultimo commit dfa2dc9"
   }
  ],
  "meta": [
   {
    "label": "Esportato",
-   "value": "2026-12-26T06:58:57Z"
+   "value": "2027-01-01T08:38:47Z"
   },
   {
    "label": "Fonti",

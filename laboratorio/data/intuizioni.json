@@ -29,12 +29,22 @@
    "verifica": "1) Probabilità senza margine della Roma (Pinnacle) dall'apertura del 13/12 (48%) alla T−40′ del 19/12: intuizione giusta se scende. 2) Risultato: la Roma non vince (X o 2). Una partita: aneddoto.",
    "esito": "aperta",
    "nota": "Scritta il 17/12 dopo aver letto le assenze di Sky; nessuna giocata."
+  },
+  {
+   "id": "C4",
+   "registrata": "2027-01-01T08:36:06Z",
+   "giornata": 17,
+   "ambito": "Como – Lecce (3/1, 14:00 UTC)",
+   "intuizione": "Il mercato dà al Lecce il 9% e al Como il 76%, quasi come se il cambio di allenatore (Calabro al posto di Di Francesco, ufficiale dal 26/12) non contasse. Secondo me la prima del tecnico nuovo chiude la partita: pochi gol, e il Como fatica più di quanto dica il prezzo.",
+   "verifica": "1) Como – Lecce finisce con meno di 3 gol (Pinnacle dà l'Under 2,5 al 35% alla lettura dell'1/1 08:31 UTC). 2) Il Como non vince con più di un gol di scarto. Giusta se valgono tutte e due. Una partita: aneddoto.",
+   "esito": "aperta",
+   "nota": "Scritta l'1/1 dopo aver visto le quote del laboratorio e i forecast; nessuna giocata nasce da qui."
   }
  ],
  "meta": [
   {
    "label": "Esportato",
-   "value": "2026-12-26T09:46:46Z"
+   "value": "2027-01-01T08:38:44Z"
   },
   {
    "label": "Fonte",

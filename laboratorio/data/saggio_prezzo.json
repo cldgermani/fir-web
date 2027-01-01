@@ -44,6 +44,45 @@
    "stretta": true,
    "esito": "PERSA",
    "clv": 0.0663
+  },
+  {
+   "partita": "Fiorentina – Lazio",
+   "calcio_inizio": "2027-01-02T14:00:00Z",
+   "giornata": 17,
+   "sup": "1X2",
+   "sel": "2",
+   "quota": 2.07,
+   "book": "onexbet",
+   "p": 0.4919,
+   "ev": 0.0183,
+   "posta": 50.0,
+   "stretta": false
+  },
+  {
+   "partita": "Monza – Milan",
+   "calcio_inizio": "2027-01-02T19:45:00Z",
+   "giornata": 17,
+   "sup": "1X2",
+   "sel": "1",
+   "quota": 4.62,
+   "book": "onexbet",
+   "p": 0.223,
+   "ev": 0.0303,
+   "posta": 50.0,
+   "stretta": true
+  },
+  {
+   "partita": "Inter – Sassuolo",
+   "calcio_inizio": "2027-01-03T11:30:00Z",
+   "giornata": 17,
+   "sup": "OU",
+   "sel": "O3.5",
+   "quota": 1.92,
+   "book": "onexbet",
+   "p": 0.5284,
+   "ev": 0.0144,
+   "posta": 50.0,
+   "stretta": false
   }
  ],
  "meta": [
@@ -65,7 +104,7 @@
   },
   {
    "label": "come_ragiona",
-   "value": "Non crede a nessun modello: gioca solo quando 1xBet paga almeno l’1% sopra il prezzo giusto di Pinnacle (senza margine). È l'unica regola che ha retto su 14 stagioni fuori campione. Posta a un quarto di Kelly, massimo l'1% del conto a giocata. Si giudica sul CLV dopo 50 giocate."
+   "value": "Non crede a nessun modello: gioca solo quando 1xBet paga almeno l’1% sopra il prezzo giusto di Pinnacle (senza margine). È l'unica regola che ha retto su 14 stagioni fuori campione. Posta a un quarto di Kelly, massimo l'1% del conto a giocata. Si giudica sul CLV dopo 50 giocate. Dalla MD17 mette al massimo 50 € in tutto su una partita: se le giocate ne chiedono di più, riduce le poste."
   },
   {
    "label": "clv_n",

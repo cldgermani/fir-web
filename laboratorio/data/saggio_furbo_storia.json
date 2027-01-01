@@ -1,184 +1,184 @@
 {
  "rows": [
   {
-   "conto": "MATRICE",
-   "partite": 6,
-   "poste": 526.0,
-   "netto": 358.0,
-   "netto_su_100": 68.1,
-   "atteso_su_100": 4.1,
-   "rosso_medio": 0.467
-  },
-  {
-   "conto": "CONSENSO",
-   "partite": 2,
-   "poste": 126.0,
-   "netto": 45.0,
-   "netto_su_100": 35.7,
-   "atteso_su_100": 3.4,
-   "rosso_medio": 0.58
-  },
-  {
-   "conto": "PREZZO",
-   "partite": 2,
-   "poste": 126.0,
-   "netto": 45.0,
-   "netto_su_100": 35.7,
-   "atteso_su_100": 3.4,
-   "rosso_medio": 0.58
+   "conto": "PORT-BEST",
+   "partite": 18,
+   "poste": 980.0,
+   "netto": 293.39,
+   "netto_su_100": 29.9,
+   "atteso_su_100": -1.2,
+   "rosso_medio": 0.506
   },
   {
    "conto": "PORT-LEADER",
-   "partite": 14,
-   "poste": 675.0,
-   "netto": 237.5,
-   "netto_su_100": 35.2,
-   "atteso_su_100": -1.5,
-   "rosso_medio": 0.507
-  },
-  {
-   "conto": "PORT-BEST",
-   "partite": 13,
-   "poste": 755.0,
-   "netto": 262.89,
-   "netto_su_100": 34.8,
-   "atteso_su_100": -1.2,
-   "rosso_medio": 0.495
+   "partite": 19,
+   "poste": 1000.0,
+   "netto": 252.75,
+   "netto_su_100": 25.3,
+   "atteso_su_100": -1.4,
+   "rosso_medio": 0.519
   },
   {
    "conto": "PORT-SHRINK",
-   "partite": 23,
-   "poste": 1105.89,
-   "netto": 309.0,
-   "netto_su_100": 27.9,
+   "partite": 28,
+   "poste": 1330.84,
+   "netto": 332.81,
+   "netto_su_100": 25.0,
    "atteso_su_100": -1.1,
-   "rosso_medio": 0.484
+   "rosso_medio": 0.482
+  },
+  {
+   "conto": "MATRICE",
+   "partite": 9,
+   "poste": 707.0,
+   "netto": 177.0,
+   "netto_su_100": 25.0,
+   "atteso_su_100": 4.1,
+   "rosso_medio": 0.513
   },
   {
    "conto": "PORT-SINGLE",
-   "partite": 21,
-   "poste": 1230.0,
-   "netto": 235.46,
-   "netto_su_100": 19.1,
-   "atteso_su_100": -1.5,
-   "rosso_medio": 0.497
-  },
-  {
-   "conto": "TRIO",
-   "partite": 25,
-   "poste": 4956.0,
-   "netto": 592.1,
-   "netto_su_100": 11.9,
-   "atteso_su_100": -1.0,
-   "rosso_medio": 0.536
-  },
-  {
-   "conto": "PESI",
-   "partite": 25,
-   "poste": 4996.0,
-   "netto": 562.47,
-   "netto_su_100": 11.3,
-   "atteso_su_100": -1.3,
-   "rosso_medio": 0.571
+   "partite": 26,
+   "poste": 1455.0,
+   "netto": 265.96,
+   "netto_su_100": 18.3,
+   "atteso_su_100": -1.4,
+   "rosso_medio": 0.505
   },
   {
    "conto": "PORT-EV",
-   "partite": 24,
-   "poste": 1138.02,
-   "netto": 119.82,
-   "netto_su_100": 10.5,
-   "atteso_su_100": -1.9,
-   "rosso_medio": 0.501
+   "partite": 29,
+   "poste": 1450.06,
+   "netto": 236.99,
+   "netto_su_100": 16.3,
+   "atteso_su_100": -2.1,
+   "rosso_medio": 0.517
+  },
+  {
+   "conto": "PESI",
+   "partite": 30,
+   "poste": 6045.0,
+   "netto": 848.67,
+   "netto_su_100": 14.0,
+   "atteso_su_100": -1.3,
+   "rosso_medio": 0.573
+  },
+  {
+   "conto": "TRIO",
+   "partite": 30,
+   "poste": 6103.0,
+   "netto": 780.3,
+   "netto_su_100": 12.8,
+   "atteso_su_100": -1.1,
+   "rosso_medio": 0.535
   },
   {
    "conto": "IL FURBO (tetto 50%)",
-   "partite": 25,
-   "poste": 3125.0,
-   "netto": 320.6,
-   "netto_su_100": 10.3,
-   "atteso_su_100": 1.2,
-   "rosso_medio": 0.379
-  },
-  {
-   "conto": "IL FURBO",
-   "partite": 25,
-   "poste": 3125.0,
-   "netto": 262.2,
-   "netto_su_100": 8.4,
-   "atteso_su_100": 0.2,
-   "rosso_medio": 0.291
-  },
-  {
-   "conto": "LO STOLTO",
-   "partite": 25,
-   "poste": 3020.0,
-   "netto": 133.6,
-   "netto_su_100": 4.4,
-   "atteso_su_100": -2.5,
-   "rosso_medio": 0.581
+   "partite": 30,
+   "poste": 3750.0,
+   "netto": 468.45,
+   "netto_su_100": 12.5,
+   "atteso_su_100": 1.3,
+   "rosso_medio": 0.375
   },
   {
    "conto": "PORT-TRIPLE",
-   "partite": 24,
-   "poste": 1163.17,
-   "netto": 41.18,
-   "netto_su_100": 3.5,
-   "atteso_su_100": -1.8,
+   "partite": 29,
+   "poste": 1454.78,
+   "netto": 160.5,
+   "netto_su_100": 11.0,
+   "atteso_su_100": -1.7,
    "rosso_medio": 0.496
   },
   {
+   "conto": "IL FURBO",
+   "partite": 30,
+   "poste": 3750.0,
+   "netto": 273.25,
+   "netto_su_100": 7.3,
+   "atteso_su_100": 0.3,
+   "rosso_medio": 0.291
+  },
+  {
    "conto": "IL FURBO (tetto 65%)",
-   "partite": 25,
-   "poste": 3125.0,
-   "netto": 74.25,
-   "netto_su_100": 2.4,
-   "atteso_su_100": 1.5,
-   "rosso_medio": 0.453
+   "partite": 30,
+   "poste": 3750.0,
+   "netto": 159.2,
+   "netto_su_100": 4.2,
+   "atteso_su_100": 1.6,
+   "rosso_medio": 0.461
   },
   {
    "conto": "PORT-FK",
-   "partite": 23,
-   "poste": 1059.18,
-   "netto": 19.07,
-   "netto_su_100": 1.8,
-   "atteso_su_100": -2.0,
-   "rosso_medio": 0.514
+   "partite": 28,
+   "poste": 1298.98,
+   "netto": 44.88,
+   "netto_su_100": 3.5,
+   "atteso_su_100": -1.7,
+   "rosso_medio": 0.503
   },
   {
-   "conto": "SAGGIO",
-   "partite": 25,
-   "poste": 3125.0,
-   "netto": -197.0,
-   "netto_su_100": -6.3,
-   "atteso_su_100": -0.3,
-   "rosso_medio": 0.271
+   "conto": "LO STOLTO",
+   "partite": 30,
+   "poste": 3685.0,
+   "netto": -111.25,
+   "netto_su_100": -3.0,
+   "atteso_su_100": -2.5,
+   "rosso_medio": 0.573
   },
   {
    "conto": "PORT-STRUCT",
-   "partite": 25,
-   "poste": 1154.3,
-   "netto": -112.06,
-   "netto_su_100": -9.7,
-   "atteso_su_100": -3.3,
-   "rosso_medio": 0.498
+   "partite": 30,
+   "poste": 1459.9,
+   "netto": -43.49,
+   "netto_su_100": -3.0,
+   "atteso_su_100": -3.6,
+   "rosso_medio": 0.493
+  },
+  {
+   "conto": "SAGGIO",
+   "partite": 30,
+   "poste": 3755.0,
+   "netto": -130.85,
+   "netto_su_100": -3.5,
+   "atteso_su_100": -0.3,
+   "rosso_medio": 0.266
   },
   {
    "conto": "IL FURBO (tetto 25%)",
-   "partite": 25,
-   "poste": 3125.0,
-   "netto": -439.95,
-   "netto_su_100": -14.1,
-   "atteso_su_100": -0.8,
-   "rosso_medio": 0.223
+   "partite": 30,
+   "poste": 3750.0,
+   "netto": -418.85,
+   "netto_su_100": -11.2,
+   "atteso_su_100": -0.7,
+   "rosso_medio": 0.222
+  },
+  {
+   "conto": "PREZZO",
+   "partite": 4,
+   "poste": 207.0,
+   "netto": -36.0,
+   "netto_su_100": -17.4,
+   "atteso_su_100": 3.7,
+   "rosso_medio": 0.639
+  },
+  {
+   "conto": "CONSENSO",
+   "partite": 3,
+   "poste": 226.0,
+   "netto": -55.0,
+   "netto_su_100": -24.3,
+   "atteso_su_100": 2.5,
+   "rosso_medio": 0.643
   },
   {
    "conto": "MERCATO",
-   "partite": 4,
-   "poste": 317.0,
-   "netto": -146.0,
-   "netto_su_100": -46.1,
-   "atteso_su_100": 0.6,
-   "rosso_medio": 0.667
+   "partite": 6,
+   "poste": 498.0,
+   "netto": -327.0,
+   "netto_su_100": -65.7,
+   "atteso_su_100": 1.4,
+   "rosso_medio": 0.649
   }
  ],
  "meta": [
@@ -187,7 +187,8 @@
    "value": [
     14,
     15,
-    16
+    16,
+    17
    ]
   },
   {
@@ -571,6 +572,83 @@
    "inviluppo_atteso_su_100": 62.6,
    "saggio_netto": 30.2,
    "stolto_netto": -2.6
+  },
+  {
+   "giornata": 16,
+   "partita": "Fiorentina – Bologna",
+   "risultato": "1–3",
+   "furbo": [
+    "OU O2.5 @2.01 65€",
+    "1X2 X @3.44 40€",
+    "1X2 2 @3.42 20€"
+   ],
+   "netto": 74.05,
+   "prob_rosso": 0.298,
+   "atteso_su_100": -1.3,
+   "inviluppo_atteso_su_100": 66.1,
+   "saggio_netto": 90.5,
+   "stolto_netto": 30.8
+  },
+  {
+   "giornata": 16,
+   "partita": "Torino – Cagliari",
+   "risultato": "1–0",
+   "furbo": [
+    "1X2 1 @2.11 85€",
+    "1X2 X @3.35 40€"
+   ],
+   "netto": 54.35,
+   "prob_rosso": 0.223,
+   "atteso_su_100": 0.7,
+   "inviluppo_atteso_su_100": 67.7,
+   "saggio_netto": 59.9,
+   "stolto_netto": -7.85
+  },
+  {
+   "giornata": 16,
+   "partita": "Venezia – Monza",
+   "risultato": "1–2",
+   "furbo": [
+    "OU U2.5 @2.07 65€",
+    "1X2 2 @3.31 40€",
+    "1X2 X @3.62 20€"
+   ],
+   "netto": 7.4,
+   "prob_rosso": 0.332,
+   "atteso_su_100": 0.3,
+   "inviluppo_atteso_su_100": 158.5,
+   "saggio_netto": 40.5,
+   "stolto_netto": -7.8
+  },
+  {
+   "giornata": 16,
+   "partita": "Genoa – Udinese",
+   "risultato": "0–2",
+   "furbo": [
+    "OU U2.5 @1.67 75€",
+    "1X2 X @3.31 50€"
+   ],
+   "netto": 0.25,
+   "prob_rosso": 0.337,
+   "atteso_su_100": 2.3,
+   "inviluppo_atteso_su_100": 170.6,
+   "saggio_netto": 0.25,
+   "stolto_netto": -130.0
+  },
+  {
+   "giornata": 16,
+   "partita": "Atalanta – Napoli",
+   "risultato": "2–2",
+   "furbo": [
+    "OU U3.5 @1.77 75€",
+    "1X2 1 @2.64 50€"
+   ],
+   "netto": -125.0,
+   "prob_rosso": 0.257,
+   "atteso_su_100": 2.1,
+   "inviluppo_atteso_su_100": 78.2,
+   "saggio_netto": -125.0,
+   "stolto_netto": -130.0
   }
  ]
 }

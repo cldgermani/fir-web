@@ -239,12 +239,72 @@
    "partita": "Bologna – Juventus",
    "calcio_inizio": "2027-01-03T19:45:00Z",
    "risultato": ""
+  },
+  {
+   "giornata": 18,
+   "partita": "Genoa – Monza",
+   "calcio_inizio": "2027-01-05T17:30:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 18,
+   "partita": "Venezia – Roma",
+   "calcio_inizio": "2027-01-05T17:30:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 18,
+   "partita": "Milan – Fiorentina",
+   "calcio_inizio": "2027-01-05T19:45:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 18,
+   "partita": "Juventus – Torino",
+   "calcio_inizio": "2027-01-06T11:30:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 18,
+   "partita": "Frosinone – Bologna",
+   "calcio_inizio": "2027-01-06T14:00:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 18,
+   "partita": "Lecce – Parma",
+   "calcio_inizio": "2027-01-06T14:00:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 18,
+   "partita": "Atalanta – Como",
+   "calcio_inizio": "2027-01-06T17:00:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 18,
+   "partita": "Lazio – Inter",
+   "calcio_inizio": "2027-01-06T19:45:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 18,
+   "partita": "Sassuolo – Udinese",
+   "calcio_inizio": "2027-01-07T17:30:00Z",
+   "risultato": ""
+  },
+  {
+   "giornata": 18,
+   "partita": "Napoli – Cagliari",
+   "calcio_inizio": "2027-01-07T19:45:00Z",
+   "risultato": ""
   }
  ],
  "meta": [
   {
    "label": "Esportato",
-   "value": "2026-12-26T09:46:46Z"
+   "value": "2027-01-01T08:38:44Z"
   },
   {
    "label": "Fonte",
