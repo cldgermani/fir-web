@@ -1,8 +1,16 @@
 {
- "attuale": "2.4.3",
- "dal": "2026-12-26",
- "ora": "12:12",
+ "attuale": "2.4.4",
+ "dal": "2027-01-01",
+ "ora": "10:19",
  "voci": [
+  {
+   "numero": "2.4.4",
+   "data": "2027-01-01",
+   "livello": "minor",
+   "cosa": "Le giocate della giornata 17 si vedono prima del via, con i conti nuovi e al massimo 50 € a partita per ogni conto; aggiornati i pronostici dei modelli e le quote",
+   "dedotta": false,
+   "ritirata": false
+  },
   {
    "numero": "2.4.3",
    "data": "2026-12-26",
